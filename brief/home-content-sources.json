@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-27",
+  "scope": "Homepage; three short guide pages; no publication",
+  "sources": [
+    {
+      "path": "../Jingyuan/工作区/content/HOME/en/page.md",
+      "sha256": "3f77aae575fd9b67f38b58bd4a0be5b75817dcc599d0d228bcc9129b81109b7c"
+    },
+    {
+      "path": "../Jingyuan/工作区/kb-bootstrap/客户确认记录.md",
+      "sha256": "1fc3df08ffd8fcc4e5daaa656634a10c3d180c2307410991ae5c27b1c17d92b2"
+    },
+    {
+      "path": "../Jingyuan/工作区/kb-bootstrap/国内销售客户结构统计-2026-11-25.md",
+      "sha256": "23e0e8e3e1fe2f63b78564d667c564ccb6d1d9cd05886a8f29e4a5d2ab991910"
+    },
+    {
+      "path": "../Jingyuan/工作区/content/L3-04/en/page.md",
+      "sha256": "bebdb932cb52bc4d349f1dce0f4367b2c0423ed92b57657ac4f9ec32634b8afd"
+    },
+    {
+      "path": "../Jingyuan/工作区/content/L3-08/en/page.md",
+      "sha256": "e9f2f0d0f2c99a321996c11f7e5ed4e68cf1a95cf7bb5c2f0965a53456118cba"
+    },
+    {
+      "path": "../Jingyuan/工作区/content/L3-09/en/page.md",
+      "sha256": "cf3a519c7be5c4b72f7e415a70f50bbb1d5c067d46a719172eef5b2ba08b7ff2"
+    }
+  ],
+  "assets": [
+    {
+      "source": "../Jingyuan/交付成果/媒体/素材/heavy-cabling-armouring-line.jpg",
+      "target": "src/assets/client/heavy-cabling-armouring-line.jpg",
+      "sha256": "4a8bcc9d64b7ae48e1d1fb39b5189231d724d38e2612eff963d3dd42a48bd023"
+    },
+    {
+      "source": "../Jingyuan/交付成果/媒体/素材/factory-campus-buildings.jpg",
+      "target": "src/assets/client/factory-campus-buildings.jpg",
+      "sha256": "dfe433ba66dc2acc9af56141a464d66e9861b3c9b7034fdeef3d1906990e2329"
+    },
+    {
+      "source": "../Jingyuan/交付成果/媒体/素材/qc-lab-aging-oven-tensile-tester.jpg",
+      "target": "src/assets/client/qc-lab-aging-oven-tensile-tester.jpg",
+      "sha256": "c12d9061d5011fdf2d5aff11f99160264f3bd0721262159768c538d23ff10c4a"
+    },
+    {
+      "source": "../Jingyuan/交付成果/媒体/素材/finished-power-cable-steel-drum.jpg",
+      "target": "src/assets/client/finished-power-cable-steel-drum.jpg",
+      "sha256": "73a243a236a477d56f333175ba586a8af6be5069f7ad52d533f73437a8383756"
+    },
+    {
+      "source": "../Jingyuan/交付成果/媒体/素材/extrusion-line-blue-main.jpg",
+      "target": "src/assets/client/extrusion-line-blue-main.jpg",
+      "sha256": "6f4b46d5ed5d3ea3840af4ee113db8737e7c3c345fae82c338a6bb2bec6570aa"
+    },
+    {
+      "source": "../Jingyuan/交付成果/媒体/素材/factory-exterior-building-wide.jpg",
+      "target": "src/assets/client/factory-exterior-building-wide.jpg",
+      "sha256": "18566fcf0a39cab555377b3ed512744e736df0f25844bebcdf6dee1e8dba75d4"
+    },
+    {
+      "source": "../Jingyuan/交付成果/产品附件/可发布/ATT-49f0093fc4b9/xin-jingyuan-industrial-production-licence.pdf",
+      "target": "public/documents/xin-jingyuan-industrial-production-licence.pdf",
+      "sha256": "49f0093fc4b98ed55ef4b429da119e628fb920c769006c3f71ae14614ea333b5"
+    },
+    {
+      "source": "../Jingyuan/交付成果/产品附件/可发布/ATT-2d1b93069854/xin-jingyuan-iso-9001-qms-certificate.pdf",
+      "target": "public/documents/xin-jingyuan-iso-9001-qms-certificate.pdf",
+      "sha256": "2d1b930698544df068ebee2468467801a64d94cf43780bacc33863bfd89b74e4"
+    },
+    {
+      "source": "../Jingyuan/交付成果/产品附件/可发布/ATT-7486c9dab37e/xin-jingyuan-ccc-bv-bvr-building-wire.pdf",
+      "target": "public/documents/xin-jingyuan-ccc-bv-bvr-building-wire.pdf",
+      "sha256": "7486c9dab37e17e1373901ba161d9a8f4a589d32feabb24eaa39a3d3aee0276a"
+    }
+  ]
+}
