@@ -81,7 +81,7 @@
 
 网站英文品牌名称统一为 **Xinjingyuan Cable**，正文、导航、页面标题、图片说明及邮件占位文字同步更新；源码仓库仍为 codebdy/jingyuan-code。
 
-产品详情右侧证书区自动横向循环，悬停、焦点与弹窗期间暂停，支持触摸浏览和减少动态效果。参数表的绝缘材料使用真实单元格布局，避免导入稿中整页绝对定位造成错位。相关检查见 `scripts/verify-product-certificates.mjs`。
+产品详情右侧证书区自动横向循环，支持鼠标左右拖拽与触摸浏览；悬停、焦点与弹窗期间暂停，拖动后不会误触放大，保留减少动态效果回退。参数表的绝缘材料使用真实单元格布局，避免导入稿中整页绝对定位造成错位。相关检查见 `scripts/verify-product-certificates.mjs`。
 
 产品详情栏目栏使用单一原生 CSS sticky 导航，吸顶时不复制或切换 DOM；栏目链接保留顶部避让、当前项橙色和手机横向滚动。样式在 `src/styles/product-sections.css`，通过 `scripts/verify-product-sections.mjs` 验证。
 

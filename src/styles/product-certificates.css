@@ -9,6 +9,8 @@
   overscroll-behavior-x: contain;
 }
 [data-product-certificate-carousel]::-webkit-scrollbar { display: none; }
+[data-carousel-draggable], [data-carousel-draggable] img { cursor: grab !important; }
+[data-carousel-dragging="true"], [data-carousel-dragging="true"] * { cursor: grabbing !important; user-select: none; }
 .certificate-carousel-track, .certificate-carousel-group {
   display: flex;
   flex-wrap: nowrap;

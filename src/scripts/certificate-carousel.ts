@@ -6,7 +6,8 @@ export function initCertificateCarousels() {
     viewport.tabIndex = 0;
     viewport.setAttribute('role', 'region');
     viewport.setAttribute('aria-roledescription', 'carousel');
-    viewport.setAttribute('aria-label', 'Product certificates; hover or focus to pause, swipe to browse');
+    viewport.setAttribute('aria-label', 'Product certificates; drag or swipe to browse, hover or focus to pause');
+    viewport.dataset.carouselDraggable = '';
     const track = document.createElement('div');
     track.className = 'certificate-carousel-track';
     const group = document.createElement('div');
@@ -34,6 +35,8 @@ export function initCertificateCarousels() {
     let distance = 0, visible = false, hovered = false, focused = false, interacting = false;
     let dialogOpen = !!document.querySelector('dialog[open]');
     let resumeAt = 0, last = 0, frame = 0, position = 0;
+    let drag: { pointerId: number; x: number; y: number; scroll: number; active: boolean } | null = null;
+    let suppressClickUntil = 0;
     const measure = () => { distance = copy.offsetLeft - group.offsetLeft; };
     const resize = new ResizeObserver(measure); resize.observe(group); measure();
     const paused = () => motion.matches || !visible || document.hidden || hovered || focused || interacting || dialogOpen;
@@ -58,9 +61,55 @@ export function initCertificateCarousels() {
     viewport.addEventListener('pointerleave', () => { hovered = false; update(); });
     viewport.addEventListener('focusin', () => { focused = true; update(); });
     viewport.addEventListener('focusout', event => { focused = viewport.contains(event.relatedTarget as Node | null); update(); });
-    viewport.addEventListener('pointerdown', () => { interacting = true; update(); });
-    const release = () => { if (!interacting) return; interacting = false; resumeAt = performance.now() + 4000; update(); };
+    viewport.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      interacting = true;
+      if (event.pointerType === 'mouse') {
+        suppressClickUntil = 0;
+        // Prevent browser image dragging and text selection without cancelling a tap/click.
+        event.preventDefault();
+        drag = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, scroll: viewport.scrollLeft, active: false };
+      }
+      update();
+    });
+    window.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+      if (!drag.active) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) <= Math.abs(dy)) return;
+        drag.active = true;
+        viewport.dataset.carouselDragging = 'true';
+        viewport.setPointerCapture(event.pointerId);
+        const active = document.activeElement;
+        if (active instanceof HTMLElement && viewport.contains(active)) active.blur();
+      }
+      event.preventDefault();
+      const next = drag.scroll - dx;
+      // Both directions can cross the repeated sequence without a visible end stop.
+      viewport.scrollLeft = !copy.hidden && distance > 0 ? ((next % distance) + distance) % distance : next;
+      position = viewport.scrollLeft;
+    });
+    const release = (event?: PointerEvent) => {
+      if (!interacting || (drag && event && event.pointerId !== drag.pointerId)) return;
+      const finished = drag; drag = null;
+      interacting = false;
+      delete viewport.dataset.carouselDragging;
+      if (finished?.active) {
+        suppressClickUntil = performance.now() + 500;
+        if (viewport.hasPointerCapture(finished.pointerId)) viewport.releasePointerCapture(finished.pointerId);
+      }
+      resumeAt = performance.now() + 4000; update();
+    };
     window.addEventListener('pointerup', release); window.addEventListener('pointercancel', release);
+    viewport.addEventListener('lostpointercapture', release);
+    window.addEventListener('blur', () => release());
+    viewport.addEventListener('dragstart', event => event.preventDefault());
+    viewport.addEventListener('click', event => {
+      if (event.detail > 0 && performance.now() < suppressClickUntil) {
+        suppressClickUntil = 0;
+        event.preventDefault(); event.stopImmediatePropagation();
+      }
+    }, true);
     viewport.addEventListener('wheel', () => { resumeAt = performance.now() + 4000; }, { passive: true });
     const observer = new IntersectionObserver(entries => {
       visible = entries[0].isIntersecting;
