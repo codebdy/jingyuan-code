@@ -21,6 +21,13 @@
   overflow-x: auto;
   pointer-events: auto;
   z-index: 20;
+  transition: opacity 200ms ease, visibility 0s;
+}
+.design-canvas [data-product-section-nav][data-product-section-ended="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms ease, visibility 0s 200ms;
 }
 .design-canvas [data-product-section-nav] a {
   flex-shrink: 0;
@@ -47,8 +54,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .design-canvas [data-product-section-nav] { transition: none !important; }
   .design-canvas [data-product-section-nav] a { transition: none; }
 }
 @media print {
-  .design-canvas .dnode[data-product-section-nav] { position: relative !important; top: 0 !important; }
+  .design-canvas .dnode[data-product-section-nav] { position: relative !important; top: 0 !important; opacity: 1; visibility: visible; }
 }

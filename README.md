@@ -83,7 +83,7 @@
 
 产品详情右侧证书区自动横向循环，支持鼠标左右拖拽与触摸浏览；悬停、焦点与弹窗期间暂停，拖动后不会误触放大，保留减少动态效果回退。参数表的绝缘材料使用真实单元格布局，避免导入稿中整页绝对定位造成错位。相关检查见 `scripts/verify-product-certificates.mjs`。
 
-产品详情栏目栏使用单一原生 CSS sticky 导航，吸顶时不复制或切换 DOM；栏目链接保留顶部避让、当前项橙色和手机横向滚动。样式在 `src/styles/product-sections.css`，通过 `scripts/verify-product-sections.mjs` 验证。
+产品详情栏目栏使用单一原生 CSS sticky 导航，吸顶时不复制或切换 DOM；栏目链接保留顶部避让、当前项橙色和手机横向滚动；最后询盘内容结束后淡出，向上回到详情时恢复。样式在 `src/styles/product-sections.css`，通过 `scripts/verify-product-sections.mjs` 验证。
 
 案例详情的基本信息位于左侧，使用原生 CSS sticky 吸附于导航下方；双栏详情结束后自然离开。手机正常排列。布局适配在 `src/data/case-study-layout.ts`，不改写原始设计 JSON。
 

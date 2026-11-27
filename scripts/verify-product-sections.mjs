@@ -15,6 +15,11 @@ try{
   assert.equal(await p.locator('.product-section-sticky').count(),0);
   const original=await box(p),threshold=original.y-original.offset;
   if(width>800){assert.ok(Math.abs(original.y-1632*width/1920)<1);assert.ok(Math.abs(original.h-60*width/1920)<1);}
+  // A direct jump over the final section must also hide the bar.
+  await p.evaluate(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));await frames(p);
+  assert.equal(await p.locator('[data-product-section-nav]').getAttribute('data-product-section-ended'),'true');
+  await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await frames(p);
+  assert.equal(await p.locator('[data-product-section-nav]').getAttribute('data-product-section-ended'),'false');
   // Check every frame around the boundary in both directions, not only the final pinned state.
   for(const delta of [...Array.from({length:21},(_,i)=>i*2-20),...Array.from({length:21},(_,i)=>20-i*2)]){
    await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),threshold+delta);await frames(p);
@@ -36,10 +41,21 @@ try{
   if(width===390){const nav=p.locator('[data-product-section-nav]');assert.ok(await nav.evaluate(n=>n.scrollWidth>n.clientWidth));await nav.evaluate(n=>n.scrollLeft=n.scrollWidth);assert.ok(await nav.evaluate(n=>n.scrollLeft>0));}
   // Focused native links activate with Enter; the bar remains usable after returning upward.
   await links.nth(0).focus();await p.keyboard.press('Enter');await frames(p);assert.equal(await p.evaluate(()=>location.hash),'#product-section-0');
-  results.push({width,model,boundarySamples:42,links:9});await p.close();
+  // Hide after the final inquiry block, then restore when scrolling back into details.
+  const end=await p.locator('#product-section-8').evaluate(n=>n.getBoundingClientRect().bottom+scrollY);
+  const cutoff=end-original.offset-original.h;
+  for(const delta of [-10,10,180,10,-10]){
+   await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),cutoff+delta);await frames(p);
+   const state=await p.locator('[data-product-section-nav]').evaluate(n=>({ended:n.dataset.productSectionEnded,visibility:getComputedStyle(n).visibility,inert:n.inert}));
+   assert.deepEqual(state,{ended:String(delta>0),visibility:delta>0?'hidden':'visible',inert:delta>0},{width,model,delta});
+   const current=await box(p);for(const key of ['x','w','h','height'])assert.equal(current[key],original[key]);
+  }
+  results.push({width,model,boundarySamples:42,links:9,endSamples:5});await p.close();
  }
  const noJS=await browser.newPage({viewport:{width:390,height:900},javaScriptEnabled:false,reducedMotion:'reduce'});
  await open(noJS,'/products/jy-yjv-3x25/');await noJS.locator('[data-product-section-nav] a').nth(2).click();assert.ok(noJS.url().endsWith('#product-section-2'));assert.equal(await noJS.locator('[data-product-section-nav]').evaluate(n=>getComputedStyle(n).position),'sticky');await noJS.close();
- const normal=await browser.newPage({viewport:{width:1920,height:1000}});await open(normal,'/products/jy-yjv-3x25/');await normal.locator('[data-product-section-nav] a').nth(4).click();await normal.waitForFunction(()=>Math.abs(document.querySelector('#product-section-4').getBoundingClientRect().top-160)<2);await normal.screenshot({path:'/private/tmp/jingyuan-qa/product-sections-pinned.png'});await normal.close();
- assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:results.length,boundarySamples:results.length*42,anchorDestinations:results.length*9,noJS:true,normalMotion:true,errors}));
+ const normal=await browser.newPage({viewport:{width:1920,height:1000}});await open(normal,'/products/jy-yjv-3x25/');await normal.locator('[data-product-section-nav] a').nth(4).click();await normal.waitForFunction(()=>Math.abs(document.querySelector('#product-section-4').getBoundingClientRect().top-160)<2);await normal.screenshot({path:'/private/tmp/jingyuan-qa/product-sections-pinned.png'});const cutoff=await normal.evaluate(()=>{const nav=document.querySelector('[data-product-section-nav]'),end=document.querySelector('#product-section-8');return end.getBoundingClientRect().bottom+scrollY-parseFloat(getComputedStyle(nav).top)-nav.offsetHeight;});
+ await normal.evaluate(y=>scrollTo({top:y,behavior:'instant'}),cutoff+32);await normal.waitForFunction(()=>getComputedStyle(document.querySelector('[data-product-section-nav]')).visibility==='hidden');await normal.screenshot({path:'/private/tmp/jingyuan-qa/product-sections-ended.png'});
+ await normal.evaluate(y=>scrollTo({top:y,behavior:'instant'}),cutoff-32);await normal.waitForFunction(()=>getComputedStyle(document.querySelector('[data-product-section-nav]')).opacity==='1');await normal.screenshot({path:'/private/tmp/jingyuan-qa/product-sections-returned.png'});await normal.close();
+ assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:results.length,boundarySamples:results.length*42,anchorDestinations:results.length*9,endBoundarySamples:results.length*5,noJS:true,normalMotion:true,errors}));
 }finally{await browser.close();}

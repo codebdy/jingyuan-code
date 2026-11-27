@@ -12,6 +12,7 @@ import { initAnimatedImages } from './animated-images';
 import { initContentReveal } from './content-reveal';
 import { initProductMedia } from './product-media';
 import { initCertificateCarousels } from './certificate-carousel';
+import { initProductSectionRange } from './product-section-range';
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const motion=()=>reduced.matches?'instant':'smooth';
@@ -124,6 +125,7 @@ if(productSectionNav){
   if(first)mark(first.id);
  },{rootMargin:'-16% 0px -60% 0px'});
  document.querySelectorAll<HTMLElement>('[id^="product-section-"]').forEach(section=>observer.observe(section));
+ initProductSectionRange(productSectionNav);
 }
 // Missing PDFs are reported explicitly instead of downloading a fabricated file.
 document.querySelectorAll<HTMLAnchorElement>('a[href*="request=datasheet"]').forEach(link=>link.addEventListener('click',event=>{if(!modal||!title||!image||!content)return;event.preventDefault();title.textContent='Product Data Sheet';image.hidden=true;content.replaceChildren();const p=document.createElement('p');p.textContent='This data sheet is not available for download. Please contact our team to request the document.';content.append(p);modal.querySelectorAll<HTMLElement>('[data-gallery-prev],[data-gallery-next],#media-download').forEach(n=>n.hidden=true);const inquiry=modal.querySelector<HTMLAnchorElement>('[data-preview-inquiry]');if(inquiry)inquiry.href='/contact/?request=datasheet'+(currentModel?'&product='+encodeURIComponent(currentModel):'');modal.showModal();}));
