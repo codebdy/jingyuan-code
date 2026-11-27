@@ -16,8 +16,8 @@ import { cableGuides as news, guidePath } from '../data/cable-guides';
 import { productPath } from '../data/product-links';
 import HomeDossier from '../components/HomeDossier.astro';
 import documents from '../data/home-documents.json';
-import Module1 from '../content/home/m01_hero.md';
-import Module2 from '../content/home/m02_products.md';
+import HomeFactoryIdentity from '../components/HomeFactoryIdentity.astro';
+import HomeProductScope from '../components/HomeProductScope.astro';
 import Module3 from '../content/home/m03_compliance.md';
 import Module4 from '../content/home/m04_capability.md';
 import Module5 from '../content/home/m05_track_record.md';
@@ -79,7 +79,7 @@ const homeCaseSlides = await Promise.all(factorySlides.map(async ({asset,...slid
             <a class="selection-guide" href="/support/" data-node-id="75:23"><span>Don't know the model?<br />Check the selection guide.</span><Asset file="b462c.svg" /></a>
           </aside>
 
-          <div class="home-dossier-slot"><HomeDossier id="home-factory-identity" label="Read Complete Factory Identity & Licence Scope"><Module1 /></HomeDossier></div>
+          <div class="home-dossier-slot home-factory-slot"><HomeFactoryIdentity /></div>
         </section>
         <section class="products" id="products" aria-labelledby="products-title" data-node-id="107:152">
           <div class="home-original-frame">
@@ -98,7 +98,7 @@ const homeCaseSlides = await Promise.all(factorySlides.map(async ({asset,...slid
             </div>
           </div>
         </div>
-          <div class="home-dossier-slot"><HomeDossier id="home-product-scope" label="Read Complete Product Lines & Evidence Tiers"><Module2 /></HomeDossier>
+          <div class="home-dossier-slot"><HomeProductScope />
             <HomeDossier id="home-compliance" label="View All Licences, Certificates & Test Scope"><Module3 /><h4>Document Library · PDF Copies & Public Report Summaries</h4><p>These are the client-provided public copies and report summaries. Check the model, size, validity and scope above before use.</p><ul class="home-document-links">{documents.map(document=><li><a href={`/documents/${document.file}`} target="_blank" rel="noopener">{document.label}<span aria-hidden="true"> ↗</span><span class="sr-only"> (PDF, opens in a new tab)</span></a></li>)}</ul></HomeDossier></div>
         </section>
         <section class="solutions" id="applications" aria-labelledby="solutions-title" data-node-id="89:273">
