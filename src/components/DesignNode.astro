@@ -1,16 +1,19 @@
 ---
 import { cardGroupById } from '../data/card-groups';
-import { productCenterRoles } from '../data/product-center';
+import { productCenterRoles, productCenterCategories } from '../data/product-center';
+import { productCategoryPath } from '../data/product-categories';
 import { productPath } from '../data/product-links';
 import { findNewsArticle, newsPath, type NewsArticle } from '../data/news-articles';
 import ManufacturingVideoButton from './ManufacturingVideoButton.astro';
-interface Props { node:any; productCenter?:boolean; catalogModel?:string; applicationCard?:boolean; newsArticle?:NewsArticle }
+interface Props { node:any; productCenter?:boolean; catalogModel?:string; applicationCard?:boolean; newsArticle?:NewsArticle; centerCategory?:string }
 const {node,productCenter=false}=Astro.props;
 const isText=typeof node==='string';
 const newsArticle=Astro.props.newsArticle??(!isText&&node.attrs?.['data-news-card']!==undefined?findNewsArticle(node.attrs['data-news-card']):undefined);
 const isNewsImage=!!newsArticle&&!isText&&node.attrs?.['data-image-stage']!==undefined;
+const centerCategory=Astro.props.centerCategory??(productCenter&&!isText?productCenterCategories[node.attrs?.['data-node-id']]:undefined);
+const isCategoryImage=!!centerCategory&&!isText&&node.attrs?.['data-image-stage']!==undefined;
 const isBackTop=!isText&&node.attrs?.['data-name']==='andrsrxn:key-shift';
-const Tag=isText?'span':isBackTop||isNewsImage?'a':node.tag;
+const Tag=isText?'span':isBackTop||isNewsImage||isCategoryImage?'a':node.tag;
 const {class:className,...attrs}=isText?{}:node.attrs??{};
 if(isNewsImage){attrs.href=newsPath(newsArticle!.title);attrs['aria-label']=`Read ${newsArticle!.title}`;}
 if(newsArticle&&attrs['data-news-card']!==undefined)attrs['data-news-href']=newsPath(newsArticle.title);
@@ -38,6 +41,10 @@ if(catalogModel&&['data-card-image','data-product-preview','data-action','data-c
 }
 const productRole=productCenter && productCenterRoles[attrs['data-node-id']];
 if(productRole)attrs[`data-product-center-${productRole}`]='';
+if(centerCategory&&productCenterCategories[attrs['data-node-id']]){attrs['data-category-href']=productCategoryPath(centerCategory);attrs['data-product-category-card']=centerCategory;}
+if(centerCategory&&(isCategoryImage||productRole==='name'&&node.tag==='a'||attrs['data-action']!==undefined)){attrs.href=productCategoryPath(centerCategory);attrs['aria-label']=`View ${centerCategory} products`;attrs['data-product-category-link']='';}
+if(isCategoryImage)renderStyle.display??='block';
+const isCategoryTitle=!!centerCategory&&productRole==='name'&&node.tag!=='a';
 const revealGroup=cardGroupById.get(attrs['data-node-id']);
 if(revealGroup){attrs['data-reveal-card']='';attrs['data-reveal-group']=revealGroup;}
 if(revealGroup?.endsWith('-applications')&&['category-applications','about-applications'].includes(revealGroup))attrs['data-application-card']='';
@@ -50,4 +57,4 @@ const isNewsTitle=!!newsArticle&&node.tag==='p'&&textOf(node).trim()===newsArtic
 const isTextPart=(value:any):boolean=>typeof value==='string'||(['p','span','br'].includes(value.tag)&&(value.children??[]).every(isTextPart));
 if(!isText&&Number(node.style?.['--design-font'])>=32&&children.every(isTextPart)&&attrs['data-action']===undefined&&attrs['data-counter']===undefined&&/\p{L}/u.test(textOf(node)))attrs['data-title-reveal']='';
 ---
-{isText?node:!node.omit&&<Tag {...attrs} class:list={classes} style={renderStyle}>{attrs['data-node-id']==='310:1227'?<ManufacturingVideoButton placement="inline"/>:isSelectionGlyph?<span class="selection-glyph">{children}</span>:isNewsTitle?<a href={newsPath(newsArticle!.title)} data-news-heading>{children.map((child:any)=><Astro.self node={child} newsArticle={newsArticle}/>)}</a>:children.map((child:any)=><Astro.self node={child} productCenter={productCenter} catalogModel={catalogModel} applicationCard={applicationCard} newsArticle={newsArticle}/>)}{attrs['data-faq-toggle']!==undefined&&<span class="faq-indicator" aria-hidden="true"/>}{attrs['data-node-id']==='305:769'&&<ManufacturingVideoButton/>}</Tag>}
+{isText?node:!node.omit&&<Tag {...attrs} class:list={classes} style={renderStyle}>{attrs['data-node-id']==='310:1227'?<ManufacturingVideoButton placement="inline"/>:isSelectionGlyph?<span class="selection-glyph">{children}</span>:isCategoryTitle?<a href={productCategoryPath(centerCategory!)} data-product-category-link aria-label={`View ${centerCategory} products`}>{children.map((child:any)=><Astro.self node={child}/>)}</a>:isNewsTitle?<a href={newsPath(newsArticle!.title)} data-news-heading>{children.map((child:any)=><Astro.self node={child} newsArticle={newsArticle} centerCategory={centerCategory}/>)}</a>:children.map((child:any)=><Astro.self node={child} productCenter={productCenter} catalogModel={catalogModel} applicationCard={applicationCard} newsArticle={newsArticle} centerCategory={centerCategory}/>)}{attrs['data-faq-toggle']!==undefined&&<span class="faq-indicator" aria-hidden="true"/>}{attrs['data-node-id']==='305:769'&&<ManufacturingVideoButton/>}</Tag>}
