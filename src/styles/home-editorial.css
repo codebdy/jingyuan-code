@@ -12,3 +12,49 @@
 }
 [data-home] .hero-features > div { font-size: calc(15 * var(--u)); line-height: calc(18 * var(--u)); }
 [data-home] .product-information { padding-bottom: calc(20 * var(--u)); }
+
+/* Keep the original canvases intact; complete copy grows in normal flow below them. */
+[data-home] :is(.products,.manufacturing,.about,.news,.contact,.closing) { height: auto; }
+[data-home] .home-original-frame { position: relative; }
+[data-home] .home-dossier-slot { width: calc(1680 * var(--u)); margin: 0 auto; padding-bottom: max(24px, calc(36 * var(--u))); min-width: 0; }
+[data-home] .home-dossier { border-top: 1px solid currentColor; scroll-margin-top: 110px; }
+[data-home] .home-dossier + .home-dossier { margin-top: 8px; }
+[data-home] .home-dossier > summary { list-style: none; min-height: 64px; padding: 18px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: clamp(16px, calc(20 * var(--u)), 24px); line-height: 1.35; cursor: pointer; transition: color 220ms ease; }
+[data-home] .home-dossier > summary::-webkit-details-marker { display: none; }
+[data-home] .home-dossier > summary:is(:hover,:focus-visible) { color: var(--orange); }
+[data-home] .home-dossier-toggle { width: 28px; height: 28px; position: relative; flex: none; }
+[data-home] .home-dossier-toggle::before, [data-home] .home-dossier-toggle::after { content: ''; position: absolute; top: 13px; left: 7px; width: 14px; height: 2px; background: currentColor; transition: transform 300ms ease, opacity 300ms ease; }
+[data-home] .home-dossier-toggle::after { transform: rotate(90deg); }
+[data-home] .home-dossier[open] .home-dossier-toggle::after { transform: rotate(0); opacity: 0; }
+[data-home] .home-dossier-copy { padding: 12px 0 36px; max-width: 100%; color: inherit; font-size: clamp(16px, calc(18 * var(--u)), 20px); line-height: 1.65; overflow-wrap: anywhere; }
+[data-home] .home-dossier-copy :is(p,ul,ol) { max-width: 1000px; margin: 0 0 22px; }
+[data-home] .home-dossier-copy :is(h3,h4) { max-width: 1100px; margin: 28px 0 18px; font-size: clamp(23px, calc(30 * var(--u)), 34px); line-height: 1.2; font-weight: 500; letter-spacing: -.025em; }
+[data-home] .home-dossier-copy h4 { font-size: clamp(19px, calc(23 * var(--u)), 26px); }
+[data-home] .home-dossier-copy a { text-decoration: underline; text-underline-offset: 4px; }
+[data-home] .home-dossier-copy a:is(:hover,:focus-visible) { color: var(--orange); }
+[data-home] .home-dossier-copy li { margin-bottom: 14px; }
+[data-home] .home-dossier-copy img { max-width: min(100%, 960px); height: auto; margin: 24px 0 12px; }
+[data-home] .home-dossier-copy table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 28px 0; font-size: 15px; line-height: 1.5; overscroll-behavior-x: contain; }
+[data-home] .home-dossier-copy :is(th,td) { border: 1px solid #8888; padding: 16px; min-width: 160px; text-align: left; vertical-align: top; }
+[data-home] .home-dossier-copy th { background: var(--ink); color: var(--soft); font-weight: 500; }
+[data-home] .home-dossier-copy td { background: #ffffff12; }
+[data-home] .home-dossier-copy .home-document-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 32px; max-width: 100%; padding-left: 20px; }
+@media (min-width: 801px) {
+  [data-home] .hero { height: auto; grid-template-rows: calc(960 * var(--u)) calc(700 * var(--u)) auto; }
+  [data-home] .hero > .home-dossier-slot { grid-column: 1 / -1; grid-row: 3; padding-top: 16px; }
+  [data-home] .hero-features { padding-top: calc(180 * var(--u)); }
+  [data-home] :is(.products,.about,.news) { padding-top: 0; }
+  [data-home] .products > .home-original-frame { height: calc(960 * var(--u)); padding-top: calc(93 * var(--u)); }
+  [data-home] .manufacturing > .home-original-frame { height: calc(1670 * var(--u)); }
+  [data-home] .about > .home-original-frame { height: calc(1770 * var(--u)); padding-top: calc(125 * var(--u)); }
+  [data-home] .news > .home-original-frame { height: calc(1110 * var(--u)); padding-top: calc(134 * var(--u)); }
+  [data-home] .contact > .home-original-frame { height: calc(1162 * var(--u)); }
+}
+@media (max-width: 800px) {
+  [data-home] .home-dossier-slot { width: calc(100% - 48px); padding-top: 24px; padding-bottom: 24px; }
+  [data-home] .hero > .home-dossier-slot { grid-column: auto; grid-row: auto; }
+  [data-home] .home-dossier-copy .home-document-links { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-home] .home-dossier-toggle::after { transition: none; }
+}

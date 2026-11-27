@@ -100,3 +100,6 @@
 产品详情主图右下角提供播放和放大按钮。视频地址集中配置在 `src/data/product-media.ts` 的 `productVideoLinks`，按型号填写 URL 后重新构建；当前均为空，点击显示待补充提示。支持 YouTube/Vimeo 分享地址、MP4/WebM 外链；其他平台请提供可嵌入的播放器 URL（不是整段 iframe HTML）。第三方平台需要允许视频嵌入；不在点击前加载播放器，关闭弹窗后移除播放器。
 
 播放器地址参考：[YouTube 官方嵌入参数](https://developers.google.com/youtube/player_parameters)、[Vimeo 官方播放器参数](https://help.vimeo.com/hc/en-us/articles/12426260232977-About-Player-Parameters)。实际产品视频尚未提供，当前验证使用本地拦截的播放器页面，不代表已验证后续真实视频的嵌入权限。
+
+
+首页完整资料预览：开发预览运行时打开 http://127.0.0.1:4321/?view=complete ，七部分首页正文会全部展开。普通首页保留收起的长文入口；所有正文都在静态 HTML 内，可直接在首页阅读。正文位于 src/content/home/，公开 PDF 清单位于 src/data/home-documents.json，逐项映射见 brief/home-content-review.md。此网址只用于本机，不是公开上线网址。

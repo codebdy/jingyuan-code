@@ -1,0 +1,28 @@
+---
+interface Props { id: string; label: string; }
+const {id, label} = Astro.props;
+---
+<details class="home-dossier" id={id}>
+  <summary><span>{label}</span><span class="home-dossier-toggle" aria-hidden="true"></span></summary>
+  <div class="home-dossier-copy"><slot /></div>
+</details>
+<script>
+  // Astro deduplicates this script across all seven disclosures.
+  if (new URLSearchParams(location.search).get('view') === 'complete') {
+    document.querySelectorAll<HTMLDetailsElement>('.home-dossier').forEach(detail => detail.open = true);
+  }
+  const openLinkedDossier = () => {
+    let id: string;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const detail = document.getElementById(id);
+    if (!(detail instanceof HTMLDetailsElement) || !detail.classList.contains('home-dossier')) return;
+    detail.open = true;
+    requestAnimationFrame(() => detail.scrollIntoView({block: 'start', behavior: 'instant'}));
+  };
+  openLinkedDossier();
+  addEventListener('hashchange', openLinkedDossier);
+  document.querySelectorAll<HTMLTableElement>('.home-dossier table').forEach(table => {
+    table.tabIndex = 0;
+    table.setAttribute('aria-label', `${table.closest('details')?.querySelector('summary')?.textContent?.trim()} — scroll table horizontally`);
+  });
+</script>

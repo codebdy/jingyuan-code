@@ -14,6 +14,16 @@ import { Image, getImage } from 'astro:assets';
 import { homeProof, categoryNotes, homeProducts as products, homeSolutions as solutions, homeProcesses as processes, homeStatistics, homeContact, homePhotos, factorySlides } from '../data/home-editorial';
 import { cableGuides as news, guidePath } from '../data/cable-guides';
 import { productPath } from '../data/product-links';
+import HomeDossier from '../components/HomeDossier.astro';
+import documents from '../data/home-documents.json';
+import Module1 from '../content/home/m01_hero.md';
+import Module2 from '../content/home/m02_products.md';
+import Module3 from '../content/home/m03_compliance.md';
+import Module4 from '../content/home/m04_capability.md';
+import Module5 from '../content/home/m05_track_record.md';
+import Module6 from '../content/home/m06_guides.md';
+import Module7 from '../content/home/m07_rfq.md';
+
 const homeCaseSlides = await Promise.all(factorySlides.map(async ({asset,...slide})=>({...slide,image:(await getImage({src:asset,width:1000,format:'webp',quality:84})).src})));
 
 ---
@@ -68,8 +78,11 @@ const homeCaseSlides = await Promise.all(factorySlides.map(async ({asset,...slid
             </div>
             <a class="selection-guide" href="/support/" data-node-id="75:23"><span>Don't know the model?<br />Check the selection guide.</span><Asset file="b462c.svg" /></a>
           </aside>
+        
+          <div class="home-dossier-slot"><HomeDossier id="home-factory-identity" label="Read Complete Factory Identity & Licence Scope"><Module1 /></HomeDossier></div>
         </section>
         <section class="products" id="products" aria-labelledby="products-title" data-node-id="107:152">
+          <div class="home-original-frame">
           <div class="container">
             <div class="section-intro"><h2 id="products-title">Explore Our Cable Range</h2><p>Review specification examples for power and control cables. Mineral-insulated constructions require separate specification and document confirmation.</p></div>
             <p id="search-status" class="search-status" role="status" hidden></p>
@@ -84,6 +97,9 @@ const homeCaseSlides = await Promise.all(factorySlides.map(async ({asset,...slid
               </article>)}
             </div>
           </div>
+        </div>
+          <div class="home-dossier-slot"><HomeDossier id="home-product-scope" label="Read Complete Product Lines & Evidence Tiers"><Module2 /></HomeDossier>
+            <HomeDossier id="home-compliance" label="View All Licences, Certificates & Test Scope"><Module3 /><h4>Document Library · PDF Copies & Public Report Summaries</h4><p>These are the client-provided public copies and report summaries. Check the model, size, validity and scope above before use.</p><ul class="home-document-links">{documents.map(document=><li><a href={`/documents/${document.file}`} target="_blank" rel="noopener">{document.label}<span aria-hidden="true"> ↗</span><span class="sr-only"> (PDF, opens in a new tab)</span></a></li>)}</ul></HomeDossier></div>
         </section>
         <section class="solutions" id="applications" aria-labelledby="solutions-title" data-node-id="89:273">
           <div class="container"><div class="solutions-intro"><h2 id="solutions-title">Cable <span>Solutions</span></h2><h3 data-title-reveal-after="solutions-title">Select by Circuit and Installation.</h3><p>Compare cable families against the circuit, installation conditions and required evidence. These application references do not represent completed export projects.</p></div>
@@ -101,27 +117,39 @@ const homeCaseSlides = await Promise.all(factorySlides.map(async ({asset,...slid
           </div>
         </section>
         <section class="manufacturing" id="manufacturing" aria-labelledby="manufacturing-title" data-node-id="128:465">
+          <div class="home-original-frame">
           <div class="wireframe" aria-hidden="true" data-node-id="128:463"><div class="wireframe-base"><Asset file="db1ff.png" /></div><div class="wireframe-invert"></div><div class="wireframe-mask mask-1"></div><div class="wireframe-mask mask-2"></div><div class="wireframe-mask mask-3"></div><div class="wireframe-mask mask-4"></div></div>
           <div class="container"><div class="section-intro manufacturing-intro"><h2 id="manufacturing-title">From The Production Process To The<br />Final Product Inspection.</h2><p>Documented low-voltage production combines conductor processing, extrusion and assembly with incoming, in-process and finished-goods inspection.</p></div>
             <div class="process-list">{processes.map((process, i) => <article class:list={['process', `process-${i + 1}`]} data-node-id={process.node}><div class="process-label"><span>{String(i + 1).padStart(2, '0')}.</span><span>{process.label}</span><button type="button" class="process-toggle" aria-label={`Toggle ${process.title} details`} aria-expanded="true">+</button></div><h3>{process.title}</h3><div class="process-description"><p>{process.description}</p><p class="process-tags">{process.tags}</p></div></article>)}</div>
             <div class="manufacturing-outro"><p>Factory QC supports production checks. Independent laboratory reports and overseas approval requirements must be reviewed separately for the specified cable.</p><Action href="/quality-manufacturing/" label="Understand quality manufacturing" /></div>
           </div>
+        </div>
+          <div class="home-dossier-slot"><HomeDossier id="home-manufacturing" label="Read Complete Production & Inspection Details"><Module4 /></HomeDossier></div>
         </section>
         <section class="application-feature" aria-labelledby="application-title" data-node-id="271:366">
           <div class="application-photo"><Image src={homePhotos.extrusion} widths={[480,960,1587]} sizes="(max-width:800px) 100vw,48vw" format="webp" quality={84} alt="Cable extrusion line inside the Xinhe, Hebei factory" loading="lazy" /></div>
           <div class="application-details"><div class="application-copy"><div><h2 id="application-title">{factorySlides[0].title}</h2><p>{factorySlides[0].description}</p></div><div class="application-specifications"><div class="tags orange-tags">{factorySlides[0].tags.map(tag=><span>{tag}</span>)}</div><dl>{factorySlides[0].specs.map((value,index)=><div><div class="application-spec-row"><dt>{['Process','Evidence','Scope'][index]}</dt><dd>{value}</dd></div><Asset file="d3cb7.svg" /></div>)}</dl></div></div><div class="application-controls"><a href="/quality-manufacturing/" data-case-next><span>NEXT</span><span>CABLING & ARMOURING</span></a><a href="/quality-manufacturing/" data-case-prev><span>PREV</span><span>FACTORY INSPECTION</span></a></div></div>
         </section>
-        <section class="about" id="about" aria-labelledby="about-title" data-node-id="271:365"><div class="container">
+        <section class="about" id="about" aria-labelledby="about-title" data-node-id="271:365">
+          <div class="home-original-frame"><div class="container">
           <div class="about-intro"><div class="section-intro"><h2 id="about-title">Quality First,<br />Integrity In Business.</h2><p>Established in 2021 in Hebei. Our documents cover Chinese domestic scopes; overseas market approvals must be confirmed for each project.</p></div><Action href="/about/" variant="large" label="Explore About Us" icon="91f28.svg" /></div>
           <div class="about-statistics"><Asset file="9501d.svg" class="statistics-line top" /><Asset file="9501d.svg" class="statistics-line bottom" />{homeStatistics.map(([label, number, title, description]) => <div class="stat"><p class="stat-label">{label}</p><p class="stat-number" data-counter={label==='Established'?undefined:number}>{number}</p><div><h3>{title}</h3><p class="stat-description">{description}</p></div></div>)}</div>
           <div class="about-story-area"><div class="about-background" aria-hidden="true"><Image src={homePhotos.campus} width={1587} format="webp" quality={80} alt="" loading="lazy" /></div><div class="story-column" id="company-story"><Asset file="8e486.svg" class="story-top-line" /><Asset file="3f1e6.svg" class="story-vertical story-left" /><Asset file="3f1e6.svg" class="story-vertical story-right" /><div class="story-copy"><h3>Made In Hebei.<br />Documented Quality.</h3><p>Our Xinhe plant combines low-voltage cable production with factory QC. Chinese documents are registered to Jingyuan Cable Co., Ltd., under the 鑫京源 trademark. Licence and report applicability is checked against the requested model; no overseas certification is claimed.</p></div><Image src={homePhotos.factory} widths={[538,1076]} sizes="(max-width:800px) 100vw,28vw" format="webp" quality={84} alt="Factory building and loading entrance in Xinhe, Hebei" class="story-photo" loading="lazy" /><a href="/documents/xin-jingyuan-industrial-production-licence.pdf" target="_blank" rel="noopener" class="text-link">View Production Licence · PDF <span class="diagonal"><Asset file="79b79.svg" /></span></a></div></div>
-        </div></section>
+        </div></div>
+          <div class="home-dossier-slot"><HomeDossier id="home-domestic-profile" label="Read Complete Company & Domestic Supply Profile"><Module5 /></HomeDossier></div>
+        </section>
         <div class="closing" data-node-id="271:367">
-          <section class="news" id="news" aria-labelledby="news-title" data-node-id="190:350"><div class="container"><div class="news-heading"><h2 id="news-title">Cable Guides</h2><div><h3 data-title-reveal-after="news-title">Specify Clearly. Check the Evidence.</h3><p>Selection notes on insulation, low-smoke materials and fire performance, adapted from your technical specification questions.</p><Action href={guidePath(news[0].slug)} variant="large" icon="b483b.svg" label="Read Selection Guide" /></div></div><div class="news-grid"><Asset file="78b78.svg" class="news-line-top" /><Asset file="abce4.svg" class="news-line-bottom" />{news.map((item, i) => <article class:list={['news-card', { featured: i === 1 }]} data-news-href={guidePath(item.slug)}><Asset file="fab86.svg" class="news-vertical" /><a href={guidePath(item.slug)} aria-label={`Read ${item.title}`} class="news-image-container"><Image src={item.image} widths={[500,1000]} sizes="(max-width:800px) 100vw,26vw" format="webp" quality={82} alt={item.alt} class="news-image" loading="lazy" /></a><div class="news-meta"><span>Selection Notes</span><span>{item.topic}</span></div><div class="news-copy"><h3><a href={guidePath(item.slug)}>{item.title}</a></h3><p>{item.description}</p></div><Action href={guidePath(item.slug)} label="Read Guide" icon="c5296.svg" /></article>)}<Asset file="fab86.svg" class="news-vertical news-vertical-end" /></div></div></section>
-          <section class="contact" id="contact" aria-labelledby="contact-title"><div class="contact-art" aria-hidden="true"></div><div class="contact-intro"><h2 id="contact-title">Let's Build<br /><span>Connections.</span></h2><p>Send your cable designation, voltage, cores, cross-section, length and destination-market requirements for specification review.</p><Action href="/contact/" label="Discuss Your Project" icon="1a143.svg" /></div>
+          <section class="news" id="news" aria-labelledby="news-title" data-node-id="190:350">
+          <div class="home-original-frame"><div class="container"><div class="news-heading"><h2 id="news-title">Cable Guides</h2><div><h3 data-title-reveal-after="news-title">Specify Clearly. Check the Evidence.</h3><p>Selection notes on insulation, low-smoke materials and fire performance, adapted from your technical specification questions.</p><Action href={guidePath(news[0].slug)} variant="large" icon="b483b.svg" label="Read Selection Guide" /></div></div><div class="news-grid"><Asset file="78b78.svg" class="news-line-top" /><Asset file="abce4.svg" class="news-line-bottom" />{news.map((item, i) => <article class:list={['news-card', { featured: i === 1 }]} data-news-href={guidePath(item.slug)}><Asset file="fab86.svg" class="news-vertical" /><a href={guidePath(item.slug)} aria-label={`Read ${item.title}`} class="news-image-container"><Image src={item.image} widths={[500,1000]} sizes="(max-width:800px) 100vw,26vw" format="webp" quality={82} alt={item.alt} class="news-image" loading="lazy" /></a><div class="news-meta"><span>Selection Notes</span><span>{item.topic}</span></div><div class="news-copy"><h3><a href={guidePath(item.slug)}>{item.title}</a></h3><p>{item.description}</p></div><Action href={guidePath(item.slug)} label="Read Guide" icon="c5296.svg" /></article>)}<Asset file="fab86.svg" class="news-vertical news-vertical-end" /></div></div></div>
+          <div class="home-dossier-slot"><HomeDossier id="home-guides" label="Read Complete Technical Resource Overview"><Module6 /></HomeDossier></div>
+        </section>
+          <section class="contact" id="contact" aria-labelledby="contact-title">
+          <div class="home-original-frame"><div class="contact-art" aria-hidden="true"></div><div class="contact-intro"><h2 id="contact-title">Let's Build<br /><span>Connections.</span></h2><p>Send your cable designation, voltage, cores, cross-section, length and destination-market requirements for specification review.</p><Action href="/contact/" label="Discuss Your Project" icon="1a143.svg" /></div>
             <div class="footer-links"><div><h3><span>01.</span>Main Product</h3><div>{categories.map(label => <a href={`/products/category/?category=${encodeURIComponent(label)}`}>{label}</a>)}</div></div><div><h3><span>02.</span>Direction Of Application</h3><div>{['Building & Infrastructure', 'Industrial & Manufacturing', 'Transportation', 'Energy & Power'].map(label => <a href="/applications/">{label}</a>)}</div></div><div><h3><span>03.</span>Buyer Resources</h3><div>{news.map(item=><a href={guidePath(item.slug)}>{item.slug==='xlpe-vs-pvc-cable'?'XLPE vs PVC':item.slug==='lszh-cable-meaning'?'LSZH Cable Guide':'Fire Performance Guide'}</a>)}<a href="/documents/xin-jingyuan-industrial-production-licence.pdf" target="_blank" rel="noopener">Production Licence · PDF</a><a href="/quality-manufacturing/">Manufacturing &amp; QC</a></div></div></div>
             <div class="contact-information" id="contact-information"><div class="contact-card-art" aria-hidden="true"></div><h3>Let's Start a Conversation.</h3><p class="contact-card-description">MOQ, quotation and production lead time are confirmed for the requested model. Power cables use drums; small building wires can use coils.</p><dl>{homeContact.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}</dl></div>
-          </section>
+          </div>
+          <div class="home-dossier-slot"><HomeDossier id="home-rfq" label="Read Complete Enquiry & Service Requirements"><Module7 /></HomeDossier></div>
+        </section>
           <footer class="footer"><p>Copyright © 2026 Xinjingyuan Cable &nbsp;All Rights Reserved</p><div><span>Powered By Alida</span><button type="button" data-placeholder="Privacy Policy">Privacy Policy</button></div><a href="#top" aria-label="Back to top" data-back-top><Asset file="fb11d.svg" /></a></footer>
         </div>
       </main>
