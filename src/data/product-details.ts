@@ -50,6 +50,7 @@ export function createProductDetails(template: any) {
     function visit(node: any, related = false, productImage = false) {
       if (typeof node === 'string') return node;
       const id = node.attrs?.['data-node-id'];
+      if (id === '287:9') node.attrs['data-product-media-slot'] = product.model;
       if (['305:185','305:197','305:198','305:199'].includes(id)) return certificateCard(254);
       related ||= node.attrs?.['data-catalog-card'] !== undefined;
       productImage ||= id === '273:1394' || id === '300:192';

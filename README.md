@@ -84,3 +84,7 @@
 案例详情的基本信息位于左侧，使用原生 CSS sticky 吸附于导航下方；双栏详情结束后自然离开。手机正常排列。布局适配在 `src/data/case-study-layout.ts`，不改写原始设计 JSON。
 
 产品中心六个分类的图片、名称与 Read More 进入对应分类列表并自动选中侧栏分类。分类和旧名称映射在 `src/data/product-categories.ts`；未提供对应型号的分类显示空状态，型号搜索继续独立使用关键词。
+
+产品详情主图右下角提供播放和放大按钮。视频地址集中配置在 `src/data/product-media.ts` 的 `productVideoLinks`，按型号填写 URL 后重新构建；当前均为空，点击显示待补充提示。支持 YouTube/Vimeo 分享地址、MP4/WebM 外链；其他平台请提供可嵌入的播放器 URL（不是整段 iframe HTML）。第三方平台需要允许视频嵌入；不在点击前加载播放器，关闭弹窗后移除播放器。
+
+播放器地址参考：[YouTube 官方嵌入参数](https://developers.google.com/youtube/player_parameters)、[Vimeo 官方播放器参数](https://help.vimeo.com/hc/en-us/articles/12426260232977-About-Player-Parameters)。实际产品视频尚未提供，当前验证使用本地拦截的播放器页面，不代表已验证后续真实视频的嵌入权限。

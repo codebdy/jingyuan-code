@@ -10,6 +10,7 @@ import { productCategoryByModel, resolveProductCategory } from '../data/product-
 import { initTitleReveal } from './title-reveal';
 import { initAnimatedImages } from './animated-images';
 import { initContentReveal } from './content-reveal';
+import { initProductMedia } from './product-media';
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const motion=()=>reduced.matches?'instant':'smooth';
@@ -26,7 +27,7 @@ let gallery:HTMLImageElement[]=[];let galleryIndex=0;
 function showMedia(item:HTMLImageElement){if(!modal||!title||!image||!content)return;const inquiry=modal.querySelector<HTMLAnchorElement>('[data-preview-inquiry]');if(inquiry)inquiry.href=currentModel?'/contact/?product='+encodeURIComponent(currentModel):'/contact/';title.textContent=item.getAttribute('aria-label')?.replace(/^View /,'')??item.alt??'Image preview';image.src=item.currentSrc||item.src;image.alt=item.alt;image.hidden=false;content.replaceChildren();modal.querySelectorAll<HTMLElement>('[data-gallery-prev],[data-gallery-next]').forEach(b=>b.hidden=gallery.length<2);const download=modal.querySelector<HTMLAnchorElement>('#media-download');if(download){download.hidden=item.dataset.lightbox!=='certificate'||!!item.closest('[data-certificate-placeholder="true"]');download.href=item.currentSrc||item.src;download.download='certificate-'+(item.src.split('/').at(-1)??'image.png');}softenSwap(image);if(!modal.open)modal.showModal();}
 function openImage(item:HTMLImageElement){gallery=Array.from(document.querySelectorAll<HTMLImageElement>('img[data-lightbox]')).filter(img=>!img.closest('[data-certificate-visible="false"]'));galleryIndex=gallery.indexOf(item);showMedia(item);}
 document.querySelectorAll<HTMLImageElement>('img[data-lightbox]').forEach(item=>{item.addEventListener('click',()=>openImage(item));item.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openImage(item);}});});
-modal?.addEventListener('close',()=>{gallery=[];galleryIndex=0;modal.querySelectorAll<HTMLElement>('[data-gallery-prev],[data-gallery-next],#media-download').forEach(n=>n.hidden=true);});
+modal?.addEventListener('close',()=>{gallery=[];galleryIndex=0;content?.querySelectorAll('video').forEach(video=>{video.pause();video.removeAttribute('src');video.load();});content?.querySelectorAll('iframe').forEach(frame=>frame.removeAttribute('src'));content?.replaceChildren();image?.style.removeProperty('transform');delete modal.dataset.mediaKind;modal.querySelectorAll<HTMLElement>('[data-gallery-prev],[data-gallery-next],#media-download').forEach(n=>n.hidden=true);});
 modal?.querySelector('.dialog-close')?.addEventListener('click',()=>modal.close());
 modal?.addEventListener('click',event=>{if(event.target===modal){const r=modal.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)modal.close();}});
 function changeImage(delta:number){if(!gallery.length||modal?.querySelector<HTMLElement>('[data-gallery-next]')?.hidden)return;galleryIndex=(galleryIndex+delta+gallery.length)%gallery.length;showMedia(gallery[galleryIndex]);}
@@ -83,6 +84,8 @@ if(page==='about')bindGallery(byId('353:10'));
 if(page.startsWith('products/jy-')){bindGallery(byId('300:58'));bindGallery(byId('298:31'));}
 function thumbnailGroup(scope:HTMLElement|null){if(!scope)return;const imgs=Array.from(scope.querySelectorAll<HTMLImageElement>('img[data-photo]'));if(imgs.length<2)return;const main=imgs[0];imgs.slice(1).forEach(thumb=>{thumb.tabIndex=0;thumb.setAttribute('role','button');thumb.setAttribute('aria-label','Show selected image');thumb.style.cursor='pointer';thumb.style.pointerEvents='auto';const select=(event?:Event)=>{event?.stopImmediatePropagation();main.src=thumb.src;main.style.objectFit='cover';main.style.width='100%';main.style.height='100%';main.style.left='0';main.style.top='0';softenSwap(main);imgs.slice(1).forEach(t=>t.classList.toggle('gallery-active',t===thumb));};thumb.addEventListener('click',select,{capture:true});thumb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(e);}},{capture:true});});}
 if(page==='quality-manufacturing')thumbnailGroup(byId('326:2'));if(page==='applications/project')thumbnailGroup(byId('269:585'));
+
+initProductMedia(photo=>showMedia(photo),()=>{gallery=[];galleryIndex=0;});
 
 initStrengthTabs();
 
