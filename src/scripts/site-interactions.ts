@@ -11,6 +11,7 @@ import { initTitleReveal } from './title-reveal';
 import { initAnimatedImages } from './animated-images';
 import { initContentReveal } from './content-reveal';
 import { initProductMedia } from './product-media';
+import { initCertificateCarousels } from './certificate-carousel';
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const motion=()=>reduced.matches?'instant':'smooth';
@@ -130,6 +131,7 @@ if(page==='applications'&&query.get('sector')){const term=normalize(query.get('s
 initSectionFeedback();
 initContentReveal();
 initTitleReveal();
+initCertificateCarousels();
 
 // Native anchors remain usable without JavaScript; scripted clicks respect motion preferences.
 document.querySelectorAll<HTMLAnchorElement>('[data-back-top]').forEach(link=>link.addEventListener('click',event=>{

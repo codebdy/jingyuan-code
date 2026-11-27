@@ -47,6 +47,27 @@ export function createProductDetails(template: any) {
       'Color stripe make the plates easy for users identify the weight;': `Insulation: ${insulation};`,
       'Drop times 6000-20000;': `Outer sheath: ${sheath};`,
     };
+    // The imported insulation value was outside its table, positioned against the page.
+    const findNode = (node: any, id: string): any => {
+      if (typeof node === 'string') return;
+      if (node.attrs?.['data-node-id'] === id) return node;
+      for (const child of node.children ?? []) { const result = findNode(child, id); if (result) return result; }
+    };
+    const orphan = findNode(page.root, '300:413');
+    const insulationValue = orphan.children[0];
+    const column = findNode(page.root, '300:435');
+    const prototype = findNode(column, '300:410');
+    const cellBackground = findNode(column, '300:414');
+    const cell = {
+      tag: 'div', attrs: { 'data-product-insulation-cell': '' },
+      style: { ...prototype.style, marginTop: cellBackground.style.marginTop },
+      children: [cellBackground, insulationValue],
+    };
+    cellBackground.style = { ...cellBackground.style, marginTop: '0' };
+    insulationValue.style = { ...findNode(prototype, '300:412').style };
+    column.children = column.children.map((child: any) => child === cellBackground ? cell : child);
+    orphan.children = [];
+    orphan.omit = true;
     const sectionIds = ['300:191','300:193','300:437','300:481','300:811','305:33','305:299','305:472','305:685'];
     function visit(node: any, related = false, productImage = false) {
       if (typeof node === 'string') return node;
@@ -70,6 +91,7 @@ export function createProductDetails(template: any) {
           if (index === 0) label.attrs['aria-current'] = 'location';
         });
       }
+      if (id === '305:200') node.attrs['data-product-certificate-carousel'] = '';
       if (id === '287:9') node.attrs['data-product-media-slot'] = product.model;
       if (['305:185','305:197','305:198','305:199'].includes(id)) return certificateCard(254);
       related ||= node.attrs?.['data-catalog-card'] !== undefined;
