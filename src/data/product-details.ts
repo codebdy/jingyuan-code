@@ -47,9 +47,29 @@ export function createProductDetails(template: any) {
       'Color stripe make the plates easy for users identify the weight;': `Insulation: ${insulation};`,
       'Drop times 6000-20000;': `Outer sheath: ${sheath};`,
     };
+    const sectionIds = ['300:191','300:193','300:437','300:481','300:811','305:33','305:299','305:472','305:685'];
     function visit(node: any, related = false, productImage = false) {
       if (typeof node === 'string') return node;
       const id = node.attrs?.['data-node-id'];
+      const sectionIndex = sectionIds.indexOf(id);
+      if (sectionIndex >= 0) node.attrs.id = `product-section-${sectionIndex}`;
+      if (id === '310:1002') {
+        // One original bar stays in its containing track throughout scrolling.
+        node.attrs['data-product-section-track'] = '';
+        node.style = { display: 'block', position: 'absolute', left: 'calc(120 * var(--u))', top: 'calc(1632 * var(--u))', width: 'calc(1680 * var(--u))', height: 'calc(100% - 1632 * var(--u))' };
+      }
+      if (id === '300:59') node.omit = true;
+      if (id === '300:67') {
+        node.tag = 'nav';
+        node.attrs['data-product-section-nav'] = '';
+        node.attrs['aria-label'] = 'Product sections';
+        node.style = {};
+        node.children.forEach((label: any, index: number) => {
+          label.tag = 'a';
+          label.attrs.href = `#product-section-${index}`;
+          if (index === 0) label.attrs['aria-current'] = 'location';
+        });
+      }
       if (id === '287:9') node.attrs['data-product-media-slot'] = product.model;
       if (['305:185','305:197','305:198','305:199'].includes(id)) return certificateCard(254);
       related ||= node.attrs?.['data-catalog-card'] !== undefined;
@@ -83,7 +103,6 @@ export function createProductDetails(template: any) {
         delete node.attrs['data-design-link'];
         node.attrs['data-product-download-label'] = '';
       }
-      if (id === '305:685') node.attrs.id = 'product-section-8';
       if (node.attrs?.['data-field'] !== undefined && fields[node.attrs.name]) node.attrs.value = fields[node.attrs.name];
       if (node.attrs?.href?.startsWith('/contact/') && !related && /Inquiry|Datasheet/i.test(JSON.stringify(node.children))) {
         const url = new URL(node.attrs.href, 'https://preview.invalid');

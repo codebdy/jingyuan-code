@@ -81,6 +81,8 @@
 
 网站英文品牌名称统一为 **Xinjingyuan Cable**，正文、导航、页面标题、图片说明及邮件占位文字同步更新；源码仓库仍为 codebdy/jingyuan-code。
 
+产品详情栏目栏使用单一原生 CSS sticky 导航，吸顶时不复制或切换 DOM；栏目链接保留顶部避让、当前项橙色和手机横向滚动。样式在 `src/styles/product-sections.css`，通过 `scripts/verify-product-sections.mjs` 验证。
+
 案例详情的基本信息位于左侧，使用原生 CSS sticky 吸附于导航下方；双栏详情结束后自然离开。手机正常排列。布局适配在 `src/data/case-study-layout.ts`，不改写原始设计 JSON。
 
 产品中心六个分类的图片、名称与 Read More 进入对应分类列表并自动选中侧栏分类。分类和旧名称映射在 `src/data/product-categories.ts`；未提供对应型号的分类显示空状态，型号搜索继续独立使用关键词。
