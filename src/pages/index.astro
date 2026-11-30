@@ -15,11 +15,10 @@ import { homeProof, categoryNotes, homeProducts as products, homeSolutions as so
 import { cableGuides as news, guidePath } from '../data/cable-guides';
 import { productPath } from '../data/product-links';
 import HomeDossier from '../components/HomeDossier.astro';
-import documents from '../data/home-documents.json';
 import HomeFactoryIdentity from '../components/HomeFactoryIdentity.astro';
 import HomeProductScope from '../components/HomeProductScope.astro';
-import Module3 from '../content/home/m03_compliance.md';
-import Module4 from '../content/home/m04_capability.md';
+import HomeCompliance from '../components/HomeCompliance.astro';
+import HomeManufacturing from '../components/HomeManufacturing.astro';
 import Module5 from '../content/home/m05_track_record.md';
 import Module6 from '../content/home/m06_guides.md';
 import Module7 from '../content/home/m07_rfq.md';
@@ -99,7 +98,7 @@ const homeCaseSlides = await Promise.all(factorySlides.map(async ({asset,...slid
           </div>
         </div>
           <div class="home-dossier-slot"><HomeProductScope />
-            <HomeDossier id="home-compliance" label="View All Licences, Certificates & Test Scope"><Module3 /><h4>Document Library · PDF Copies & Public Report Summaries</h4><p>These are the client-provided public copies and report summaries. Check the model, size, validity and scope above before use.</p><ul class="home-document-links">{documents.map(document=><li><a href={`/documents/${document.file}`} target="_blank" rel="noopener">{document.label}<span aria-hidden="true"> ↗</span><span class="sr-only"> (PDF, opens in a new tab)</span></a></li>)}</ul></HomeDossier></div>
+            <HomeCompliance /></div>
         </section>
         <section class="solutions" id="applications" aria-labelledby="solutions-title" data-node-id="89:273">
           <div class="container"><div class="solutions-intro"><h2 id="solutions-title">Cable <span>Solutions</span></h2><h3 data-title-reveal-after="solutions-title">Select by Circuit and Installation.</h3><p>Compare cable families against the circuit, installation conditions and required evidence. These application references do not represent completed export projects.</p></div>
@@ -124,7 +123,7 @@ const homeCaseSlides = await Promise.all(factorySlides.map(async ({asset,...slid
             <div class="manufacturing-outro"><p>Factory QC supports production checks. Independent laboratory reports and overseas approval requirements must be reviewed separately for the specified cable.</p><Action href="/quality-manufacturing/" label="Understand quality manufacturing" /></div>
           </div>
         </div>
-          <div class="home-dossier-slot"><HomeDossier id="home-manufacturing" label="Read Complete Production & Inspection Details"><Module4 /></HomeDossier></div>
+          <div class="home-dossier-slot"><HomeManufacturing /></div>
         </section>
         <section class="application-feature" aria-labelledby="application-title" data-node-id="271:366">
           <div class="application-photo"><Image src={homePhotos.extrusion} widths={[480,960,1587]} sizes="(max-width:800px) 100vw,48vw" format="webp" quality={84} alt="Cable extrusion line inside the Xinhe, Hebei factory" loading="lazy" /></div>

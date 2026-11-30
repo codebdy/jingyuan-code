@@ -167,6 +167,24 @@
       "source": "../Jingyuan/交付成果/产品附件/可发布/ATT-fba531044e23/xin-jingyuan-iso-45001-ohsms-certificate.pdf",
       "target": "public/documents/xin-jingyuan-iso-45001-ohsms-certificate.pdf",
       "sha256": "fba531044e233ff31f9653dd4f305e1dcddd291fec90c8320e3c04ef75999832"
+    },
+    {
+      "source": "public/documents/xin-jingyuan-industrial-production-licence.pdf",
+      "target": "src/assets/client/production-licence-preview.png",
+      "sha256": "71edff6fdb75a7f4ace69e135e6a4cfac3acb91faa5701133d4f28363ca96bcd",
+      "conversion": "PDF first page rendered with Poppler, 1400px long edge; unretouched"
+    },
+    {
+      "source": "public/documents/xin-jingyuan-ccc-bv-bvr-building-wire.pdf",
+      "target": "src/assets/client/ccc-building-wire-preview.png",
+      "sha256": "988b5030caa2d78215d3d735449aaf9bac732985f482baf168d111c8b5366f85",
+      "conversion": "PDF first page rendered with Poppler, 1400px long edge; unretouched"
+    },
+    {
+      "source": "public/documents/xin-jingyuan-iso-9001-qms-certificate.pdf",
+      "target": "src/assets/client/iso-9001-preview.png",
+      "sha256": "d7e240587ce527b67bb6305ea8888cae96102a3dda14f91e1630fdd1841499dd",
+      "conversion": "PDF first page rendered with Poppler, 1400px long edge; unretouched"
     }
   ],
   "homeModules": [
@@ -183,12 +201,14 @@
     {
       "module": "m03_compliance",
       "target": "src/content/home/m03_compliance.md",
-      "sourceSha256": "06ffc77ff478c76d2ade3686206e8439c1fbee44bf1b3bd399bec26f4b0507af"
+      "sourceSha256": "06ffc77ff478c76d2ade3686206e8439c1fbee44bf1b3bd399bec26f4b0507af",
+      "additionalContent": "src/content/home/m03_compliance-notes.md"
     },
     {
       "module": "m04_capability",
       "target": "src/content/home/m04_capability.md",
-      "sourceSha256": "d9846e34dd13833513fda8cf2aeb9ba69268214ab18c190f50779b799e7582c4"
+      "sourceSha256": "d9846e34dd13833513fda8cf2aeb9ba69268214ab18c190f50779b799e7582c4",
+      "renderedFrom": "src/data/home-manufacturing.json"
     },
     {
       "module": "m05_track_record",

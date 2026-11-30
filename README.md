@@ -103,3 +103,6 @@
 
 
 首页完整资料预览：开发预览运行时打开 http://127.0.0.1:4321/?view=complete ，七部分首页正文会全部展开。普通首页保留收起的长文入口；所有正文都在静态 HTML 内，可直接在首页阅读。正文位于 src/content/home/，公开 PDF 清单位于 src/data/home-documents.json，逐项映射见 brief/home-content-review.md。此网址只用于本机，不是公开上线网址。
+
+
+2026-11-30 首页资料更新：工厂定位、产品分层、资质与制造四块常显；公司统计、技术资源和询价正文仍可折叠。证书轮播预览为 http://127.0.0.1:4321/#home-certificate-gallery ，使用三份真实文件，支持自动/手动查看。生产检验新排版为 http://127.0.0.1:4321/#home-manufacturing 。两个链接均为本机预览，需保持开发预览运行。

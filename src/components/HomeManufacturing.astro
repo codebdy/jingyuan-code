@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import content from '../data/home-manufacturing.json';
+import extrusion from '../assets/client/extrusion-line-blue-main.jpg';
+import armouring from '../assets/client/heavy-cabling-armouring-line.jpg';
+---
+<section class="home-manufacturing-profile" id="home-manufacturing" aria-label={content.heading}>
+  <div class="home-manufacturing-header">
+    <h3>In-House<br />Manufacturing.</h3>
+    <div><h4>Production Sequence</h4><p>{content.intro}</p></div>
+    <div><h4>{content.labTitle}</h4><p>{content.labText}</p></div>
+  </div>
+  <div class="home-manufacturing-images">
+    <figure class="home-manufacturing-assembly" data-reveal-block>
+      <div class="home-manufacturing-image-label"><span>01 / Assembly</span><span>Xinhe, Hebei</span></div>
+      <Image src={armouring} widths={[480,960]} sizes="(max-width:800px) 100vw,32vw" format="webp" quality={86} alt="Heavy cabling and armouring equipment with conductor bobbins inside the client's workshop" loading="lazy" />
+      <figcaption>{content.armouringCaption}</figcaption>
+    </figure>
+    <figure class="home-manufacturing-extrusion" data-reveal-block>
+      <div class="home-manufacturing-image-label"><span>02 / Extrusion</span><span>Factory Workshop</span></div>
+      <Image src={extrusion} widths={[640,1280]} sizes="(max-width:800px) 100vw,52vw" format="webp" quality={86} alt="Cable extrusion line with resin hoppers and cooling assembly in the client's Xinhe workshop" loading="lazy" />
+      <figcaption>{content.extrusionCaption}</figcaption>
+    </figure>
+  </div>
+  <div class="home-manufacturing-heading">
+    <div><p>Hebei, China</p><span>Documented Production<br />&amp; Factory Inspection</span></div>
+    <h4>Process &amp;<br />Quality Control.</h4>
+  </div>
+  <div class="home-manufacturing-body">
+    <div class="home-manufacturing-boundaries"><h5>Factory QC Scope</h5><p>{content.boundary}</p><h5>{content.pendingTitle}</h5><p>{content.pendingText}</p><a href="/quality-manufacturing/">Manufacturing Capability <span aria-hidden="true">↗</span></a></div>
+    <div class="home-manufacturing-workflows" aria-label={content.sequenceTitle}>{content.workflows.map(workflow => <div><h5>{workflow.title}</h5><p>{workflow.text}</p></div>)}</div>
+  </div>
+  <div class="home-manufacturing-footer" aria-label="Inspection stages"><span>Incoming Checks</span><span>In-Process Checks</span><span>Finished-Goods Inspection</span></div>
+</section>

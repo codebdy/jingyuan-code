@@ -7,7 +7,7 @@ const {id, label} = Astro.props;
   <div class="home-dossier-copy"><slot /></div>
 </details>
 <script>
-  // Astro deduplicates this script across all seven disclosures.
+  // Astro deduplicates this script across the remaining disclosures.
   if (new URLSearchParams(location.search).get('view') === 'complete') {
     document.querySelectorAll<HTMLDetailsElement>('.home-dossier').forEach(detail => detail.open = true);
   }
@@ -21,8 +21,9 @@ const {id, label} = Astro.props;
   };
   openLinkedDossier();
   addEventListener('hashchange', openLinkedDossier);
-  document.querySelectorAll<HTMLTableElement>('.home-dossier table').forEach(table => {
+  document.querySelectorAll<HTMLTableElement>('.home-dossier table, .home-compliance-profile table').forEach(table => {
     table.tabIndex = 0;
-    table.setAttribute('aria-label', `${table.closest('details')?.querySelector('summary')?.textContent?.trim()} — scroll table horizontally`);
+    const label = table.closest('details')?.querySelector('summary')?.textContent?.trim() || 'Licence and test scope';
+    table.setAttribute('aria-label', `${label} — scroll table horizontally`);
   });
 </script>

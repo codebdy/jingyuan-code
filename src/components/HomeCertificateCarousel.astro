@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import '../styles/product-certificates.css';
+import licence from '../assets/client/production-licence-preview.png';
+import ccc from '../assets/client/ccc-building-wire-preview.png';
+import iso from '../assets/client/iso-9001-preview.png';
+
+const certificates = [
+  {image: licence, title: 'China Production Licence', date: '2024.12.31 – 2029.12.30', description: 'Chinese domestic licence; check the listed cable scope.', file: 'xin-jingyuan-industrial-production-licence.pdf'},
+  {image: ccc, title: 'CCC Building Wire', date: '2025.04.07 – 2030.04.06', description: 'BV / BVR models and sizes listed in the certificate.', file: 'xin-jingyuan-ccc-bv-bvr-building-wire.pdf'},
+  {image: iso, title: 'ISO 9001 Quality System', date: '2025.06.25 – 2028.06.24', description: 'Management system certification; annual surveillance applies.', file: 'xin-jingyuan-iso-9001-qms-certificate.pdf'},
+];
+---
+<section class="home-certificate-gallery" id="home-certificate-gallery" data-home-certificate-gallery aria-label="Selected credentials">
+  <div class="home-certificate-heading"><h4>Selected Credentials</h4><div class="home-certificate-controls" data-carousel-controls hidden>
+    <button type="button" data-carousel-prev aria-label="Previous certificate">←</button>
+    <button type="button" data-carousel-autoplay aria-label="Pause certificate autoplay" aria-pressed="false">Pause</button>
+    <button type="button" data-carousel-next aria-label="Next certificate">→</button>
+  </div></div>
+  <div class="home-certificate-viewport" data-certificate-carousel aria-label="Company certificates; drag or swipe to browse, hover or focus to pause">
+    {certificates.map(certificate => <article class="home-certificate-card" data-reveal-card>
+      <a href={`/documents/${certificate.file}`} target="_blank" rel="noopener" aria-label={`View ${certificate.title} PDF, opens in a new tab`}>
+        <Image src={certificate.image} widths={[360,720]} sizes="(max-width:800px) 75vw,16vw" format="webp" quality={88} alt={certificate.title + ' — original supplied document, first page'} loading="lazy" />
+        <span class="home-certificate-date">{certificate.date}</span>
+        <h4>{certificate.title}</h4><p>{certificate.description}</p>
+        <span class="home-certificate-pdf">View PDF <span aria-hidden="true">↗</span></span>
+      </a>
+    </article>)}
+  </div>
+</section>
