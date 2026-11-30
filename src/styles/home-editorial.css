@@ -334,8 +334,13 @@
 [data-home] .home-domestic-metrics dt { font-size: 14px; color: #acb2bc; }
 [data-home] .home-domestic-metrics dd { font-size: 24px; white-space: nowrap; }
 [data-home] .home-domestic-metrics dd span { font-size: 15px; color: #acb2bc; }
-[data-home] .home-profile-link { display: inline-flex; gap: 24px; padding: 14px 0; margin-top: 28px; border-bottom: 1px solid #aaa; font-size: 16px; line-height: 1.5; }
-[data-home] .home-profile-link:is(:hover,:focus-visible) { color: var(--orange); }
+[data-home] .home-profile-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; padding: 16px 20px; margin-top: 32px; background: #bababa; color: #000; font-size: 16px; line-height: 1.5; transition: background-color 360ms ease; }
+[data-home] .home-profile-link > [aria-hidden] { flex-shrink: 0; }
+[data-home] .home-profile-link:is(:hover,:focus-visible) { background: var(--orange); color: #000; }
+[data-home] .home-profile-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  [data-home] .home-profile-link { transition: none; }
+}
 
 [data-home] .home-technical-resources { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); color: #fff; scroll-margin-top: 70px; }
 [data-home] .home-resources-background { position: absolute; inset: 0; z-index: -1; background: #ce4a2e; pointer-events: none; }
