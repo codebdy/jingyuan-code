@@ -213,12 +213,15 @@
     {
       "module": "m05_track_record",
       "target": "src/content/home/m05_track_record.md",
-      "sourceSha256": "8f6338689d61c373ff2b913284cbe81291fee111ab275796555a49ef79ac5892"
+      "sourceSha256": "8f6338689d61c373ff2b913284cbe81291fee111ab275796555a49ef79ac5892",
+      "renderedFrom": "src/data/home-domestic-profile.json"
     },
     {
       "module": "m06_guides",
       "target": "src/content/home/m06_guides.md",
-      "sourceSha256": "6958c9ee5ff70fda7a812a4055a3eb58f96547f0c9fdc35835812c0e60e290d3"
+      "sourceSha256": "6958c9ee5ff70fda7a812a4055a3eb58f96547f0c9fdc35835812c0e60e290d3",
+      "renderedFrom": "src/data/home-resources.json",
+      "adaptation": "Available notes now described as above, matching placement after the three guide cards."
     },
     {
       "module": "m07_rfq",

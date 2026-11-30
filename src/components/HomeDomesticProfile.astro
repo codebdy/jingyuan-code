@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import content from '../data/home-domestic-profile.json';
+import factory from '../assets/client/factory-exterior-building-wide.jpg';
+---
+<section class="home-domestic-profile" id="home-domestic-profile" aria-labelledby="home-domestic-title">
+  <header class="home-domestic-heading">
+    <div><p class="home-profile-label">Company &amp; Domestic Supply</p><h3 id="home-domestic-title">Factory Identity.<br />Domestic Supply.</h3></div>
+    <p>{content.company}</p>
+  </header>
+  <div class="home-domestic-panel">
+    <p class="home-domestic-panel-label">Anonymized Domestic Supply Profile · China</p>
+    <div class="home-domestic-columns">
+      <div class="home-domestic-factory">
+        <h4>01 / Factory Identity</h4>
+        <figure data-reveal-block>
+          <Image src={factory} widths={[480,960]} sizes="(max-width:800px) 100vw,28vw" format="webp" quality={84} alt="Xinjingyuan factory building and cable drums beside its loading entrance in Xinhe, Hebei" loading="lazy" />
+          <figcaption>{content.caption}</figcaption>
+        </figure>
+        <dl>
+          <div><dt>Registered Entity</dt><dd>Jingyuan Cable Co., Ltd.<br />京源电缆有限公司</dd></div>
+          <div><dt>Established</dt><dd>24 May 2021 · Hebei, China</dd></div>
+          <div><dt>Unified Social Credit Code</dt><dd>91130530MA0GDBW22N</dd></div>
+          <div><dt>Registered Trademark</dt><dd>Xinjingyuan / 鑫京源<br />Class 9 · No. 71575770</dd></div>
+        </dl>
+      </div>
+      <div class="home-domestic-ledger">
+        <h4>02 / Domestic Buyer Sectors</h4>
+        <p>{content.ledger}</p>
+        <div class="home-domestic-table" role="region" aria-label="Domestic buyer sector statistics — scroll table horizontally" tabindex="0">
+          <table>
+            <caption>Primary sectors by registered entity name. Share of all 213 entities; repeat buyers have ≥2 records.</caption>
+            <thead><tr>{content.sectorHeaders.map(label => <th scope="col">{label}</th>)}</tr></thead>
+            <tbody>{content.sectors.map(row => <tr>{row.map((value,index) => index === 0 ? <th scope="row">{value}</th> : <td>{value}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        <p class="home-domestic-remaining">{content.remaining}</p>
+      </div>
+      <div class="home-domestic-disclosure">
+        <h4>03 / Disclosure Boundaries</h4>
+        <p class="home-domestic-total">213<span>Distinct domestic buyers</span></p>
+        <dl class="home-domestic-metrics"><div><dt>Provincial-Level Regions</dt><dd>25</dd></div><div><dt>Buyers with ≥2 Records</dt><dd>38 <span>/ 17.8%</span></dd></div></dl>
+        <p>{content.disclosure}</p>
+      </div>
+    </div>
+  </div>
+  <a class="home-profile-link" href="/about/">Full corporate registration &amp; location details <span aria-hidden="true">↗</span></a>
+</section>

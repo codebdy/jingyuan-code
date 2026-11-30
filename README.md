@@ -106,3 +106,5 @@
 
 
 2026-11-30 首页资料更新：工厂定位、产品分层、资质与制造四块常显；公司统计、技术资源和询价正文仍可折叠。证书轮播预览为 http://127.0.0.1:4321/#home-certificate-gallery ，使用三份真实文件，支持自动/手动查看。生产检验新排版为 http://127.0.0.1:4321/#home-manufacturing 。两个链接均为本机预览，需保持开发预览运行。
+
+2026-11-30 最新：首页公司资料和技术资源也已常显，当前仅询价全文保留折叠。公司三栏预览 http://127.0.0.1:4321/#home-domestic-profile ，行业背景资源区预览 http://127.0.0.1:4321/#home-guides 。两块完整正文分别由 src/data/home-domestic-profile.json、src/data/home-resources.json 承载，保留 src/content/home/ 溯源文档；字体及入场沿用全站预设。

@@ -1,0 +1,18 @@
+---
+import content from '../data/home-resources.json';
+---
+<section class="home-technical-resources" id="home-guides" aria-labelledby="home-resources-title">
+  <div class="home-resources-background" aria-hidden="true"><img src="/videos/home-braided-cable-poster.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async" /></div>
+  <div class="home-resources-inner">
+    <div class="home-resources-copy">
+      <p class="home-resources-label">Technical Resources</p>
+      <h3 id="home-resources-title">Technical Cable Guides<br />&amp; Company Resources.</h3>
+      <p class="home-resources-intro">{content.intro}</p>
+      <div class="home-resources-links" data-reveal-group>
+        <div data-reveal-card><a href="/#news">Cable Guides <span aria-hidden="true">↗</span></a><p>{content.guides}</p></div>
+        <div data-reveal-card><a href="/about/">About Us <span aria-hidden="true">↗</span></a><p>{content.about}</p></div>
+      </div>
+      <p class="home-resources-availability">{content.availability}</p>
+    </div>
+  </div>
+</section>

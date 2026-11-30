@@ -4,4 +4,4 @@ Engineers mapping Chinese GB control-cable models to YY, CY, and SY naming — o
 
 - [Cable Guides](/#news) — Resource topics include technical articles, GB-to-YY/CY/SY control-cable naming guides, international standards and quotation-clause references, XLPE versus PVC selection comparisons, fire-safety classification explanations, and a low-voltage cable size calculator.
 - [About Us](/about/) — Review Xinjingyuan's Hebei factory address, corporate registration details, and documented business scope.
-The three selection notes currently available below cover XLPE versus PVC, LSZH terminology, and fire-resistant versus flame-retardant cable. GB-to-YY/CY/SY guides, international quotation references and the cable-size calculator are planned resources, not live tools in this preview.
+The three selection notes currently available above cover XLPE versus PVC, LSZH terminology, and fire-resistant versus flame-retardant cable. GB-to-YY/CY/SY guides, international quotation references and the cable-size calculator are planned resources, not live tools in this preview.
