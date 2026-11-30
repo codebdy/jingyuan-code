@@ -86,3 +86,7 @@ SVG 箭头、搜索、询盘、勾选、回顶与分隔线也来自原稿，未�
 
 - 三张证书图由 public/documents/ 中现有生产许可、BV/BVR CCC、ISO 9001 PDF 首页用 Poppler 按 1400px 长边输出：production-licence-preview.png、ccc-building-wire-preview.png、iso-9001-preview.png，存于 src/assets/client/。已逐张查看，保留整页、原持证人、编号、印章与日期；Astro 生成响应式 WebP。未生成证书、擦除内容或冒用原设计稿示例证书。
 - 制造资料重新排版继续使用同目录的真实挤塑与成缆铠装照片，仅在浏览器中以灰阶和等比裁切配合黑白橙风格；原片保留，图片说明与工厂 QC 边界保留。
+
+## 2026-11-30 公司故事背景恢复
+
+- 撤回此区域的 factory-campus-buildings.jpg 背景，恢复原稿 src/assets/figma/d54f4.png。该素材虽为 .png 文件名，实际是 1280×720、105 帧的 GIF；直接复用原文件，不经静态图片优化或重绘。真实厂区原片保留，其余用途及当前中部厂房照片不改动。
