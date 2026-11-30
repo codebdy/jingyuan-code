@@ -5,6 +5,7 @@ export function initContentReveal() {
     '[data-cert-card]', '[data-news-card]', '[data-case-card]', '[data-faq-row]', '.quality-step',
     '[data-home] .product-card', '[data-home] .solution-card', '[data-home] .news-card',
     '[data-home] .process', '[data-home] .stat', '[data-home] .contact-information',
+    '.concise-industries li', '.concise-inspection li', '.concise-range li',
   ].join(','))).filter(root => !root.closest('header, dialog, form, .mobile-banner') && !root.querySelector('h1'));
   const roots = candidates.filter(root => !candidates.some(other => other !== root && other.contains(root)));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');

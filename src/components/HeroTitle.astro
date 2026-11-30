@@ -1,4 +1,7 @@
-<h1 id="hero-title" data-node-id="23:53" aria-label="Cables Made in Hebei."><span class="typewriter-line">Cables Made</span><span class="typewriter-line">In Hebei.</span></h1>
+---
+const { lines = ['Cables Made', 'In Hebei.'], title = 'Cables Made in Hebei.' } = Astro.props;
+---
+<h1 id="hero-title" data-node-id="23:53" aria-label={title}>{lines.map((line: string) => <span class="typewriter-line">{line}</span>)}</h1>
 <script is:inline>
   (() => {
     const title = document.getElementById('hero-title');
@@ -23,7 +26,7 @@
       // The full text keeps both lines' space reserved throughout the animation.
       lines.forEach(line => { line.style.clipPath = 'inset(0 100% 0 0)'; });
       motion.addEventListener('change', onMotionChange);
-      fallback = setTimeout(reveal, 4500);
+      fallback = setTimeout(reveal, lines.reduce((sum, line) => sum + (line.textContent?.length || 0) * 85 + 160, 220) + 1500);
       const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
       fontsReady.then(() => {
         if (stopped) return;

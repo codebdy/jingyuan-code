@@ -1,0 +1,70 @@
+{
+  "source": "Jingyuan-main/工作区/content/HOME/en/page.md",
+  "sha256": "d8f47b8f58037619a93a86d407616375e6442f66fe9549cf74c5a5bc199a03dd",
+  "modules": [
+    "m01_hero",
+    "m06_record",
+    "m05_inspection",
+    "m04_documents",
+    "m02_range",
+    "m07_order",
+    "m08_faq"
+  ],
+  "routeAdaptations": {
+    "/manufacturing/": "/quality-manufacturing/",
+    "/quote/": "/contact/",
+    "/posts/": "/posts/",
+    "/products/armoured-power-cable/": "/products/category/?category=Low%20Voltage%20Power%20Cables",
+    "/products/control-cable/": "/products/category/?category=Control%20Cables",
+    "/products/single-core-building-wire/": "/products/category/?category=Building%20Wires",
+    "/products/flexible-cable/": "/products/",
+    "/products/lszh-cable/": "/products/category/?category=Low-Smoke%20Halogen-Free%20Cables",
+    "/products/fire-resistant-cable/": "/products/",
+    "/certifications/": "/certifications/documents/"
+  },
+  "brandAdaptation": "Keep the user-approved Xinjingyuan spelling; legal entity unchanged.",
+  "calculator": "Source is a specification, not an implemented calculator; explicitly presented as a sizing reference.",
+  "previousVersion": "c2e6ff3",
+  "activeHomepage": true,
+  "rendering": {
+    "m01_hero": "src/data/home-concise.json + original hero layout",
+    "m06_record": "src/content/home-concise/m06_record.md",
+    "m05_inspection": "src/content/home-concise/m05_inspection.md",
+    "m04_documents": "src/content/home-concise/m04_documents.md + existing certificate carousel",
+    "m02_range": "src/content/home-concise/m02_range.md + resources.md",
+    "m07_order": "src/content/home-concise/m07_order.md",
+    "m08_faq": "src/data/home-concise.json + shared FAQ interaction"
+  },
+  "adaptations": [
+    "Keep the established Xinjingyuan brand spelling; legal entity remains Jingyuan Cable Co., Ltd.",
+    "Remove punctuation between card headings and descriptions when separated visually.",
+    "Products intro points to the displayed constructions instead of claiming all existing product pages contain the new full specifications.",
+    "Flexible and B1 links use the existing general product overview; known families use existing category routes.",
+    "Supplementary sizing/selection links follow the FAQ so the retained image background fades into the contact footer.",
+    "Calculator source is a specification. The linked page clearly states that interactive calculation is not available.",
+    "Client-provided privacy notice is marked as a preview because no enquiry receiving endpoint is connected."
+  ],
+  "supportingSources": [
+    {
+      "path": "Jingyuan-main/工作区/kb-bootstrap/客户确认记录.md",
+      "sha256": "6c1edccf3e8ee2b515fc4b1f1f4b88f90644f5aa56c3ae5a48309c55f204975d"
+    },
+    {
+      "path": "Jingyuan-main/工作区/content/L3-05/en/page.md",
+      "sha256": "ba9cce9e652d5bde4a48879c8167118d0e699dc4d26519c94ff02a165322840e"
+    },
+    {
+      "path": "Jingyuan-main/工作区/content/L3-11/en/page.md",
+      "sha256": "2c0f13161681defb2ffafb5d1c46b3e4af422f7d06fcada3b5a9e9f0e9c6cc87"
+    },
+    {
+      "path": "Jingyuan-main/工作区/content/TRUST-02/en/page.md",
+      "sha256": "2ed095a255885a63d8142506807c3f3772406ddd0cb58fb4e3b18b62b6909ee3"
+    }
+  ],
+  "assetVerification": {
+    "existingPublicPdfsMatched": 22,
+    "changedFiles": 0,
+    "newGeneratedImages": 0
+  }
+}

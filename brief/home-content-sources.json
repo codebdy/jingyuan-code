@@ -228,5 +228,6 @@
       "target": "src/content/home/m07_rfq.md",
       "sourceSha256": "80b9eface4ec7a81706ab024c5e2613744e7dca63171a070b2b1cc1110596834"
     }
-  ]
+  ],
+  "status": "Historical long-form homepage source manifest; active concise homepage is mapped in brief/home-concise-sources.json."
 }

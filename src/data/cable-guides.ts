@@ -36,5 +36,16 @@ export const cableGuides = [
       { title: 'Send the complete requirement', text: 'Include the destination market, circuit role, construction and required evidence with the enquiry. Mineral-insulated constructions can be reviewed at specification-enquiry stage; no production licence or third-party test report for that family is claimed in the current dossier.' },
     ],
   },
+  {
+    slug: 'armoured-cable-types', title: 'What Is an Armoured Cable? Choosing Between SWA, STA, and AWA', topic: 'Armour Selection',
+    description: 'Compare armour construction for burial, pulling and single-core AC routes before sending a cable schedule.',
+    image: homePhotos.armouring, alt: 'Cabling and armouring equipment inside the Xinhe workshop',
+    sections: [
+      { title: 'What armour does', text: 'An armoured cable has a metallic layer beneath its outer sheath to resist crushing, impact and pulling forces. Specify the armour separately from conductor, insulation, sheath and fire-performance requirements.' },
+      { title: 'SWA, STA and AWA', text: 'Steel wire armour (SWA), steel tape armour (STA) and aluminium wire armour (AWA) serve different installation conditions. Match pulling and radial loads to the construction, and check the non-magnetic armour requirement for single-core AC circuits.' },
+      { title: 'Check the complete installation', text: 'The armour name does not complete a circuit design. Review the route, cable glands, bending radius, earthing, conductor size, insulation rating and connected equipment against the destination requirements.' },
+      { title: 'Send the specified construction', text: 'Xinjingyuan makes steel-wire and steel-tape armoured power cable to the requested schedule. Include the standard, voltage, cores, conductor size, armour, length and destination market with the enquiry; Chinese documents are not presented as destination-market approvals.' },
+    ],
+  },
 ];
 export const guidePath = (slug: string) => `/posts/${slug}/`;

@@ -1,0 +1,67 @@
+{
+  "title": "Cable Manufacturer China – Power & LSZH | Xinjingyuan",
+  "description": "Xinjingyuan is a cable manufacturer in Hebei, China for power, control, building wire, flexible and LSZH cables, made to buyer specification.",
+  "hero": {
+    "description": "Xinjingyuan, a cable manufacturer in Xinhe, Hebei, China, makes low-voltage power, control, building and LSZH cable to buyer specification for importers, distributors and contractors.",
+    "features": [
+      {
+        "title": "Own factory",
+        "text": "drawing, stranding, cabling, extrusion and armouring in house, with a QC lab and high-voltage test area"
+      },
+      {
+        "title": "Customers in China",
+        "text": "213 customers across at least 25 provincial-level regions, 38 of whom have come back to order again"
+      },
+      {
+        "title": "Open to inspection",
+        "text": "buyer-appointed inspectors can supervise production at the plant, with working and living support from us"
+      },
+      {
+        "title": "Flexible orders",
+        "text": "no fixed range-wide MOQ; each model is confirmed per order, and special models are made to requirement"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "label": "LV XLPE power cable",
+      "href": "/products/category/?category=Low%20Voltage%20Power%20Cables",
+      "note": "YJV · YJV22 · YJV32"
+    },
+    {
+      "label": "Control cable",
+      "href": "/products/category/?category=Control%20Cables",
+      "note": "KVV · KVVP2 · KVV22 · KVVR"
+    },
+    {
+      "label": "Building wire",
+      "href": "/products/category/?category=Building%20Wires",
+      "note": "BV · BVR · 450/750 V"
+    },
+    {
+      "label": "Flexible and screened cord",
+      "href": "/products/",
+      "note": "RVV · RVS · RVVP"
+    },
+    {
+      "label": "LSZH cable",
+      "href": "/products/category/?category=Low-Smoke%20Halogen-Free%20Cables",
+      "note": "WDZ-YJY · WDZ-YJFE · WDZ-BYJ"
+    },
+    {
+      "label": "B1 fire-safety cable",
+      "href": "/products/",
+      "note": "BYJ · RYJS · RYJSP · KYJY"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can you build to IEC 60502-1 or BS 5467?",
+      "answer": "Yes. We make cable to order, producing and quoting to the standard, construction and model named on your schedule. Send the schedule, and our sales team checks each item and confirms the quotation."
+    },
+    {
+      "question": "Why do the certificates say Jingyuan Cable Co., Ltd.?",
+      "answer": "That is the legal entity holding our Chinese licences and registration, and Xinjingyuan (鑫京源) is its registered Chinese trademark, No. 71575770. Its business licence also covers import and export of its own products. Company background: [About Xinjingyuan](/about/)."
+    }
+  ]
+}

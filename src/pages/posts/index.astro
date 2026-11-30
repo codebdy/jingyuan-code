@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import StandaloneResource from '../../components/StandaloneResource.astro';
+import { cableGuides, guidePath } from '../../data/cable-guides';
+---
+<StandaloneResource title="Cable Guides" description="Selection notes on cable insulation, armour and fire performance before sending a quotation schedule.">
+  <div class="guides-grid" data-reveal-group>{cableGuides.map(article => <a href={guidePath(article.slug)} class="guide-card" data-reveal-card><Image src={article.image} widths={[480,960]} sizes="(max-width:800px) 100vw,40vw" format="webp" quality={82} alt={article.alt} loading="lazy"/><div><p>{article.topic}</p><h2>{article.title}</h2><p>{article.description}</p><span>Read Guide →</span></div></a>)}</div>
+</StandaloneResource>
+<style>
+.guides-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
+.guide-card { background: #ececec; display: block; min-width: 0; }
+.guide-card img { width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; display: block; }
+.guide-card > div { padding: 28px; }
+.guide-card h2 { font-size: 30px; font-weight: 500; line-height: 1.2; margin: 16px 0; }
+.guide-card p { font-size: 16px; color: #585959; }
+.guide-card span { display: inline-block; margin-top: 28px; font-size: 16px; }
+.guide-card:is(:hover,:focus-visible) h2 {color:var(--orange);}
+@media(max-width:800px){.guides-grid{grid-template-columns:minmax(0,1fr)}.guide-card h2{font-size:24px}.guide-card>div{padding:24px}}
+</style>
