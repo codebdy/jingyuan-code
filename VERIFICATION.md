@@ -497,3 +497,8 @@
 
 - 详情入口移至右栏披露文字下方，灰底 #bababa、黑字，悬停及键盘聚焦橙底 #e0452d、黑字。构建通过（20 页）。
 - 本地 Chrome 1920/390 宽度确认仅一个入口、位于右侧说明内，与前段相隔 32px；桌面 460×56px、手机 278×77px 自然换行，无横向溢出。默认/悬停/聚焦颜色及 Enter 跳转 /about/ 均通过；截图 /private/tmp/jingyuan-qa/profile-button-*.png。
+
+## 2026-11-30 公司按钮与参考高度统一
+
+- 复用“Understand quality manufacturing”的 Action 组件、水平右箭头及居中排列，保留灰底黑字和悬停橙底。构建通过（20 页）。
+- Chrome 1920/1280 宽度的按钮高度、字号逐项等于参考（38px/14px、25.328px/9.333px）；390 手机为 66px 高自然换行，不低于 44px。三种宽度按钮和页面无横向溢出，箭头黑色，悬停橙色通过。截图 /private/tmp/jingyuan-qa/profile-button-style-*.png。
