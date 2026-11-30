@@ -10,44 +10,58 @@ import Resources from '../content/home-concise/resources.md';
 import Order from '../content/home-concise/m07_order.md';
 import home from '../data/home-concise.json';
 import { homePhotos } from '../data/home-editorial';
+const { section } = Astro.props;
 const inline = (value: string) => value.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
   const link = text.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
   return link ? {text:link[1],href:link[2]} : {text};
 });
 ---
 <div class="home-concise-content">
-  <section class="concise-section concise-industries" id="applications" aria-label="Industries we supply in China">
+  {section === "industries" && (
+  <section class="concise-section concise-industries" id="home-industries" aria-label="Industries we supply in China">
     <div class="container concise-copy" data-reveal-group><Record /></div>
   </section>
-  <section class="concise-section concise-inspection" id="manufacturing" aria-label="Where cable is checked before dispatch">
+  )}
+  {section === "inspection" && (
+  <section class="concise-section concise-inspection" id="home-inspection" aria-label="Where cable is checked before dispatch">
     <div class="container concise-inspection-grid">
       <figure data-reveal-block data-reveal-kind="image"><Image src={homePhotos.laboratory} widths={[480,960]} sizes="(max-width:800px) 100vw,35vw" format="webp" quality={84} alt="Ageing oven and tensile testing equipment in the Xinhe factory QC laboratory" loading="lazy" /><figcaption>Xinhe factory · QC laboratory</figcaption></figure>
       <div class="concise-copy"><Inspection /></div>
     </div>
   </section>
+  )}
+  {section === "documents" && (
   <section class="concise-section concise-documents" id="home-compliance" aria-label="Licences, certificates and test reports">
     <div class="container concise-documents-grid">
       <div class="concise-copy"><Documents /></div>
       <div class="concise-credentials"><HomeCertificateCarousel /><Action href="/certifications/documents/" label="View all licences and reports" class="concise-secondary-action" /></div>
     </div>
   </section>
-  <section class="concise-section concise-range" id="products" aria-label="Six product lines we make">
+  )}
+  {section === "range" && (
+  <section class="concise-section concise-range" id="home-product-scope" aria-label="Six product lines we make">
     <div class="container concise-copy" data-reveal-group><Range /></div>
   </section>
+  )}
+  {section === "order" && (
   <section class="concise-section concise-order" id="home-rfq" aria-label="MOQ, packing and per-order details">
     <div class="container concise-order-grid">
       <div class="concise-copy"><Order /><Action href="/contact/" label="Request a Cable Quote" /></div>
       <figure data-reveal-block data-reveal-kind="image"><Image src={homePhotos.drums} widths={[480,960]} sizes="(max-width:800px) 100vw,35vw" format="webp" quality={84} alt="Finished power cable packed on a steel cable drum inside the workshop" loading="lazy" /><figcaption>Power cable · Packing confirmed per order</figcaption></figure>
     </div>
   </section>
+  )}
+  {section === "faq" && (
   <section class="concise-section concise-faq" id="home-faq" aria-labelledby="concise-faq-title">
     <div class="container"><h2 id="concise-faq-title">Questions before a first order</h2>
       <div class="concise-faq-list">{home.faqs.map(item => <div class="concise-faq-row" data-faq-row><h3><button type="button" data-faq-toggle aria-expanded="false"><span>{item.question}</span><span class="concise-faq-icon" aria-hidden="true"></span></button></h3><p>{inline(item.answer).map(part => part.href ? <a href={part.href}>{part.text}</a> : part.text)}</p></div>)}</div>
     </div>
   </section>
-  <section class="home-technical-resources concise-resources" id="news" aria-labelledby="concise-resources-title">
-    <div id="home-guides" class="concise-anchor" aria-hidden="true"></div>
+  )}
+  {section === "resources" && (
+  <section class="home-technical-resources concise-resources" id="home-guides" aria-labelledby="concise-resources-title">
     <div class="home-resources-background" aria-hidden="true"><img src="/videos/home-braided-cable-poster.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async" /></div>
     <div class="home-resources-inner"><div class="home-resources-copy concise-copy"><h2 id="concise-resources-title">Before you send<br />a cable schedule.</h2><Resources /></div></div>
   </section>
+  )}
 </div>

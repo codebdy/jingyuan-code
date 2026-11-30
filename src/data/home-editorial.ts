@@ -48,8 +48,8 @@ export const factorySlides = [
 ];
 export const homeStatistics = [
   ['Established', '2021', 'Hebei Factory', 'Registered on 24 May 2021 in Xinhe County, Xingtai, Hebei, China.'],
-  ['Domestic Supply', '213', 'Distinct Domestic Buyers', 'Anonymised historical ledger; not an annual total or an export customer count.'],
-  ['China Coverage', '25', 'Provincial-Level Regions', '197 buyers have an identified region; 16 additional buyers do not name a province.'],
+  ['Domestic Supply', '213', 'Distinct Domestic Buyers', 'Customers in China across construction, power engineering, industry and distribution.'],
+  ['China Coverage', '25', 'Provincial-Level Regions', 'Serving buyers across at least 25 provincial-level regions in China.'],
 ];
 export const homeContact = [
   ['China Domestic Enquiries', '400-666-8003'],

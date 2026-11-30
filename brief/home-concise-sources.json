@@ -66,5 +66,24 @@
     "existingPublicPdfsMatched": 22,
     "changedFiles": 0,
     "newGeneratedImages": 0
-  }
+  },
+  "presentation": "Original homepage sections retained, with concise source modules interleaved beside related sections.",
+  "originalSectionsRestoredFrom": "c2e6ff3",
+  "displayOrder": [
+    "hero",
+    "original product cards",
+    "m02 range",
+    "original application cards",
+    "m06 industries",
+    "original five production processes",
+    "m05 inspection",
+    "m04 documents",
+    "original factory carousel",
+    "original company statistics and white GIF story",
+    "m07 orders",
+    "m08 FAQ",
+    "original three guide cards",
+    "m02 resource links",
+    "contact/footer"
+  ]
 }

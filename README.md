@@ -114,3 +114,5 @@
 首页已替换旧长文版，直接打开 http://127.0.0.1:4321/ 查看。以新 HOME 的七部分为内容依据：工厂、国内行业、三步检验、证书摘要、六类产品、订单包装、两个 FAQ；选型资源使用之前确认的电缆背景，原联系信息留在底部。无需 view=complete 参数。
 
 精简正文位于 src/content/home-concise/，首屏/FAQ 数据在 src/data/home-concise.json，版式是 HomeConciseContent.astro 和 home-concise.css；原首页长文文件保留作历史来源，已不接入首页。新来源快照与映射位于 brief/home-concise-source.md、brief/home-concise-sources.json。原证书全文入口为 /certifications/documents/。计算器暂为选型规格说明，未实现互动计算；询盘仍未连接收件后台。修改后保持当前本地 static 模式、noindex，未经授权不发布。
+
+2026-11-30 最新澄清：首页保留原三产品卡、四应用卡、五工艺、工厂轮播、数字与白底 GIF 故事、三资讯卡，精简正文穿插到相应板块之间；上一条删除原板块的说明仅为历史版本。首页入口仍为 http://127.0.0.1:4321/，HomeConciseContent.astro 通过 section 参数分别渲染七组精简内容。
