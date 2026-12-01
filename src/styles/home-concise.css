@@ -25,7 +25,7 @@
 }
 /* Keep the extra breathing room inside each section's own continuous background. */
 [data-home-concise] > main { display: flex; flex-direction: column; }
-[data-home-concise] > main > :is(.products,.manufacturing,.about,.closing) { padding-top: var(--home-section-gap); }
+[data-home-concise] > main > :is(.products,.manufacturing,.about) { padding-top: var(--home-section-gap); }
 [data-home-concise] > main > .solutions { height: calc(1285 * var(--u) + var(--home-section-gap)); padding-top: calc(113 * var(--u) + var(--home-section-gap)); }
 [data-home-concise] .closing > .home-concise-content { margin-top: var(--home-section-gap); }
 [data-home-concise] .closing > .contact { padding-top: var(--home-section-gap); }
@@ -232,7 +232,7 @@
 .concise-faq-row[data-faq-animated] .faq-answer-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 440ms ease,opacity 360ms; }
 .concise-faq-row[data-open=true] .faq-answer-panel { grid-template-rows: 1fr; opacity: 1; }
 .concise-faq-row .faq-answer-clip { min-height: 0; overflow: hidden; }
-[data-home-concise] .closing { height: auto; }
+[data-home-concise] .closing { height: auto; padding-top: 0; }
 [data-home-concise] .footer > div a { font-size: inherit; }
 /* Match the legacy certificate specificity; other pages keep their own design. */
 [data-home-concise] .home-product-note { font-size: var(--home-detail-size); line-height: var(--home-detail-leading); letter-spacing: var(--home-detail-tracking); font-weight: 400; }

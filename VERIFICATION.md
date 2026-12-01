@@ -638,3 +638,7 @@
 - 共八条，原两条内容完整保留，新增六条由现有产品、订购和资料信息起草并在 home-concise.json 标记 draft:true。页面八条问题/回答与数据逐字比对通过，未采用参考的围栏文案。
 - /private/tmp/jingyuan-qa/verify-faq-cards.mjs 在 Chrome 1920/1280/1024/800/390/360 检查通过：默认首项、八条逐项切换、单项展开、再次收起、Enter/Space、aria-controls、aria-expanded、关闭区 inert、卡片边框、正文及全页无横向溢出。普通标题/卡片入场与开合通过，无 JS 时八条回答可读，无 pageerror。
 - 最终黑白图标状态在 1920/390 单独核对通过；记录 faq-cards.json，截图 faq-cards-{1920,390}.png 位于 /private/tmp/jingyuan-qa/。构建通过，25 页；未上传或发布。
+
+## 2026-12-01 Cable Guides 顶部留白缩小
+
+- 移除 closing 顶部额外 80u/手机 32px。Chrome 1920/390 实测标题组距深色区顶部为原画布的 134/55px（原先 214/87px），三张卡片、内部相对布局及无横向溢出检查通过。已查看 guides-gap-1920.png；构建通过，25 页。
