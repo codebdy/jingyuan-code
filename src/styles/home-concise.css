@@ -136,7 +136,8 @@
 #home-credential-library .home-certificate-controls { display: flex; flex: none; gap: 8px; }
 #home-credential-library .home-certificate-controls button { min-width: 40px; min-height: 40px; padding: 8px 12px; background: #ececea; font-size: var(--home-detail-size); line-height: var(--home-detail-leading); }
 #home-credential-library .home-certificate-controls button:is(:hover,:focus-visible) { background: var(--orange); color: #000; }
-#home-credential-library .home-certificate-viewport { width: 100%; display: flex; gap: calc(24 * var(--u)); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; }
+#home-credential-library .home-certificate-viewport { width: 100%; display: flex; gap: calc(24 * var(--u)); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+#home-credential-library .home-certificate-viewport::-webkit-scrollbar { display: none; }
 #home-credential-library :is(.certificate-carousel-track,.certificate-carousel-group) { gap: calc(24 * var(--u)); }
 #home-credential-library .home-certificate-card { width: calc(352 * var(--u)); flex: none; min-width: 0; }
 #home-credential-library .home-certificate-card > a { display: flex; flex-direction: column; height: 100%; text-decoration: none; }

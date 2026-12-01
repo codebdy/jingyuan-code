@@ -518,3 +518,4 @@
 - 用户授权起草标题、小标题及描述。小标题为 (Certificate Library)，大标题 Cable Quality, Documented；说明为 Browse our production licence, CCC product certificates and ISO management-system certificates. Open each PDF to review its listed scope, models and validity. 字体层级、括号标签及按钮统一沿用站内规则。
 - 通栏展示七份不同原件：生产许可、BV/BVR CCC、RVV/RVS CCC、RVVP CCC、ISO 9001、ISO 14001、ISO 45001；新增预览直接从现有 PDF 首页转换，保留全部内容。原适用边界说明和完整资料按钮移到白底区底部，继续使用已有轮播交互。资料内页原三张精选预览及 22 个 PDF 分类入口保留。
 - 用户随后要求证书完整位于背景框内：每张预览使用统一浅灰实底框，桌面 360u 高、四周 24u 内边距，手机 320px 高、四周 20px；证书居中等比包含，四边均有连续灰色留白，不再把灰底直接绘在宽幅 img 的两侧。
+- 最新：隐藏白底证书轮播底部的原生横向滚动条，保留 overflow-x: auto、拖动/触屏滑动、前后按钮、键盘及自动播放行为；不改动卡片或其他页面滚动条。

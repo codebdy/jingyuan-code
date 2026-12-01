@@ -616,3 +616,7 @@
 - scripts/verify-home-documents-reference.mjs 在 Chrome 1920/1280/1024/800/540/390/360 全部通过。桌面一屏约 4.5 张，手机横向浏览、正文不溢出，灰区/白区/工厂图区边缘均相接；原四项内容及适用边界核对通过。
 - 轮播前后、拖动、键盘、自动播放、暂停/恢复、循环接缝、普通标题入场、减少动态效果和无 JS 展示通过；七份 PDF 文件头及完整资料页返回正常。资料内页仍有原三张精选和 22 个分类 PDF 入口，无 pageerror。
 - 已查看 /private/tmp/jingyuan-qa/certificate-library-{1920,390}.png，记录 certificate-library.json；构建通过，25 页。未上传或发布。
+
+## 2026-12-01 隐藏证书横向滚动条
+
+- 仅白底证书区设置 scrollbar-width: none 和 WebKit scrollbar display: none，保留横向 auto 滚动。Chrome 1920/390 检查两项隐藏样式、前后按钮与键盘浏览通过；构建通过，25 页。
