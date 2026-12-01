@@ -33,7 +33,7 @@
     "m04_documents": "src/content/home-concise/m04_documents.md → HomeDocuments.astro staggered statements plus separate white full-width certificate library; seven supplied PDF previews and user-authorized new section introduction",
     "m02_range": "src/content/home-concise/m02_range.md → HomeProductRange.astro numbered list; resources.md remains in the resource section",
     "m07_order": "src/content/home-concise/m07_order.md → HomeOrder.astro three highlights above orange photo/detail section; two selectable per-order requirements",
-    "m08_faq": "src/data/home-concise.json + shared FAQ interaction"
+    "m08_faq": "src/data/home-concise.json + shared FAQ interaction; original two answers retained and six user-authorized draft questions based on existing range/order/document sources; support-page card styling"
   },
   "adaptations": [
     "Keep the established Xinjingyuan brand spelling; legal entity remains Jingyuan Cable Co., Ltd.",

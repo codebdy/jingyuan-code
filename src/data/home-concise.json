@@ -54,10 +54,44 @@
       "note": "BYJ · RYJS · RYJSP · KYJY"
     }
   ],
+  "faqIntro": {
+    "title": "Quick Answers. Clear Support.",
+    "description": "Find answers to common questions about product information, technical documentation, and service requests."
+  },
   "faqs": [
+    {
+      "question": "What types of cables do you offer?",
+      "answer": "Our six main product lines are LV XLPE power cable, control cable, building wire, flexible and screened cord, LSZH cable, and B1 fire-safety cable. Review the [product range](/products/) and confirm the construction, model and size required for your order.",
+      "draft": true
+    },
+    {
+      "question": "How can I select the right cable?",
+      "answer": "Send your application, required standard, rated voltage, conductor material, number of cores, conductor size and installation requirements. Our team reviews the schedule and confirms the proposed construction and model during the enquiry.",
+      "draft": true
+    },
+    {
+      "question": "Can I request product specifications and certificates?",
+      "answer": "Tell us the cable model, voltage, core count and size you need so the documents can be matched to your specification. You can also review the available [licences, certificates and test reports](/certifications/documents/); each document applies only to its listed scope.",
+      "draft": true
+    },
+    {
+      "question": "Do you support customized cable requirements?",
+      "answer": "Special models can be reviewed against your requirements. Feasibility, construction and order quantity are confirmed during the enquiry; please send your cable schedule and any drawings or technical requirements.",
+      "draft": true
+    },
+    {
+      "question": "How can I request a quotation?",
+      "answer": "Use [Request a Cable Quote](/contact/) and provide your model or construction, required standard, voltage, cores, conductor size and quantity. Sales checks each item and confirms pricing, packing and the production slot per order.",
+      "draft": true
+    },
     {
       "question": "Can you build to IEC 60502-1 or BS 5467?",
       "answer": "Yes. We make cable to order, producing and quoting to the standard, construction and model named on your schedule. Send the schedule, and our sales team checks each item and confirms the quotation."
+    },
+    {
+      "question": "What is your minimum order quantity?",
+      "answer": "There is no single MOQ across the full range. Sales checks each model and confirms quantity, price and production availability per order. Special-model quantities are reviewed with your technical requirements.",
+      "draft": true
     },
     {
       "question": "Why do the certificates say Jingyuan Cable Co., Ltd.?",

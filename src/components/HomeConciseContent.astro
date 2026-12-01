@@ -30,8 +30,8 @@ const inline = (value: string) => value.split(/(\[[^\]]+\]\([^)]+\))/).map(text 
   )}
   {section === "faq" && (
   <section class="concise-section concise-faq" id="home-faq" aria-labelledby="concise-faq-title">
-    <div class="container"><h2 id="concise-faq-title">Questions before a first order</h2>
-      <div class="concise-faq-list">{home.faqs.map(item => <div class="concise-faq-row" data-faq-row><h3><button type="button" data-faq-toggle aria-expanded="false"><span>{item.question}</span><span class="concise-faq-icon" aria-hidden="true"></span></button></h3><p>{inline(item.answer).map(part => part.href ? <a href={part.href}>{part.text}</a> : part.text)}</p></div>)}</div>
+    <div class="container"><header class="concise-faq-intro"><h2 id="concise-faq-title">{home.faqIntro.title}</h2><p>{home.faqIntro.description}</p></header>
+      <div class="concise-faq-list">{home.faqs.map((item,index) => <div class="concise-faq-row" data-faq-row><h3><button type="button" data-faq-toggle aria-expanded={index === 0 ? 'true' : 'false'}><span>{item.question}</span><span class="concise-faq-icon" aria-hidden="true"></span></button></h3><p>{inline(item.answer).map(part => part.href ? <a href={part.href}>{part.text}</a> : part.text)}</p></div>)}</div>
     </div>
   </section>
   )}
