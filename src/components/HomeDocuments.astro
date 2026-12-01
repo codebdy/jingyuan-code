@@ -29,8 +29,18 @@ const statements = list.split('\n').map(line => {
         <p>{statement.text}</p>
       </li>)}
     </ol>
-    <div class="concise-credentials documents-gallery">
-      <HomeCertificateCarousel />
+  </div>
+</section>
+<section class="concise-section concise-certificate-library" id="home-credential-library" aria-labelledby="certificate-library-title">
+  <div class="container concise-credentials">
+    <HomeCertificateCarousel expanded>
+      <header slot="heading" class="certificate-library-intro">
+        <SectionLabel label="Certificate Library" />
+        <h2 id="certificate-library-title">Cable Quality, Documented</h2>
+        <p class="certificate-library-description">Browse our production licence, CCC product certificates and ISO management-system certificates. Open each PDF to review its listed scope, models and validity.</p>
+      </header>
+    </HomeCertificateCarousel>
+    <div class="certificate-library-footer">
       <p class="documents-note">{note}</p>
       <Action href="/certifications/documents/" label="View all licences and reports" class="concise-secondary-action" />
     </div>

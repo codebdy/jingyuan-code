@@ -135,3 +135,8 @@ SVG 箭头、搜索、询盘、勾选、回顶与分隔线也来自原稿，未�
 ## 2026-12-01 资质说明与下方证书图带
 
 - 继续使用 production-licence-preview.png、ccc-building-wire-preview.png、iso-9001-preview.png 三张真实 PDF 首页；以 object-fit: contain 完整显示，未裁去正文、印章或编号。仅调整网页预览高度与位置，原文件和 PDF 保留；没有使用参考图的人物/生活照，也没有生成素材。
+
+## 2026-12-01 白底通栏补充真实证书预览
+
+- 从 public/documents/ 现有 RVV/RVS CCC、RVVP CCC、ISO 14001、ISO 45001 四份 PDF 用 Poppler 将第一页按长边 1400px 输出 PNG，分别为 src/assets/client/ccc-flexible-cord-preview.png、ccc-shielded-cord-preview.png、iso-14001-preview.png、iso-45001-preview.png。已逐张查看证号、日期和内容对应关系；保留整页，原 PDF 未改变。
+- 新图与此前三张预览共同组成七份不同的证书图带，网页通过 Astro 输出响应式 WebP、object-fit: contain 完整显示。未使用 AI 绘制证书、未清除印章、未下载外部素材。

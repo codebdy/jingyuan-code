@@ -608,3 +608,11 @@
 - scripts/verify-home-documents-reference.mjs 在 Chrome 1920/1280/1024/800/540/390/360 验证布局、文字无溢出、Inter Tight、标签字号及标题大小写；证书区底部与工厂图片区间距仍为 0。灰色按钮、橙色悬停及手机至少 44px 高度通过。
 - 前后切换、方向键、鼠标拖动不打开 PDF、自动播放、鼠标经过暂停、手动暂停/恢复、循环接缝与 Enter 打开真实 PDF 均通过；减少动态效果停自动播放，手动浏览保留。三个 PDF 及完整资料入口返回 200，PDF 文件头有效。无 JavaScript 时四项说明、三张证书及原生链接完整保留，轮播按钮隐藏。无 pageerror。
 - 已查看 documents-reference-{1920,390}.png；完整记录 /private/tmp/jingyuan-qa/documents-reference.json。最终静态构建通过，25 页；未上传或发布。
+
+## 2026-12-01 证书独立白底通栏与完整浅灰框
+
+- 上方灰底四项说明继续使用原 Markdown，新白底证书区独立于说明区，使用用户授权起草的 Certificate Library / Cable Quality, Documented 和对应描述。七张预览分别对应七份不同真实 PDF；新增四张已逐一查看证号、型号与日期，原件未修改。
+- 用户进一步指出预览两侧灰条割裂：改为独立浅灰框、四边统一内边距，证书完整居中，桌面 360u 高/24u 内边距，手机 320px/20px；灰底属于外框，图片保留原比例。
+- scripts/verify-home-documents-reference.mjs 在 Chrome 1920/1280/1024/800/540/390/360 全部通过。桌面一屏约 4.5 张，手机横向浏览、正文不溢出，灰区/白区/工厂图区边缘均相接；原四项内容及适用边界核对通过。
+- 轮播前后、拖动、键盘、自动播放、暂停/恢复、循环接缝、普通标题入场、减少动态效果和无 JS 展示通过；七份 PDF 文件头及完整资料页返回正常。资料内页仍有原三张精选和 22 个分类 PDF 入口，无 pageerror。
+- 已查看 /private/tmp/jingyuan-qa/certificate-library-{1920,390}.png，记录 certificate-library.json；构建通过，25 页。未上传或发布。
