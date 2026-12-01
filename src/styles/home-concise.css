@@ -71,7 +71,7 @@
 .concise-range li:first-child { padding-top: 0; }
 .concise-range li:last-child { border-bottom: 0; padding-bottom: 0; }
 .range-number { padding-top: 2px; font-size: var(--home-number-size); line-height: var(--home-number-leading); font-weight: 300; letter-spacing: calc(-.3 * var(--u)); font-variant-numeric: tabular-nums; color: var(--ink); }
-.range-item-copy { min-width: 0; }
+.range-item-copy { min-width: 0; position: relative; left: calc(-120 * var(--u)); }
 .range-symbol { display: block; width: 36px; height: 36px; color: #000; }
 .concise-range h3 { font-size: var(--home-card-size); font-weight: 500; line-height: var(--home-card-leading); letter-spacing: var(--home-card-tracking); margin: 0 0 12px; color: var(--ink); }
 .concise-range h3 a:is(:hover,:focus-visible),.range-footer > p a:is(:hover,:focus-visible) { color: var(--orange); }
@@ -156,6 +156,7 @@
   .range-description { font-size: 24px; line-height: 30px; letter-spacing: -.48px; }
   .range-label { padding-top: 0; }
   .concise-range li { padding-block: 24px; }
+  .range-item-copy { left: 0; }
   .range-symbol { width: 28px; height: 28px; }
   .range-footer { max-width: none; grid-template-columns: minmax(0,1fr); }
   .range-footer > p,.range-footer > .action { grid-column: 1; }
