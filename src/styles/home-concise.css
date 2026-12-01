@@ -2,6 +2,7 @@
 /* Match home.css / Figma 23:5 at the 1920px design scale.
    Certificate text follows the original about-page card (356:412). */
 [data-home-concise] {
+  --home-section-gap: calc(80 * var(--u));
   --home-section-size: calc(46 * var(--u));
   --home-section-leading: calc(56 * var(--u));
   --home-section-tracking: calc(-1.84 * var(--u));
@@ -21,6 +22,10 @@
   --home-certificate-copy-leading: calc(20 * var(--u));
   --home-date-size: calc(12 * var(--u));
 }
+/* Add space outside the original section canvases so their internal layout stays intact. */
+[data-home-concise] > main { display: flex; flex-direction: column; gap: var(--home-section-gap); }
+[data-home-concise] .closing > .home-concise-content { margin-top: var(--home-section-gap); }
+[data-home-concise] .closing > .contact { padding-top: var(--home-section-gap); }
 [data-home-concise] .hero { grid-template-rows: calc(960 * var(--u)) calc(700 * var(--u)); }
 [data-home-concise] .hero-copy h1 { font-size: calc(82 * var(--u)); line-height: 1.08; letter-spacing: -.045em; }
 [data-home-concise] .hero-description { margin-top: calc(36 * var(--u)); margin-bottom: calc(56 * var(--u)); }
@@ -165,6 +170,7 @@
 [data-home-concise] #home-compliance :is(.home-certificate-pdf,.home-certificate-controls button) { font-size: var(--home-detail-size); line-height: var(--home-detail-leading); letter-spacing: var(--home-detail-tracking); font-weight: 400; }
 @media (max-width:800px) {
   [data-home-concise] {
+    --home-section-gap: 32px;
     --home-section-size: 32px;
     --home-section-leading: 38px;
     --home-section-tracking: -1.2px;
@@ -184,6 +190,7 @@
     --home-certificate-copy-leading: 20px;
     --home-date-size: 12px;
   }
+  [data-home-concise] .closing > .contact { padding-top: calc(25px + var(--home-section-gap)); }
   [data-home-concise] .hero { grid-template-rows: auto; }
   [data-home-concise] .hero-copy h1 { font-size: clamp(30px,7.4vw,58px); line-height: 1.1; letter-spacing: -.04em; }
   [data-home-concise] .hero-main { min-height: 580px; }
