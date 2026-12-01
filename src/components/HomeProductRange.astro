@@ -12,13 +12,18 @@ const products = list.split('\n').map(line => {
   if (!match) throw new Error('Unexpected format in concise product range source.');
   return {title:match[1],href:match[2],text:match[3]};
 });
-const paths = [
-  'M13 2L4 14H11L10 22L20 9H13L13 2Z',
-  'M4 6H20M4 12H20M4 18H20M8 3V9M16 9V15M8 15V21',
-  'M5 21V3H19V21M9 7H11M13 7H15M9 11H11M13 11H15M9 15H11M13 15H15M10 21V18H14V21',
-  'M3 7C3 3 9 3 9 7V17C9 21 15 21 15 17V7C15 3 21 3 21 7',
-  'M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M8 8V16M12 6V18M16 8V16',
-  'M12 2C14 7 19 9 19 14A7 7 0 0 1 5 14C5 11 7 8 9 6C9 10 11 11 12 12C14 10 14 7 12 2Z',
+// Match the site's service icons: black rounded outlines and 20% black fills.
+const bolt = 'M13 2L4 14H11L10 22L20 9H13L13 2Z';
+const sliders = 'M7 3H11V9H7ZM13 9H17V15H13ZM7 15H11V21H7Z';
+const cord = 'M1.5 7C1.5 1 10.5 1 10.5 7V17C10.5 19 13.5 19 13.5 17V7C13.5 1 22.5 1 22.5 7A1.5 1.5 0 0 1 19.5 7C19.5 5 16.5 5 16.5 7V17C16.5 23 7.5 23 7.5 17V7C7.5 5 4.5 5 4.5 7A1.5 1.5 0 0 1 1.5 7Z';
+const flame = 'M12 2C14 7 19 9 19 14A7 7 0 0 1 5 14C5 11 7 8 9 6C9 10 11 11 12 12C14 10 14 7 12 2Z';
+const icons = [
+  {fill:bolt,outline:bolt},
+  {fill:sliders,outline:sliders,rails:'M3 6H7M11 6H21M3 12H13M17 12H21M3 18H7M11 18H21'},
+  {fill:'M12 3H19V21H12Z',outline:'M5 21V3H19V21H5ZM9 7H11M13 7H15M9 11H11M13 11H15M9 15H11M13 15H15M10 21V18H14V21'},
+  {fill:cord,outline:cord},
+  {fill:'M12 3A9 9 0 0 1 12 21Z',outline:'M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M8 8V16M12 6V18M16 8V16'},
+  {fill:flame,outline:flame},
 ];
 const tail = more.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
   const match=text.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
@@ -36,7 +41,11 @@ const tail = more.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
       <ul data-reveal-group>{products.map((product,index) => <li>
         <span class="range-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
         <div class="range-item-copy"><h3><a href={product.href}>{product.title}</a></h3><p>{product.text}</p></div>
-        <svg class="range-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={paths[index]}/></svg>
+        <svg class="range-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d={icons[index].fill} fill="currentColor" fill-opacity=".2" stroke="none"/>
+          {icons[index].rails && <path d={icons[index].rails}/>}
+          <path d={icons[index].outline}/>
+        </svg>
       </li>)}</ul>
     </div>
     <div class="range-footer"><p>{tail.map(part => part.href ? <a href={part.href}>{part.text}</a> : part.text)}</p><Action href="/products/" label="Explore Our Products" /></div>
