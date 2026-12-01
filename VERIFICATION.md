@@ -585,3 +585,7 @@
 - 普通动效下行业标题与卡片入场、440ms 开合及检验图片 360ms 切换通过；减少动态效果即时完成。无 JS 时行业原生 details 仍可切换，检验三项说明和默认照片完整可读。桌面检验图文等高并排，手机顺序单列，按钮原黑色与悬停橙色保持。
 - SectionLabel.astro 统一引导标签及行业行内同类标签：括号、14u/400/17u 行高、#585959，手机 14/17；首页标题 computed text-transform 均为 capitalize，源文本及缩写保留。上述六种宽度的字体核对通过。
 - 最终记录 /private/tmp/jingyuan-qa/home-reference-sections.json，截图 industries-reference-{1920,390}.png、inspection-reference-{1920,390}.png 已查看；普通截图包含实际吸顶导航。工厂图经解码检查有效，未生成或替换原图，未上传或发布。
+
+## 2026-12-01 检验图片区直角
+
+- 删除检验图片区桌面与手机圆角规则；Chrome 1920/390 检查四角 computed border-radius 均为 0px。构建通过，25 页；图片比例及切换代码未变。

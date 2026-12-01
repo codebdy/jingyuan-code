@@ -493,3 +493,5 @@
 
 - 用户指定 Product Range、Domestic Supply、Factory Quality Control 这类引导小标签统一。复用 SectionLabel.astro，均使用括号包裹、Inter Tight 14u/400/17u 行高（手机 14/17）、同样的灰色与字距；移除加号和全大写差异，行业行内同类标签同步统一。
 - 首页所有标题统一每个英文单词首字母大写；用 CSS capitalize 统一显示，保留源文案与型号缩写、数值，不改动标题内容或其他字号层级。
+
+- 检验区大图按用户最新截图改为直角，桌面与手机均取消圆角，保留原图片尺寸、裁切和切换效果。
