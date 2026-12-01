@@ -210,6 +210,8 @@
 .order-enquiry a:not(.action) { text-decoration: underline; text-underline-offset: 4px; }
 .order-enquiry a:not(.action):is(:hover,:focus-visible) { color: white; }
 .order-enquiry .action { width: 100%; margin-top: calc(28 * var(--u)); }
+#home-rfq .order-enquiry .action:is(:hover,:focus-visible) { background: #fff; color: #000; }
+#home-rfq .order-enquiry .action:is(:hover,:focus-visible) img { filter: brightness(0); }
 .concise-faq .container { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 80px; }
 .concise-faq-row { padding: 24px 0; border-top: 1px solid #cecdc9; }
 .concise-faq-row h3 { margin: 0; }

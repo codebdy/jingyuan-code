@@ -627,3 +627,7 @@
 - 本机 /private/tmp/jingyuan-qa/verify-order.mjs 在 Chrome 1920/1280/1024/800/390/360 核对通过：桌面照片与右侧等高，手机堆叠，色块边缘直接相接，正文及页面无横向溢出，标题与编号标签首字母大写。
 - 鼠标悬停、点击/触屏、方向键、Home/End、Space、连续切换、aria-selected/隐藏状态/roving tabindex 通过；详情获得键盘焦点后不被鼠标经过其他标签隐藏。普通标题入场、360ms 详情淡入及减少动态效果通过；无 JS 时隐藏切换按钮并完整显示两条详情，三项重点始终可读。询价及隐私路径保持原值，无 pageerror。
 - 已查看 order-reference-{1920,390}.png；检查记录 /private/tmp/jingyuan-qa/order-reference.json。最终构建通过，25 页；未上传或发布。
+
+## 2026-12-01 橙底询价按钮悬停白色
+
+- 仅订购区询价按钮悬停/键盘聚焦改为白底、纯黑文字与箭头。Chrome 1920/390 核对配色、箭头 filter、移出恢复及原 /contact/ 链接通过；构建通过，25 页。
