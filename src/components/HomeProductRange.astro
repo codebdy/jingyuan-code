@@ -4,17 +4,21 @@ import source from '../content/home-concise/m02_range.md?raw';
 
 // Keep the approved Markdown as the single source for every title, link and specification.
 const [heading,intro,list,more] = source.trim().split(/\n\n/);
+const title = heading.replace(/^##\s+/, '');
+const titleLead = title.endsWith(' we make') ? title.slice(0,-8) : title;
+const titleEnd = title.slice(titleLead.length);
 const products = list.split('\n').map(line => {
   const match = line.match(/^- \*\*\[([^\]]+)\]\(([^)]+)\)\*\* (.+)$/);
   if (!match) throw new Error('Unexpected format in concise product range source.');
   return {title:match[1],href:match[2],text:match[3]};
 });
 const paths = [
-  'M32 7V57M10.35 19.5L53.65 44.5M10.35 44.5L53.65 19.5',
-  'M10 12L38 32L10 52M28 12L56 32L28 52',
-  'M10 10L24 24M40 40L54 54M10 54L24 40M40 24L54 10',
-  'M12 52L52 12M24 12H52V40',
-  'M9 53L25 23L35 35L55 9',
+  'M13 2L4 14H11L10 22L20 9H13L13 2Z',
+  'M4 6H20M4 12H20M4 18H20M8 3V9M16 9V15M8 15V21',
+  'M5 21V3H19V21M9 7H11M13 7H15M9 11H11M13 11H15M9 15H11M13 15H15M10 21V18H14V21',
+  'M3 7C3 3 9 3 9 7V17C9 21 15 21 15 17V7C15 3 21 3 21 7',
+  'M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M8 8V16M12 6V18M16 8V16',
+  'M12 2C14 7 19 9 19 14A7 7 0 0 1 5 14C5 11 7 8 9 6C9 10 11 11 12 12C14 10 14 7 12 2Z',
 ];
 const tail = more.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
   const match=text.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
@@ -25,14 +29,14 @@ const tail = more.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
   <div class="container range-layout">
     <header class="range-intro">
       <p class="range-label">Product Range</p>
-      <h2 id="range-title">{heading.replace(/^##\s+/, '')}</h2>
+      <h2 id="range-title">{titleLead}{titleEnd && <><br/>{titleEnd}</>}</h2>
       <p class="range-description">{intro}</p>
     </header>
     <div class="range-list-layout">
       <ul data-reveal-group>{products.map((product,index) => <li>
         <span class="range-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
         <div class="range-item-copy"><h3><a href={product.href}>{product.title}</a></h3><p>{product.text}</p></div>
-        <svg class="range-symbol" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{index < 5 ? <path d={paths[index]}/> : <><circle cx="23" cy="32" r="19"/><circle cx="41" cy="32" r="19"/></>}</svg>
+        <svg class="range-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={paths[index]}/></svg>
       </li>)}</ul>
     </div>
     <div class="range-footer"><p>{tail.map(part => part.href ? <a href={part.href}>{part.text}</a> : part.text)}</p><Action href="/products/" label="Explore Our Products" /></div>

@@ -39,27 +39,27 @@
 .concise-credentials .home-certificate-gallery { margin-top: 0; }
 .concise-credentials .concise-secondary-action { margin-top: 28px; background: #bababa; color: #000; }
 .concise-credentials .concise-secondary-action img { filter: brightness(0); }
-.range-layout { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); grid-template-rows: auto 1fr; gap: 36px clamp(48px,calc(100 * var(--u)),120px); align-items: start; }
+.range-layout { display: grid; grid-template-columns: minmax(0,.48fr) minmax(0,.52fr); gap: 36px clamp(48px,calc(72 * var(--u)),88px); align-items: start; }
 .range-intro { grid-column: 1; grid-row: 1; }
 .range-label { display: flex; align-items: center; gap: 8px; margin-bottom: 48px; font-size: 12px; line-height: 1.5; letter-spacing: .06em; text-transform: uppercase; color: #585959; }
 .range-label::before { content: ''; width: 6px; height: 6px; background: var(--orange); }
-.range-intro h2 { max-width: 14ch; font-size: clamp(30px,calc(46 * var(--u)),56px); line-height: 1.13; margin: 0 0 24px; }
-.range-description { max-width: 34ch; font-size: 18px; line-height: 1.6; color: #585959; }
-.range-list-layout { grid-column: 2; grid-row: 1 / 3; min-width: 0; padding-top: 66px; }
+.range-intro h2 { max-width: 18ch; font-size: clamp(30px,calc(42 * var(--u)),50px); font-weight: 400; line-height: 1.14; letter-spacing: -.035em; margin: 0 0 24px; }
+.range-description { max-width: 29ch; font-size: 17px; line-height: 1.55; color: #747779; }
+.range-list-layout { grid-column: 2; grid-row: 1; min-width: 0; padding-top: 66px; }
 .concise-range ul { list-style: none; margin: 0; padding: 0; }
-.concise-range li { display: grid; grid-template-columns: 32px minmax(0,1fr) 32px; gap: 24px; min-width: 0; padding: 26px 0; border-bottom: 1px dashed #d9d9d6; color: #585959; }
+.concise-range li { display: grid; grid-template-columns: 32px minmax(0,1fr) 36px; gap: 28px; min-width: 0; padding: 30px 0; border-bottom: 1px dotted #d9ddde; color: #585959; }
 .concise-range li:first-child { padding-top: 0; }
 .concise-range li:last-child { border-bottom: 0; padding-bottom: 0; }
-.range-number { padding-top: 3px; font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.range-number { padding-top: 2px; font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; color: #596166; }
 .range-item-copy { min-width: 0; }
-.range-symbol { display: block; width: 32px; height: 32px; padding: 5px; color: #939898; background: #f6f6f4; border: 1px solid #e1e1df; }
-.concise-range h3 { font-size: 22px; font-weight: 500; line-height: 1.3; margin: 0 0 12px; color: var(--ink); }
+.range-symbol { display: block; width: 36px; height: 36px; padding: 7px; color: #77858d; background: #f5f7f8; border: 1px solid #e1e6e8; }
+.concise-range h3 { font-size: 21px; font-weight: 400; line-height: 1.3; letter-spacing: -.025em; margin: 0 0 16px; color: var(--ink); }
 .concise-range h3 a:is(:hover,:focus-visible),.range-footer > p a:is(:hover,:focus-visible) { color: var(--orange); }
-.concise-range li p { font-size: 16px; line-height: 1.6; max-width: 60ch; color: #686969; }
-.range-footer { grid-column: 1; grid-row: 2; max-width: 46ch; }
+.concise-range li p { font-size: 16px; line-height: 1.55; max-width: 52ch; color: #747779; }
+.range-footer { grid-column: 2; grid-row: 2; padding-left: 60px; display: grid; gap: 24px; }
 .range-footer > p { font-size: 16px; line-height: 1.6; color: #585959; }
 .range-footer > p a { text-decoration: underline; text-underline-offset: 4px; }
-.range-footer .action { max-width: 482px; margin-top: 28px; }
+.range-footer .action { max-width: 482px; margin-top: 0; }
 .concise-anchor { position: absolute; top: 0; scroll-margin-top: 70px; }
 .concise-resources .home-resources-inner { padding-top: 90px; padding-bottom: 120px; }
 .concise-resources h2 { color: #fff; max-width: 25ch; }
@@ -116,7 +116,7 @@
   .concise-range h3 { font-size: 20px; }
   .range-number { font-size: 14px; }
   .range-symbol { width: 28px; height: 28px; padding: 4px; }
-  .range-footer { max-width: none; }
+  .range-footer { max-width: none; padding-left: 0; }
   .range-footer .action { max-width: none; }
   .concise-resources .home-resources-inner { padding-top: 64px; padding-bottom: 90px; }
   .concise-faq-row button { font-size: 20px; }
