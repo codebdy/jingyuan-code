@@ -5,8 +5,6 @@ import source from '../content/home-concise/m02_range.md?raw';
 // Keep the approved Markdown as the single source for every title, link and specification.
 const [heading,intro,list,more] = source.trim().split(/\n\n/);
 const title = heading.replace(/^##\s+/, '');
-const titleLead = title.endsWith(' we make') ? title.slice(0,-8) : title;
-const titleEnd = title.slice(titleLead.length);
 const products = list.split('\n').map(line => {
   const match = line.match(/^- \*\*\[([^\]]+)\]\(([^)]+)\)\*\* (.+)$/);
   if (!match) throw new Error('Unexpected format in concise product range source.');
@@ -33,13 +31,13 @@ const tail = more.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
 <section class="concise-section concise-range" id="home-product-scope" aria-labelledby="range-title">
   <div class="container range-layout">
     <header class="range-intro">
-      <p class="range-label">Product Range</p>
-      <h2 id="range-title">{titleLead}{titleEnd && <><br/>{titleEnd}</>}</h2>
+      <h2 id="range-title">{title}</h2>
       <p class="range-description">{intro}</p>
     </header>
+    <p class="range-label">(Product Range)</p>
     <div class="range-list-layout">
       <ul data-reveal-group>{products.map((product,index) => <li>
-        <span class="range-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
+        <span class="range-number" aria-hidden="true">({String(index+1).padStart(2,'0')})</span>
         <div class="range-item-copy"><h3><a href={product.href}>{product.title}</a></h3><p>{product.text}</p></div>
         <svg class="range-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <path d={icons[index].fill} fill="currentColor" fill-opacity=".2" stroke="none"/>
