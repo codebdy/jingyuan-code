@@ -31,7 +31,7 @@
     "m06_record": "src/content/home-concise/m06_record.md",
     "m05_inspection": "src/content/home-concise/m05_inspection.md",
     "m04_documents": "src/content/home-concise/m04_documents.md + existing certificate carousel",
-    "m02_range": "src/content/home-concise/m02_range.md + resources.md",
+    "m02_range": "src/content/home-concise/m02_range.md → HomeProductRange.astro numbered list; resources.md remains in the resource section",
     "m07_order": "src/content/home-concise/m07_order.md",
     "m08_faq": "src/data/home-concise.json + shared FAQ interaction"
   },

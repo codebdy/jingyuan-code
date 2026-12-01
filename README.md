@@ -116,3 +116,5 @@
 精简正文位于 src/content/home-concise/，首屏/FAQ 数据在 src/data/home-concise.json，版式是 HomeConciseContent.astro 和 home-concise.css；原首页长文文件保留作历史来源，已不接入首页。新来源快照与映射位于 brief/home-concise-source.md、brief/home-concise-sources.json。原证书全文入口为 /certifications/documents/。计算器暂为选型规格说明，未实现互动计算；询盘仍未连接收件后台。修改后保持当前本地 static 模式、noindex，未经授权不发布。
 
 2026-11-30 最新澄清：首页保留原三产品卡、四应用卡、五工艺、工厂轮播、数字与白底 GIF 故事、三资讯卡，精简正文穿插到相应板块之间；上一条删除原板块的说明仅为历史版本。首页入口仍为 http://127.0.0.1:4321/，HomeConciseContent.astro 通过 section 参数分别渲染七组精简内容。
+
+2026-12-01 六类产品区按最新编号列表参考调整，版式在 src/components/HomeProductRange.astro 与 home-concise.css，文案仍直接取 m02_range.md；原首页板块及穿插顺序保留。预览 http://127.0.0.1:4321/#home-product-scope 。

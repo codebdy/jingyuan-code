@@ -5,7 +5,7 @@ import HomeCertificateCarousel from './HomeCertificateCarousel.astro';
 import Record from '../content/home-concise/m06_record.md';
 import Inspection from '../content/home-concise/m05_inspection.md';
 import Documents from '../content/home-concise/m04_documents.md';
-import Range from '../content/home-concise/m02_range.md';
+import HomeProductRange from './HomeProductRange.astro';
 import Resources from '../content/home-concise/resources.md';
 import Order from '../content/home-concise/m07_order.md';
 import home from '../data/home-concise.json';
@@ -39,9 +39,7 @@ const inline = (value: string) => value.split(/(\[[^\]]+\]\([^)]+\))/).map(text 
   </section>
   )}
   {section === "range" && (
-  <section class="concise-section concise-range" id="home-product-scope" aria-label="Six product lines we make">
-    <div class="container concise-copy" data-reveal-group><Range /></div>
-  </section>
+  <HomeProductRange />
   )}
   {section === "order" && (
   <section class="concise-section concise-order" id="home-rfq" aria-label="MOQ, packing and per-order details">

@@ -1,0 +1,40 @@
+---
+import Action from './Action.astro';
+import source from '../content/home-concise/m02_range.md?raw';
+
+// Keep the approved Markdown as the single source for every title, link and specification.
+const [heading,intro,list,more] = source.trim().split(/\n\n/);
+const products = list.split('\n').map(line => {
+  const match = line.match(/^- \*\*\[([^\]]+)\]\(([^)]+)\)\*\* (.+)$/);
+  if (!match) throw new Error('Unexpected format in concise product range source.');
+  return {title:match[1],href:match[2],text:match[3]};
+});
+const paths = [
+  'M32 7V57M10.35 19.5L53.65 44.5M10.35 44.5L53.65 19.5',
+  'M10 12L38 32L10 52M28 12L56 32L28 52',
+  'M10 10L24 24M40 40L54 54M10 54L24 40M40 24L54 10',
+  'M12 52L52 12M24 12H52V40',
+  'M9 53L25 23L35 35L55 9',
+];
+const tail = more.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
+  const match=text.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+  return match ? {text:match[1],href:match[2]} : {text};
+});
+---
+<section class="concise-section concise-range" id="home-product-scope" aria-labelledby="range-title">
+  <div class="container range-layout">
+    <header class="range-intro">
+      <p class="range-label">Product Range</p>
+      <h2 id="range-title">{heading.replace(/^##\s+/, '')}</h2>
+      <p class="range-description">{intro}</p>
+    </header>
+    <div class="range-list-layout">
+      <ul data-reveal-group>{products.map((product,index) => <li>
+        <span class="range-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
+        <div class="range-item-copy"><h3><a href={product.href}>{product.title}</a></h3><p>{product.text}</p></div>
+        <svg class="range-symbol" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{index < 5 ? <path d={paths[index]}/> : <><circle cx="23" cy="32" r="19"/><circle cx="41" cy="32" r="19"/></>}</svg>
+      </li>)}</ul>
+    </div>
+    <div class="range-footer"><p>{tail.map(part => part.href ? <a href={part.href}>{part.text}</a> : part.text)}</p><Action href="/products/" label="Explore Our Products" /></div>
+  </div>
+</section>
