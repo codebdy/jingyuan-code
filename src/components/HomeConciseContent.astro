@@ -1,14 +1,11 @@
 ---
-import { Image } from 'astro:assets';
-import Action from './Action.astro';
 import HomeDocuments from './HomeDocuments.astro';
 import HomeIndustries from './HomeIndustries.astro';
 import HomeInspection from './HomeInspection.astro';
+import HomeOrder from './HomeOrder.astro';
 import HomeProductRange from './HomeProductRange.astro';
 import Resources from '../content/home-concise/resources.md';
-import Order from '../content/home-concise/m07_order.md';
 import home from '../data/home-concise.json';
-import { homePhotos } from '../data/home-editorial';
 const { section } = Astro.props;
 const inline = (value: string) => value.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
   const link = text.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
@@ -29,12 +26,7 @@ const inline = (value: string) => value.split(/(\[[^\]]+\]\([^)]+\))/).map(text 
   <HomeProductRange />
   )}
   {section === "order" && (
-  <section class="concise-section concise-order" id="home-rfq" aria-label="MOQ, packing and per-order details">
-    <div class="container concise-order-grid">
-      <div class="concise-copy"><Order /><Action href="/contact/" label="Request a Cable Quote" /></div>
-      <figure data-reveal-block data-reveal-kind="image"><Image src={homePhotos.drums} widths={[480,960]} sizes="(max-width:800px) 100vw,35vw" format="webp" quality={84} alt="Finished power cable packed on a steel cable drum inside the workshop" loading="lazy" /><figcaption>Power cable · Packing confirmed per order</figcaption></figure>
-    </div>
-  </section>
+  <HomeOrder />
   )}
   {section === "faq" && (
   <section class="concise-section concise-faq" id="home-faq" aria-labelledby="concise-faq-title">

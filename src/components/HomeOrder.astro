@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import Action from './Action.astro';
+import SectionLabel from './SectionLabel.astro';
+import { homePhotos } from '../data/home-editorial';
+import source from '../content/home-concise/m07_order.md?raw';
+
+const [heading,intro,list,outro] = source.trim().split(/\n\n/);
+const title = heading.replace(/^##\s+/, '');
+const items = list.split('\n').map(line => {
+  const match = line.match(/^- \*\*([^*]+)\*\*: (.+)$/);
+  if (!match) throw new Error('Unexpected concise order source.');
+  return {title:match[1],text:match[2]};
+});
+const links = outro.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
+  const match = text.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+  return match ? {text:match[1],href:match[2]} : {text};
+});
+---
+<section class="concise-order" id="home-rfq" aria-labelledby="order-title" data-order-section>
+  <div class="concise-section order-overview">
+    <div class="container">
+      <header class="order-intro">
+        <SectionLabel label="Order & Packing" />
+        <h2 id="order-title">{title}</h2>
+        <p>{intro}</p>
+      </header>
+      <ul class="order-highlights" data-reveal-group>
+        {items.slice(0,3).map(item => <li data-reveal-card>
+          <h3>{item.title}</h3><p>{item.text}</p>
+        </li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="order-detail-band">
+    <div class="container order-detail-frame">
+      <figure class="order-photo" data-reveal-block data-reveal-kind="image">
+        <Image src={homePhotos.drums} widths={[480,960]} sizes="(max-width:800px) 100vw,44vw" format="webp" quality={84} alt="Finished power cable packed on a steel cable drum inside the workshop" loading="lazy" />
+        <figcaption>Power cable · Packing confirmed per order</figcaption>
+      </figure>
+      <div class="order-detail-copy">
+        <div class="order-tabs" data-order-tabs role="tablist" aria-label="Per-order requirements" aria-orientation="vertical" hidden>
+          {items.slice(3).map((item,index) => <button type="button" id={`order-tab-${index}`} role="tab" aria-controls={`order-panel-${index}`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}>
+            <span class="order-tab-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span><span>{item.title}</span><span class="order-tab-arrow" aria-hidden="true">↗</span>
+          </button>)}
+        </div>
+        <div class="order-panels">
+          {items.slice(3).map((item,index) => <section class="order-panel" id={`order-panel-${index}`} role="tabpanel" aria-labelledby={`order-tab-${index}`} tabindex="0">
+            <h3>{item.title}</h3><p>{item.text}</p>
+          </section>)}
+        </div>
+        <div class="order-enquiry">
+          <p>{links.map(part => part.href ? <a href={part.href}>{part.text}</a> : part.text)}</p>
+          <Action href="/contact/" label="Request a Cable Quote" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { softenSwap } from '../scripts/motion-feedback';
+  document.querySelectorAll<HTMLElement>('[data-order-section]').forEach(section => {
+    const list = section.querySelector<HTMLElement>('[data-order-tabs]')!;
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role=tab]'));
+    const panels = Array.from(section.querySelectorAll<HTMLElement>('.order-panel'));
+    let selected = -1;
+    const activate = (index: number) => {
+      if (selected === index) return;
+      const initial = selected < 0;
+      selected = index;
+      tabs.forEach((tab,i) => {
+        tab.setAttribute('aria-selected',String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+      if (!initial) softenSwap(panels[index]);
+    };
+    activate(0);
+    list.hidden = false;
+    tabs.forEach((tab,index) => {
+      tab.addEventListener('click',() => activate(index));
+      tab.addEventListener('focus',() => activate(index));
+      tab.addEventListener('pointerenter',event => {
+        if (event.pointerType === 'mouse' && matchMedia('(hover:hover)').matches && !panels[selected].contains(document.activeElement)) activate(index);
+      });
+      tab.addEventListener('keydown',event => {
+        let next = index;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index+1)%tabs.length;
+        else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index+tabs.length-1)%tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length-1;
+        else return;
+        event.preventDefault(); tabs[next].focus();
+      });
+    });
+  });
+</script>

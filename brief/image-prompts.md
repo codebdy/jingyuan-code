@@ -140,3 +140,7 @@ SVG 箭头、搜索、询盘、勾选、回顶与分隔线也来自原稿，未�
 
 - 从 public/documents/ 现有 RVV/RVS CCC、RVVP CCC、ISO 14001、ISO 45001 四份 PDF 用 Poppler 将第一页按长边 1400px 输出 PNG，分别为 src/assets/client/ccc-flexible-cord-preview.png、ccc-shielded-cord-preview.png、iso-14001-preview.png、iso-45001-preview.png。已逐张查看证号、日期和内容对应关系；保留整页，原 PDF 未改变。
 - 新图与此前三张预览共同组成七份不同的证书图带，网页通过 Astro 输出响应式 WebP、object-fit: contain 完整显示。未使用 AI 绘制证书、未清除印章、未下载外部素材。
+
+## 2026-12-01 订购与包装区工程参考排版
+
+- 继续使用 finished-power-cable-steel-drum.jpg 原厂内电缆盘照片，CSS 等比覆盖、灰阶和橙底混合配合参考的单色工程风格。原片未修改，原实际场景替代文字及逐单确认图注保留，没有用生成图伪装包装或新增工程图。橙色圆点与细分隔线为原生 CSS。

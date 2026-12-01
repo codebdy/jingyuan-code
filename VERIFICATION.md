@@ -620,3 +620,10 @@
 ## 2026-12-01 隐藏证书横向滚动条
 
 - 仅白底证书区设置 scrollbar-width: none 和 WebKit scrollbar display: none，保留横向 auto 滚动。Chrome 1920/390 检查两项隐藏样式、前后按钮与键盘浏览通过；构建通过，25 页。
+
+## 2026-12-01 订购包装区工程服务参考排版
+
+- 新 HomeOrder.astro 直接读取 m07_order.md，原标题、简介、五个条目标题/完整描述及结尾链接逐字核对通过。上半部三列橙点说明，下半部橙底细框、左原工厂照片与右侧两项编号详情；手机依次单列，字号层级和按钮沿用全站规则。原照片仅 CSS 灰阶/混色，未修改原片。
+- 本机 /private/tmp/jingyuan-qa/verify-order.mjs 在 Chrome 1920/1280/1024/800/390/360 核对通过：桌面照片与右侧等高，手机堆叠，色块边缘直接相接，正文及页面无横向溢出，标题与编号标签首字母大写。
+- 鼠标悬停、点击/触屏、方向键、Home/End、Space、连续切换、aria-selected/隐藏状态/roving tabindex 通过；详情获得键盘焦点后不被鼠标经过其他标签隐藏。普通标题入场、360ms 详情淡入及减少动态效果通过；无 JS 时隐藏切换按钮并完整显示两条详情，三项重点始终可读。询价及隐私路径保持原值，无 pageerror。
+- 已查看 order-reference-{1920,390}.png；检查记录 /private/tmp/jingyuan-qa/order-reference.json。最终构建通过，25 页；未上传或发布。
