@@ -64,7 +64,7 @@
 .range-intro { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: inherit; column-gap: inherit; }
 .range-label { grid-column: 1; grid-row: 2; margin: 0; padding-top: 2px; font-size: var(--home-detail-size); line-height: var(--home-detail-leading); letter-spacing: var(--home-detail-tracking); font-weight: 400; color: #585959; }
 .range-intro h2 { grid-column: 2; max-width: none; }
-.range-description { grid-column: 1 / -1; font-size: var(--home-body-size); line-height: var(--home-body-leading); letter-spacing: var(--home-body-tracking); font-weight: 400; color: #585959; }
+.range-description { grid-column: 1 / -1; font-size: calc(40 * var(--u)); line-height: calc(46 * var(--u)); letter-spacing: calc(-.8 * var(--u)); font-weight: 400; color: #585959; }
 .range-list-layout { grid-column: 2; grid-row: 2; min-width: 0; }
 .concise-range ul { list-style: none; margin: 0; padding: 0; }
 .concise-range li { display: grid; grid-template-columns: var(--range-row-columns); gap: var(--range-row-gap); min-width: 0; padding: 24px 0; border-bottom: 1px solid #cbc9c4; color: #585959; }
@@ -153,6 +153,7 @@
   .range-layout { --range-row-columns: 40px minmax(0,1fr) 28px; --range-row-gap: 12px; grid-template-columns: minmax(0,1fr); grid-template-rows: auto; gap: 32px; }
   .range-intro,.range-label,.range-list-layout,.range-footer { grid-column: 1; grid-row: auto; }
   .range-intro h2 { grid-column: 1; }
+  .range-description { font-size: 24px; line-height: 30px; letter-spacing: -.48px; }
   .range-label { padding-top: 0; }
   .concise-range li { padding-block: 24px; }
   .range-symbol { width: 28px; height: 28px; }
