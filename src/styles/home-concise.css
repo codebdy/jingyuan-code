@@ -3,6 +3,7 @@
    Certificate text follows the original about-page card (356:412). */
 [data-home-concise] {
   --home-section-gap: calc(80 * var(--u));
+  --home-section-padding: clamp(56px, calc(88 * var(--u)), 110px);
   --home-section-size: calc(46 * var(--u));
   --home-section-leading: calc(56 * var(--u));
   --home-section-tracking: calc(-1.84 * var(--u));
@@ -22,8 +23,10 @@
   --home-certificate-copy-leading: calc(20 * var(--u));
   --home-date-size: calc(12 * var(--u));
 }
-/* Add space outside the original section canvases so their internal layout stays intact. */
-[data-home-concise] > main { display: flex; flex-direction: column; gap: var(--home-section-gap); }
+/* Keep the extra breathing room inside each section's own continuous background. */
+[data-home-concise] > main { display: flex; flex-direction: column; }
+[data-home-concise] > main > :is(.products,.manufacturing,.about,.closing) { padding-top: var(--home-section-gap); }
+[data-home-concise] > main > .solutions { height: calc(1285 * var(--u) + var(--home-section-gap)); padding-top: calc(113 * var(--u) + var(--home-section-gap)); }
 [data-home-concise] .closing > .home-concise-content { margin-top: var(--home-section-gap); }
 [data-home-concise] .closing > .contact { padding-top: var(--home-section-gap); }
 [data-home-concise] .hero { grid-template-rows: calc(960 * var(--u)) calc(700 * var(--u)); }
@@ -34,7 +37,7 @@
 [data-home-concise] .category-list { min-height: calc(310 * var(--u)); }
 [data-home-concise] :is(h1,h2,h3,.inspection-tab-title) { text-transform: capitalize; }
 .home-section-label { margin: 0; font-size: var(--home-detail-size); line-height: var(--home-detail-leading); letter-spacing: var(--home-detail-tracking); font-weight: 400; color: #585959; text-transform: none; }
-.concise-section { padding: clamp(56px, calc(88 * var(--u)), 110px) 0; scroll-margin-top: 100px; }
+.concise-section { padding: var(--home-section-padding) 0; padding-top: calc(var(--home-section-padding) + var(--home-section-gap)); scroll-margin-top: 100px; }
 .concise-copy { min-width: 0; font-size: var(--home-body-size); line-height: var(--home-body-leading); letter-spacing: var(--home-body-tracking); font-weight: 400; }
 .home-concise-content h2 { margin: 0 0 24px; max-width: 28ch; font-size: var(--home-section-size); line-height: var(--home-section-leading); letter-spacing: var(--home-section-tracking); font-weight: 500; }
 .concise-copy p { margin: 0 0 24px; }
@@ -102,7 +105,7 @@
 .home-concise-content figure { margin: 0; min-width: 0; }
 .home-concise-content figure img { display: block; width: 100%; height: auto; aspect-ratio: 1.1; object-fit: cover; }
 .home-concise-content figcaption { margin-top: 12px; font-size: var(--home-detail-size); line-height: var(--home-detail-leading); letter-spacing: var(--home-detail-tracking); font-weight: 400; color: #686969; }
-.concise-documents { background: #ececea; }
+.concise-documents { background: #ececea; padding-bottom: calc(var(--home-section-padding) + var(--home-section-gap)); }
 .concise-documents-grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 64px; }
 .concise-documents li { color: #585959; padding: 18px 0; border-top: 1px solid #c5c6c2; }
 .concise-documents strong { color: var(--ink); }
@@ -171,6 +174,7 @@
 @media (max-width:800px) {
   [data-home-concise] {
     --home-section-gap: 32px;
+    --home-section-padding: 48px;
     --home-section-size: 32px;
     --home-section-leading: 38px;
     --home-section-tracking: -1.2px;
@@ -190,6 +194,8 @@
     --home-certificate-copy-leading: 20px;
     --home-date-size: 12px;
   }
+  [data-home-concise] > main > :is(.products,.manufacturing,.about) { padding-top: calc(55px + var(--home-section-gap)); }
+  [data-home-concise] > main > .solutions { height: auto; padding-top: calc(55px + var(--home-section-gap)); }
   [data-home-concise] .closing > .contact { padding-top: calc(25px + var(--home-section-gap)); }
   [data-home-concise] .hero { grid-template-rows: auto; }
   [data-home-concise] .hero-copy h1 { font-size: clamp(30px,7.4vw,58px); line-height: 1.1; letter-spacing: -.04em; }
@@ -197,7 +203,6 @@
   [data-home-concise] .hero-description { width: 76%; margin-top: 28px; margin-bottom: 32px; }
   [data-home-concise] .hero-features { padding: 32px 24px; gap: 24px; }
   [data-home-concise] .category-list { min-height: 0; }
-  .concise-section { padding: 48px 0; }
   .home-concise-content h2 { margin-bottom: 20px; }
   .industry-layout { --industry-columns: 40px minmax(0,1fr); --industry-gap: 16px; }
   .industry-header { grid-template-columns: minmax(0,1fr); gap: 24px; margin-bottom: 40px; }
