@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import Action from './Action.astro';
+import SectionLabel from './SectionLabel.astro';
+import source from '../content/home-concise/m06_record.md?raw';
+import { homePhotos } from '../data/home-editorial';
+
+const [heading,intro,list,notes] = source.trim().split(/\n\n/);
+const title = heading.replace(/^##\s+/, '');
+const visuals = [
+  {image:homePhotos.factory,alt:'Factory building and loading entrance in Xinhe, Hebei',href:'/applications/?sector=Building%20%26%20Infrastructure'},
+  {image:homePhotos.extrusion,alt:'Cable extrusion equipment inside the Xinhe factory',href:'/applications/?sector=Energy%20%26%20Power'},
+  {image:homePhotos.armouring,alt:'Cabling and armouring equipment inside the Xinhe workshop',href:'/applications/?sector=Industrial%20%26%20Manufacturing'},
+  {image:homePhotos.drums,alt:'Finished cable on a steel drum inside the Xinhe workshop',href:'/products/'},
+];
+const industries = list.split('\n').map((line,index) => {
+  const match = line.match(/^- \*\*(\d+) (.+)\*\* (.+)$/);
+  if (!match) throw new Error('Unexpected format in concise industry source.');
+  return {count:match[1],title:`${match[1]} ${match[2]}`,description:match[3],...visuals[index]};
+});
+---
+<section class="concise-section concise-industries" id="home-industries" aria-labelledby="industry-title">
+  <div class="container industry-layout">
+    <header class="industry-header">
+      <SectionLabel label="Domestic Supply" class="industry-section-label" />
+      <div class="industry-intro"><h2 id="industry-title">{title}</h2><p>{intro}</p></div>
+    </header>
+    <ol class="industry-list" data-industry-list data-reveal-group>
+      {industries.map((industry,index) => <li data-reveal-card>
+        <details class="industry-row" name="home-industry" open={index === 1} data-industry-row>
+          <summary class="industry-trigger" id={`industry-trigger-${index}`} aria-controls={`industry-panel-${index}`}>
+            <span class="industry-number" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
+            <div class="industry-heading"><SectionLabel label="Domestic Customers" class="industry-kicker" /><h3>{industry.title}</h3></div>
+          </summary>
+          <div class="industry-panel" id={`industry-panel-${index}`} role="region" aria-labelledby={`industry-trigger-${index}`}>
+            <div class="industry-panel-clip"><div class="industry-panel-content">
+              <figure class="industry-photo"><Image src={industry.image} widths={[480,800]} sizes="(max-width:800px) 85vw,22vw" format="webp" quality={84} alt={industry.alt} loading="lazy" /><figcaption>Xinhe, Hebei · Factory</figcaption></figure>
+              <div class="industry-detail">
+                <div class="industry-stat"><p class="industry-value">{industry.count}<span>Customers in China</span></p><p class="industry-description">{industry.description}</p></div>
+                <Action href={industry.href} label={index === 3 ? 'Explore Our Products' : 'Explore Applications'} />
+              </div>
+            </div></div>
+          </div>
+        </details>
+      </li>)}
+    </ol>
+    <div class="industry-outro"><p>{notes}</p></div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLOListElement>('[data-industry-list]').forEach(list => {
+    const rows = Array.from(list.querySelectorAll<HTMLDetailsElement>('[data-industry-row]'));
+    const triggers = rows.map(row => row.querySelector<HTMLElement>('summary')!);
+    const panels = rows.map(row => row.querySelector<HTMLElement>('.industry-panel')!);
+    let selected = Math.max(0,rows.findIndex(row => row.open));
+    const activate = (index: number) => {
+      selected = index;
+      rows.forEach((row,i) => {
+        const active = i === index;
+        row.dataset.active = String(active);
+        triggers[i].setAttribute('aria-expanded',String(active));
+        panels[i].inert = !active;
+        panels[i].setAttribute('aria-hidden',String(!active));
+      });
+    };
+    // Native details provides the no-JS fallback; open panels use an animated grid.
+    rows.forEach(row => row.removeAttribute('name'));
+    activate(selected);
+    list.dataset.industryEnhanced = '';
+    rows.forEach(row => row.open = true);
+    triggers.forEach((trigger,index) => {
+      trigger.addEventListener('click',event => { event.preventDefault(); activate(index); });
+      trigger.addEventListener('focus',() => activate(index));
+      trigger.addEventListener('pointerenter',event => {
+        if (event.pointerType !== 'mouse' || !matchMedia('(hover:hover)').matches) return;
+        // Keep a keyboard-focused panel available until focus moves to another row.
+        if (panels[selected].contains(document.activeElement)) return;
+        activate(index);
+      });
+      trigger.addEventListener('keydown',event => {
+        let next = index;
+        if (event.key === 'ArrowDown') next = (index+1)%rows.length;
+        else if (event.key === 'ArrowUp') next = (index+rows.length-1)%rows.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = rows.length-1;
+        else return;
+        event.preventDefault(); triggers[next].focus();
+      });
+    });
+  });
+</script>

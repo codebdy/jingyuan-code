@@ -28,8 +28,8 @@
   "activeHomepage": true,
   "rendering": {
     "m01_hero": "src/data/home-concise.json + original hero layout",
-    "m06_record": "src/content/home-concise/m06_record.md",
-    "m05_inspection": "src/content/home-concise/m05_inspection.md",
+    "m06_record": "src/content/home-concise/m06_record.md → HomeIndustries.astro exclusive expandable rows",
+    "m05_inspection": "src/content/home-concise/m05_inspection.md → HomeInspection.astro text/image layout and three image tabs",
     "m04_documents": "src/content/home-concise/m04_documents.md + existing certificate carousel",
     "m02_range": "src/content/home-concise/m02_range.md → HomeProductRange.astro numbered list; resources.md remains in the resource section",
     "m07_order": "src/content/home-concise/m07_order.md",

@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import Action from './Action.astro';
+import SectionLabel from './SectionLabel.astro';
+import source from '../content/home-concise/m05_inspection.md?raw';
+import { homePhotos } from '../data/home-editorial';
+
+const [heading,intro,list,footer] = source.trim().split(/\n\n/);
+const title = heading.replace(/^##\s+/, '');
+const closing = footer.match(/^(.*) Details: \[([^\]]+)\]\(([^)]+)\)\.$/);
+if (!closing) throw new Error('Unexpected format in concise inspection footer.');
+const visuals = [
+  {image:homePhotos.extrusion,alt:'Cable extrusion line inside the Xinhe factory',caption:'Xinhe factory · Extrusion line',fill:'M13 2L4 14H11L10 22L20 9H13Z',outline:'M13 2L4 14H11L10 22L20 9H13Z'},
+  {image:homePhotos.drums,alt:'Finished cable on a steel drum inside the Xinhe workshop',caption:'Xinhe factory · Finished cable',fill:'M12 3L20 6V12C20 17 16 20 12 22Z',outline:'M12 3L20 6V12C20 17 16 20 12 22C8 20 4 17 4 12V6L12 3ZM8 12L11 15L16 10'},
+  {image:homePhotos.laboratory,alt:'Ageing oven and tensile testing equipment in the Xinhe factory QC laboratory',caption:'Xinhe factory · QC laboratory',fill:'M6 14H18L21 20H3Z',outline:'M8 3H16M10 3V9L3 20Q2.5 21 4 21H20Q21.5 21 21 20L14 9V3M6 14H18'},
+];
+const checks = list.split('\n').map((line,index) => {
+  const match = line.match(/^\d+\. \*\*(.+)\*\* (.+)$/);
+  if (!match) throw new Error('Unexpected format in concise inspection source.');
+  return {title:match[1],description:match[2],...visuals[index]};
+});
+---
+<section class="concise-section concise-inspection" id="home-inspection" aria-labelledby="inspection-title" data-inspection>
+  <div class="container">
+    <div class="inspection-feature">
+      <div class="inspection-copy">
+        <header><SectionLabel label="Factory Quality Control" class="inspection-eyebrow" /><h2 id="inspection-title">{title}</h2></header>
+        <div class="inspection-bottom" data-reveal-block data-reveal-kind="copy"><p>{intro}</p><p>{closing[1]}</p><Action href={closing[3]} label="Manufacturing and QC" /></div>
+      </div>
+      <div class="inspection-media" data-reveal-block data-reveal-kind="image">
+        {checks.map((check,index) => <figure class="inspection-photo-panel" id={`inspection-photo-${index}`} role="tabpanel" aria-labelledby={`inspection-tab-${index}`} hidden={index !== 2}>
+          <Image src={check.image} widths={[480,960,1587]} sizes="(max-width:800px) 100vw,45vw" format="webp" quality={84} alt={check.alt} loading="lazy" /><figcaption>{check.caption}</figcaption>
+        </figure>)}
+      </div>
+    </div>
+    <div class="inspection-tabs" role="tablist" aria-label="Cable inspection stages" data-reveal-group>
+      {checks.map((check,index) => <button type="button" class="inspection-tab" id={`inspection-tab-${index}`} role="tab" aria-selected={index === 2 ? 'true' : 'false'} aria-controls={`inspection-photo-${index}`} aria-labelledby={`inspection-label-${index}`} aria-describedby={`inspection-description-${index}`} tabindex={index === 2 ? 0 : -1} disabled data-reveal-card>
+        <svg class="inspection-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={check.fill} fill="currentColor" fill-opacity=".2" stroke="none"/><path d={check.outline}/></svg>
+        <span class="inspection-tab-copy"><span class="inspection-tab-title" id={`inspection-label-${index}`}>{check.title}</span><span class="inspection-tab-description" id={`inspection-description-${index}`}>{check.description}</span></span>
+      </button>)}
+    </div>
+  </div>
+</section>
+<script>
+  import { softenSwap } from '../scripts/motion-feedback';
+  document.querySelectorAll<HTMLElement>('[data-inspection]').forEach(section => {
+    const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>('.inspection-tab'));
+    const panels = Array.from(section.querySelectorAll<HTMLElement>('.inspection-photo-panel'));
+    let selected = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+    const activate = (index: number) => {
+      if (selected === index) return;
+      selected = index;
+      tabs.forEach((tab,i) => { tab.setAttribute('aria-selected',String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
+      panels.forEach((panel,i) => panel.hidden = i !== index);
+      const image = panels[index].querySelector('img')!;
+      image.loading = 'eager';
+      softenSwap(panels[index]);
+    };
+    tabs.forEach((tab,index) => {
+      tab.disabled = false;
+      tab.addEventListener('click',() => activate(index));
+      tab.addEventListener('focus',() => activate(index));
+      tab.addEventListener('pointerenter',event => {
+        if (event.pointerType === 'mouse' && matchMedia('(hover:hover)').matches) activate(index);
+      });
+      tab.addEventListener('keydown',event => {
+        let next = index;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index+1)%tabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index+tabs.length-1)%tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length-1;
+        else return;
+        event.preventDefault(); tabs[next].focus();
+      });
+    });
+  });
+</script>

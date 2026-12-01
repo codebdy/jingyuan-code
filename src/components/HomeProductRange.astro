@@ -1,5 +1,6 @@
 ---
 import Action from './Action.astro';
+import SectionLabel from './SectionLabel.astro';
 import source from '../content/home-concise/m02_range.md?raw';
 
 // Keep the approved Markdown as the single source for every title, link and specification.
@@ -34,7 +35,7 @@ const tail = more.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
       <h2 id="range-title">{title}</h2>
       <p class="range-description">{intro}</p>
     </header>
-    <p class="range-label">(Product Range)</p>
+    <SectionLabel label="Product Range" class="range-label" />
     <div class="range-list-layout">
       <ul data-reveal-group>{products.map((product,index) => <li>
         <span class="range-number" aria-hidden="true">({String(index+1).padStart(2,'0')})</span>
