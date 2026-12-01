@@ -601,3 +601,10 @@
 - 移除首页主区域外部 gap，将原 80u/手机 32px 间隔并入各区背景内的 padding；证书到工厂图区的留白并入证书灰底，底部深色衔接保留。
 - 构建通过，25 页。Chrome 1920/1280/390/360 检查全部主板块相邻边缘间距为 0；与修改前逐一对比，页面总高、各标题及原画布的全局位置与高度均未改变。无横向溢出、无 pageerror，资源与联系区仍直接相接。
 - 已查看证书/工厂、行业/工艺衔接截图，记录 /private/tmp/jingyuan-qa/background-join.json，截图 background-join-{certificates,industries}-{1920,390}.png。
+
+## 2026-12-01 资质区错落编号与右下证书图带
+
+- HomeDocuments.astro 直接解析 m04_documents.md；标题、简介、四项标题/链接/完整范围说明及最后适用边界逐字核对通过。桌面四列错落排列，平板两列，540px 以下原编号顺序单列；字号、字重及括号式小标签沿用全站层级。三张证书仍为原 PDF 首页，整页等比包含并保留日期、说明及链接。
+- scripts/verify-home-documents-reference.mjs 在 Chrome 1920/1280/1024/800/540/390/360 验证布局、文字无溢出、Inter Tight、标签字号及标题大小写；证书区底部与工厂图片区间距仍为 0。灰色按钮、橙色悬停及手机至少 44px 高度通过。
+- 前后切换、方向键、鼠标拖动不打开 PDF、自动播放、鼠标经过暂停、手动暂停/恢复、循环接缝与 Enter 打开真实 PDF 均通过；减少动态效果停自动播放，手动浏览保留。三个 PDF 及完整资料入口返回 200，PDF 文件头有效。无 JavaScript 时四项说明、三张证书及原生链接完整保留，轮播按钮隐藏。无 pageerror。
+- 已查看 documents-reference-{1920,390}.png；完整记录 /private/tmp/jingyuan-qa/documents-reference.json。最终静态构建通过，25 页；未上传或发布。

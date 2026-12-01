@@ -1,0 +1,38 @@
+---
+import Action from './Action.astro';
+import SectionLabel from './SectionLabel.astro';
+import HomeCertificateCarousel from './HomeCertificateCarousel.astro';
+import source from '../content/home-concise/m04_documents.md?raw';
+
+// Keep the approved source, including scope limits and expiry dates, intact.
+const [heading,intro,list,note] = source.trim().split(/\n\n/);
+const title = heading.replace(/^##\s+/, '');
+const split = title.indexOf(' and ');
+if (split < 0) throw new Error('Unexpected concise documents heading.');
+const statements = list.split('\n').map(line => {
+  const match = line.match(/^- \*\*\[([^\]]+)\]\(([^)]+)\)\*\*: (.+)$/);
+  if (!match) throw new Error('Unexpected concise documents statement.');
+  return {title:match[1],href:match[2],text:match[3]};
+});
+---
+<section class="concise-section concise-documents" id="home-compliance" aria-labelledby="credentials-title">
+  <div class="container documents-layout">
+    <header class="documents-intro">
+      <SectionLabel label="Credentials" />
+      <h2 id="credentials-title"><span>{title.slice(0,split)}</span>{' '}<span>{title.slice(split+1)}</span></h2>
+      <p class="documents-description">{intro}</p>
+    </header>
+    <ol class="documents-statements" data-reveal-group>
+      {statements.map((statement,index) => <li data-reveal-card>
+        <span class="documents-number" aria-hidden="true">({String(index+1).padStart(2,'0')})</span>
+        <h3><a href={statement.href}>{statement.title}</a></h3>
+        <p>{statement.text}</p>
+      </li>)}
+    </ol>
+    <div class="concise-credentials documents-gallery">
+      <HomeCertificateCarousel />
+      <p class="documents-note">{note}</p>
+      <Action href="/certifications/documents/" label="View all licences and reports" class="concise-secondary-action" />
+    </div>
+  </div>
+</section>

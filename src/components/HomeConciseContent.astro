@@ -1,10 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import Action from './Action.astro';
-import HomeCertificateCarousel from './HomeCertificateCarousel.astro';
+import HomeDocuments from './HomeDocuments.astro';
 import HomeIndustries from './HomeIndustries.astro';
 import HomeInspection from './HomeInspection.astro';
-import Documents from '../content/home-concise/m04_documents.md';
 import HomeProductRange from './HomeProductRange.astro';
 import Resources from '../content/home-concise/resources.md';
 import Order from '../content/home-concise/m07_order.md';
@@ -24,12 +23,7 @@ const inline = (value: string) => value.split(/(\[[^\]]+\]\([^)]+\))/).map(text 
   <HomeInspection />
   )}
   {section === "documents" && (
-  <section class="concise-section concise-documents" id="home-compliance" aria-label="Licences, certificates and test reports">
-    <div class="container concise-documents-grid">
-      <div class="concise-copy"><Documents /></div>
-      <div class="concise-credentials"><HomeCertificateCarousel /><Action href="/certifications/documents/" label="View all licences and reports" class="concise-secondary-action" /></div>
-    </div>
-  </section>
+  <HomeDocuments />
   )}
   {section === "range" && (
   <HomeProductRange />
