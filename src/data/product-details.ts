@@ -40,7 +40,7 @@ export function createProductDetails(template: any) {
       'conductor-material': conductor, 'core-number': cores,
       'conductor-cross-section': size,
     };
-    const photo = product.id === 'mi' ? '/figma/67f07b40c282-865b8.png' : '/figma/d69670b32ed4-2dcd5.png';
+    const photo = product.id === 'mi' ? '/retouched/67f07b40c282-865b8.webp' : '/retouched/d69670b32ed4-2dcd5.webp';
     const information: Record<string, string> = {
       'Eco-friendly material, no odor;': `Conductor: ${conductor};`,
       'Accurate weight tolerance;': `Core configuration: ${cores};`,

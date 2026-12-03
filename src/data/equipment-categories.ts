@@ -18,7 +18,7 @@ export const equipmentCategories: EquipmentCategory[] = [
   {
     id: 'low-voltage', label: 'Low-Voltage Cable Production',
     description: 'Dedicated equipment for low-voltage cable manufacturing, supporting the production of different cable configurations.',
-    cards: ['/figma/105d49859760-bb165.png', '/figma/d3ac1deae89a-8fbbf.png', '/figma/fae272c15d96-6dd27.png'].map(image => ({
+    cards: ['/retouched/105d49859760-bb165.webp', '/retouched/d3ac1deae89a-8fbbf.webp', '/retouched/fae272c15d96-6dd27.webp'].map(image => ({
       image, title: 'Echoes of Expression', badge: 'Artist Talk', tag: '14+', date: 'Mar 22, 2025', time: '6 PM',
     })),
   },

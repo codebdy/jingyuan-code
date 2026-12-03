@@ -1,0 +1,2929 @@
+{
+  "method": "User-approved traditional pixel grading; lossless WebP for transparency, quality 94 for opaque photos; original dimensions and alpha preserved",
+  "records": [
+    {
+      "paths": [
+        "public/branding/xinjingyuan-logo-source.png"
+      ],
+      "size": [
+        286,
+        238
+      ],
+      "mode": "RGBA",
+      "index": 0,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "public/figma/005cc2a16e06-6f2c7.png",
+        "public/figma/072e184cced2-6f2c7.png",
+        "public/figma/511f934299d5-6f2c7.png",
+        "public/figma/8f08b36dbafe-6f2c7.png",
+        "src/assets/figma/6f2c7.png"
+      ],
+      "size": [
+        1397,
+        1519
+      ],
+      "mode": "RGBA",
+      "index": 1,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/005cc2a16e06-6f2c7.png",
+          "output": "public/retouched/005cc2a16e06-6f2c7.webp",
+          "sourceSha256": "12563de80ca890383a822b9f792ac841af031dc8dc89a7c081809bbe57e34a60",
+          "outputSha256": "82a11393038ed7fe159ba85f5106f9266d989d8923fc1000ae6619c863c5d10a"
+        },
+        {
+          "source": "public/figma/072e184cced2-6f2c7.png",
+          "output": "public/retouched/072e184cced2-6f2c7.webp",
+          "sourceSha256": "12563de80ca890383a822b9f792ac841af031dc8dc89a7c081809bbe57e34a60",
+          "outputSha256": "82a11393038ed7fe159ba85f5106f9266d989d8923fc1000ae6619c863c5d10a"
+        },
+        {
+          "source": "public/figma/511f934299d5-6f2c7.png",
+          "output": "public/retouched/511f934299d5-6f2c7.webp",
+          "sourceSha256": "12563de80ca890383a822b9f792ac841af031dc8dc89a7c081809bbe57e34a60",
+          "outputSha256": "82a11393038ed7fe159ba85f5106f9266d989d8923fc1000ae6619c863c5d10a"
+        },
+        {
+          "source": "public/figma/8f08b36dbafe-6f2c7.png",
+          "output": "public/retouched/8f08b36dbafe-6f2c7.webp",
+          "sourceSha256": "12563de80ca890383a822b9f792ac841af031dc8dc89a7c081809bbe57e34a60",
+          "outputSha256": "82a11393038ed7fe159ba85f5106f9266d989d8923fc1000ae6619c863c5d10a"
+        },
+        {
+          "source": "src/assets/figma/6f2c7.png",
+          "output": "src/assets/retouched/figma/6f2c7.webp",
+          "sourceSha256": "12563de80ca890383a822b9f792ac841af031dc8dc89a7c081809bbe57e34a60",
+          "outputSha256": "82a11393038ed7fe159ba85f5106f9266d989d8923fc1000ae6619c863c5d10a"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/01c74d3009a3-991f8.png"
+      ],
+      "size": [
+        640,
+        640
+      ],
+      "mode": "RGBA",
+      "index": 2,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/01c74d3009a3-991f8.png",
+          "output": "public/retouched/01c74d3009a3-991f8.webp",
+          "sourceSha256": "e5d5f96935174f526fbb2df4c77b6ea190be35535ef7c2d6ea973681318df14c",
+          "outputSha256": "16e7757de72694d976e8fc9bbd8fc9a8ea10bd2249b9f11c381917787c601a80"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/022ebf520cfc-964f4.png",
+        "public/figma/103a866011d6-964f4.png"
+      ],
+      "size": [
+        4096,
+        2734
+      ],
+      "mode": "RGBA",
+      "index": 3,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.98,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/022ebf520cfc-964f4.png",
+          "output": "public/retouched/022ebf520cfc-964f4.webp",
+          "sourceSha256": "a6fe3b69921e6a89c20c1108991ac4b57ff2e58fd3f1055c4da6aa98e6b55148",
+          "outputSha256": "a68637441fd1d9724631fa9447d16c206c5dd51a7e28901f574607c5d1174ebf"
+        },
+        {
+          "source": "public/figma/103a866011d6-964f4.png",
+          "output": "public/retouched/103a866011d6-964f4.webp",
+          "sourceSha256": "a6fe3b69921e6a89c20c1108991ac4b57ff2e58fd3f1055c4da6aa98e6b55148",
+          "outputSha256": "a68637441fd1d9724631fa9447d16c206c5dd51a7e28901f574607c5d1174ebf"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/024bb92fb309-2dcd5.png",
+        "public/figma/aee515ab510f-2dcd5.png",
+        "public/figma/d69670b32ed4-2dcd5.png",
+        "src/assets/figma/2dcd5.png"
+      ],
+      "size": [
+        800,
+        800
+      ],
+      "mode": "RGBA",
+      "index": 4,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/024bb92fb309-2dcd5.png",
+          "output": "public/retouched/024bb92fb309-2dcd5.webp",
+          "sourceSha256": "08c063f60fe555cdb20d3f9df3f29a2a5e7fc49ed8c8cb4225f09905e33ec2fa",
+          "outputSha256": "499bec72769050aa95da617517fe66d25eafb7ce95d7bb90001c2920b3595e40"
+        },
+        {
+          "source": "public/figma/aee515ab510f-2dcd5.png",
+          "output": "public/retouched/aee515ab510f-2dcd5.webp",
+          "sourceSha256": "08c063f60fe555cdb20d3f9df3f29a2a5e7fc49ed8c8cb4225f09905e33ec2fa",
+          "outputSha256": "499bec72769050aa95da617517fe66d25eafb7ce95d7bb90001c2920b3595e40"
+        },
+        {
+          "source": "public/figma/d69670b32ed4-2dcd5.png",
+          "output": "public/retouched/d69670b32ed4-2dcd5.webp",
+          "sourceSha256": "08c063f60fe555cdb20d3f9df3f29a2a5e7fc49ed8c8cb4225f09905e33ec2fa",
+          "outputSha256": "499bec72769050aa95da617517fe66d25eafb7ce95d7bb90001c2920b3595e40"
+        },
+        {
+          "source": "src/assets/figma/2dcd5.png",
+          "output": "src/assets/retouched/figma/2dcd5.webp",
+          "sourceSha256": "08c063f60fe555cdb20d3f9df3f29a2a5e7fc49ed8c8cb4225f09905e33ec2fa",
+          "outputSha256": "499bec72769050aa95da617517fe66d25eafb7ce95d7bb90001c2920b3595e40"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/0811184c08e8-5e47d.png",
+        "public/figma/bf9699e5d614-5e47d.png"
+      ],
+      "size": [
+        3840,
+        2160
+      ],
+      "mode": "RGB",
+      "index": 5,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.0056017201393388,
+        1.0089724458111,
+        0.9857430284421521
+      ],
+      "targets": [
+        {
+          "source": "public/figma/0811184c08e8-5e47d.png",
+          "output": "public/retouched/0811184c08e8-5e47d.webp",
+          "sourceSha256": "e9dabc16dfb6c3360539a6e8260f94892e6e752535c0078f0f4524455fee6ac5",
+          "outputSha256": "05123635253003306f5a5f10ef37dd08cbb271f63bb79bebd29e63961fe04f96"
+        },
+        {
+          "source": "public/figma/bf9699e5d614-5e47d.png",
+          "output": "public/retouched/bf9699e5d614-5e47d.webp",
+          "sourceSha256": "e9dabc16dfb6c3360539a6e8260f94892e6e752535c0078f0f4524455fee6ac5",
+          "outputSha256": "05123635253003306f5a5f10ef37dd08cbb271f63bb79bebd29e63961fe04f96"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/0c47fd7c3b71-c0523.png"
+      ],
+      "size": [
+        4096,
+        3186
+      ],
+      "mode": "RGB",
+      "index": 6,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/0c47fd7c3b71-c0523.png",
+          "output": "public/retouched/0c47fd7c3b71-c0523.webp",
+          "sourceSha256": "6b3a620ae222825368822b1cdd38fe59b5221451841f893b2e531bd4ed99b905",
+          "outputSha256": "c0f105e757ac3ffe936fc8c60a769d9529a0e89e620f49fda453dfebccc59001"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/105d49859760-bb165.png"
+      ],
+      "size": [
+        1000,
+        750
+      ],
+      "mode": "RGB",
+      "index": 7,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        1.001926932497862,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/105d49859760-bb165.png",
+          "output": "public/retouched/105d49859760-bb165.webp",
+          "sourceSha256": "7553f53f55eb21acb3704325010bb873bd592171ef58a2728232c9851d586308",
+          "outputSha256": "f813f420d9d7032f2fc0512aca3e5cb629e161e744af886eba3f6f880d3e9ecb"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/10a40f06e8ab-e48f5.png",
+        "public/figma/9bcb1892594d-e48f5.png",
+        "public/figma/b73400af2a93-e48f5.png",
+        "src/assets/figma/e48f5.png"
+      ],
+      "size": [
+        4096,
+        2731
+      ],
+      "mode": "RGB",
+      "index": 8,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.987723008331302,
+        0.9975061325933796,
+        1.0151559658693525
+      ],
+      "targets": [
+        {
+          "source": "public/figma/10a40f06e8ab-e48f5.png",
+          "output": "public/retouched/10a40f06e8ab-e48f5.webp",
+          "sourceSha256": "b394ae4eee5580ff81555730c08fe982934b422c1aecff91d1d1f09fff78ab4e",
+          "outputSha256": "1fb1fcb112dbb30ab51c040445ec232a60ff2d774cdead8fed44d953f0564a8a"
+        },
+        {
+          "source": "public/figma/9bcb1892594d-e48f5.png",
+          "output": "public/retouched/9bcb1892594d-e48f5.webp",
+          "sourceSha256": "b394ae4eee5580ff81555730c08fe982934b422c1aecff91d1d1f09fff78ab4e",
+          "outputSha256": "1fb1fcb112dbb30ab51c040445ec232a60ff2d774cdead8fed44d953f0564a8a"
+        },
+        {
+          "source": "public/figma/b73400af2a93-e48f5.png",
+          "output": "public/retouched/b73400af2a93-e48f5.webp",
+          "sourceSha256": "b394ae4eee5580ff81555730c08fe982934b422c1aecff91d1d1f09fff78ab4e",
+          "outputSha256": "1fb1fcb112dbb30ab51c040445ec232a60ff2d774cdead8fed44d953f0564a8a"
+        },
+        {
+          "source": "src/assets/figma/e48f5.png",
+          "output": "src/assets/retouched/figma/e48f5.webp",
+          "sourceSha256": "b394ae4eee5580ff81555730c08fe982934b422c1aecff91d1d1f09fff78ab4e",
+          "outputSha256": "1fb1fcb112dbb30ab51c040445ec232a60ff2d774cdead8fed44d953f0564a8a"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/11b2106135e5-d3086.png"
+      ],
+      "size": [
+        824,
+        564
+      ],
+      "mode": "RGBA",
+      "index": 9,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        1.0127250618965997,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/11b2106135e5-d3086.png",
+          "output": "public/retouched/11b2106135e5-d3086.webp",
+          "sourceSha256": "2d7957d0d051ccba7e883a85cfea060d1a72aa5e1f87c1532795a25565b0a444",
+          "outputSha256": "c246665377515659bcbf325adb7b67eb8835d0a0a65fc9e6d1931a6219cc14d2"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/17a856f33fa8-a8c6c.png",
+        "public/figma/18810af8151b-a8c6c.png",
+        "public/figma/2364feea03eb-a8c6c.png",
+        "public/figma/9fbe5aece6f2-a8c6c.png"
+      ],
+      "size": [
+        1200,
+        1617
+      ],
+      "mode": "RGB",
+      "index": 10,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "public/figma/17cf935cc6c4-46f2d.png",
+        "public/figma/29e8b40c2b1a-46f2d.png",
+        "public/figma/34273ac55ba9-46f2d.png",
+        "public/figma/3f0530ab6038-46f2d.png",
+        "public/figma/4e137792c350-46f2d.png",
+        "public/figma/5c4f8ddaaa8e-46f2d.png",
+        "public/figma/79b7b2478bb6-46f2d.png",
+        "public/figma/834ffdd8f78d-46f2d.png",
+        "public/figma/888ff282d3b5-46f2d.png",
+        "public/figma/8960ce20d806-46f2d.png",
+        "public/figma/f76101f0446d-46f2d.png",
+        "src/assets/figma/46f2d.png"
+      ],
+      "size": [
+        2080,
+        1665
+      ],
+      "mode": "RGBA",
+      "index": 11,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "public/figma/17ef5bf16809-1ac37.png"
+      ],
+      "size": [
+        3840,
+        1920
+      ],
+      "mode": "RGBA",
+      "index": 12,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.9877305269670074,
+        0.9827281714129179,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/17ef5bf16809-1ac37.png",
+          "output": "public/retouched/17ef5bf16809-1ac37.webp",
+          "sourceSha256": "b674c60d1a2c5b357000e3e2d6b2918642c7d057bdced9cbcc2be3696d1f2348",
+          "outputSha256": "43ab99ebdf639daffa6f8fe7ac2c3345a51dd7d07b7abc68c9fb6b26d9ea6034"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/18d8f72e6b14-ee1fd.png"
+      ],
+      "size": [
+        822,
+        1040
+      ],
+      "mode": "RGBA",
+      "index": 13,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.0010573258584312,
+        1.0077487842261625,
+        0.9913304077919298
+      ],
+      "targets": [
+        {
+          "source": "public/figma/18d8f72e6b14-ee1fd.png",
+          "output": "public/retouched/18d8f72e6b14-ee1fd.webp",
+          "sourceSha256": "04ab944df597b80657de6de1855f4954d0e0d4ea69c49756167d706eae0af708",
+          "outputSha256": "0734248ca72b6497218b987db3d927fec68635b4dca506ee212f3aa056f543d7"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/1bb6bcd76f2c-7b122.png"
+      ],
+      "size": [
+        2920,
+        1945
+      ],
+      "mode": "RGB",
+      "index": 14,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.0165682794853894,
+        1.000902369650053,
+        0.9830910292339119
+      ],
+      "targets": [
+        {
+          "source": "public/figma/1bb6bcd76f2c-7b122.png",
+          "output": "public/retouched/1bb6bcd76f2c-7b122.webp",
+          "sourceSha256": "5a8f2e32f753afdf3fbe60c4b6313ddb0de39afe3068c56e6924611615e13b12",
+          "outputSha256": "eea595fa545388ea7d92cc577e60e54e6317a8108d5147e34b41592d56eee210"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/1bd45e000bda-865b8.png",
+        "public/figma/67f07b40c282-865b8.png",
+        "public/figma/c1614ed8850d-865b8.png",
+        "src/assets/figma/865b8.png"
+      ],
+      "size": [
+        1500,
+        1500
+      ],
+      "mode": "RGBA",
+      "index": 15,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/1bd45e000bda-865b8.png",
+          "output": "public/retouched/1bd45e000bda-865b8.webp",
+          "sourceSha256": "40a6295a70f292a0bfa616cafb44afe5759c52e5152c199ae3d8506db0dc8f8b",
+          "outputSha256": "c889d543eeb93b31bd64a59ac7b24c075d6095430b136eeb564dace2ed9a3a01"
+        },
+        {
+          "source": "public/figma/67f07b40c282-865b8.png",
+          "output": "public/retouched/67f07b40c282-865b8.webp",
+          "sourceSha256": "40a6295a70f292a0bfa616cafb44afe5759c52e5152c199ae3d8506db0dc8f8b",
+          "outputSha256": "c889d543eeb93b31bd64a59ac7b24c075d6095430b136eeb564dace2ed9a3a01"
+        },
+        {
+          "source": "public/figma/c1614ed8850d-865b8.png",
+          "output": "public/retouched/c1614ed8850d-865b8.webp",
+          "sourceSha256": "40a6295a70f292a0bfa616cafb44afe5759c52e5152c199ae3d8506db0dc8f8b",
+          "outputSha256": "c889d543eeb93b31bd64a59ac7b24c075d6095430b136eeb564dace2ed9a3a01"
+        },
+        {
+          "source": "src/assets/figma/865b8.png",
+          "output": "src/assets/retouched/figma/865b8.webp",
+          "sourceSha256": "40a6295a70f292a0bfa616cafb44afe5759c52e5152c199ae3d8506db0dc8f8b",
+          "outputSha256": "c889d543eeb93b31bd64a59ac7b24c075d6095430b136eeb564dace2ed9a3a01"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/1c74604ad31e-52076.png"
+      ],
+      "size": [
+        808,
+        452
+      ],
+      "mode": "RGBA",
+      "index": 16,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.0129686569059462,
+        0.9829051497481566,
+        1.0046107036921927
+      ],
+      "targets": [
+        {
+          "source": "public/figma/1c74604ad31e-52076.png",
+          "output": "public/retouched/1c74604ad31e-52076.webp",
+          "sourceSha256": "5e0d85b6e448e7798708180f1ed443307cb03306e9897e85e400293f8faace66",
+          "outputSha256": "76a0cf058f3be458359a48b14e8a413189ef2d57343c91f0ca375325b983f4d3"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/1fe2904ae5e9-b9ea2.png",
+        "public/figma/570e0e2b5aa6-b9ea2.png",
+        "public/figma/5d1e6976ab9f-b9ea2.png",
+        "src/assets/figma/b9ea2.png"
+      ],
+      "size": [
+        2731,
+        4096
+      ],
+      "mode": "RGB",
+      "index": 17,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        0.98,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/1fe2904ae5e9-b9ea2.png",
+          "output": "public/retouched/1fe2904ae5e9-b9ea2.webp",
+          "sourceSha256": "76d549e3d000490455afe1f3277b7c66cecd6711d3c9c8684c349fde4668bfaf",
+          "outputSha256": "cc1d631fa59162d290cf105f00cccef5232dc9c9ab4749068622a0877671b650"
+        },
+        {
+          "source": "public/figma/570e0e2b5aa6-b9ea2.png",
+          "output": "public/retouched/570e0e2b5aa6-b9ea2.webp",
+          "sourceSha256": "76d549e3d000490455afe1f3277b7c66cecd6711d3c9c8684c349fde4668bfaf",
+          "outputSha256": "cc1d631fa59162d290cf105f00cccef5232dc9c9ab4749068622a0877671b650"
+        },
+        {
+          "source": "public/figma/5d1e6976ab9f-b9ea2.png",
+          "output": "public/retouched/5d1e6976ab9f-b9ea2.webp",
+          "sourceSha256": "76d549e3d000490455afe1f3277b7c66cecd6711d3c9c8684c349fde4668bfaf",
+          "outputSha256": "cc1d631fa59162d290cf105f00cccef5232dc9c9ab4749068622a0877671b650"
+        },
+        {
+          "source": "src/assets/figma/b9ea2.png",
+          "output": "src/assets/retouched/figma/b9ea2.webp",
+          "sourceSha256": "76d549e3d000490455afe1f3277b7c66cecd6711d3c9c8684c349fde4668bfaf",
+          "outputSha256": "cc1d631fa59162d290cf105f00cccef5232dc9c9ab4749068622a0877671b650"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/207b84b311ac-861d1.png"
+      ],
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "index": 18,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.9968008417971828,
+        0.9823962920714111
+      ],
+      "targets": [
+        {
+          "source": "public/figma/207b84b311ac-861d1.png",
+          "output": "public/retouched/207b84b311ac-861d1.webp",
+          "sourceSha256": "35ce051daf6f720a7d2fe881352770b12c4586a5561870510eefd9c7f72993e4",
+          "outputSha256": "8c125f1bfe3f2dea1e69f97798bc6bc54178b1464205bb32e766bf85226a020c"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/20a591228cc4-0ce2c.png"
+      ],
+      "size": [
+        1290,
+        860
+      ],
+      "mode": "RGB",
+      "index": 19,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.018624843297001,
+        1.0054932722182188,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/20a591228cc4-0ce2c.png",
+          "output": "public/retouched/20a591228cc4-0ce2c.webp",
+          "sourceSha256": "71baef48bd7aca3b7b61766732c0592b2b17ecdfe501254c67367da56cde126e",
+          "outputSha256": "531292f1db235f6a1ea108cf92e04dd7169668474460c0c5e6ea6729fd0bbad5"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/307b2ad47eb9-0e472.png"
+      ],
+      "size": [
+        2048,
+        1365
+      ],
+      "mode": "RGB",
+      "index": 20,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/307b2ad47eb9-0e472.png",
+          "output": "public/retouched/307b2ad47eb9-0e472.webp",
+          "sourceSha256": "0087744bac4059065bed372d06315f7186736ca6e2123b0b433d0b7a7a4300e5",
+          "outputSha256": "9207392fe10aef22f1256874b164654a8b6e54b71d1ba09a8f4b1f42ab49676e"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/325ef35e18eb-c2236.png",
+        "public/figma/54571c61aa5f-c2236.png"
+      ],
+      "size": [
+        1375,
+        669
+      ],
+      "mode": "RGB",
+      "index": 21,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.9918036531766554,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/325ef35e18eb-c2236.png",
+          "output": "public/retouched/325ef35e18eb-c2236.webp",
+          "sourceSha256": "38b80a00f0c9407755c86d606a0ef2bc3f3368a6f72ec1b5b39d3eb5363f5968",
+          "outputSha256": "cc439d947871bb30b5e7fc2ad191d23fc715a4b001cae2759eb7d2e7befcda72"
+        },
+        {
+          "source": "public/figma/54571c61aa5f-c2236.png",
+          "output": "public/retouched/54571c61aa5f-c2236.webp",
+          "sourceSha256": "38b80a00f0c9407755c86d606a0ef2bc3f3368a6f72ec1b5b39d3eb5363f5968",
+          "outputSha256": "cc439d947871bb30b5e7fc2ad191d23fc715a4b001cae2759eb7d2e7befcda72"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/337edb6b78d8-7a788.png"
+      ],
+      "size": [
+        730,
+        882
+      ],
+      "mode": "RGBA",
+      "index": 22,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/337edb6b78d8-7a788.png",
+          "output": "public/retouched/337edb6b78d8-7a788.webp",
+          "sourceSha256": "7573e32e7bc62f0e966f18abde84964967dab63f4520243e378951b693a56404",
+          "outputSha256": "83d521e4a1af9a9fdb7a74a3d0ae64446eda95c524910f799f367cbddeac7dd5"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/34e87bb386c1-0bd18.png"
+      ],
+      "size": [
+        3072,
+        4080
+      ],
+      "mode": "RGB",
+      "index": 23,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/34e87bb386c1-0bd18.png",
+          "output": "public/retouched/34e87bb386c1-0bd18.webp",
+          "sourceSha256": "6fffd4038b21678f6039173db75b19bfa1af4441547a67e12bfd476afae2b10d",
+          "outputSha256": "3f292efadc4fca691ed0cb322e54cec0b964112ddafa9413931b429a1e06dc61"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/359d89991362-0933d.png"
+      ],
+      "size": [
+        1212,
+        787
+      ],
+      "mode": "RGB",
+      "index": 24,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        1.0005439856596916,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/359d89991362-0933d.png",
+          "output": "public/retouched/359d89991362-0933d.webp",
+          "sourceSha256": "d5c0ace4ec79c09e9143d16f1d1e37e12dafaad0cdba8615195d5e2c34758006",
+          "outputSha256": "c0000ecaaf8b319a19e5e9574bbb993f41a2473e8c4941e957436c8da310d315"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/37abdbe881fb-18de3.png"
+      ],
+      "size": [
+        1875,
+        839
+      ],
+      "mode": "RGB",
+      "index": 25,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.9815858873935099,
+        0.9883485048531196
+      ],
+      "targets": [
+        {
+          "source": "public/figma/37abdbe881fb-18de3.png",
+          "output": "public/retouched/37abdbe881fb-18de3.webp",
+          "sourceSha256": "79473da58e5192612895a9435c739d8113f136a12f1c7b7d1e82156e00b184ce",
+          "outputSha256": "7e1e8563f554ef01da565f9912c67fcee2a7b0111c2d1a7bc92ba23d28b70a43"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/384c553f0e2c-5caab.png",
+        "public/figma/3cb0add1b138-5caab.png",
+        "public/figma/77e856fa3db7-5caab.png",
+        "public/figma/e7d0bd4ae6a2-5caab.png",
+        "src/assets/figma/5caab.png"
+      ],
+      "size": [
+        4096,
+        3073
+      ],
+      "mode": "RGB",
+      "index": 26,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/384c553f0e2c-5caab.png",
+          "output": "public/retouched/384c553f0e2c-5caab.webp",
+          "sourceSha256": "9910febf3901263dfd42eb637a41026eed4b4d6b54837f88b91938d3c90b0bae",
+          "outputSha256": "0e1ee8133d9467122bae633b8ccaf7d3ab4971bb7c8eaf55f70d16c92c8b00f8"
+        },
+        {
+          "source": "public/figma/3cb0add1b138-5caab.png",
+          "output": "public/retouched/3cb0add1b138-5caab.webp",
+          "sourceSha256": "9910febf3901263dfd42eb637a41026eed4b4d6b54837f88b91938d3c90b0bae",
+          "outputSha256": "0e1ee8133d9467122bae633b8ccaf7d3ab4971bb7c8eaf55f70d16c92c8b00f8"
+        },
+        {
+          "source": "public/figma/77e856fa3db7-5caab.png",
+          "output": "public/retouched/77e856fa3db7-5caab.webp",
+          "sourceSha256": "9910febf3901263dfd42eb637a41026eed4b4d6b54837f88b91938d3c90b0bae",
+          "outputSha256": "0e1ee8133d9467122bae633b8ccaf7d3ab4971bb7c8eaf55f70d16c92c8b00f8"
+        },
+        {
+          "source": "public/figma/e7d0bd4ae6a2-5caab.png",
+          "output": "public/retouched/e7d0bd4ae6a2-5caab.webp",
+          "sourceSha256": "9910febf3901263dfd42eb637a41026eed4b4d6b54837f88b91938d3c90b0bae",
+          "outputSha256": "0e1ee8133d9467122bae633b8ccaf7d3ab4971bb7c8eaf55f70d16c92c8b00f8"
+        },
+        {
+          "source": "src/assets/figma/5caab.png",
+          "output": "src/assets/retouched/figma/5caab.webp",
+          "sourceSha256": "9910febf3901263dfd42eb637a41026eed4b4d6b54837f88b91938d3c90b0bae",
+          "outputSha256": "0e1ee8133d9467122bae633b8ccaf7d3ab4971bb7c8eaf55f70d16c92c8b00f8"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/3ad2dac8c11d-4d8d1.png",
+        "public/figma/5bdcf8484c86-4d8d1.png"
+      ],
+      "size": [
+        1417,
+        1063
+      ],
+      "mode": "RGB",
+      "index": 27,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        0.98,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/3ad2dac8c11d-4d8d1.png",
+          "output": "public/retouched/3ad2dac8c11d-4d8d1.webp",
+          "sourceSha256": "ddbdb4b33dca2101650636ea2ba1d9cce90cdcd87e1696a7f81d0004326266f2",
+          "outputSha256": "e91f210123f6a2652763228cca577de4a4c0691c41f82d817a53f0b18a977924"
+        },
+        {
+          "source": "public/figma/5bdcf8484c86-4d8d1.png",
+          "output": "public/retouched/5bdcf8484c86-4d8d1.webp",
+          "sourceSha256": "ddbdb4b33dca2101650636ea2ba1d9cce90cdcd87e1696a7f81d0004326266f2",
+          "outputSha256": "e91f210123f6a2652763228cca577de4a4c0691c41f82d817a53f0b18a977924"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/3cddc672f419-28dc0.png"
+      ],
+      "size": [
+        1500,
+        1125
+      ],
+      "mode": "RGB",
+      "index": 28,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        0.982742873852829,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/3cddc672f419-28dc0.png",
+          "output": "public/retouched/3cddc672f419-28dc0.webp",
+          "sourceSha256": "eed0927748534eee3e8101b8b8033902e95829c9be39873db8b7413a804a17a7",
+          "outputSha256": "9f1304e45665f367b2bac13e1fa5f9ca38ffbd3e63271ffb3f7dffc5c7b08ceb"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/402bd56a0548-b344f.png",
+        "public/figma/ae99aa7ed25c-b344f.png"
+      ],
+      "size": [
+        1198,
+        800
+      ],
+      "mode": "RGB",
+      "index": 29,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        1.0030689442918945,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/402bd56a0548-b344f.png",
+          "output": "public/retouched/402bd56a0548-b344f.webp",
+          "sourceSha256": "482b1a0b371697f0e033a1890f1912033aad2d43289e89460abffa60c43ec197",
+          "outputSha256": "ed6e39ec3946ffaa285233a0b94f702984c63b8fffa3576dd3bcb0ccac456429"
+        },
+        {
+          "source": "public/figma/ae99aa7ed25c-b344f.png",
+          "output": "public/retouched/ae99aa7ed25c-b344f.webp",
+          "sourceSha256": "482b1a0b371697f0e033a1890f1912033aad2d43289e89460abffa60c43ec197",
+          "outputSha256": "ed6e39ec3946ffaa285233a0b94f702984c63b8fffa3576dd3bcb0ccac456429"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/41dda199d346-40e0b.png"
+      ],
+      "size": [
+        1200,
+        900
+      ],
+      "mode": "RGB",
+      "index": 30,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.9868939741093262,
+        1.0008492865565073,
+        1.0125879968110187
+      ],
+      "targets": [
+        {
+          "source": "public/figma/41dda199d346-40e0b.png",
+          "output": "public/retouched/41dda199d346-40e0b.webp",
+          "sourceSha256": "bd8a0f7feedd895630c0a4a5ae9bae8427db47d7365e25b2f405ff53163a0f66",
+          "outputSha256": "6ada5948206dc2e932255639bc771a229a5d07e383ff70f039847a3e55d1746d"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/41e5c9444446-e6f33.png"
+      ],
+      "size": [
+        1200,
+        711
+      ],
+      "mode": "RGB",
+      "index": 31,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.9877716358805633,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/41e5c9444446-e6f33.png",
+          "output": "public/retouched/41e5c9444446-e6f33.webp",
+          "sourceSha256": "e333eb6c2d52aebad052926abd91c3921f7577f915708729b2eef809729280ae",
+          "outputSha256": "6b2520518dc33aba9fbb1f7808f77e35bf4376fe0e16468fc041ec1977a26d2f"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/4392cdc7cd5e-4b6a9.png",
+        "public/figma/44e64688fbe9-4b6a9.png",
+        "src/assets/figma/4b6a9.png"
+      ],
+      "size": [
+        1774,
+        887
+      ],
+      "mode": "RGB",
+      "index": 32,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "public/figma/44dbdd362e94-be7fb.png"
+      ],
+      "size": [
+        1290,
+        860
+      ],
+      "mode": "RGB",
+      "index": 33,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        0.9949563646369258,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/44dbdd362e94-be7fb.png",
+          "output": "public/retouched/44dbdd362e94-be7fb.webp",
+          "sourceSha256": "ea6e1b72df267e4aa36d12002100110e5b9f79cbbb300acf3a45c96781d89f7f",
+          "outputSha256": "a385f13cb64544f1d1c8627525e1f94e339fc9b1edc97f79b54b61a563bf7326"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/46d23eb239ce-813bf.png"
+      ],
+      "size": [
+        800,
+        800
+      ],
+      "mode": "RGBA",
+      "index": 34,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/46d23eb239ce-813bf.png",
+          "output": "public/retouched/46d23eb239ce-813bf.webp",
+          "sourceSha256": "2e9557e12f936e508fa05fa8bfa47c7cbd8a5cb9e28eb433a11e27f3ad9861e1",
+          "outputSha256": "a726c18446920e5e00beb6a209d2b17a904ed4b71c58a65f1753e0d1b45343a6"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/4939a8c22e17-a80f3.png"
+      ],
+      "size": [
+        800,
+        533
+      ],
+      "mode": "RGB",
+      "index": 35,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.9951343190988449,
+        1.02,
+        0.9821546377147334
+      ],
+      "targets": [
+        {
+          "source": "public/figma/4939a8c22e17-a80f3.png",
+          "output": "public/retouched/4939a8c22e17-a80f3.webp",
+          "sourceSha256": "b13543079bfe483fe5598e9a8c9f7045cee27ae3a25434408ab3eb564485dfc5",
+          "outputSha256": "0dfeea4e8af53a37173e94201ef02045855999bbc4244300e60a994420381b86"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/4ab162005f62-1b67b.png"
+      ],
+      "size": [
+        750,
+        610
+      ],
+      "mode": "RGB",
+      "index": 36,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "public/figma/4be3d909f685-18c0e.png"
+      ],
+      "size": [
+        834,
+        684
+      ],
+      "mode": "RGBA",
+      "index": 37,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.98,
+        0.9986291579016195
+      ],
+      "targets": [
+        {
+          "source": "public/figma/4be3d909f685-18c0e.png",
+          "output": "public/retouched/4be3d909f685-18c0e.webp",
+          "sourceSha256": "ac2d9c53402515be48e43c7e6c8ddcfa6e01267604ea3aca25232353dd4a5f47",
+          "outputSha256": "339d61a7467aef6d4ff9d158397f9d3dcfed7e19561350a883c916837b3e96cc"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/4e4128f09167-4040b.png"
+      ],
+      "size": [
+        824,
+        462
+      ],
+      "mode": "RGBA",
+      "index": 38,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.0015629991387662,
+        0.9957450138508731,
+        1.0027199866955785
+      ],
+      "targets": [
+        {
+          "source": "public/figma/4e4128f09167-4040b.png",
+          "output": "public/retouched/4e4128f09167-4040b.webp",
+          "sourceSha256": "79660edc01f015ed2ed8878231f3d3f0f1851c229be108db58479a9bf4c121af",
+          "outputSha256": "7db8b75d538303cd146aa1e2433a9fa3b2141213967fed6a4b8f2107e42ede5f"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/51efbfd76ba4-ce27a.png"
+      ],
+      "size": [
+        2048,
+        1365
+      ],
+      "mode": "RGB",
+      "index": 39,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        1.02,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/51efbfd76ba4-ce27a.png",
+          "output": "public/retouched/51efbfd76ba4-ce27a.webp",
+          "sourceSha256": "b60ece4a6dd5f89b8526f84fd8ba18157d984d586b31e2f4560f60d60b79deab",
+          "outputSha256": "17c10c2b2100b56e9c1a2c29738b270023f6fb113c2ee5380b16a6e513741e0e"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/5ce18c10eb49-79147.png"
+      ],
+      "size": [
+        1280,
+        960
+      ],
+      "mode": "RGB",
+      "index": 40,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.9982556511787098,
+        0.9989606411495866,
+        1.0027956308958033
+      ],
+      "targets": [
+        {
+          "source": "public/figma/5ce18c10eb49-79147.png",
+          "output": "public/retouched/5ce18c10eb49-79147.webp",
+          "sourceSha256": "b507d5fcadfdc73b6e6242011999879d431497f42263b64f0276bb5d64b5a48a",
+          "outputSha256": "cde133ef877611dc6ad9e8d544387dfe44650c28dfce77083140e65224656ce6"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/5e1ea740e82f-8341c.png"
+      ],
+      "size": [
+        1227,
+        860
+      ],
+      "mode": "RGB",
+      "index": 41,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.0060535942445759,
+        0.9847432550295424,
+        1.0095666034613562
+      ],
+      "targets": [
+        {
+          "source": "public/figma/5e1ea740e82f-8341c.png",
+          "output": "public/retouched/5e1ea740e82f-8341c.webp",
+          "sourceSha256": "82453e0c45639ed7775aa4693c9fc723eecab010789d2e6e1222a177c52f549d",
+          "outputSha256": "545cd425515a410e58c7cf7c923b900d7581d31429fbb65bb2ec67b4d8e99ccc"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/605ca7684dc7-77b7b.png"
+      ],
+      "size": [
+        716,
+        480
+      ],
+      "mode": "RGBA",
+      "index": 42,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.9990829431308167,
+        1.0198019487808418,
+        0.981836470186592
+      ],
+      "targets": [
+        {
+          "source": "public/figma/605ca7684dc7-77b7b.png",
+          "output": "public/retouched/605ca7684dc7-77b7b.webp",
+          "sourceSha256": "5f2d1bf8ab68dc89aaab93d80c63b3e0dc41822843c3f8d6db648e1f93839c58",
+          "outputSha256": "8036fff618356eb5aae71921ab600667fcf818d90aee7ad999c839179053c976"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/66cd6723c489-b44a1.png"
+      ],
+      "size": [
+        816,
+        426
+      ],
+      "mode": "RGBA",
+      "index": 43,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        1.0005490795592076,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/66cd6723c489-b44a1.png",
+          "output": "public/retouched/66cd6723c489-b44a1.webp",
+          "sourceSha256": "e9a063f2f372c024cbce26e18bfe2faa51630e23faea1d5331be3dea73717d58",
+          "outputSha256": "6d44f1d0f46230264937ad35150ac903304a139df2632fb0627d171fd82226fd"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/684722f711a1-7e440.png"
+      ],
+      "size": [
+        820,
+        1234
+      ],
+      "mode": "RGBA",
+      "index": 44,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        1.0022713654668842,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/684722f711a1-7e440.png",
+          "output": "public/retouched/684722f711a1-7e440.webp",
+          "sourceSha256": "f3f157251ab822c8f2ce92169a80a97aa37ae82c4b9d7bb2042b13ede5f86986",
+          "outputSha256": "060260aeab10409b8cba613c6cf57caaf220399a1c98d9b6eb145fbf800c54af"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/685887351295-afd1b.png"
+      ],
+      "size": [
+        550,
+        412
+      ],
+      "mode": "RGB",
+      "index": 45,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        0.9945600403491041,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/685887351295-afd1b.png",
+          "output": "public/retouched/685887351295-afd1b.webp",
+          "sourceSha256": "ed60e85b9c15ee264e8e50cb50dff08775b48b9d4e5f5e24d02b1a9661c8d872",
+          "outputSha256": "aae5d052e7672a7ecc65990f1b73e6260c7eb7d20369e865f25bad80918c771d"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/6b5a7dc5c021-7aff4.png"
+      ],
+      "size": [
+        2200,
+        600
+      ],
+      "mode": "RGB",
+      "index": 46,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "public/figma/6f7ec8732a5b-aa16d.png"
+      ],
+      "size": [
+        1200,
+        1200
+      ],
+      "mode": "RGBA",
+      "index": 47,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/6f7ec8732a5b-aa16d.png",
+          "output": "public/retouched/6f7ec8732a5b-aa16d.webp",
+          "sourceSha256": "9ccd0342f07c39f81d3917b58000b8fb3dcf19302b90692fac475830898cc028",
+          "outputSha256": "ce4ffa597402e4cfe066d5d06d837c4d99406bc9a4285afbe536f159ab3a7046"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/72caca7620dd-a1218.png"
+      ],
+      "size": [
+        824,
+        1234
+      ],
+      "mode": "RGBA",
+      "index": 48,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.998224226549115,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/72caca7620dd-a1218.png",
+          "output": "public/retouched/72caca7620dd-a1218.webp",
+          "sourceSha256": "8bb8fc143d13ff6fedaa1c962ec1784e104998b3303f601eb2fe5e5cca05f71f",
+          "outputSha256": "994f272afe446426689f69dd5bab2087b6cbc889d18fd19c698859ce2a556c9d"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/7627ab42e3e5-81969.png"
+      ],
+      "size": [
+        820,
+        452
+      ],
+      "mode": "RGBA",
+      "index": 49,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        1.019907612894741,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/7627ab42e3e5-81969.png",
+          "output": "public/retouched/7627ab42e3e5-81969.webp",
+          "sourceSha256": "8aac32467e1bc8734d45e3f3e4db85b1ada4946333c6c50ea76cccbf1f24bf30",
+          "outputSha256": "27934938b5fef0c681a00dad52e37125c83d67b22316dcb1e81ce958ec64523b"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/7a59b47cb6e5-82fea.png",
+        "public/figma/87cb768be525-82fea.png",
+        "public/figma/c0c99d572698-82fea.png",
+        "src/assets/figma/82fea.png"
+      ],
+      "size": [
+        4000,
+        2570
+      ],
+      "mode": "RGB",
+      "index": 50,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/7a59b47cb6e5-82fea.png",
+          "output": "public/retouched/7a59b47cb6e5-82fea.webp",
+          "sourceSha256": "71847a23ee450821ffaf76e0a7bc56e0b8601071d18796b7bc409a2cf35a23cc",
+          "outputSha256": "71d04617e7abcf16131666c3ea34edaf0dff36ce17175159bcf0f46f1f123585"
+        },
+        {
+          "source": "public/figma/87cb768be525-82fea.png",
+          "output": "public/retouched/87cb768be525-82fea.webp",
+          "sourceSha256": "71847a23ee450821ffaf76e0a7bc56e0b8601071d18796b7bc409a2cf35a23cc",
+          "outputSha256": "71d04617e7abcf16131666c3ea34edaf0dff36ce17175159bcf0f46f1f123585"
+        },
+        {
+          "source": "public/figma/c0c99d572698-82fea.png",
+          "output": "public/retouched/c0c99d572698-82fea.webp",
+          "sourceSha256": "71847a23ee450821ffaf76e0a7bc56e0b8601071d18796b7bc409a2cf35a23cc",
+          "outputSha256": "71d04617e7abcf16131666c3ea34edaf0dff36ce17175159bcf0f46f1f123585"
+        },
+        {
+          "source": "src/assets/figma/82fea.png",
+          "output": "src/assets/retouched/figma/82fea.webp",
+          "sourceSha256": "71847a23ee450821ffaf76e0a7bc56e0b8601071d18796b7bc409a2cf35a23cc",
+          "outputSha256": "71d04617e7abcf16131666c3ea34edaf0dff36ce17175159bcf0f46f1f123585"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/7cc4deb13142-b374a.png",
+        "public/figma/9c2850eb49f4-b374a.png"
+      ],
+      "size": [
+        800,
+        800
+      ],
+      "mode": "RGBA",
+      "index": 51,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/7cc4deb13142-b374a.png",
+          "output": "public/retouched/7cc4deb13142-b374a.webp",
+          "sourceSha256": "2fa84c9d75fd68b3d46e3038e1c82ca261f917f68020381178d732f43eea72b3",
+          "outputSha256": "e646480e491ec2ab2038b297e78184eb5f1242910d86031416998ab39c9b0516"
+        },
+        {
+          "source": "public/figma/9c2850eb49f4-b374a.png",
+          "output": "public/retouched/9c2850eb49f4-b374a.webp",
+          "sourceSha256": "2fa84c9d75fd68b3d46e3038e1c82ca261f917f68020381178d732f43eea72b3",
+          "outputSha256": "e646480e491ec2ab2038b297e78184eb5f1242910d86031416998ab39c9b0516"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/7da8a6eb3b0f-c6d60.png"
+      ],
+      "size": [
+        993,
+        725
+      ],
+      "mode": "RGB",
+      "index": 52,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        1.008517613536265,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/7da8a6eb3b0f-c6d60.png",
+          "output": "public/retouched/7da8a6eb3b0f-c6d60.webp",
+          "sourceSha256": "f103faac60649d601fd487c7c96d18a8a2cde6199deacb08b107ba59d712d867",
+          "outputSha256": "aedb51c25eac6eb7a456c6482c7646541950851132fec22f1c09fee607bc71a9"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/7df55595b476-905aa.png",
+        "public/figma/da62fb4104fc-905aa.png"
+      ],
+      "size": [
+        2725,
+        4096
+      ],
+      "mode": "RGB",
+      "index": 53,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.98,
+        1.017086678056376
+      ],
+      "targets": [
+        {
+          "source": "public/figma/7df55595b476-905aa.png",
+          "output": "public/retouched/7df55595b476-905aa.webp",
+          "sourceSha256": "15323520cba5292fa2d203f0a767f407ef52638341395a67eb7e3eedd64c3635",
+          "outputSha256": "5c3468182567dcc38878189867be8a2fc1ca093bc7ea2122e2ac56ff8ee815d3"
+        },
+        {
+          "source": "public/figma/da62fb4104fc-905aa.png",
+          "output": "public/retouched/da62fb4104fc-905aa.webp",
+          "sourceSha256": "15323520cba5292fa2d203f0a767f407ef52638341395a67eb7e3eedd64c3635",
+          "outputSha256": "5c3468182567dcc38878189867be8a2fc1ca093bc7ea2122e2ac56ff8ee815d3"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/7eee41ff3a4a-c7543.png"
+      ],
+      "size": [
+        568,
+        289
+      ],
+      "mode": "RGBA",
+      "index": 54,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/7eee41ff3a4a-c7543.png",
+          "output": "public/retouched/7eee41ff3a4a-c7543.webp",
+          "sourceSha256": "9dd6b6788a4ae2e699d43459146e4337cc4c60f353bbd9fbd036921ef8030e76",
+          "outputSha256": "f322bcb21e6fe3a789e1bcac9dce24136fe7598b3e16ac40cc23dacacf94d094"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/8883694cac9e-e240c.png"
+      ],
+      "size": [
+        800,
+        800
+      ],
+      "mode": "RGBA",
+      "index": 55,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/8883694cac9e-e240c.png",
+          "output": "public/retouched/8883694cac9e-e240c.webp",
+          "sourceSha256": "efcaf0e8c02c37d23cbdef686feecca0ca324079060cf41f1eb79ae2ad18861a",
+          "outputSha256": "6bfc9d1de8f4c33440196783896e4c722f3ecae1d99e4982a0304d581ea32c21"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/888dca88d741-dd898.png"
+      ],
+      "size": [
+        1536,
+        1024
+      ],
+      "mode": "RGB",
+      "index": 56,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.0072097805058393,
+        1.0028141458605937,
+        0.9901338897427205
+      ],
+      "targets": [
+        {
+          "source": "public/figma/888dca88d741-dd898.png",
+          "output": "public/retouched/888dca88d741-dd898.webp",
+          "sourceSha256": "e093602a3e8d6b26011cbfa1419e90e5fb0b677eb95ea49b1c9f811e593671e1",
+          "outputSha256": "6d909fcee426dd32a6dbc9b580a9dcef3ae57e699d2dfa55a5fe6d2a4d4992fe"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/8a6f8e472547-5b3b2.png"
+      ],
+      "size": [
+        1920,
+        1279
+      ],
+      "mode": "RGB",
+      "index": 57,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.99334210933602,
+        1.0021765022265385,
+        1.0045513609580325
+      ],
+      "targets": [
+        {
+          "source": "public/figma/8a6f8e472547-5b3b2.png",
+          "output": "public/retouched/8a6f8e472547-5b3b2.webp",
+          "sourceSha256": "4f20302ec013ee0ba4332355836d5f3e127476ed08de401fa368667b489b4904",
+          "outputSha256": "151c46a6111ae2b5a38fc3e017947f97d27b4c4bc1531b534476d1abb7ca7be3"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/8aee36f0b3e9-45ec2.png"
+      ],
+      "size": [
+        800,
+        800
+      ],
+      "mode": "RGB",
+      "index": 58,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/8aee36f0b3e9-45ec2.png",
+          "output": "public/retouched/8aee36f0b3e9-45ec2.webp",
+          "sourceSha256": "3d7bdb3bc51abe4e610b057837e4dfc44f9e5b9fc34dbe7fc43b5b4a851def57",
+          "outputSha256": "14a3d17ae7d3442f04f09d6bb9300011b4b2524f5a5574a456d184de2e2cca24"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/8c2900969a49-b1d74.png"
+      ],
+      "size": [
+        822,
+        418
+      ],
+      "mode": "RGBA",
+      "index": 59,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        1.0001816258584062,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/8c2900969a49-b1d74.png",
+          "output": "public/retouched/8c2900969a49-b1d74.webp",
+          "sourceSha256": "236fcf77dba4631de22bd4cb0505b924bee24b8bde795216fd2f335bbea522ca",
+          "outputSha256": "fdf8090542ecf60596c4489fd03efda7a5c2fae4dacb7ebe15796c5bc42ed139"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/919c97d2ae7e-b831f.png"
+      ],
+      "size": [
+        1200,
+        1200
+      ],
+      "mode": "RGB",
+      "index": 60,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/919c97d2ae7e-b831f.png",
+          "output": "public/retouched/919c97d2ae7e-b831f.webp",
+          "sourceSha256": "aeefe8eec5f3015066fc62ef2e01fd8adbf9511bc60614c1561b77ba729a4205",
+          "outputSha256": "829791fd292284563f31ff653843b3f1b122b5332e1078fd781d1383306c6cd1"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/9570f4f8f2d1-9ee1f.png"
+      ],
+      "size": [
+        776,
+        776
+      ],
+      "mode": "RGB",
+      "index": 61,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/9570f4f8f2d1-9ee1f.png",
+          "output": "public/retouched/9570f4f8f2d1-9ee1f.webp",
+          "sourceSha256": "82a74aa06b33f80361c37d5bc51e37a2eaa7e0248b499337b491eff360d31420",
+          "outputSha256": "966fbae9d52a56b149aece272ddea5d30bbbfeb19f8849ae6f33ce661a902ced"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/9668ba38ffb9-b1cd9.png"
+      ],
+      "size": [
+        1280,
+        720
+      ],
+      "mode": "RGB",
+      "index": 62,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.98,
+        0.9810273115357862
+      ],
+      "targets": [
+        {
+          "source": "public/figma/9668ba38ffb9-b1cd9.png",
+          "output": "public/retouched/9668ba38ffb9-b1cd9.webp",
+          "sourceSha256": "4f71da8c369365459a575e56918005efaf5a41afb5434101fbeee74ba6611598",
+          "outputSha256": "bc48af11dbab7d28ac486a89d7c315ccf6600bac72e1c36c0cf5527d29f84ac5"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/9775c723d062-8ea6c.png"
+      ],
+      "size": [
+        1200,
+        900
+      ],
+      "mode": "RGB",
+      "index": 63,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.0059974580390882,
+        1.001039955889282,
+        0.993048088918878
+      ],
+      "targets": [
+        {
+          "source": "public/figma/9775c723d062-8ea6c.png",
+          "output": "public/retouched/9775c723d062-8ea6c.webp",
+          "sourceSha256": "0a77d5c349da9a17ca4be227d060023e3a3d84f35eed82ff97f0756145aec5fa",
+          "outputSha256": "acb45d328d325a161baf336f25c9d69292207adbf06d3eced5715e923f4e9c98"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/98188bc0f592-104be.png"
+      ],
+      "size": [
+        1000,
+        667
+      ],
+      "mode": "RGB",
+      "index": 64,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.9919426501994306,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/98188bc0f592-104be.png",
+          "output": "public/retouched/98188bc0f592-104be.webp",
+          "sourceSha256": "6e381455757b51dc4e4c24f69ecfa69d37f96dfeee998cd026b968f3878be62b",
+          "outputSha256": "cbcc57e1b8d46b2730ea68a5c2e4659c99e57bbbb6c417c5ecefff4162e19c65"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/9b0bc195c2d5-cd3d9.png",
+        "public/figma/f26a3630fb4e-cd3d9.png"
+      ],
+      "size": [
+        4096,
+        2234
+      ],
+      "mode": "RGB",
+      "index": 65,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/9b0bc195c2d5-cd3d9.png",
+          "output": "public/retouched/9b0bc195c2d5-cd3d9.webp",
+          "sourceSha256": "938f9e594d0732d86e844a3aba51957f4304eb4bac6b22233150e276cfcee662",
+          "outputSha256": "1e169f7a9bac50857a12d57e3a4e5555a7c7a0923497f0e156cca930b1e5880a"
+        },
+        {
+          "source": "public/figma/f26a3630fb4e-cd3d9.png",
+          "output": "public/retouched/f26a3630fb4e-cd3d9.webp",
+          "sourceSha256": "938f9e594d0732d86e844a3aba51957f4304eb4bac6b22233150e276cfcee662",
+          "outputSha256": "1e169f7a9bac50857a12d57e3a4e5555a7c7a0923497f0e156cca930b1e5880a"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/9cbaf65f5557-1e197.png"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "index": 66,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.9993431525415809,
+        0.98,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/9cbaf65f5557-1e197.png",
+          "output": "public/retouched/9cbaf65f5557-1e197.webp",
+          "sourceSha256": "0e9814fa42d655092b56b9311b221c7c4e49ba7dfdbde1cb9594c51dd9399619",
+          "outputSha256": "91da5770e8ce1aabeac895424510b8b8f0aecd3e75b23329024c4a7099ee54f2"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/a840c75f6300-99ff6.png"
+      ],
+      "size": [
+        1067,
+        800
+      ],
+      "mode": "RGB",
+      "index": 67,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        1.0066850889946177,
+        1.014291243112165
+      ],
+      "targets": [
+        {
+          "source": "public/figma/a840c75f6300-99ff6.png",
+          "output": "public/retouched/a840c75f6300-99ff6.webp",
+          "sourceSha256": "bb2f1b1cb22086052e5af06569c59c11754d0ff57de99bf05ab240096fcc56db",
+          "outputSha256": "f01136e8b7219540d9e6fa0bcdb6f789648cb2c5b2926cf84936bb747ba576e1"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/b31faa5016db-cc395.png"
+      ],
+      "size": [
+        548,
+        382
+      ],
+      "mode": "RGB",
+      "index": 68,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/b31faa5016db-cc395.png",
+          "output": "public/retouched/b31faa5016db-cc395.webp",
+          "sourceSha256": "052cb3fdab8c8431571d5a7f32e7fc7e789ab9fbe82607cada7f35cbf5c8a2c7",
+          "outputSha256": "362d2262becb9da5836f1dc1104b752f4bd22a633b998472210d48605af17ae6"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/bc04b734b7ab-38b62.png"
+      ],
+      "size": [
+        714,
+        396
+      ],
+      "mode": "RGBA",
+      "index": 69,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/bc04b734b7ab-38b62.png",
+          "output": "public/retouched/bc04b734b7ab-38b62.webp",
+          "sourceSha256": "29d092a136d67ae5dbd99e2ed2bf68abe23bc396aa705c4e64a7fa48134373a1",
+          "outputSha256": "79ccb5df95e35f8d3418e7de3e08e90e8e6679719701f8ca124c9501b9e18fdf"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/bd3ab766dcd4-bfef6.png"
+      ],
+      "size": [
+        818,
+        722
+      ],
+      "mode": "RGBA",
+      "index": 70,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.9830165434706089,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/bd3ab766dcd4-bfef6.png",
+          "output": "public/retouched/bd3ab766dcd4-bfef6.webp",
+          "sourceSha256": "7ba6f1b0193bea5bdd29fb6287baaa2788c7c28a28d684f0d6901fd0ab6fdfd8",
+          "outputSha256": "2eb0c5fe59f1aff06250790f4cc0f59f28cfc9c61b3fb65aaeb92f415829b011"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/c67a9fdca636-8df6e.png"
+      ],
+      "size": [
+        800,
+        600
+      ],
+      "mode": "RGB",
+      "index": 71,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        0.9862217640840365,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/c67a9fdca636-8df6e.png",
+          "output": "public/retouched/c67a9fdca636-8df6e.webp",
+          "sourceSha256": "9b907561bd1e7c2f74abf280ebabb0c7dbde4d77362da8e06002e71c6f88ce79",
+          "outputSha256": "c9f54fe5937611638ce7bfbeddbe2493c4abbda1d4b363e4e15cde861f96fe83"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/c7deb8b36603-64f25.png"
+      ],
+      "size": [
+        1800,
+        1000
+      ],
+      "mode": "RGB",
+      "index": 72,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/c7deb8b36603-64f25.png",
+          "output": "public/retouched/c7deb8b36603-64f25.webp",
+          "sourceSha256": "55c07b187aa3e94ce3dc5e5b10f4d8e499cf5d8047d228f5502858df0836d184",
+          "outputSha256": "84f57d66f6864b6e569d36adb039e89435539f2fde2123ccedd9fda327265f24"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/c95ce255c892-34771.png"
+      ],
+      "size": [
+        820,
+        544
+      ],
+      "mode": "RGBA",
+      "index": 73,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        1.0073412717119055,
+        1.0175487049576364
+      ],
+      "targets": [
+        {
+          "source": "public/figma/c95ce255c892-34771.png",
+          "output": "public/retouched/c95ce255c892-34771.webp",
+          "sourceSha256": "eccebb386d3c778a56816bef78baaea51e60103df946ca46682210f228288060",
+          "outputSha256": "3148004804e1aa8d6c4d158c7adea77d752ae7244cb19f6b03dd6e1adb39a0e8"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/cb616f5498ee-d85fe.png"
+      ],
+      "size": [
+        826,
+        1238
+      ],
+      "mode": "RGBA",
+      "index": 74,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        0.9979523428084837,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/cb616f5498ee-d85fe.png",
+          "output": "public/retouched/cb616f5498ee-d85fe.webp",
+          "sourceSha256": "b4bb2d63407471175618db006bc656a9e9b2ff8e6149255351832da82b1cd88f",
+          "outputSha256": "a61b5a580a3052452cf20a3bfdbae81470c688d0c886f7afa69e05a69ab7fa67"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/cfae14d865ab-a1aef.png"
+      ],
+      "size": [
+        824,
+        592
+      ],
+      "mode": "RGBA",
+      "index": 75,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/cfae14d865ab-a1aef.png",
+          "output": "public/retouched/cfae14d865ab-a1aef.webp",
+          "sourceSha256": "ea1f4575e071c9bef06e818a70b883e9855e0a9abd8dcb8fedc65224638eaf76",
+          "outputSha256": "0c8bbfcad95fc89e2a90c7ad147c925175eac60bcb60a5261c2e7fd0c8a0f16f"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/d1038c6d2ea5-55bac.png"
+      ],
+      "size": [
+        3999,
+        2667
+      ],
+      "mode": "RGB",
+      "index": 76,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.98,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/d1038c6d2ea5-55bac.png",
+          "output": "public/retouched/d1038c6d2ea5-55bac.webp",
+          "sourceSha256": "a0cf9497764f033bd17c57b994f1b10f1a0837a658a056e8be9adf2328c76aa0",
+          "outputSha256": "0fbcc760c31671fba0dbb55c3c61afaf62ce39f59533307ff475070486b0a916"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/d3ac1deae89a-8fbbf.png"
+      ],
+      "size": [
+        600,
+        450
+      ],
+      "mode": "RGB",
+      "index": 77,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        0.9939652331644471,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/d3ac1deae89a-8fbbf.png",
+          "output": "public/retouched/d3ac1deae89a-8fbbf.webp",
+          "sourceSha256": "8f7fc93adfe95f5f18bd032d59385fa00215ffa2cc07a81654ef55027bce6f75",
+          "outputSha256": "dc44789b6c356df0da25ac4fef8507e9dcb3bfa935081bcf9e7cddc17e5912c5"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/d8209860563e-cf3e9.png"
+      ],
+      "size": [
+        3752,
+        2094
+      ],
+      "mode": "RGB",
+      "index": 78,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        0.9887360595112092,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/d8209860563e-cf3e9.png",
+          "output": "public/retouched/d8209860563e-cf3e9.webp",
+          "sourceSha256": "d406f50ab6d832fd08227e35ccc31e53e1d32fe7d137661ea6d77c23887b4b22",
+          "outputSha256": "a73b39c42f581de9411725903074213f352f3830c86ea89bb9f2a3c288db16d3"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/d96b9469be31-9e59b.png"
+      ],
+      "size": [
+        818,
+        540
+      ],
+      "mode": "RGBA",
+      "index": 79,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.9962232172497988,
+        1.006806426188111,
+        0.9970394796771666
+      ],
+      "targets": [
+        {
+          "source": "public/figma/d96b9469be31-9e59b.png",
+          "output": "public/retouched/d96b9469be31-9e59b.webp",
+          "sourceSha256": "995d892cf84a8686da14505fb35f10749c3d24bfc353c4f004415a3ba533ace1",
+          "outputSha256": "a625ad51052a0b9416fbdb176777ee94e1af86cd09fc3dee95c2006890ce16e2"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/dc3911aedb6c-124d7.png"
+      ],
+      "size": [
+        820,
+        1020
+      ],
+      "mode": "RGBA",
+      "index": 80,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/dc3911aedb6c-124d7.png",
+          "output": "public/retouched/dc3911aedb6c-124d7.webp",
+          "sourceSha256": "4487a53b53cdefdbe1c3e0276efc4e3ec96c329ff0ec793b94921e327d9a743a",
+          "outputSha256": "7ef1469eb80a9be8a47e113a1cb98564e25cca134e199de6071020d3e281b68a"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/de2965cb3cdc-e0f8e.png"
+      ],
+      "size": [
+        3898,
+        2784
+      ],
+      "mode": "RGB",
+      "index": 81,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/de2965cb3cdc-e0f8e.png",
+          "output": "public/retouched/de2965cb3cdc-e0f8e.webp",
+          "sourceSha256": "162cc39127b5c7d478210b8e1d5f1ad77d418e5d944052f251f35e2cc7384346",
+          "outputSha256": "a233fdaf14da2764e3ef8dae69a6e15f88ad9c12504bd3b0af87048f6c9495b8"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/e178cabbf9b7-b1123.png"
+      ],
+      "size": [
+        1532,
+        860
+      ],
+      "mode": "RGB",
+      "index": 82,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.98,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/e178cabbf9b7-b1123.png",
+          "output": "public/retouched/e178cabbf9b7-b1123.webp",
+          "sourceSha256": "d5c38987c70a2ddab48fedfcc7886b9da0c4820e58fa49343595a648c4e7cad4",
+          "outputSha256": "68de6b20934ae2c7d2055764d9d65e58300169ed44478f1e99fb1b29748f540e"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/e3bc1c28d86c-572bf.png"
+      ],
+      "size": [
+        2732,
+        1534
+      ],
+      "mode": "RGB",
+      "index": 83,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.02,
+        0.98,
+        0.98
+      ],
+      "targets": [
+        {
+          "source": "public/figma/e3bc1c28d86c-572bf.png",
+          "output": "public/retouched/e3bc1c28d86c-572bf.webp",
+          "sourceSha256": "15704858b7eceb9485300a9c674b2e5b63f5137b846686c72cdbb39d16868ba6",
+          "outputSha256": "a2dcaf13c76352a4439f14a38e877989caae4e44e9849ccdca6c7cc2c6c74e6d"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/e6343b9037cc-4e6f5.png"
+      ],
+      "size": [
+        1303,
+        871
+      ],
+      "mode": "RGB",
+      "index": 84,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        1.02,
+        1.015374108527521
+      ],
+      "targets": [
+        {
+          "source": "public/figma/e6343b9037cc-4e6f5.png",
+          "output": "public/retouched/e6343b9037cc-4e6f5.webp",
+          "sourceSha256": "1b218f3067cd61480f27baf531f777bdd66a7608bc38996905d217411a6679db",
+          "outputSha256": "8988f7c4232c52a6775d164f51142a4e2553af285e2b8bb6e7c0df1aa4455b22"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/e682ec2ce08b-9ece3.png"
+      ],
+      "size": [
+        750,
+        750
+      ],
+      "mode": "RGB",
+      "index": 85,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/e682ec2ce08b-9ece3.png",
+          "output": "public/retouched/e682ec2ce08b-9ece3.webp",
+          "sourceSha256": "ca093f61d584ae078b6fe8644cf1fe6431eb38271f40d7153fe2b3cc3a6d79e7",
+          "outputSha256": "034416fdc9414bd558357d6b50c64c851937c90a714601f47d410eefcd79ffe6"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/e7afd79d03a0-08853.png"
+      ],
+      "size": [
+        980,
+        653
+      ],
+      "mode": "RGB",
+      "index": 86,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.0038390158267978,
+        0.9964754775283446,
+        0.9997127370639236
+      ],
+      "targets": [
+        {
+          "source": "public/figma/e7afd79d03a0-08853.png",
+          "output": "public/retouched/e7afd79d03a0-08853.webp",
+          "sourceSha256": "37a8b4300b852d6d954a9f1ecf013280005d2513fcbba69e212f68fcb2fc061c",
+          "outputSha256": "1f3c00674c10e4fe341e80847f76380c224d16a62d377a583d7059d1d34d3a58"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/f3bf13b56ac3-09229.png"
+      ],
+      "size": [
+        4096,
+        4096
+      ],
+      "mode": "RGB",
+      "index": 87,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/f3bf13b56ac3-09229.png",
+          "output": "public/retouched/f3bf13b56ac3-09229.webp",
+          "sourceSha256": "49ae521618a0705f79f4ee5e73de49e726f1d2e4cf496a15d5ec1c60b4008909",
+          "outputSha256": "52f0517c2caea95c05005dbbbd9dbc6abd7acc1e5efbde097f4f80c370d30c24"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/f3cd4b5a7d77-f2d84.png"
+      ],
+      "size": [
+        800,
+        600
+      ],
+      "mode": "RGB",
+      "index": 88,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        0.984706061117206,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/f3cd4b5a7d77-f2d84.png",
+          "output": "public/retouched/f3cd4b5a7d77-f2d84.webp",
+          "sourceSha256": "8d980dd7bedff6b59b76804e255fd1326a2bc8e8ea3fdbf5f6c8f39d251d12b6",
+          "outputSha256": "7b4e4835f2c4252293547c55b1b3c13764f8d96bae4a8cec3651192122654c92"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/f501396a8ce5-33d4d.png"
+      ],
+      "size": [
+        1000,
+        813
+      ],
+      "mode": "RGB",
+      "index": 89,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        0.992684693111219,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/f501396a8ce5-33d4d.png",
+          "output": "public/retouched/f501396a8ce5-33d4d.webp",
+          "sourceSha256": "a9ee619cd11523dce0cdeedc0e7cc35eacc6a6c300e0db0500097f8395e25af1",
+          "outputSha256": "8103a48ed9172391c65cc750dcfd248f8e88671fffd18817ea6a76494a57a53a"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/f58c3dfaff1a-a7728.png"
+      ],
+      "size": [
+        1920,
+        1079
+      ],
+      "mode": "RGB",
+      "index": 90,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.9942677790727072,
+        0.9968738840599494,
+        1.00898113063977
+      ],
+      "targets": [
+        {
+          "source": "public/figma/f58c3dfaff1a-a7728.png",
+          "output": "public/retouched/f58c3dfaff1a-a7728.webp",
+          "sourceSha256": "124a326db317535a6a6d0b72bcfe83906a7ccab216e015b420f25e6c827362de",
+          "outputSha256": "1d059fd3db3de75d7399083f3898ece9a01e500ee7d20c638e7114cf09c3e5b9"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/f59d0cf0aa27-62da0.png"
+      ],
+      "size": [
+        500,
+        500
+      ],
+      "mode": "RGBA",
+      "index": 91,
+      "status": "retouched",
+      "profile": "product",
+      "neutralGains": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "targets": [
+        {
+          "source": "public/figma/f59d0cf0aa27-62da0.png",
+          "output": "public/retouched/f59d0cf0aa27-62da0.webp",
+          "sourceSha256": "6dfcfb629b1e19223b3260c344ca2bfae53c9a7af52b8e2dade29a95f1bf85ad",
+          "outputSha256": "9828e1b8bae510ff0ef47d888ec611c16618df296df9a46dd2a272f7fb03e5f3"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/f59ea758c611-93cb3.png"
+      ],
+      "size": [
+        826,
+        546
+      ],
+      "mode": "RGBA",
+      "index": 92,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        0.98,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/f59ea758c611-93cb3.png",
+          "output": "public/retouched/f59ea758c611-93cb3.webp",
+          "sourceSha256": "caa799b9305db30408be5f4eb14ec9df3d0fd1060cc01698131540dae21b6063",
+          "outputSha256": "2a8f3282bcd554ae5ae90dbbf7a6bd369f1dce3c78418570fcda8b6e00572d0f"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/f91bc15af7bc-dc366.png"
+      ],
+      "size": [
+        800,
+        800
+      ],
+      "mode": "RGB",
+      "index": 93,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        1.0054030488923866,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/f91bc15af7bc-dc366.png",
+          "output": "public/retouched/f91bc15af7bc-dc366.webp",
+          "sourceSha256": "2ad8955647007260dfcd1046331e1dccecd890e6d88ba93b064c708a1809d6f2",
+          "outputSha256": "14f2dd81d057f46d32e135947084ec3d904b8838058ee82885d203be0cdabcd9"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/figma/fae272c15d96-6dd27.png"
+      ],
+      "size": [
+        1200,
+        899
+      ],
+      "mode": "RGB",
+      "index": 94,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.9927588871231142,
+        0.985157804040866,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "public/figma/fae272c15d96-6dd27.png",
+          "output": "public/retouched/fae272c15d96-6dd27.webp",
+          "sourceSha256": "1df7455ceb431062fb7993038bb3e0f29d8a026bf428633304b81e44acf08532",
+          "outputSha256": "23f41880ddbf76c8eaada0f8b10754b1e7f3a045cb290bb5cae637bb5c4d0984"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "public/videos/home-braided-cable-poster.webp"
+      ],
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "index": 95,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "src/assets/client/ccc-building-wire-preview.png"
+      ],
+      "size": [
+        1025,
+        1400
+      ],
+      "mode": "RGB",
+      "index": 96,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "src/assets/client/ccc-flexible-cord-preview.png"
+      ],
+      "size": [
+        1025,
+        1400
+      ],
+      "mode": "RGB",
+      "index": 97,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "src/assets/client/ccc-shielded-cord-preview.png"
+      ],
+      "size": [
+        1025,
+        1400
+      ],
+      "mode": "RGB",
+      "index": 98,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "src/assets/client/extrusion-line-blue-main.jpg"
+      ],
+      "size": [
+        1587,
+        1080
+      ],
+      "mode": "RGB",
+      "index": 99,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.9991162844716155,
+        0.9883393419481211,
+        1.0128456482810846
+      ],
+      "targets": [
+        {
+          "source": "src/assets/client/extrusion-line-blue-main.jpg",
+          "output": "src/assets/retouched/client/extrusion-line-blue-main.webp",
+          "sourceSha256": "6f4b46d5ed5d3ea3840af4ee113db8737e7c3c345fae82c338a6bb2bec6570aa",
+          "outputSha256": "c5f80b0e86b6f533859799f20b822b0be74af80547ea4a00303f419ce817a726"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "src/assets/client/factory-campus-buildings.jpg"
+      ],
+      "size": [
+        1587,
+        1080
+      ],
+      "mode": "RGB",
+      "index": 100,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        1.0089451128100895,
+        1.02
+      ],
+      "targets": [
+        {
+          "source": "src/assets/client/factory-campus-buildings.jpg",
+          "output": "src/assets/retouched/client/factory-campus-buildings.webp",
+          "sourceSha256": "dfe433ba66dc2acc9af56141a464d66e9861b3c9b7034fdeef3d1906990e2329",
+          "outputSha256": "58dbe560c4543b78ed5d0d27b0bdfd34703d450324bdcda560d5bbdef72deeeb"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "src/assets/client/factory-exterior-building-wide.jpg"
+      ],
+      "size": [
+        1587,
+        1080
+      ],
+      "mode": "RGB",
+      "index": 101,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.009754536588764,
+        1.000272787750644,
+        0.9901646762988444
+      ],
+      "targets": [
+        {
+          "source": "src/assets/client/factory-exterior-building-wide.jpg",
+          "output": "src/assets/retouched/client/factory-exterior-building-wide.webp",
+          "sourceSha256": "18566fcf0a39cab555377b3ed512744e736df0f25844bebcdf6dee1e8dba75d4",
+          "outputSha256": "0398d0587fc8a19613c901183c5e2b92f547734597bb01a1d3d8092527caffcf"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "src/assets/client/finished-power-cable-steel-drum.jpg"
+      ],
+      "size": [
+        1440,
+        1080
+      ],
+      "mode": "RGB",
+      "index": 102,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        1.0102028742621827,
+        0.9931182507466216,
+        0.9968396285100617
+      ],
+      "targets": [
+        {
+          "source": "src/assets/client/finished-power-cable-steel-drum.jpg",
+          "output": "src/assets/retouched/client/finished-power-cable-steel-drum.webp",
+          "sourceSha256": "73a243a236a477d56f333175ba586a8af6be5069f7ad52d533f73437a8383756",
+          "outputSha256": "283c45e9f2b02e52651039ada9e4dd244435925e9e2449b7b2e1d044026a5cfa"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "src/assets/client/heavy-cabling-armouring-line.jpg"
+      ],
+      "size": [
+        1587,
+        1080
+      ],
+      "mode": "RGB",
+      "index": 103,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.98,
+        1.01008854077984,
+        1.0134246341324524
+      ],
+      "targets": [
+        {
+          "source": "src/assets/client/heavy-cabling-armouring-line.jpg",
+          "output": "src/assets/retouched/client/heavy-cabling-armouring-line.webp",
+          "sourceSha256": "4a8bcc9d64b7ae48e1d1fb39b5189231d724d38e2612eff963d3dd42a48bd023",
+          "outputSha256": "76de590841a44b04e55c62abf6cbbfb30bc63111ca3e1eb54b4e661d1d147f59"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "src/assets/client/iso-14001-preview.png"
+      ],
+      "size": [
+        1025,
+        1400
+      ],
+      "mode": "RGB",
+      "index": 104,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "src/assets/client/iso-45001-preview.png"
+      ],
+      "size": [
+        1025,
+        1400
+      ],
+      "mode": "RGB",
+      "index": 105,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "src/assets/client/iso-9001-preview.png"
+      ],
+      "size": [
+        1025,
+        1400
+      ],
+      "mode": "RGB",
+      "index": 106,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "src/assets/client/production-licence-preview.png"
+      ],
+      "size": [
+        1025,
+        1400
+      ],
+      "mode": "RGB",
+      "index": 107,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "src/assets/client/qc-lab-aging-oven-tensile-tester.jpg"
+      ],
+      "size": [
+        1080,
+        1440
+      ],
+      "mode": "RGB",
+      "index": 108,
+      "status": "retouched",
+      "profile": "photograph",
+      "neutralGains": [
+        0.9838174889513867,
+        0.9970480431742923,
+        1.0197935699626617
+      ],
+      "targets": [
+        {
+          "source": "src/assets/client/qc-lab-aging-oven-tensile-tester.jpg",
+          "output": "src/assets/retouched/client/qc-lab-aging-oven-tensile-tester.webp",
+          "sourceSha256": "c12d9061d5011fdf2d5aff11f99160264f3bd0721262159768c538d23ff10c4a",
+          "outputSha256": "b129992579640534f5c4b8b5e9d6af16134d2e1641e98404af680d88fda24218"
+        }
+      ]
+    },
+    {
+      "paths": [
+        "src/assets/figma/about-cables.png"
+      ],
+      "size": [
+        538,
+        303
+      ],
+      "mode": "RGBA",
+      "index": 109,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "src/assets/figma/hero-cable-retina-poster.webp"
+      ],
+      "size": [
+        340,
+        1516
+      ],
+      "mode": "RGBA",
+      "index": 110,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    },
+    {
+      "paths": [
+        "src/assets/figma/hero-cables.png"
+      ],
+      "size": [
+        1442,
+        700
+      ],
+      "mode": "RGBA",
+      "index": 111,
+      "status": "preserved",
+      "reason": "Official document, logo, diagram or video/animation-matched still"
+    }
+  ]
+}

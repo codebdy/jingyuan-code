@@ -1,0 +1,1281 @@
+[
+  {
+    "paths": [
+      "public/branding/xinjingyuan-logo-source.png"
+    ],
+    "size": [
+      286,
+      238
+    ],
+    "mode": "RGBA",
+    "index": 0
+  },
+  {
+    "paths": [
+      "public/figma/005cc2a16e06-6f2c7.png",
+      "public/figma/072e184cced2-6f2c7.png",
+      "public/figma/511f934299d5-6f2c7.png",
+      "public/figma/8f08b36dbafe-6f2c7.png",
+      "src/assets/figma/6f2c7.png"
+    ],
+    "size": [
+      1397,
+      1519
+    ],
+    "mode": "RGBA",
+    "index": 1
+  },
+  {
+    "paths": [
+      "public/figma/01c74d3009a3-991f8.png"
+    ],
+    "size": [
+      640,
+      640
+    ],
+    "mode": "RGBA",
+    "index": 2
+  },
+  {
+    "paths": [
+      "public/figma/022ebf520cfc-964f4.png",
+      "public/figma/103a866011d6-964f4.png"
+    ],
+    "size": [
+      4096,
+      2734
+    ],
+    "mode": "RGBA",
+    "index": 3
+  },
+  {
+    "paths": [
+      "public/figma/024bb92fb309-2dcd5.png",
+      "public/figma/aee515ab510f-2dcd5.png",
+      "public/figma/d69670b32ed4-2dcd5.png",
+      "src/assets/figma/2dcd5.png"
+    ],
+    "size": [
+      800,
+      800
+    ],
+    "mode": "RGBA",
+    "index": 4
+  },
+  {
+    "paths": [
+      "public/figma/0811184c08e8-5e47d.png",
+      "public/figma/bf9699e5d614-5e47d.png"
+    ],
+    "size": [
+      3840,
+      2160
+    ],
+    "mode": "RGB",
+    "index": 5
+  },
+  {
+    "paths": [
+      "public/figma/0c47fd7c3b71-c0523.png"
+    ],
+    "size": [
+      4096,
+      3186
+    ],
+    "mode": "RGB",
+    "index": 6
+  },
+  {
+    "paths": [
+      "public/figma/105d49859760-bb165.png"
+    ],
+    "size": [
+      1000,
+      750
+    ],
+    "mode": "RGB",
+    "index": 7
+  },
+  {
+    "paths": [
+      "public/figma/10a40f06e8ab-e48f5.png",
+      "public/figma/9bcb1892594d-e48f5.png",
+      "public/figma/b73400af2a93-e48f5.png",
+      "src/assets/figma/e48f5.png"
+    ],
+    "size": [
+      4096,
+      2731
+    ],
+    "mode": "RGB",
+    "index": 8
+  },
+  {
+    "paths": [
+      "public/figma/11b2106135e5-d3086.png"
+    ],
+    "size": [
+      824,
+      564
+    ],
+    "mode": "RGBA",
+    "index": 9
+  },
+  {
+    "paths": [
+      "public/figma/17a856f33fa8-a8c6c.png",
+      "public/figma/18810af8151b-a8c6c.png",
+      "public/figma/2364feea03eb-a8c6c.png",
+      "public/figma/9fbe5aece6f2-a8c6c.png"
+    ],
+    "size": [
+      1200,
+      1617
+    ],
+    "mode": "RGB",
+    "index": 10
+  },
+  {
+    "paths": [
+      "public/figma/17cf935cc6c4-46f2d.png",
+      "public/figma/29e8b40c2b1a-46f2d.png",
+      "public/figma/34273ac55ba9-46f2d.png",
+      "public/figma/3f0530ab6038-46f2d.png",
+      "public/figma/4e137792c350-46f2d.png",
+      "public/figma/5c4f8ddaaa8e-46f2d.png",
+      "public/figma/79b7b2478bb6-46f2d.png",
+      "public/figma/834ffdd8f78d-46f2d.png",
+      "public/figma/888ff282d3b5-46f2d.png",
+      "public/figma/8960ce20d806-46f2d.png",
+      "public/figma/f76101f0446d-46f2d.png",
+      "src/assets/figma/46f2d.png"
+    ],
+    "size": [
+      2080,
+      1665
+    ],
+    "mode": "RGBA",
+    "index": 11
+  },
+  {
+    "paths": [
+      "public/figma/17ef5bf16809-1ac37.png"
+    ],
+    "size": [
+      3840,
+      1920
+    ],
+    "mode": "RGBA",
+    "index": 12
+  },
+  {
+    "paths": [
+      "public/figma/18d8f72e6b14-ee1fd.png"
+    ],
+    "size": [
+      822,
+      1040
+    ],
+    "mode": "RGBA",
+    "index": 13
+  },
+  {
+    "paths": [
+      "public/figma/1bb6bcd76f2c-7b122.png"
+    ],
+    "size": [
+      2920,
+      1945
+    ],
+    "mode": "RGB",
+    "index": 14
+  },
+  {
+    "paths": [
+      "public/figma/1bd45e000bda-865b8.png",
+      "public/figma/67f07b40c282-865b8.png",
+      "public/figma/c1614ed8850d-865b8.png",
+      "src/assets/figma/865b8.png"
+    ],
+    "size": [
+      1500,
+      1500
+    ],
+    "mode": "RGBA",
+    "index": 15
+  },
+  {
+    "paths": [
+      "public/figma/1c74604ad31e-52076.png"
+    ],
+    "size": [
+      808,
+      452
+    ],
+    "mode": "RGBA",
+    "index": 16
+  },
+  {
+    "paths": [
+      "public/figma/1fe2904ae5e9-b9ea2.png",
+      "public/figma/570e0e2b5aa6-b9ea2.png",
+      "public/figma/5d1e6976ab9f-b9ea2.png",
+      "src/assets/figma/b9ea2.png"
+    ],
+    "size": [
+      2731,
+      4096
+    ],
+    "mode": "RGB",
+    "index": 17
+  },
+  {
+    "paths": [
+      "public/figma/207b84b311ac-861d1.png"
+    ],
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB",
+    "index": 18
+  },
+  {
+    "paths": [
+      "public/figma/20a591228cc4-0ce2c.png"
+    ],
+    "size": [
+      1290,
+      860
+    ],
+    "mode": "RGB",
+    "index": 19
+  },
+  {
+    "paths": [
+      "public/figma/307b2ad47eb9-0e472.png"
+    ],
+    "size": [
+      2048,
+      1365
+    ],
+    "mode": "RGB",
+    "index": 20
+  },
+  {
+    "paths": [
+      "public/figma/325ef35e18eb-c2236.png",
+      "public/figma/54571c61aa5f-c2236.png"
+    ],
+    "size": [
+      1375,
+      669
+    ],
+    "mode": "RGB",
+    "index": 21
+  },
+  {
+    "paths": [
+      "public/figma/337edb6b78d8-7a788.png"
+    ],
+    "size": [
+      730,
+      882
+    ],
+    "mode": "RGBA",
+    "index": 22
+  },
+  {
+    "paths": [
+      "public/figma/34e87bb386c1-0bd18.png"
+    ],
+    "size": [
+      3072,
+      4080
+    ],
+    "mode": "RGB",
+    "index": 23
+  },
+  {
+    "paths": [
+      "public/figma/359d89991362-0933d.png"
+    ],
+    "size": [
+      1212,
+      787
+    ],
+    "mode": "RGB",
+    "index": 24
+  },
+  {
+    "paths": [
+      "public/figma/37abdbe881fb-18de3.png"
+    ],
+    "size": [
+      1875,
+      839
+    ],
+    "mode": "RGB",
+    "index": 25
+  },
+  {
+    "paths": [
+      "public/figma/384c553f0e2c-5caab.png",
+      "public/figma/3cb0add1b138-5caab.png",
+      "public/figma/77e856fa3db7-5caab.png",
+      "public/figma/e7d0bd4ae6a2-5caab.png",
+      "src/assets/figma/5caab.png"
+    ],
+    "size": [
+      4096,
+      3073
+    ],
+    "mode": "RGB",
+    "index": 26
+  },
+  {
+    "paths": [
+      "public/figma/3ad2dac8c11d-4d8d1.png",
+      "public/figma/5bdcf8484c86-4d8d1.png"
+    ],
+    "size": [
+      1417,
+      1063
+    ],
+    "mode": "RGB",
+    "index": 27
+  },
+  {
+    "paths": [
+      "public/figma/3cddc672f419-28dc0.png"
+    ],
+    "size": [
+      1500,
+      1125
+    ],
+    "mode": "RGB",
+    "index": 28
+  },
+  {
+    "paths": [
+      "public/figma/402bd56a0548-b344f.png",
+      "public/figma/ae99aa7ed25c-b344f.png"
+    ],
+    "size": [
+      1198,
+      800
+    ],
+    "mode": "RGB",
+    "index": 29
+  },
+  {
+    "paths": [
+      "public/figma/41dda199d346-40e0b.png"
+    ],
+    "size": [
+      1200,
+      900
+    ],
+    "mode": "RGB",
+    "index": 30
+  },
+  {
+    "paths": [
+      "public/figma/41e5c9444446-e6f33.png"
+    ],
+    "size": [
+      1200,
+      711
+    ],
+    "mode": "RGB",
+    "index": 31
+  },
+  {
+    "paths": [
+      "public/figma/4392cdc7cd5e-4b6a9.png",
+      "public/figma/44e64688fbe9-4b6a9.png",
+      "src/assets/figma/4b6a9.png"
+    ],
+    "size": [
+      1774,
+      887
+    ],
+    "mode": "RGB",
+    "index": 32
+  },
+  {
+    "paths": [
+      "public/figma/44dbdd362e94-be7fb.png"
+    ],
+    "size": [
+      1290,
+      860
+    ],
+    "mode": "RGB",
+    "index": 33
+  },
+  {
+    "paths": [
+      "public/figma/46d23eb239ce-813bf.png"
+    ],
+    "size": [
+      800,
+      800
+    ],
+    "mode": "RGBA",
+    "index": 34
+  },
+  {
+    "paths": [
+      "public/figma/4939a8c22e17-a80f3.png"
+    ],
+    "size": [
+      800,
+      533
+    ],
+    "mode": "RGB",
+    "index": 35
+  },
+  {
+    "paths": [
+      "public/figma/4ab162005f62-1b67b.png"
+    ],
+    "size": [
+      750,
+      610
+    ],
+    "mode": "RGB",
+    "index": 36
+  },
+  {
+    "paths": [
+      "public/figma/4be3d909f685-18c0e.png"
+    ],
+    "size": [
+      834,
+      684
+    ],
+    "mode": "RGBA",
+    "index": 37
+  },
+  {
+    "paths": [
+      "public/figma/4e4128f09167-4040b.png"
+    ],
+    "size": [
+      824,
+      462
+    ],
+    "mode": "RGBA",
+    "index": 38
+  },
+  {
+    "paths": [
+      "public/figma/51efbfd76ba4-ce27a.png"
+    ],
+    "size": [
+      2048,
+      1365
+    ],
+    "mode": "RGB",
+    "index": 39
+  },
+  {
+    "paths": [
+      "public/figma/5ce18c10eb49-79147.png"
+    ],
+    "size": [
+      1280,
+      960
+    ],
+    "mode": "RGB",
+    "index": 40
+  },
+  {
+    "paths": [
+      "public/figma/5e1ea740e82f-8341c.png"
+    ],
+    "size": [
+      1227,
+      860
+    ],
+    "mode": "RGB",
+    "index": 41
+  },
+  {
+    "paths": [
+      "public/figma/605ca7684dc7-77b7b.png"
+    ],
+    "size": [
+      716,
+      480
+    ],
+    "mode": "RGBA",
+    "index": 42
+  },
+  {
+    "paths": [
+      "public/figma/66cd6723c489-b44a1.png"
+    ],
+    "size": [
+      816,
+      426
+    ],
+    "mode": "RGBA",
+    "index": 43
+  },
+  {
+    "paths": [
+      "public/figma/684722f711a1-7e440.png"
+    ],
+    "size": [
+      820,
+      1234
+    ],
+    "mode": "RGBA",
+    "index": 44
+  },
+  {
+    "paths": [
+      "public/figma/685887351295-afd1b.png"
+    ],
+    "size": [
+      550,
+      412
+    ],
+    "mode": "RGB",
+    "index": 45
+  },
+  {
+    "paths": [
+      "public/figma/6b5a7dc5c021-7aff4.png"
+    ],
+    "size": [
+      2200,
+      600
+    ],
+    "mode": "RGB",
+    "index": 46
+  },
+  {
+    "paths": [
+      "public/figma/6f7ec8732a5b-aa16d.png"
+    ],
+    "size": [
+      1200,
+      1200
+    ],
+    "mode": "RGBA",
+    "index": 47
+  },
+  {
+    "paths": [
+      "public/figma/72caca7620dd-a1218.png"
+    ],
+    "size": [
+      824,
+      1234
+    ],
+    "mode": "RGBA",
+    "index": 48
+  },
+  {
+    "paths": [
+      "public/figma/7627ab42e3e5-81969.png"
+    ],
+    "size": [
+      820,
+      452
+    ],
+    "mode": "RGBA",
+    "index": 49
+  },
+  {
+    "paths": [
+      "public/figma/7a59b47cb6e5-82fea.png",
+      "public/figma/87cb768be525-82fea.png",
+      "public/figma/c0c99d572698-82fea.png",
+      "src/assets/figma/82fea.png"
+    ],
+    "size": [
+      4000,
+      2570
+    ],
+    "mode": "RGB",
+    "index": 50
+  },
+  {
+    "paths": [
+      "public/figma/7cc4deb13142-b374a.png",
+      "public/figma/9c2850eb49f4-b374a.png"
+    ],
+    "size": [
+      800,
+      800
+    ],
+    "mode": "RGBA",
+    "index": 51
+  },
+  {
+    "paths": [
+      "public/figma/7da8a6eb3b0f-c6d60.png"
+    ],
+    "size": [
+      993,
+      725
+    ],
+    "mode": "RGB",
+    "index": 52
+  },
+  {
+    "paths": [
+      "public/figma/7df55595b476-905aa.png",
+      "public/figma/da62fb4104fc-905aa.png"
+    ],
+    "size": [
+      2725,
+      4096
+    ],
+    "mode": "RGB",
+    "index": 53
+  },
+  {
+    "paths": [
+      "public/figma/7eee41ff3a4a-c7543.png"
+    ],
+    "size": [
+      568,
+      289
+    ],
+    "mode": "RGBA",
+    "index": 54
+  },
+  {
+    "paths": [
+      "public/figma/8883694cac9e-e240c.png"
+    ],
+    "size": [
+      800,
+      800
+    ],
+    "mode": "RGBA",
+    "index": 55
+  },
+  {
+    "paths": [
+      "public/figma/888dca88d741-dd898.png"
+    ],
+    "size": [
+      1536,
+      1024
+    ],
+    "mode": "RGB",
+    "index": 56
+  },
+  {
+    "paths": [
+      "public/figma/8a6f8e472547-5b3b2.png"
+    ],
+    "size": [
+      1920,
+      1279
+    ],
+    "mode": "RGB",
+    "index": 57
+  },
+  {
+    "paths": [
+      "public/figma/8aee36f0b3e9-45ec2.png"
+    ],
+    "size": [
+      800,
+      800
+    ],
+    "mode": "RGB",
+    "index": 58
+  },
+  {
+    "paths": [
+      "public/figma/8c2900969a49-b1d74.png"
+    ],
+    "size": [
+      822,
+      418
+    ],
+    "mode": "RGBA",
+    "index": 59
+  },
+  {
+    "paths": [
+      "public/figma/919c97d2ae7e-b831f.png"
+    ],
+    "size": [
+      1200,
+      1200
+    ],
+    "mode": "RGB",
+    "index": 60
+  },
+  {
+    "paths": [
+      "public/figma/9570f4f8f2d1-9ee1f.png"
+    ],
+    "size": [
+      776,
+      776
+    ],
+    "mode": "RGB",
+    "index": 61
+  },
+  {
+    "paths": [
+      "public/figma/9668ba38ffb9-b1cd9.png"
+    ],
+    "size": [
+      1280,
+      720
+    ],
+    "mode": "RGB",
+    "index": 62
+  },
+  {
+    "paths": [
+      "public/figma/9775c723d062-8ea6c.png"
+    ],
+    "size": [
+      1200,
+      900
+    ],
+    "mode": "RGB",
+    "index": 63
+  },
+  {
+    "paths": [
+      "public/figma/98188bc0f592-104be.png"
+    ],
+    "size": [
+      1000,
+      667
+    ],
+    "mode": "RGB",
+    "index": 64
+  },
+  {
+    "paths": [
+      "public/figma/9b0bc195c2d5-cd3d9.png",
+      "public/figma/f26a3630fb4e-cd3d9.png"
+    ],
+    "size": [
+      4096,
+      2234
+    ],
+    "mode": "RGB",
+    "index": 65
+  },
+  {
+    "paths": [
+      "public/figma/9cbaf65f5557-1e197.png"
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB",
+    "index": 66
+  },
+  {
+    "paths": [
+      "public/figma/a840c75f6300-99ff6.png"
+    ],
+    "size": [
+      1067,
+      800
+    ],
+    "mode": "RGB",
+    "index": 67
+  },
+  {
+    "paths": [
+      "public/figma/b31faa5016db-cc395.png"
+    ],
+    "size": [
+      548,
+      382
+    ],
+    "mode": "RGB",
+    "index": 68
+  },
+  {
+    "paths": [
+      "public/figma/bc04b734b7ab-38b62.png"
+    ],
+    "size": [
+      714,
+      396
+    ],
+    "mode": "RGBA",
+    "index": 69
+  },
+  {
+    "paths": [
+      "public/figma/bd3ab766dcd4-bfef6.png"
+    ],
+    "size": [
+      818,
+      722
+    ],
+    "mode": "RGBA",
+    "index": 70
+  },
+  {
+    "paths": [
+      "public/figma/c67a9fdca636-8df6e.png"
+    ],
+    "size": [
+      800,
+      600
+    ],
+    "mode": "RGB",
+    "index": 71
+  },
+  {
+    "paths": [
+      "public/figma/c7deb8b36603-64f25.png"
+    ],
+    "size": [
+      1800,
+      1000
+    ],
+    "mode": "RGB",
+    "index": 72
+  },
+  {
+    "paths": [
+      "public/figma/c95ce255c892-34771.png"
+    ],
+    "size": [
+      820,
+      544
+    ],
+    "mode": "RGBA",
+    "index": 73
+  },
+  {
+    "paths": [
+      "public/figma/cb616f5498ee-d85fe.png"
+    ],
+    "size": [
+      826,
+      1238
+    ],
+    "mode": "RGBA",
+    "index": 74
+  },
+  {
+    "paths": [
+      "public/figma/cfae14d865ab-a1aef.png"
+    ],
+    "size": [
+      824,
+      592
+    ],
+    "mode": "RGBA",
+    "index": 75
+  },
+  {
+    "paths": [
+      "public/figma/d1038c6d2ea5-55bac.png"
+    ],
+    "size": [
+      3999,
+      2667
+    ],
+    "mode": "RGB",
+    "index": 76
+  },
+  {
+    "paths": [
+      "public/figma/d3ac1deae89a-8fbbf.png"
+    ],
+    "size": [
+      600,
+      450
+    ],
+    "mode": "RGB",
+    "index": 77
+  },
+  {
+    "paths": [
+      "public/figma/d8209860563e-cf3e9.png"
+    ],
+    "size": [
+      3752,
+      2094
+    ],
+    "mode": "RGB",
+    "index": 78
+  },
+  {
+    "paths": [
+      "public/figma/d96b9469be31-9e59b.png"
+    ],
+    "size": [
+      818,
+      540
+    ],
+    "mode": "RGBA",
+    "index": 79
+  },
+  {
+    "paths": [
+      "public/figma/dc3911aedb6c-124d7.png"
+    ],
+    "size": [
+      820,
+      1020
+    ],
+    "mode": "RGBA",
+    "index": 80
+  },
+  {
+    "paths": [
+      "public/figma/de2965cb3cdc-e0f8e.png"
+    ],
+    "size": [
+      3898,
+      2784
+    ],
+    "mode": "RGB",
+    "index": 81
+  },
+  {
+    "paths": [
+      "public/figma/e178cabbf9b7-b1123.png"
+    ],
+    "size": [
+      1532,
+      860
+    ],
+    "mode": "RGB",
+    "index": 82
+  },
+  {
+    "paths": [
+      "public/figma/e3bc1c28d86c-572bf.png"
+    ],
+    "size": [
+      2732,
+      1534
+    ],
+    "mode": "RGB",
+    "index": 83
+  },
+  {
+    "paths": [
+      "public/figma/e6343b9037cc-4e6f5.png"
+    ],
+    "size": [
+      1303,
+      871
+    ],
+    "mode": "RGB",
+    "index": 84
+  },
+  {
+    "paths": [
+      "public/figma/e682ec2ce08b-9ece3.png"
+    ],
+    "size": [
+      750,
+      750
+    ],
+    "mode": "RGB",
+    "index": 85
+  },
+  {
+    "paths": [
+      "public/figma/e7afd79d03a0-08853.png"
+    ],
+    "size": [
+      980,
+      653
+    ],
+    "mode": "RGB",
+    "index": 86
+  },
+  {
+    "paths": [
+      "public/figma/f3bf13b56ac3-09229.png"
+    ],
+    "size": [
+      4096,
+      4096
+    ],
+    "mode": "RGB",
+    "index": 87
+  },
+  {
+    "paths": [
+      "public/figma/f3cd4b5a7d77-f2d84.png"
+    ],
+    "size": [
+      800,
+      600
+    ],
+    "mode": "RGB",
+    "index": 88
+  },
+  {
+    "paths": [
+      "public/figma/f501396a8ce5-33d4d.png"
+    ],
+    "size": [
+      1000,
+      813
+    ],
+    "mode": "RGB",
+    "index": 89
+  },
+  {
+    "paths": [
+      "public/figma/f58c3dfaff1a-a7728.png"
+    ],
+    "size": [
+      1920,
+      1079
+    ],
+    "mode": "RGB",
+    "index": 90
+  },
+  {
+    "paths": [
+      "public/figma/f59d0cf0aa27-62da0.png"
+    ],
+    "size": [
+      500,
+      500
+    ],
+    "mode": "RGBA",
+    "index": 91
+  },
+  {
+    "paths": [
+      "public/figma/f59ea758c611-93cb3.png"
+    ],
+    "size": [
+      826,
+      546
+    ],
+    "mode": "RGBA",
+    "index": 92
+  },
+  {
+    "paths": [
+      "public/figma/f91bc15af7bc-dc366.png"
+    ],
+    "size": [
+      800,
+      800
+    ],
+    "mode": "RGB",
+    "index": 93
+  },
+  {
+    "paths": [
+      "public/figma/fae272c15d96-6dd27.png"
+    ],
+    "size": [
+      1200,
+      899
+    ],
+    "mode": "RGB",
+    "index": 94
+  },
+  {
+    "paths": [
+      "public/videos/home-braided-cable-poster.webp"
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB",
+    "index": 95
+  },
+  {
+    "paths": [
+      "src/assets/client/ccc-building-wire-preview.png"
+    ],
+    "size": [
+      1025,
+      1400
+    ],
+    "mode": "RGB",
+    "index": 96
+  },
+  {
+    "paths": [
+      "src/assets/client/ccc-flexible-cord-preview.png"
+    ],
+    "size": [
+      1025,
+      1400
+    ],
+    "mode": "RGB",
+    "index": 97
+  },
+  {
+    "paths": [
+      "src/assets/client/ccc-shielded-cord-preview.png"
+    ],
+    "size": [
+      1025,
+      1400
+    ],
+    "mode": "RGB",
+    "index": 98
+  },
+  {
+    "paths": [
+      "src/assets/client/extrusion-line-blue-main.jpg"
+    ],
+    "size": [
+      1587,
+      1080
+    ],
+    "mode": "RGB",
+    "index": 99
+  },
+  {
+    "paths": [
+      "src/assets/client/factory-campus-buildings.jpg"
+    ],
+    "size": [
+      1587,
+      1080
+    ],
+    "mode": "RGB",
+    "index": 100
+  },
+  {
+    "paths": [
+      "src/assets/client/factory-exterior-building-wide.jpg"
+    ],
+    "size": [
+      1587,
+      1080
+    ],
+    "mode": "RGB",
+    "index": 101
+  },
+  {
+    "paths": [
+      "src/assets/client/finished-power-cable-steel-drum.jpg"
+    ],
+    "size": [
+      1440,
+      1080
+    ],
+    "mode": "RGB",
+    "index": 102
+  },
+  {
+    "paths": [
+      "src/assets/client/heavy-cabling-armouring-line.jpg"
+    ],
+    "size": [
+      1587,
+      1080
+    ],
+    "mode": "RGB",
+    "index": 103
+  },
+  {
+    "paths": [
+      "src/assets/client/iso-14001-preview.png"
+    ],
+    "size": [
+      1025,
+      1400
+    ],
+    "mode": "RGB",
+    "index": 104
+  },
+  {
+    "paths": [
+      "src/assets/client/iso-45001-preview.png"
+    ],
+    "size": [
+      1025,
+      1400
+    ],
+    "mode": "RGB",
+    "index": 105
+  },
+  {
+    "paths": [
+      "src/assets/client/iso-9001-preview.png"
+    ],
+    "size": [
+      1025,
+      1400
+    ],
+    "mode": "RGB",
+    "index": 106
+  },
+  {
+    "paths": [
+      "src/assets/client/production-licence-preview.png"
+    ],
+    "size": [
+      1025,
+      1400
+    ],
+    "mode": "RGB",
+    "index": 107
+  },
+  {
+    "paths": [
+      "src/assets/client/qc-lab-aging-oven-tensile-tester.jpg"
+    ],
+    "size": [
+      1080,
+      1440
+    ],
+    "mode": "RGB",
+    "index": 108
+  },
+  {
+    "paths": [
+      "src/assets/figma/about-cables.png"
+    ],
+    "size": [
+      538,
+      303
+    ],
+    "mode": "RGBA",
+    "index": 109
+  },
+  {
+    "paths": [
+      "src/assets/figma/hero-cable-retina-poster.webp"
+    ],
+    "size": [
+      340,
+      1516
+    ],
+    "mode": "RGBA",
+    "index": 110
+  },
+  {
+    "paths": [
+      "src/assets/figma/hero-cables.png"
+    ],
+    "size": [
+      1442,
+      700
+    ],
+    "mode": "RGBA",
+    "index": 111
+  }
+]

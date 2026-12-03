@@ -4,7 +4,7 @@ import HomeIndustries from './HomeIndustries.astro';
 import HomeInspection from './HomeInspection.astro';
 import HomeOrder from './HomeOrder.astro';
 import HomeProductRange from './HomeProductRange.astro';
-import Resources from '../content/home-concise/resources.md';
+import HomeResources from './HomeResources.astro';
 import home from '../data/home-concise.json';
 const { section } = Astro.props;
 const inline = (value: string) => value.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
@@ -36,9 +36,6 @@ const inline = (value: string) => value.split(/(\[[^\]]+\]\([^)]+\))/).map(text 
   </section>
   )}
   {section === "resources" && (
-  <section class="home-technical-resources concise-resources" id="home-guides" aria-labelledby="concise-resources-title">
-    <div class="home-resources-background" aria-hidden="true"><img src="/videos/home-braided-cable-poster.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async" /></div>
-    <div class="home-resources-inner"><div class="home-resources-copy concise-copy"><h2 id="concise-resources-title">Before you send<br />a cable schedule.</h2><Resources /></div></div>
-  </section>
+  <HomeResources />
   )}
 </div>

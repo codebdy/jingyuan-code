@@ -1,10 +1,10 @@
 import { products, solutions } from './home';
-import extrusion from '../assets/client/extrusion-line-blue-main.jpg';
-import armouring from '../assets/client/heavy-cabling-armouring-line.jpg';
-import laboratory from '../assets/client/qc-lab-aging-oven-tensile-tester.jpg';
-import factory from '../assets/client/factory-exterior-building-wide.jpg';
-import campus from '../assets/client/factory-campus-buildings.jpg';
-import drums from '../assets/client/finished-power-cable-steel-drum.jpg';
+import extrusion from '../assets/retouched/client/extrusion-line-blue-main.webp';
+import armouring from '../assets/retouched/client/heavy-cabling-armouring-line.webp';
+import laboratory from '../assets/retouched/client/qc-lab-aging-oven-tensile-tester.webp';
+import factory from '../assets/retouched/client/factory-exterior-building-wide.webp';
+import campus from '../assets/retouched/client/factory-campus-buildings.webp';
+import drums from '../assets/retouched/client/finished-power-cable-steel-drum.webp';
 
 // Curated from the supplied Jingyuan dossier. Source mapping and conflicts:
 // brief/home-content-review.md. Shared model routes remain unchanged.
