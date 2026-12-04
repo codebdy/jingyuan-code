@@ -34,7 +34,7 @@
     "m02_range": "src/content/home-concise/m02_range.md → HomeProductRange.astro numbered list; resources.md remains in the resource section",
     "m07_order": "src/content/home-concise/m07_order.md → HomeOrder.astro three highlights above orange photo/detail section; two selectable per-order requirements",
     "m08_faq": "src/data/home-concise.json + shared FAQ interaction; original two answers retained and six user-authorized draft questions based on existing range/order/document sources; support-page card styling",
-    "resources": "src/content/home-concise/resources.md → HomeResources.astro dark editorial layout; original links and availability statement retained"
+    "resources": "src/content/home-concise/resources.md -> HomeResources.astro; restored the pre-9fe3463 orange-black cable background, right-side text layout and original resource links on 2026-12-04"
   },
   "adaptations": [
     "Keep the established Xinjingyuan brand spelling; legal entity remains Jingyuan Cable Co., Ltd.",

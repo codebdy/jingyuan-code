@@ -1,23 +1,7 @@
 ---
-import Asset from './Asset.astro';
-import source from '../content/home-concise/resources.md?raw';
-const [intro,list,footer]=source.trim().split(/\n\n/);
-const items=list.split('\n').map(line=>{
-  const m=line.match(/^- \[([^\]]+)\]\(([^)]+)\): (.+)$/);
-  if(!m) throw new Error('Unexpected resource source.');
-  return {title:m[1],href:m[2],text:m[3]};
-});
-const more=footer.match(/^(.*?)\[([^\]]+)\]\(([^)]+)\)(.*)$/)!;
+import Resources from '../content/home-concise/resources.md';
 ---
-<section class="resources-atelier" id="home-guides" aria-labelledby="concise-resources-title">
-  <div class="resources-atelier-inner">
-    <h2 id="concise-resources-title"><span class="resources-title-line">Before You Send <span class="resources-inline-image" aria-hidden="true"><Asset file="6f2c7.png" /></span></span><span class="resources-title-line">A Cable Schedule. <span class="resources-inline-image resources-inline-image-second" aria-hidden="true"><Asset file="865b8.png" /></span></span></h2>
-    <p class="resources-atelier-intro">{intro}</p>
-    <ul class="resources-atelier-list" data-reveal-group>{items.map((item,i)=><li data-reveal-card><a href={item.href}>
-      <span class="resources-link-number" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
-      <span class="resources-link-copy"><span class="resources-link-title">{item.title}</span><span class="resources-link-description">{item.text}</span></span>
-      <span class="resources-link-indicator" aria-hidden="true"><span>↗</span></span>
-    </a></li>)}</ul>
-    <a class="resources-atelier-more" href={more[3]}><span>{more[1]}{more[2]}{more[4]}</span><span aria-hidden="true">↗</span></a>
-  </div>
-</section>
+<section class="home-technical-resources concise-resources" id="home-guides" aria-labelledby="concise-resources-title">
+    <div class="home-resources-background" aria-hidden="true"><img src="/videos/home-braided-cable-poster.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async" /></div>
+    <div class="home-resources-inner"><div class="home-resources-copy concise-copy"><h2 id="concise-resources-title">Before you send<br />a cable schedule.</h2><Resources /></div></div>
+  </section>

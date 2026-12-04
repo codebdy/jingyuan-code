@@ -1,8 +1,10 @@
 import { softenSwap } from './motion-feedback';
-import strengths from '../data/strengths.json';
+import defaultStrengths from '../data/strengths.json';
 
 export function initStrengthTabs() {
   if (document.querySelector<HTMLElement>('.design-canvas')?.dataset.page !== 'about') return;
+  const profile=document.querySelector<HTMLElement>('[data-company-strengths]')?.dataset.companyStrengths;
+  const strengths: typeof defaultStrengths=profile?JSON.parse(profile):defaultStrengths;
   const byId = (id: string) => document.querySelector<HTMLElement>(`[data-node-id="${id}"]`);
   const row = byId('356:43'), info = byId('356:34');
   const numbers = ['355:14','355:20','355:23','355:26'].map(byId);

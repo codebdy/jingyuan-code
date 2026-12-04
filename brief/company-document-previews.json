@@ -1,0 +1,156 @@
+[
+  {
+    "source": "public/documents/xin-jingyuan-industrial-production-licence.pdf",
+    "sourceSha256": "49f0093fc4b98ed55ef4b429da119e628fb920c769006c3f71ae14614ea333b5",
+    "preview": "public/company-documents/industrial-production-licence.webp",
+    "previewSha256": "48a961084ba8976d2fa96c286249a6315805882d8e2c4e69b530b88da874484f",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-ccc-bv-bvr-building-wire.pdf",
+    "sourceSha256": "7486c9dab37e17e1373901ba161d9a8f4a589d32feabb24eaa39a3d3aee0276a",
+    "preview": "public/company-documents/ccc-bv-bvr-building-wire.webp",
+    "previewSha256": "10d42e63e6bcf34e9a1ffe0df555ff11121ec9fe8f3c2b19cb7c33c9e0209822",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-iso-9001-qms-certificate.pdf",
+    "sourceSha256": "2d1b930698544df068ebee2468467801a64d94cf43780bacc33863bfd89b74e4",
+    "preview": "public/company-documents/iso-9001-qms-certificate.webp",
+    "previewSha256": "593710f6903131099ad45a716ddaa21b55f3516fdd721fc2cf30c08511c6e512",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-iso-14001-ems-certificate.pdf",
+    "sourceSha256": "6d12d0548cb27776d26e5788344bbe43cd06d98ab93ebf7d88aad7f1ad5846f6",
+    "preview": "public/company-documents/iso-14001-ems-certificate.webp",
+    "previewSha256": "fc09b366ca91332abe11a9799ae33e1909f9044142f608e75c9e345b08a11efc",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-business-licence.pdf",
+    "sourceSha256": "9a0edb3636e3d32cdbe3b3da1ef69b9a049a1527ebd34d68d16a11fae72e431d",
+    "preview": "public/company-documents/business-licence.webp",
+    "previewSha256": "b43270d86faa9ccd03afb6ae5da8c368d6952aea7f82050201194e244c2e29f2",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-trademark-certificate.pdf",
+    "sourceSha256": "6d3c56eabbcdb2a84f76de5c9e54c45444c65d1cdf0bfe613bd692c332700fc4",
+    "preview": "public/company-documents/trademark-certificate.webp",
+    "previewSha256": "e29ca825da6de08a93594837f07fff2003cd3bbc26afe2ecdd0894bc4aee92fb",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-iso-45001-ohsms-certificate.pdf",
+    "sourceSha256": "fba531044e233ff31f9653dd4f305e1dcddd291fec90c8320e3c04ef75999832",
+    "preview": "public/company-documents/iso-45001-ohsms-certificate.webp",
+    "previewSha256": "97ce575e01784bd3c2b06405b6bb72f462145c556b964587e0e472848252c38a",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-ccc-rvv-rvs-flexible-cable.pdf",
+    "sourceSha256": "ce4a5b650cf6f19aeb3f19c00cd29e20a7ce450215d7a0b6eafeb55247bf797d",
+    "preview": "public/company-documents/ccc-rvv-rvs-flexible-cable.webp",
+    "previewSha256": "60fd51dc0a27851563bfdca12269b5f7cc3cbd5221823041274dd6b819751087",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-ccc-rvvp-shielded-flexible-cable.pdf",
+    "sourceSha256": "44acc66bfabd967823f736a4b78f8ea43722af4668d83f2a8209bfb4e34b74b8",
+    "preview": "public/company-documents/ccc-rvvp-shielded-flexible-cable.webp",
+    "previewSha256": "fd4fdd97ae99664ff71f1b09f18eef22a4839f12517a35ab03628b99312329a8",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-type-test-summary-wdza-kyjy-control-cable.pdf",
+    "sourceSha256": "1763615a6960c5b71d7f685c6c6b0e98cd7d837194ce6a094bd890b209c6f77d",
+    "preview": "public/company-documents/type-test-summary-wdza-kyjy-control-cable.webp",
+    "previewSha256": "5978ddd5ae4c11df1a0383eff9c815f2820a1f92a992253d556a083b2548edd1",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-type-test-summary-wdza-yjly-lv-power-cable.pdf",
+    "sourceSha256": "5af4dd061b8abe26d4a92ae7c2ac044875d092baeb3d7d8237e4e284a3a9a133",
+    "preview": "public/company-documents/type-test-summary-wdza-yjly-lv-power-cable.webp",
+    "previewSha256": "6d00cb188f055996d7459cfcd730c25627e5c254589860fb2fd4bae2ad42f77b",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-cheari-ccc-report-summary-bv-bvr.pdf",
+    "sourceSha256": "92464c0fbd7cc4e5428d017d4fb93211f0711c382ba24611979f20ca12930c1e",
+    "preview": "public/company-documents/cheari-ccc-report-summary-bv-bvr.webp",
+    "previewSha256": "d71f8234dbf555ced5ded62e776f48dabd361c391180d0532cc677c29b4657e0",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-cheari-ccc-report-summary-rvv-rvs.pdf",
+    "sourceSha256": "a1ef0e6eec5a0332a2a23ca4436256056fd50fbf811bb696fb7c279709293a47",
+    "preview": "public/company-documents/cheari-ccc-report-summary-rvv-rvs.webp",
+    "previewSha256": "1f6fc8eb1b7f14cd30ed5cadd5548034ba1b6d580be1f1f9ee4fc9a846853f1a",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-cheari-ccc-report-summary-rvvp.pdf",
+    "sourceSha256": "cc2b8b165c6acd9e44cd3bda022ce59940c31fadabe5a6d21d357a0afc8a194f",
+    "preview": "public/company-documents/cheari-ccc-report-summary-rvvp.webp",
+    "previewSha256": "25b0cb27a1d265cddf62a003eba1c5747e1a395532a57dba3de3be20c4807b29",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-gb31247-b1-auth-wdzb1n-byj.pdf",
+    "sourceSha256": "1985543822ac3757e2d7dc7490846bf2c23e925cb3a8cff7318c9b31d4fb3a0f",
+    "preview": "public/company-documents/gb31247-b1-auth-wdzb1n-byj.webp",
+    "previewSha256": "f678d7757a2d41296cc5d149de1b69dead0cd466e4163db66b733596a890b251",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-scfri-b1-report-summary-wdzb1n-byj.pdf",
+    "sourceSha256": "d76d8ce4f36e73220286b8dfb5b07dedf04e42544e3737a102ecf62c3b00a222",
+    "preview": "public/company-documents/scfri-b1-report-summary-wdzb1n-byj.webp",
+    "previewSha256": "d69a084929b889817dab9bfeff401ae5b52067843145c125d640a2424d23c937",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-gb31247-b1-auth-wdzb1n-ryjsp.pdf",
+    "sourceSha256": "a085c1917d87c3ce0733d0cd799da1e9e619169641a239f531c53a6e660edde3",
+    "preview": "public/company-documents/gb31247-b1-auth-wdzb1n-ryjsp.webp",
+    "previewSha256": "326481a6111a944f76272bc4d38eb33ee99438ccfc782225533799e794cbce29",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-scfri-b1-report-summary-wdzb1n-ryjsp.pdf",
+    "sourceSha256": "f8b70391c16d6951a5b5feb2ddeca25ab5fee5de3ac0f8911e0b7e84d5b6f4cc",
+    "preview": "public/company-documents/scfri-b1-report-summary-wdzb1n-ryjsp.webp",
+    "previewSha256": "5d5e53bb0ec1dd8f319993adb2b7660c9b4e13ecd7ca52aa2fe93f2cb56c5c57",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-gb31247-b1-auth-wdzb1n-ryjs.pdf",
+    "sourceSha256": "86585bd692bd2aff317c2bd60fe1874f82642ea21ad4657c3b057f180d4ee551",
+    "preview": "public/company-documents/gb31247-b1-auth-wdzb1n-ryjs.webp",
+    "previewSha256": "15d39e5d2eb0fd3a71cabcb08b567c8270d92f20f457a40179b8055a3b227029",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-scfri-b1-report-summary-wdzb1n-ryjs.pdf",
+    "sourceSha256": "ecff9682bed0bcbcf09ece6765a7493162d9a00f58479ba7968fc257ca8a435b",
+    "preview": "public/company-documents/scfri-b1-report-summary-wdzb1n-ryjs.webp",
+    "previewSha256": "931dd01c0f67a6a3c9928ac30866c718e9a3f736f3c460956aeac0dd8848afde",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-gb31247-b1-auth-wdzb1n-kyjy.pdf",
+    "sourceSha256": "11bdfc5ee2f953fb91a64dc138c6a85a549fd3d0adb8ed1ba0be4e4e3dc3fb5e",
+    "preview": "public/company-documents/gb31247-b1-auth-wdzb1n-kyjy.webp",
+    "previewSha256": "479af5767afef8060e7c3f391ec026e05949cc6546f49c86d2e1bd6c19ae650b",
+    "page": 1
+  },
+  {
+    "source": "public/documents/xin-jingyuan-scfri-b1-report-summary-wdzb1n-kyjy.pdf",
+    "sourceSha256": "62d66d65f1c48b83f62e7aeacb83a6d2516bc1f976df7cb5c084a475b4659191",
+    "preview": "public/company-documents/scfri-b1-report-summary-wdzb1n-kyjy.webp",
+    "previewSha256": "de5c1eede9ba68c1b936e6bc3fd1260ce72ba06bf366c8f8b6cd59c18a5da4c8",
+    "page": 1
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "image": "/company-documents/industrial-production-licence.webp",
+    "title": "China Production Licence",
+    "validity": "Valid To 30 Dec 2029",
+    "description": "LV power ≤3 kV, ≤400 mm²; control cable ≤37 cores.",
+    "href": "/documents/xin-jingyuan-industrial-production-licence.pdf",
+    "group": "company"
+  },
+  {
+    "image": "/company-documents/ccc-bv-bvr-building-wire.webp",
+    "title": "CCC · BV / BVR",
+    "validity": "Valid To 06 Apr 2030",
+    "description": "2025010105767528 · 450/750 V; listed sizes only.",
+    "href": "/documents/xin-jingyuan-ccc-bv-bvr-building-wire.pdf",
+    "group": "product"
+  },
+  {
+    "image": "/company-documents/iso-9001-qms-certificate.webp",
+    "title": "ISO 9001:2015",
+    "validity": "Valid To 24 Jun 2028",
+    "description": "08925Q51451R0S · Quality management; annual surveillance.",
+    "href": "/documents/xin-jingyuan-iso-9001-qms-certificate.pdf",
+    "group": "management"
+  },
+  {
+    "image": "/company-documents/iso-14001-ems-certificate.webp",
+    "title": "ISO 14001:2015",
+    "validity": "Valid To 24 Jun 2028",
+    "description": "08925E31237R0S · Environmental management system.",
+    "href": "/documents/xin-jingyuan-iso-14001-ems-certificate.pdf",
+    "group": "management"
+  },
+  {
+    "image": "/company-documents/business-licence.webp",
+    "title": "Business Registration",
+    "validity": "Established 24 May 2021",
+    "description": "Jingyuan Cable Co., Ltd. · Xinhe, Hebei, China.",
+    "href": "/documents/xin-jingyuan-business-licence.pdf",
+    "group": "company"
+  },
+  {
+    "image": "/company-documents/trademark-certificate.webp",
+    "title": "Registered Trademark",
+    "validity": "Valid To 06 Nov 2033",
+    "description": "鑫京源 · Class 9 · Registration No. 71575770.",
+    "href": "/documents/xin-jingyuan-trademark-certificate.pdf",
+    "group": "company"
+  },
+  {
+    "image": "/company-documents/iso-45001-ohsms-certificate.webp",
+    "title": "ISO 45001:2018",
+    "validity": "Valid To 24 Jun 2028",
+    "description": "08925S31193R0S · Occupational health and safety system.",
+    "href": "/documents/xin-jingyuan-iso-45001-ohsms-certificate.pdf",
+    "group": "management"
+  },
+  {
+    "image": "/company-documents/ccc-rvv-rvs-flexible-cable.webp",
+    "title": "CCC · RVV / RVS",
+    "validity": "Valid To 06 Apr 2030",
+    "description": "2025010105767527 · RVV 300/500 V; RVS 300/300 V.",
+    "href": "/documents/xin-jingyuan-ccc-rvv-rvs-flexible-cable.pdf",
+    "group": "product"
+  },
+  {
+    "image": "/company-documents/ccc-rvvp-shielded-flexible-cable.webp",
+    "title": "CCC · RVVP",
+    "validity": "Valid To 11 Jun 2030",
+    "description": "2025010105785802 · 300/300 V; listed cores and sizes.",
+    "href": "/documents/xin-jingyuan-ccc-rvvp-shielded-flexible-cable.pdf",
+    "group": "product"
+  },
+  {
+    "image": "/company-documents/type-test-summary-wdza-kyjy-control-cable.webp",
+    "title": "Type Test · Control Cable",
+    "validity": "Issued 08 Nov 2024",
+    "description": "XC2024-092102 · WDZA-KYJY 450/750 V, 19×1.5 mm².",
+    "href": "/documents/xin-jingyuan-type-test-summary-wdza-kyjy-control-cable.pdf",
+    "group": "inspection"
+  },
+  {
+    "image": "/company-documents/type-test-summary-wdza-yjly-lv-power-cable.webp",
+    "title": "Type Test · LV Power",
+    "validity": "Issued 08 Nov 2024",
+    "description": "XC2024-092103 · WDZA-YJLY 1.8/3 kV, 3×400 mm².",
+    "href": "/documents/xin-jingyuan-type-test-summary-wdza-yjly-lv-power-cable.pdf",
+    "group": "inspection"
+  },
+  {
+    "image": "/company-documents/cheari-ccc-report-summary-bv-bvr.webp",
+    "title": "CHEARI · BV / BVR",
+    "validity": "Issued 01 Apr 2025",
+    "description": "00601-20250105053-S · CCC safety type-test summary.",
+    "href": "/documents/xin-jingyuan-cheari-ccc-report-summary-bv-bvr.pdf",
+    "group": "inspection"
+  },
+  {
+    "image": "/company-documents/cheari-ccc-report-summary-rvv-rvs.webp",
+    "title": "CHEARI · RVV / RVS",
+    "validity": "Issued 01 Apr 2025",
+    "description": "00601-20250105054-S · CCC safety type-test summary.",
+    "href": "/documents/xin-jingyuan-cheari-ccc-report-summary-rvv-rvs.pdf",
+    "group": "inspection"
+  },
+  {
+    "image": "/company-documents/cheari-ccc-report-summary-rvvp.webp",
+    "title": "CHEARI · RVVP",
+    "validity": "Issued 09 Jun 2025",
+    "description": "00601-20250105130-S · CCC safety type-test summary.",
+    "href": "/documents/xin-jingyuan-cheari-ccc-report-summary-rvvp.pdf",
+    "group": "inspection"
+  },
+  {
+    "image": "/company-documents/gb31247-b1-auth-wdzb1n-byj.webp",
+    "title": "B1 Authorisation · BYJ",
+    "validity": "Valid To 29 Sep 2028",
+    "description": "Fs2025355 · WDZB1N-BYJ 450/750 V, 1×4 mm² · B1(d0,t0,a1).",
+    "href": "/documents/xin-jingyuan-gb31247-b1-auth-wdzb1n-byj.pdf",
+    "group": "inspection"
+  },
+  {
+    "image": "/company-documents/scfri-b1-report-summary-wdzb1n-byj.webp",
+    "title": "SCFRI Report · BYJ",
+    "validity": "Issued 29 Sep 2025",
+    "description": "2025310309 · WDZB1N-BYJ 450/750 V, 1×4 mm² · B1(d0,t0,a1).",
+    "href": "/documents/xin-jingyuan-scfri-b1-report-summary-wdzb1n-byj.pdf",
+    "group": "inspection"
+  },
+  {
+    "image": "/company-documents/gb31247-b1-auth-wdzb1n-ryjsp.webp",
+    "title": "B1 Authorisation · RYJSP",
+    "validity": "Valid To 29 Sep 2028",
+    "description": "Fs2025356 · WDZB1N-RYJSP 300/500 V, 2×4 mm² · B1(d1,t0,a1).",
+    "href": "/documents/xin-jingyuan-gb31247-b1-auth-wdzb1n-ryjsp.pdf",
+    "group": "inspection"
+  },
+  {
+    "image": "/company-documents/scfri-b1-report-summary-wdzb1n-ryjsp.webp",
+    "title": "SCFRI Report · RYJSP",
+    "validity": "Issued 29 Sep 2025",
+    "description": "2025310308 · WDZB1N-RYJSP 300/500 V, 2×4 mm² · B1(d1,t0,a1).",
+    "href": "/documents/xin-jingyuan-scfri-b1-report-summary-wdzb1n-ryjsp.pdf",
+    "group": "inspection"
+  },
+  {
+    "image": "/company-documents/gb31247-b1-auth-wdzb1n-ryjs.webp",
+    "title": "B1 Authorisation · RYJS",
+    "validity": "Valid To 29 Sep 2028",
+    "description": "Fs2025357 · WDZB1N-RYJS 300/500 V, 2×4 mm² · B1(d0,t0,a1).",
+    "href": "/documents/xin-jingyuan-gb31247-b1-auth-wdzb1n-ryjs.pdf",
+    "group": "inspection"
+  },
+  {
+    "image": "/company-documents/scfri-b1-report-summary-wdzb1n-ryjs.webp",
+    "title": "SCFRI Report · RYJS",
+    "validity": "Issued 29 Sep 2025",
+    "description": "2025310307 · WDZB1N-RYJS 300/500 V, 2×4 mm² · B1(d0,t0,a1).",
+    "href": "/documents/xin-jingyuan-scfri-b1-report-summary-wdzb1n-ryjs.pdf",
+    "group": "inspection"
+  },
+  {
+    "image": "/company-documents/gb31247-b1-auth-wdzb1n-kyjy.webp",
+    "title": "B1 Authorisation · KYJY",
+    "validity": "Valid To 29 Sep 2028",
+    "description": "Fs2025358 · WDZB1N-KYJY 450/750 V, 24×1.5 mm² · B1(d1,t0,a1).",
+    "href": "/documents/xin-jingyuan-gb31247-b1-auth-wdzb1n-kyjy.pdf",
+    "group": "inspection"
+  },
+  {
+    "image": "/company-documents/scfri-b1-report-summary-wdzb1n-kyjy.webp",
+    "title": "SCFRI Report · KYJY",
+    "validity": "Issued 29 Sep 2025",
+    "description": "2025310306 · WDZB1N-KYJY 450/750 V, 24×1.5 mm² · B1(d1,t0,a1).",
+    "href": "/documents/xin-jingyuan-scfri-b1-report-summary-wdzb1n-kyjy.pdf",
+    "group": "inspection"
+  }
+]

@@ -89,7 +89,8 @@ export function initEquipmentTabs() {
       void select(next);
     });
   });
-  // Initial DOM is the supplied first-category design; do not recreate its layout.
+  // Initial server content and the supplied factory dataset use the same original layout.
   gallery.dataset.equipmentCategory = equipmentCategories[0].id;
   gallery.setAttribute('aria-labelledby', controls[0]!.id);
+  void select(0);
 }

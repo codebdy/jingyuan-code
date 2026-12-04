@@ -128,3 +128,13 @@
 2026-12-01 行业区和检验区按新参考调整：`HomeIndustries.astro` 直接读取原行业 Markdown，提供四行单项展开、数字及工厂配图；`HomeInspection.astro` 读取原检验 Markdown，采用左文右图和底部三项切换。支持鼠标、触屏、键盘及减少动态效果，复用全站按钮。检查脚本为 `scripts/verify-home-reference-sections.mjs`；预览锚点为 `#home-industries`、`#home-inspection`。
 
 同日字体细调：引导小标签统一由 `SectionLabel.astro` 输出括号式灰色文字；首页标题统一每个单词首字母大写，源稿、型号缩写及数字保留。
+
+## 2026-12-04 四个公司信息内页资料填充
+
+本次仅更新 `/about/`、`/quality-manufacturing/`、`/certifications/`、`/support/`，沿用原设计板块、Inter Tight、黑灰橙配色、图片框和现有交互。首页、新闻、产品及其余页面的可见内容、样式与页面结构保持不变。
+
+- 来源：SEO 项目 TRUST-01、PROOF-01、PROOF-02、CONV-01、HOME 及客户确认记录。文案压缩放入原有位置，示例产能、奖项、固定交期及假联系方式不发布；网站继续使用 Xinjingyuan，证书主体如实为 Jingyuan Cable Co., Ltd.。
+- 关于我们填充在 `src/data/company-about.json`；原 `src/data/design/about.json` 保留为产品证书卡既有设计参照，避免产品内容被连带替换。
+- 真实证书和报告在 `src/data/company-documents.json` 配置，沿用五分类与原卡片；资质页实际分两页显示 22 份资料，其他两页摘要区有完整资料入口。
+- `brief/company-pages-sources.json` 与 `brief/company-document-previews.json` 保存来源和校验；不依赖外部 SEO 目录运行。手机适配仅作用于本次页面，见 `CompanyPageStyles.astro`。
+- 本地预览仍为 `http://127.0.0.1:4321/`，保留 noindex；没有接通询盘收件、没有上传或部署。

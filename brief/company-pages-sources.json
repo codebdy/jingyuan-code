@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-04",
+  "websiteBaseline": "9fe3463",
+  "scope": [
+    "/about/",
+    "/quality-manufacturing/",
+    "/certifications/",
+    "/support/"
+  ],
+  "protected": [
+    "/",
+    "/products/**",
+    "/news/**",
+    "/posts/**"
+  ],
+  "presentation": "Existing Figma page trees, section sequence, typography, colours, image frames and native interactions retained. Source text condensed into existing slots; no placeholder commercial numbers published.",
+  "brand": "Keep existing website spelling Xinjingyuan; legal certificate holder remains Jingyuan Cable Co., Ltd. SEO source files unchanged.",
+  "confirmations": {
+    "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/kb-bootstrap/客户确认记录.md",
+    "sha256": "6c1edccf3e8ee2b515fc4b1f1f4b88f90644f5aa56c3ae5a48309c55f204975d",
+    "used": [
+      "2026-11-26-02 MOQ and packaging",
+      "2026-11-29-01 buyer-specified standards and constructions",
+      "2026-11-29-02 T/T generally used, no payment percentages invented"
+    ]
+  },
+  "pages": {
+    "about": {
+      "page": "src/data/company-about.json",
+      "sources": [
+        {
+          "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/content/TRUST-01/en/page.md",
+          "sha256": "538be0e38485338eb437e75237285e521f64cb4b9056d88eabab2e3a62075f3f"
+        },
+        {
+          "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/content/HOME/en/page.md",
+          "sha256": "d8f47b8f58037619a93a86d407616375e6442f66fe9549cf74c5a5bc199a03dd"
+        }
+      ]
+    },
+    "quality-manufacturing": {
+      "page": "src/data/design/quality-manufacturing.json",
+      "sources": [
+        {
+          "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/content/PROOF-01/en/page.md",
+          "sha256": "75d8410d5a4cbd870a098412886230b2e0e106b3fdb908ee2b13904d58864d93"
+        },
+        {
+          "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/content/HOME/en/page.md",
+          "sha256": "d8f47b8f58037619a93a86d407616375e6442f66fe9549cf74c5a5bc199a03dd"
+        }
+      ]
+    },
+    "certifications": {
+      "page": "src/data/design/certifications.json",
+      "sources": [
+        {
+          "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/content/PROOF-02/en/page.md",
+          "sha256": "6eb1951bcea2203b715ee4d29a1081076f960ec2761be9ee9aea4cf8a4818273"
+        }
+      ]
+    },
+    "support": {
+      "page": "src/data/design/support.json",
+      "sources": [
+        {
+          "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/content/CONV-01/en/page.md",
+          "sha256": "e23f183940bc404c8838b7f49f76b58feb0cccea9c7f28ffa2f75bf5baaac682"
+        },
+        {
+          "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/content/HOME/en/page.md",
+          "sha256": "d8f47b8f58037619a93a86d407616375e6442f66fe9549cf74c5a5bc199a03dd"
+        },
+        {
+          "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/content/PROOF-01/en/page.md",
+          "sha256": "75d8410d5a4cbd870a098412886230b2e0e106b3fdb908ee2b13904d58864d93"
+        }
+      ]
+    }
+  },
+  "decisions": [
+    "Commercial examples, unverified capacities, headcounts, awards and contact details omitted.",
+    "Company, production licence, management systems, CCC, test report summaries and B1 authorisations retain distinct scopes.",
+    "First PDF page is a preview; the original PDF link retains the entire supplied public copy or report summary.",
+    "No changes to enquiry transport, release/index settings, production content state, news, product or homepage content.",
+    "Support has no standalone source page: sourced from CONV-01, PROOF-01, HOME and customer confirmations; current service layout retained.",
+    "About source data is isolated from the original Figma card used by product pages. Product certificates keep their original reference and output unchanged.",
+    "Mobile-only fitting retains original desktop values: readable company photos, paragraphs clear of buttons, equipment metadata below titles and service text contained in original grey cards."
+  ],
+  "assets": [
+    {
+      "source": "/Users/biliqun/Desktop/工作/阿力达工作/网站代码/jingyuan-cable/src/assets/retouched/client/extrusion-line-blue-main.webp",
+      "sourceSha256": "c5f80b0e86b6f533859799f20b822b0be74af80547ea4a00303f419ce817a726",
+      "output": "public/company/extrusion-line-blue-main.webp",
+      "outputSha256": "c5f80b0e86b6f533859799f20b822b0be74af80547ea4a00303f419ce817a726",
+      "method": "Existing traditionally retouched image, byte-identical copy"
+    },
+    {
+      "source": "/Users/biliqun/Desktop/工作/阿力达工作/网站代码/jingyuan-cable/src/assets/retouched/client/factory-campus-buildings.webp",
+      "sourceSha256": "58dbe560c4543b78ed5d0d27b0bdfd34703d450324bdcda560d5bbdef72deeeb",
+      "output": "public/company/factory-campus-buildings.webp",
+      "outputSha256": "58dbe560c4543b78ed5d0d27b0bdfd34703d450324bdcda560d5bbdef72deeeb",
+      "method": "Existing traditionally retouched image, byte-identical copy"
+    },
+    {
+      "source": "/Users/biliqun/Desktop/工作/阿力达工作/网站代码/jingyuan-cable/src/assets/retouched/client/factory-exterior-building-wide.webp",
+      "sourceSha256": "0398d0587fc8a19613c901183c5e2b92f547734597bb01a1d3d8092527caffcf",
+      "output": "public/company/factory-exterior-building-wide.webp",
+      "outputSha256": "0398d0587fc8a19613c901183c5e2b92f547734597bb01a1d3d8092527caffcf",
+      "method": "Existing traditionally retouched image, byte-identical copy"
+    },
+    {
+      "source": "/Users/biliqun/Desktop/工作/阿力达工作/网站代码/jingyuan-cable/src/assets/retouched/client/finished-power-cable-steel-drum.webp",
+      "sourceSha256": "283c45e9f2b02e52651039ada9e4dd244435925e9e2449b7b2e1d044026a5cfa",
+      "output": "public/company/finished-power-cable-steel-drum.webp",
+      "outputSha256": "283c45e9f2b02e52651039ada9e4dd244435925e9e2449b7b2e1d044026a5cfa",
+      "method": "Existing traditionally retouched image, byte-identical copy"
+    },
+    {
+      "source": "/Users/biliqun/Desktop/工作/阿力达工作/网站代码/jingyuan-cable/src/assets/retouched/client/heavy-cabling-armouring-line.webp",
+      "sourceSha256": "76de590841a44b04e55c62abf6cbbfb30bc63111ca3e1eb54b4e661d1d147f59",
+      "output": "public/company/heavy-cabling-armouring-line.webp",
+      "outputSha256": "76de590841a44b04e55c62abf6cbbfb30bc63111ca3e1eb54b4e661d1d147f59",
+      "method": "Existing traditionally retouched image, byte-identical copy"
+    },
+    {
+      "source": "/Users/biliqun/Desktop/工作/阿力达工作/网站代码/jingyuan-cable/src/assets/retouched/client/qc-lab-aging-oven-tensile-tester.webp",
+      "sourceSha256": "b129992579640534f5c4b8b5e9d6af16134d2e1641e98404af680d88fda24218",
+      "output": "public/company/qc-lab-aging-oven-tensile-tester.webp",
+      "outputSha256": "b129992579640534f5c4b8b5e9d6af16134d2e1641e98404af680d88fda24218",
+      "method": "Existing traditionally retouched image, byte-identical copy"
+    },
+    {
+      "source": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/交付成果/媒体/素材/qc-lab-optical-profile-projector.jpg",
+      "sourceSha256": "ec4d940e0e7021c9b0c5fead9501d206f54e1c32afc444247d07c3d91af28f67",
+      "output": "public/company/qc-lab-optical-profile-projector.webp",
+      "outputSha256": "b69345d4a81baa97fc7b014a3fcfc1e9c203fe6de96989235ba098a20a740192",
+      "method": "Original photo proportionally resized to max 1200 px and encoded WebP quality 88; no structural edits"
+    }
+  ]
+}
