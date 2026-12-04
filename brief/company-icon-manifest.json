@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-04",
+  "generation": "built-in image_gen; one call per icon",
+  "styleReference": "public/figma/4392cdc7cd5e-4b6a9.png",
+  "promptBase": "Use case: stylized-concept. One industry icon for the existing cable website. Match the original gray-white isometric architectural miniature, fine construction grid, matte surface, soft ambient shadows, elevated three-quarter perspective and pure white background. No photography, people, letters, numbers, logos or captions. Symbolic illustration only, not an actual customer facility.",
+  "subjects": {
+    "construction": "Construction and municipal customers: two mid-rise buildings, a modest road/sidewalk and utility conduits.",
+    "power": "Power engineering, switchgear assembly and power-equipment customers: two switchgear cabinets, a compact transformer and insulator/busbar connections.",
+    "industrial": "Industrial customers: compact factory, two stacks, processing tank and industrial motor/gear.",
+    "distribution": "Electrical-material distributors: warehouse shelf carrying cable coils, unbranded cartons and a small electrical panel."
+  },
+  "assets": [
+    {
+      "key": "construction",
+      "original": "src/assets/company-icons/industry-construction-v1.png",
+      "web": "public/company-icons/industry-construction-v1.webp",
+      "sha256": "c8d9e0ed701e60e604bcf0ad427af17a97ecf0fe5ceb146fa900fc2be9ea96be",
+      "size": [
+        1600,
+        800
+      ],
+      "alt": "Construction and municipal industry illustration: buildings, road and utility conduits"
+    },
+    {
+      "key": "power",
+      "original": "src/assets/company-icons/industry-power-v1.png",
+      "web": "public/company-icons/industry-power-v1.webp",
+      "sha256": "0efe4e1989ad6eda9e3fd34d46dbb5e71b034485b183e5b6f748e9733c882e6c",
+      "size": [
+        1600,
+        800
+      ],
+      "alt": "Power engineering illustration: switchgear cabinets and transformer"
+    },
+    {
+      "key": "industrial",
+      "original": "src/assets/company-icons/industry-industrial-v1.png",
+      "web": "public/company-icons/industry-industrial-v1.webp",
+      "sha256": "fc17c432c31c24ff9e3bf17c7d1cca2f572a5b201143f07b9879937e1d7860cb",
+      "size": [
+        1600,
+        800
+      ],
+      "alt": "Industrial manufacturing illustration: factory, processing tank and motor"
+    },
+    {
+      "key": "distribution",
+      "original": "src/assets/company-icons/industry-distribution-v1.png",
+      "web": "public/company-icons/industry-distribution-v1.webp",
+      "sha256": "6988ee9535b063cd97f9828bfe26448e2b9e9da1e7717ffd44d712170ddfc65d",
+      "size": [
+        1600,
+        800
+      ],
+      "alt": "Electrical distribution illustration: cable coils, electrical panel and supply cartons"
+    }
+  ],
+  "restoredQualitySource": "9fe3463:src/data/design/quality-manufacturing.json, five sprite crops from public/figma/6b5a7dc5c021-7aff4.png",
+  "scope": "Only About industry illustration slots and Manufacturing five-step illustrations. Text, numbers and layout retained."
+}
