@@ -13,10 +13,16 @@ import { createProductDetails } from '../data/product-details';
 import { createCaseStudyLayout } from '../data/case-study-layout';
 import companyAbout from '../data/company-about.json';
 import CompanyPageStyles from '../components/CompanyPageStyles.astro';
+import CompanyPageDetails from '../components/CompanyPageDetails.astro';
 export function getStaticPaths(){const all=Object.values(import.meta.glob('../data/design/*.json',{eager:true,import:'default'})) as any[];const aboutIndex=all.findIndex(page=>page.slug==='about');if(aboutIndex>=0)all[aboutIndex]=companyAbout;const template=all.find(page=>page.slug==='products/jy-yjv-3x25');return [...all.filter(page=>page!==template),...createProductDetails(template)].map(page=>({params:{page:page.slug},props:{page}}));}
 const {page}=Astro.props;
 const root=page.slug==='applications/project'?createCaseStudyLayout(page.root):page.root;
+const isCompany=['about','quality-manufacturing','certifications','support'].includes(page.slug);
+const footer=isCompany?root.children.find((node:any)=>node.attrs?.['data-name']==='fotter'):null;
+const bodyRoot=footer?{...root,attrs:{...root.attrs,'data-company-original':''},style:{...root.style,height:footer.style.top},children:root.children.filter((node:any)=>node!==footer)}:root;
+const footerRoot=footer?{...footer,style:{...footer.style,top:'0','--native-top':'0'}}:null;
+const brand=isCompany?'Xin Jingyuan':'Xinjingyuan';
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex, nofollow"/><meta name="description" content={page.description??`${page.title} — Xinjingyuan Cable products, manufacturing and professional service.`}/><title>{page.title} | Xinjingyuan Cable</title>{['about','quality-manufacturing','certifications','support'].includes(page.slug)&&<CompanyPageStyles/>}</head>
-<body class="design-body"><div class="site" id="top"><SiteHeader theme={page.slug.startsWith('products/jy-')?'plain':'photo'}/><main class="design-canvas" data-page={page.slug} data-product-model={page.productModel} data-figma-id={page.id} style={`height:calc(${page.height} * var(--u))`}><DesignNode node={root} productCenter={page.slug==='products'}/></main></div><SiteInteractions/></body></html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex, nofollow"/><meta name="description" content={page.description??`${page.title} — Xinjingyuan Cable products, manufacturing and professional service.`}/><title>{page.title} | {brand} Cable</title>{['about','quality-manufacturing','certifications','support'].includes(page.slug)&&<CompanyPageStyles/>}</head>
+<body class="design-body"><div class="site" id="top"><SiteHeader theme={page.slug.startsWith('products/jy-')?'plain':'photo'} brand={brand}/><main class:list={["design-canvas",isCompany&&"company-complete"]} data-page={page.slug} data-product-model={page.productModel} data-figma-id={page.id} style={`height:calc(${page.height} * var(--u))`}><DesignNode node={bodyRoot} productCenter={page.slug==='products'}/>{isCompany&&<CompanyPageDetails page={page.slug}/>}{footerRoot&&<div class="company-footer-shell"><DesignNode node={footerRoot}/></div>}</main></div><SiteInteractions/></body></html>

@@ -31,8 +31,8 @@
 [data-home-concise] .closing > .contact { padding-top: var(--home-section-gap); }
 [data-home-concise] .hero { grid-template-rows: calc(960 * var(--u)) calc(700 * var(--u)); }
 [data-home-concise] .hero-copy h1 { font-size: calc(82 * var(--u)); line-height: 1.08; letter-spacing: -.045em; }
-[data-home-concise] .hero-description { margin-top: calc(36 * var(--u)); margin-bottom: calc(56 * var(--u)); }
-[data-home-concise] .hero-features { padding-top: calc(112 * var(--u)); gap: calc(24 * var(--u)); }
+[data-home-concise] .hero-description { margin-top: calc(36 * var(--u)); margin-bottom: calc(188 * var(--u)); }
+[data-home-concise] .hero-features { padding-top: calc(248 * var(--u)); gap: calc(24 * var(--u)); }
 [data-home-concise] .category summary > span:nth-child(2) { white-space: normal; }
 [data-home-concise] .category-list { min-height: calc(310 * var(--u)); }
 [data-home-concise] :is(h1,h2,h3,.inspection-tab-title) { text-transform: capitalize; }
@@ -164,6 +164,21 @@
 .range-number { padding-top: 2px; font-size: var(--home-number-size); line-height: var(--home-number-leading); font-weight: 300; letter-spacing: calc(-.3 * var(--u)); font-variant-numeric: tabular-nums; color: var(--ink); }
 .range-item-copy { min-width: 0; position: relative; left: var(--range-copy-offset); }
 .range-symbol { display: block; width: 36px; height: 36px; color: #000; }
+.range-symbol-art { transform-box: fill-box; transform-origin: center; }
+@keyframes range-symbol-sway {
+  0%,100% { transform: rotate(0deg); }
+  20% { transform: rotate(-4deg); }
+  40% { transform: rotate(3deg); }
+  60% { transform: rotate(-2deg); }
+  80% { transform: rotate(1deg); }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .range-symbol:hover .range-symbol-art { animation: range-symbol-sway 640ms ease-in-out 1; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .concise-range li:focus-within .range-symbol-art { animation: range-symbol-sway 640ms ease-in-out 1; }
+}
+
 .concise-range h3 { font-size: var(--home-card-size); font-weight: 500; line-height: var(--home-card-leading); letter-spacing: var(--home-card-tracking); margin: 0 0 12px; color: var(--ink); }
 .concise-range h3 a:is(:hover,:focus-visible),.range-footer > p a:is(:hover,:focus-visible) { color: var(--orange); }
 .concise-range li p { font-size: var(--home-body-size); line-height: var(--home-body-leading); letter-spacing: var(--home-body-tracking); font-weight: 400; max-width: 52ch; color: #585959; }
@@ -238,6 +253,8 @@
 [data-home-concise] .footer > div a { font-size: inherit; }
 /* Match the legacy certificate specificity; other pages keep their own design. */
 [data-home-concise] .home-product-note { font-size: var(--home-detail-size); line-height: var(--home-detail-leading); letter-spacing: var(--home-detail-tracking); font-weight: 400; }
+[data-home-concise] .products .section-intro p { width: 100%; max-width: none; }
+[data-home-concise] .products .home-product-note + .product-grid { margin-top: 60px; }
 [data-home-concise] #home-compliance .home-certificate-heading h4,
 [data-home-concise] #home-compliance .home-certificate-card h4 { font-size: var(--home-certificate-size); line-height: var(--home-certificate-leading); letter-spacing: var(--home-body-tracking); font-weight: 500; }
 [data-home-concise] #home-compliance .home-certificate-card p { font-size: var(--home-detail-size); line-height: var(--home-certificate-copy-leading); letter-spacing: var(--home-detail-tracking); font-weight: 400; }
@@ -273,7 +290,7 @@
   [data-home-concise] .hero-copy h1 { font-size: clamp(30px,7.4vw,58px); line-height: 1.1; letter-spacing: -.04em; }
   [data-home-concise] .hero-main { min-height: 580px; }
   [data-home-concise] .hero-description { width: 76%; margin-top: 28px; margin-bottom: 32px; }
-  [data-home-concise] .hero-features { padding: 32px 24px; gap: 24px; }
+  [data-home-concise] .hero-features { padding: 32px 24px; gap: 32px; }
   [data-home-concise] .category-list { min-height: 0; }
   .home-concise-content h2 { margin-bottom: 20px; }
   .industry-layout { --industry-columns: 40px minmax(0,1fr); --industry-gap: 16px; }

@@ -13,8 +13,8 @@
     "/news/**",
     "/posts/**"
   ],
-  "presentation": "Existing Figma page trees, section sequence, typography, colours, image frames and native interactions retained. Source text condensed into existing slots; no placeholder commercial numbers published.",
-  "brand": "Keep existing website spelling Xinjingyuan; legal certificate holder remains Jingyuan Cable Co., Ltd. SEO source files unchanged.",
+  "presentation": "Original Figma visual sections retained. Complete provided material is included in native expandable detail rows before the original footer on the four scoped routes; unknown and illustrative client inputs are omitted.",
+  "brand": "The four scoped routes use client-confirmed Xin Jingyuan; legal certificate holder remains Jingyuan Cable Co., Ltd. Protected routes retain existing output.",
   "confirmations": {
     "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/kb-bootstrap/客户确认记录.md",
     "sha256": "6c1edccf3e8ee2b515fc4b1f1f4b88f90644f5aa56c3ae5a48309c55f204975d",
@@ -137,5 +137,6 @@
       "outputSha256": "b69345d4a81baa97fc7b014a3fcfc1e9c203fe6de96989235ba098a20a740192",
       "method": "Original photo proportionally resized to max 1200 px and encoded WebP quality 88; no structural edits"
     }
-  ]
+  ],
+  "contentExpansion": "brief/company-content-coverage.json"
 }

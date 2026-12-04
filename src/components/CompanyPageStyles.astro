@@ -1,4 +1,12 @@
 <style is:inline>
+.design-canvas[data-page="about"] [data-company-industry-title]{transition:transform .2s ease}
+.design-canvas[data-page="about"] [data-company-industry-title]::before{content:"";position:absolute;left:calc(-16 * var(--u));top:50%;width:calc(5 * var(--u));height:calc(5 * var(--u));transform:translateY(-50%);background:#e0452d;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.design-canvas[data-page="about"] [data-company-industry-card]:is(:hover,:focus-within) [data-company-industry-title]{transform:translateX(calc(16 * var(--u)))}
+.design-canvas[data-page="about"] [data-company-industry-card]:is(:hover,:focus-within) [data-company-industry-title]::before{opacity:1}
+
+@media(prefers-reduced-motion:reduce){
+ .design-canvas[data-page="about"] [data-company-industry-title],.design-canvas[data-page="about"] [data-company-industry-title]::before{transition:none}
+}
 /* Keep the support photograph visible while shading the overlaid copy. */
 .design-canvas[data-page="support"] [data-node-id="377:150"]::after{
  content:"";position:absolute;inset:0;pointer-events:none;
@@ -7,12 +15,18 @@
 
 /* About order-process photo: darker lower half behind the white copy. */
 @media(min-width:801px){
+ .design-canvas[data-page="quality-manufacturing"]{--qc-section-shift:calc(140px - 42 * var(--u))}
+ .design-canvas[data-page="quality-manufacturing"] :is([data-node-id="326:92"],[data-node-id="326:140"],[data-node-id="343:9"]){top:calc(var(--native-top) + var(--qc-section-shift))!important}
+ .design-canvas[data-page="quality-manufacturing"] [data-company-original]{height:calc(8414 * var(--u) + var(--qc-section-shift))!important}
+
  .design-canvas[data-page="about"] [data-node-id="356:310"]::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(0deg,rgba(9,14,19,.94) 0%,rgba(9,14,19,.86) 25%,rgba(9,14,19,.66) 55%,rgba(9,14,19,.2) 80%,transparent 100%);
  }
 }
 @media(max-width:800px){
+ .design-canvas[data-page="quality-manufacturing"] [data-node-id="326:140"]{margin-top:104px!important}
+
  .design-canvas[data-page="support"] [data-node-id="377:150"]::after{opacity:.4}
 
  .design-canvas[data-page="about"] [data-node-id="353:9"]{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;gap:16px!important}
@@ -32,3 +46,26 @@
  .design-canvas[data-page="quality-manufacturing"] img[data-company-quality-icon]{position:absolute!important;inset:auto!important;left:var(--native-left)!important;top:var(--native-top)!important;width:var(--native-width)!important;height:var(--native-height)!important;max-width:none!important;object-fit:fill!important}
 }
 </style>
+
+<script>
+ // Keep the requested gap exact when inspection text or viewport size changes.
+ const canvas=document.querySelector<HTMLElement>('.design-canvas[data-page="quality-manufacturing"]');
+ const inspection=canvas?.querySelector<HTMLElement>('[data-node-id="326:28"]');
+ const original=canvas?.querySelector<HTMLElement>('[data-company-original]');
+ if(canvas&&inspection&&original){
+  let queued=false;
+  const update=()=>{
+   queued=false;
+   if(innerWidth<=800){canvas.style.removeProperty('--qc-section-shift');return;}
+   const nativeTop=6652*(innerWidth/1920)+original.getBoundingClientRect().top;
+   const shift=inspection.getBoundingClientRect().bottom+140-nativeTop;
+   const current=parseFloat(canvas.style.getPropertyValue('--qc-section-shift'));
+   if(!Number.isFinite(current)||Math.abs(current-shift)>.1)canvas.style.setProperty('--qc-section-shift',shift+'px');
+  };
+  const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update);}};
+  new ResizeObserver(schedule).observe(inspection);
+  addEventListener('resize',schedule,{passive:true});
+  void document.fonts.ready.then(schedule);
+  update();
+ }
+</script>

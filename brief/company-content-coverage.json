@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-04",
+  "scope": [
+    "about",
+    "quality-manufacturing",
+    "certifications",
+    "support"
+  ],
+  "sources": [
+    {
+      "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/kb-bootstrap/客户确认记录.md",
+      "sha256": "6c1edccf3e8ee2b515fc4b1f1f4b88f90644f5aa56c3ae5a48309c55f204975d",
+      "role": "Latest client confirmations, 2026-11-26-02, 2026-11-29-01/02"
+    },
+    {
+      "page": "about",
+      "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/content/TRUST-01/en/page.md",
+      "sha256": "538be0e38485338eb437e75237285e521f64cb4b9056d88eabab2e3a62075f3f"
+    },
+    {
+      "page": "quality-manufacturing",
+      "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/content/PROOF-01/en/page.md",
+      "sha256": "75d8410d5a4cbd870a098412886230b2e0e106b3fdb908ee2b13904d58864d93"
+    },
+    {
+      "page": "certifications",
+      "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/content/PROOF-02/en/page.md",
+      "sha256": "6eb1951bcea2203b715ee4d29a1081076f960ec2761be9ee9aea4cf8a4818273"
+    },
+    {
+      "page": "support",
+      "path": "/Users/biliqun/Desktop/工作/阿力达工作/workspace-seo/projects/Jingyuan/工作区/content/CONV-01/en/page.md",
+      "sha256": "e23f183940bc404c8838b7f49f76b58feb0cccea9c7f28ffa2f75bf5baaac682"
+    }
+  ],
+  "modules": [
+    {
+      "page": "about",
+      "module": "m1-company-identity",
+      "source": "TRUST-01/en/page.md#m1-company-identity",
+      "output": "src/content/company-details/about-01.md",
+      "title": "Company Identity, Location and Brand",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "about",
+      "module": "m2-supply-role-operations",
+      "source": "TRUST-01/en/page.md#m2-supply-role-operations",
+      "output": "src/content/company-details/about-02.md",
+      "title": "Manufacturing Role, Departments and How We Work",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "about",
+      "module": "m3-domestic-buyer-structure",
+      "source": "TRUST-01/en/page.md#m3-domestic-buyer-structure",
+      "output": "src/content/company-details/about-03.md",
+      "title": "Anonymized Domestic Customer Structure in China",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "about",
+      "module": "m4-credentials-boundaries",
+      "source": "TRUST-01/en/page.md#m4-credentials-boundaries",
+      "output": "src/content/company-details/about-04.md",
+      "title": "Domestic Licences, Certifications and Clear Supply Boundaries",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "about",
+      "module": "m5-milestones-team-contact",
+      "source": "TRUST-01/en/page.md#m5-milestones-team-contact",
+      "output": "src/content/company-details/about-05.md",
+      "title": "Company Milestones and Departments",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "quality-manufacturing",
+      "module": "m01_hero_identity",
+      "source": "PROOF-01/en/page.md#m01_hero_identity",
+      "output": "src/content/company-details/quality-manufacturing-01.md",
+      "title": "Factory Identity, Location and Manufacturing Role",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "quality-manufacturing",
+      "module": "m02_production_workflow",
+      "source": "PROOF-01/en/page.md#m02_production_workflow",
+      "output": "src/content/company-details/quality-manufacturing-02.md",
+      "title": "In-House Production Processes and Workshop Equipment",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "quality-manufacturing",
+      "module": "m03_inhouse_testing_qc",
+      "source": "PROOF-01/en/page.md#m03_inhouse_testing_qc",
+      "output": "src/content/company-details/quality-manufacturing-03.md",
+      "title": "In-House Testing Laboratory, Quality Control, and Witness Inspection",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "quality-manufacturing",
+      "module": "m04_license_system_boundaries",
+      "source": "PROOF-01/en/page.md#m04_license_system_boundaries",
+      "output": "src/content/company-details/quality-manufacturing-04.md",
+      "title": "Production Licence Scope, ISO Systems, and Verification Boundaries",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "quality-manufacturing",
+      "module": "m05_domestic_track_record",
+      "source": "PROOF-01/en/page.md#m05_domestic_track_record",
+      "output": "src/content/company-details/quality-manufacturing-05.md",
+      "title": "Domestic China Supply Track Record and Buyer Sector Distribution",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "quality-manufacturing",
+      "module": "m06_capacity_commercial_gaps",
+      "source": "PROOF-01/en/page.md#m06_capacity_commercial_gaps",
+      "output": "src/content/company-details/quality-manufacturing-06.md",
+      "title": "Technical Specifications and Factory Inspection Enquiries",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "certifications",
+      "module": "m01-scope-boundary",
+      "source": "PROOF-02/en/page.md#m01-scope-boundary",
+      "output": "src/content/company-details/certifications-01.md",
+      "title": "Document Scope and Export-Market Boundary",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "certifications",
+      "module": "m02-licences-and-iso",
+      "source": "PROOF-02/en/page.md#m02-licences-and-iso",
+      "output": "src/content/company-details/certifications-02.md",
+      "title": "Manufacturing Licence and ISO Management System Certificates",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "certifications",
+      "module": "m03-ccc-and-cheari",
+      "source": "PROOF-02/en/page.md#m03-ccc-and-cheari",
+      "output": "src/content/company-details/certifications-03.md",
+      "title": "China Compulsory Certification (CCC) and Supporting Type Test Reports",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "certifications",
+      "module": "m04-type-tests-and-gb31247",
+      "source": "PROOF-02/en/page.md#m04-type-tests-and-gb31247",
+      "output": "src/content/company-details/certifications-04.md",
+      "title": "Third-Party Type Test Reports and GB 31247-2014 Fire Performance Records",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "certifications",
+      "module": "m05-export-market-comparison",
+      "source": "PROOF-02/en/page.md#m05-export-market-comparison",
+      "output": "src/content/company-details/certifications-05.md",
+      "title": "How China Domestic Records Compare with UK, EU and Destination-Market Approvals",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "certifications",
+      "module": "m06-document-access-and-verification",
+      "source": "PROOF-02/en/page.md#m06-document-access-and-verification",
+      "output": "src/content/company-details/certifications-06.md",
+      "title": "Document Register and Technical Enquiry Checklist",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "support",
+      "module": "m1-who-scope",
+      "source": "CONV-01/en/page.md#m1-who-scope",
+      "output": "src/content/company-details/support-01.md",
+      "title": "Who Can Enquire and What Cable Ranges We Quote",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "support",
+      "module": "m2-rfq-inputs",
+      "source": "CONV-01/en/page.md#m2-rfq-inputs",
+      "output": "src/content/company-details/support-02.md",
+      "title": "Information to Include in Your Cable Enquiry",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "support",
+      "module": "m3-documents-support",
+      "source": "CONV-01/en/page.md#m3-documents-support",
+      "output": "src/content/company-details/support-03.md",
+      "title": "Test Documents and Technical Support Available With a Quote",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "support",
+      "module": "m4-commercial-terms",
+      "source": "CONV-01/en/page.md#m4-commercial-terms",
+      "output": "src/content/company-details/support-04.md",
+      "title": "MOQ, Payment and Packaging",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    },
+    {
+      "page": "support",
+      "module": "m5-channels-next-steps",
+      "source": "CONV-01/en/page.md#m5-channels-next-steps",
+      "output": "src/content/company-details/support-05.md",
+      "title": "Contact Information and Service Request Handling",
+      "handling": "Full confirmed material; exclude pending items and supersede old commercial/form wording as recorded in decisions."
+    }
+  ],
+  "decisions": [
+    "Keep existing image frames, icons, gradients, card layouts and page order. Place complete details before each existing footer using native expandable rows; page length follows content.",
+    "Omit pending client data, illustrative numbers, placeholder contacts and draft form-field policy. Do not change SEO production source files.",
+    "Latest client confirmations supersede old wording on custom international specifications, per-model MOQ/production slots, T/T and packaging.",
+    "Only the four requested routes use Xin Jingyuan naming; protected homepage, news, product and other routes remain unchanged.",
+    "Keep all 22 document URLs. Full model-level tables and document register are also included directly in the certifications page.",
+    "Adapt UK/EU comparison to current official guidance, including transition to Regulation (EU) 2024/3110. No overseas approval claims added."
+  ],
+  "regulatoryReferences": [
+    {
+      "url": "https://www.gov.uk/guidance/construction-products-regulation-in-great-britain",
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/product-regulations-by-sector-and-current-approaches-to-product-marking-ukca-and-ce-regimes/product-regulations-by-sector-and-current-approaches-to-product-marking-ukca-and-ce-regimes",
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://single-market-economy.ec.europa.eu/sectors/construction/construction-products-regulation-cpr/cpr-overview_en",
+      "checked": "2026-12-04"
+    },
+    {
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/3110/oj/eng",
+      "checked": "2026-12-04"
+    }
+  ],
+  "excludedPendingItems": [
+    "TRUST-01: unverified operational milestones, headcounts and staff biographies, overseas contacts/hours/languages/SLA",
+    "PROOF-01: factory area, ownership/lease, active line counts and output, unconfirmed fixed commercial numbers",
+    "CONV-01: draft mandatory form/upload policy, sample charges/lengths, fixed lead times, deposit percentages, L/C, Incoterms/ports, overseas contact placeholders and response promises",
+    "Photographs already appear in the original visual sections; no duplicate images or newly invented assets are inserted."
+  ],
+  "verification": {
+    "modules": 22,
+    "tables": 10,
+    "viewports": [
+      1920,
+      1280,
+      800,
+      390,
+      320
+    ],
+    "noJavaScriptRoutes": 4,
+    "protectedPagesUnchanged": 21,
+    "originalPdfsUnchanged": 22
+  }
+}
