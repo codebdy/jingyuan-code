@@ -1,0 +1,57 @@
+/* Shared mobile reading scale. Desktop keeps the imported design typography. */
+@media screen and (max-width:800px){
+ .site{--mobile-body-size:14px;--mobile-subtitle-size:18px;--mobile-section-size:28px}
+ .design-canvas[data-page] .dnode[data-mobile-type="caption"]{font-size:12px!important;line-height:1.5!important}
+ .design-canvas[data-page] .dnode[data-mobile-type="body"]{font-size:var(--mobile-body-size)!important;line-height:1.6!important;letter-spacing:-.01em!important}
+ .design-canvas[data-page] .dnode[data-mobile-type="subheading"]{font-size:var(--mobile-subtitle-size)!important;line-height:1.35!important;letter-spacing:-.02em!important}
+ .design-canvas[data-page] .dnode[data-mobile-type="section"]{font-size:var(--mobile-section-size)!important;line-height:1.2!important;letter-spacing:-.035em!important}
+ .design-canvas[data-page] [data-action] .dnode[data-mobile-type]{font-size:14px!important;line-height:1.4!important}
+ .design-canvas[data-page] .dnode[data-order-step-content]>p.dnode{font-size:18px!important;line-height:1.35!important}
+ .design-canvas.company-complete .company-details-heading h2{font-size:28px;line-height:1.2}
+ .design-canvas.company-complete .company-details-heading>p{font-size:14px;line-height:1.6}
+ .design-canvas.company-complete .company-detail-topic>summary h3{font-size:18px;line-height:1.35;letter-spacing:-.02em}
+ .design-canvas.company-complete .company-detail-body{font-size:14px;line-height:1.6}
+ .design-canvas.company-complete .company-detail-body h3{font-size:18px;line-height:1.35;margin-top:24px;margin-bottom:14px}
+ .design-canvas.company-complete .company-detail-body p{margin-bottom:16px}
+ .design-canvas.company-complete .company-detail-body table{font-size:14px;line-height:1.6}
+ .design-canvas.company-complete .company-detail-body th,.design-canvas.company-complete .company-detail-body td{padding:12px}
+ .site[data-home-concise]{--home-card-size:18px;--home-card-leading:24px;--home-card-tracking:-.36px;--home-body-size:14px;--home-body-leading:22.4px;--home-body-tracking:-.14px;--home-detail-size:12px;--home-detail-leading:18px}
+ .site[data-home-concise] .concise-certificate-library{--home-certificate-size:18px}
+ .site[data-home-concise] :is(.hero-description,.hero-features p,.section-intro p,.solutions-intro p,.story-copy p,.contact-intro p,.home-product-note,.product-information p,.process p,.application-copy p,.news-copy p,.concise-faq-row p,.concise-faq-intro>p,.range-description,.home-resources-intro,.home-resources-links p){font-size:14px!important;line-height:1.6!important}
+ .site[data-home-concise] :is(.hero-features h3,.product-card h3,.process h3,.solution-copy h3,.news-copy h3,.news-heading h3,.solutions-intro h3,.concise-faq-row button,.order-tabs button,.home-resources-links a){font-size:18px!important;line-height:1.35!important;letter-spacing:-.02em!important}
+ .news-detail-body .article-prose{font-size:14px;line-height:1.6}
+ .news-detail-body .article-prose :is(h2,h3),.news-detail-body .article-neighbour h2{font-size:18px;line-height:1.35}
+ .news-detail-body .article-neighbour.is-unavailable p{font-size:14px}
+}
+
+/* Complete mobile coverage for shared resources, dialogs and original nested text. */
+@media screen and (max-width:800px){
+ .design-canvas[data-page] .dnode[data-mobile-type] :is(p,span).dnode:not([data-mobile-type]){font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
+ .design-canvas[data-page] [data-name="fotter"] a p.dnode{font-size:14px!important;line-height:1.6!important}
+ .site[data-home-concise] :is(.section-intro h2,.solutions-intro h2,.application-copy h2,.home-concise-content h2,.news-heading h2,.story-copy h3){font-size:28px!important;line-height:1.2!important}
+ .site[data-home-concise] :is(.hero-features h2,.category-panel>h2,.selection-search h2,.stat h3,.contact-information h3,.concise-faq-row h3){font-size:18px!important;line-height:1.35!important}
+ .site[data-home-concise] :is(.selection-search p,.news-heading p,.home-resources-copy p,.contact-card-description,.search-status){font-size:14px!important;line-height:1.6!important}
+ .site[data-home-concise] .footer-links a,.site[data-home-concise] .contact-information dd{font-size:14px;line-height:1.6}
+ .site .resource-header h1{font-size:32px!important;line-height:1.2!important}
+ .site .resource-content,.site .resource-content :is(p,ul,ol){font-size:14px!important;line-height:1.6!important}
+ .site .resource-content :is(h2,h3,h4){font-size:18px!important;line-height:1.35!important}
+ .site .resource-content #home-document-title{font-size:28px!important;line-height:1.2!important}
+ .site .resource-content .guide-card span{font-size:14px!important;line-height:1.6!important}
+ .news-detail-body .article-neighbour p{font-size:14px;line-height:1.6}
+ .site :is(.inquiry-dialog,.navigation-search,.media-dialog) h2{font-size:24px!important;line-height:1.25!important}
+ .site :is(.inquiry-dialog,.navigation-search,.media-dialog) p{font-size:14px!important;line-height:1.6!important}
+ .site .inquiry-dialog-submit{font-size:14px}
+}
+/* A compact visual toggle; the entire question remains a generous touch target. */
+@media screen and (max-width:800px){
+ .site :is(.company-detail-indicator,.concise-faq-icon,.faq-indicator){width:24px!important;height:24px!important;flex:0 0 24px!important}
+ .site :is(.company-detail-indicator,.concise-faq-icon,.faq-indicator)::before,.site :is(.company-detail-indicator,.concise-faq-icon,.faq-indicator)::after{width:10px!important;height:1.5px!important}
+ .site .concise-faq-icon::before,.site .concise-faq-icon::after{margin-left:-5px!important;margin-top:-.75px!important}
+ .site .company-detail-topic>summary,.site .concise-faq-row button{min-height:44px;gap:12px}
+ .site .design-canvas [data-faq-toggle]{min-height:44px!important;padding-right:40px!important}
+}
+
+@media screen and (max-width:800px){
+ body .media-dialog h2{font-size:24px!important;line-height:1.25!important}
+ body .media-dialog p{font-size:14px!important;line-height:1.6!important}
+}

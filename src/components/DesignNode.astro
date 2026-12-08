@@ -31,6 +31,7 @@ if(['280:4','280:46','280:53','280:60','280:67','280:74'].includes(attrs['data-n
 if(['372:169','375:199','372:191','375:207'].includes(attrs['data-node-id']))attrs['data-service-card']='';
 if(['372:172','375:201','372:193','375:209'].includes(attrs['data-node-id']))attrs['data-service-paint']='';
 if(['372:112','375:204','372:196','375:212'].includes(attrs['data-node-id']))attrs['data-service-copy']='';
+if(['372:188','375:202','372:194','375:210'].includes(attrs['data-node-id']))attrs['data-service-badge']='';
 if(attrs['data-node-id']==='310:1227')attrs['data-video-trigger-slot']='';
 if(attrs['data-node-id']==='310:1226')attrs['data-video-copy']='';
 if(attrs['data-catalog-card']!==undefined)attrs['data-product-href']=productPath(catalogModel);
@@ -56,6 +57,13 @@ const applicationCard=Astro.props.applicationCard||attrs['data-application-card'
 if(applicationCard&&node.tag==='p'&&Number(node.style?.['--design-font'])===14&&textOf(node).length>100)attrs['data-application-description']='';
 const isNewsTitle=!!newsArticle&&node.tag==='p'&&textOf(node).trim()===newsArticle.title;
 const isTextPart=(value:any):boolean=>typeof value==='string'||(['p','span','br'].includes(value.tag)&&(value.children??[]).every(isTextPart));
+// Use a reading hierarchy on mobile rather than scaling every PC font mechanically.
+const designFont=Number(node.style?.['--design-font']);
+if(!isText&&designFont>0&&designFont<=64&&children.every(isTextPart)&&/\p{L}/u.test(textOf(node))&&attrs['data-counter']===undefined){
+ const longCopy=textOf(node).trim().length>90&&Number(node.style?.fontWeight??400)<500;
+ const paragraphGroup=node.tag==='div'&&designFont<=32&&children.filter((child:any)=>typeof child!=='string'&&child.tag==='p').length>1;
+ attrs['data-mobile-type']=attrs['data-document-title']!==undefined?'subheading':longCopy||paragraphGroup?'body':designFont<=12?'caption':designFont<=18?'body':designFont<=32?'subheading':'section';
+}
 if(!isText&&Number(node.style?.['--design-font'])>=32&&children.every(isTextPart)&&attrs['data-action']===undefined&&attrs['data-counter']===undefined&&/\p{L}/u.test(textOf(node)))attrs['data-title-reveal']='';
 ---
 {isText?node:!node.omit&&<Tag {...attrs} class:list={classes} style={renderStyle}>{attrs['data-product-media-slot']?<ProductMediaFrame model={attrs['data-product-media-slot']}><Astro.self node={children.find((child:any)=>child.attrs?.['data-node-id']==='273:1394')}/></ProductMediaFrame>:attrs['data-node-id']==='310:1227'?<ManufacturingVideoButton placement="inline"/>:isSelectionGlyph?<span class="selection-glyph">{children}</span>:isCategoryTitle?<a href={productCategoryPath(centerCategory!)} data-product-category-link aria-label={`View ${centerCategory} products`}>{children.map((child:any)=><Astro.self node={child}/>)}</a>:isNewsTitle?<a href={newsPath(newsArticle!.title)} data-news-heading>{children.map((child:any)=><Astro.self node={child} newsArticle={newsArticle} centerCategory={centerCategory}/>)}</a>:children.map((child:any)=><Astro.self node={child} productCenter={productCenter} catalogModel={catalogModel} applicationCard={applicationCard} newsArticle={newsArticle} centerCategory={centerCategory}/>)}{attrs['data-faq-toggle']!==undefined&&<span class="faq-indicator" aria-hidden="true"/>}{attrs['data-node-id']==='305:769'&&<ManufacturingVideoButton/>}</Tag>}

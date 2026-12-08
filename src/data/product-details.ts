@@ -98,6 +98,9 @@ export function createProductDetails(template: any) {
       productImage ||= id === '273:1394' || id === '300:192';
       if (text[id] !== undefined) node.children = [text[id]];
       if (id === '273:1417' || id === '300:424') node.style.textTransform = 'none';
+      if (id === '275:1851') node.attrs['data-product-info-frame'] = '';
+      if (id === '275:1852') node.attrs['data-product-info-list'] = '';
+      if (['275:1841','273:1407','273:1411','273:1415','273:1419','273:1423'].includes(id)) node.attrs['data-product-quick-row'] = '';
       if (id === '275:1849' || id === '273:1404') node.attrs['data-product-spec-heading'] = '';
       if (['275:1849', '273:1404', '275:1850', '275:1845'].includes(id)) node.tag = 'span';
       if (id === '275:1850' || id === '275:1845') node.attrs['aria-hidden'] = 'true';

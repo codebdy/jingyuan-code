@@ -1,0 +1,36 @@
+/* Mobile composition and compact calls to action; the desktop artwork stays intact. */
+@media screen and (max-width:800px){
+ .site[data-home-concise] .hero-main{display:flex;flex-direction:column;align-items:flex-start;min-height:0;padding:112px 24px 40px}
+ .site[data-home-concise] .hero-copy{display:contents;margin:0;padding:0;width:auto}
+ .site[data-home-concise] .hero-copy h1{order:0;max-width:100%;width:100%;font-weight:500}
+ .site[data-home-concise] .hero-copy .typewriter-line{max-width:100%;white-space:normal}
+ .site[data-home-concise] .hero-cable{--mobile-cable-length:min(280px,calc(100vw - 80px));position:relative;inset:auto;order:1;align-self:flex-start;flex:none;width:var(--mobile-cable-length);height:80px;margin:12px 0;overflow:visible}
+ .site[data-home-concise] .hero-cable-frame{width:100%;height:100%}
+ .site[data-home-concise] .hero-cable img{position:absolute;left:50%;top:50%;width:auto;height:var(--mobile-cable-length);max-width:none;object-fit:contain;transform:translate(-50%,-50%) rotate(90deg)}
+ .site[data-home-concise] .hero-description{order:2;width:100%;margin:0 0 24px}
+ .site[data-home-concise] .banner-action{order:3}
+ .site a.action{width:fit-content!important;max-width:100%!important;min-height:44px!important;height:auto!important;padding:10px 16px!important;font-size:14px!important;line-height:1.4!important;align-items:center!important;justify-content:space-between;gap:12px;white-space:normal}
+ .site .action img{width:16px!important;height:16px!important;max-width:16px;max-height:16px;object-fit:contain;margin:0!important}
+ .site .design-canvas[data-page] .dnode[data-button-shell]{width:fit-content!important;max-width:100%!important;min-height:0!important}
+ .site .design-canvas[data-page] .dnode[data-action]:not([data-action-kind="text"]){width:fit-content!important;max-width:100%!important;min-height:44px!important;height:auto!important;padding:10px 16px!important;font-size:14px!important;line-height:1.4!important;align-items:center!important;justify-content:center!important}
+ .site .design-canvas[data-page] [data-action] img{width:16px!important;height:16px!important;max-width:16px!important;max-height:16px!important;object-fit:contain!important}
+ .site .application-controls a{min-height:44px;height:auto;padding:10px 16px;font-size:14px;gap:10px}
+ .site .inquiry-dialog-submit{min-height:44px;padding:10px 16px;font-size:14px}
+ .media-dialog .media-actions :is(button,a){min-height:44px;padding:10px 16px;font-size:14px;line-height:1.4}
+}
+
+/* The reduced-motion poster has extra transparent space at the rotated left end. */
+@media screen and (max-width:800px) and (prefers-reduced-motion:reduce){
+ .site[data-home-concise] .hero-cable img{left:calc(var(--mobile-cable-length) * .3773087071)}
+}
+
+/* Product cutouts fit their mobile frames without inheriting fixed PC crop dimensions. */
+@media screen and (max-width:800px){
+ .site[data-home-concise] .product-card .product-image{inset:48px 32px 20px;width:auto;height:auto;transform:none;overflow:visible}
+ .site[data-home-concise] .product-3 .product-image{transform:scaleY(-1)}
+ .site[data-home-concise] .product-card .product-image img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+ .site .design-canvas .mobile-product-visual{height:260px}
+ .site .design-canvas .mobile-product-visual>[data-image-stage],.site .design-canvas .product-main-media>[data-image-stage]{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important}
+ .site .design-canvas :is(.mobile-product-visual,.product-main-media) [data-image-stage] .dnode:not(img){position:absolute!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;transform:none!important;translate:none!important;rotate:none!important;scale:none!important;mask-image:none!important;clip-path:none!important}
+ .site .design-canvas :is(.mobile-product-visual,.product-main-media) [data-image-stage] img[data-photo]{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;padding:24px!important;box-sizing:border-box}
+}

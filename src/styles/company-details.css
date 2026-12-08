@@ -44,6 +44,14 @@
  .company-detail-indicator::before,.company-detail-indicator::after{width:14px;height:2px}
  .company-detail-body{margin-top:16px;padding-top:16px;font-size:16px}
 }
+@media screen and (max-width:800px){
+ .company-detail-body{box-sizing:border-box;max-height:500px;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#bababa #f3f3f3;padding-right:12px}
+ .company-detail-body:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+ @supports selector(::-webkit-scrollbar){.company-detail-body{scrollbar-width:auto;scrollbar-color:auto}}
+ .company-detail-body::-webkit-scrollbar{width:6px}
+ .company-detail-body::-webkit-scrollbar-track{background:#f3f3f3}
+ .company-detail-body::-webkit-scrollbar-thumb{background:#bababa;border-radius:3px}
+}
 @media print{.company-details{display:block}.company-detail-body{display:block!important}.company-detail-topic::details-content{display:block!important}.company-table-scroll{overflow:visible}.company-detail-body table{min-width:0;font-size:9pt}}
 
 @media(prefers-reduced-motion:reduce){.company-detail-indicator,.company-detail-indicator::after{transition:none}}

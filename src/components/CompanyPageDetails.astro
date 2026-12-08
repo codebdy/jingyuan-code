@@ -20,7 +20,7 @@ const label=labels[page];
  <div class="company-detail-topics">
   {sections.map(({Content,frontmatter},i)=><details class="company-detail-topic" open={i===0} id={`detail-${frontmatter.module}`} data-company-detail={frontmatter.module}>
    <summary><h3>{frontmatter.title}</h3><span class="company-detail-indicator" aria-hidden="true"></span></summary>
-   <div class="company-detail-body"><Content/></div>
+   <div class="company-detail-body" role="region" aria-label={frontmatter.title} tabindex="0"><Content/></div>
   </details>)}
  </div>
 </section>
