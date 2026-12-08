@@ -359,7 +359,7 @@
   .certificate-library-intro { max-width: none; }
   .certificate-library-intro .home-section-label { margin-bottom: 24px; }
   #home-credential-library .home-certificate-heading { align-items: start; flex-direction: column; gap: 24px; margin-bottom: 32px; }
-  #home-credential-library .home-certificate-controls { align-self: end; }
+  #home-credential-library .home-certificate-controls { align-self: flex-start; }
   #home-credential-library .home-certificate-controls button { min-width: 44px; min-height: 44px; }
   #home-credential-library .home-certificate-viewport,#home-credential-library :is(.certificate-carousel-track,.certificate-carousel-group) { gap: 16px; }
   #home-credential-library .home-certificate-card { width: clamp(260px,76vw,320px); }
