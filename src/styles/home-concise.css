@@ -32,7 +32,7 @@
 [data-home-concise] .hero { grid-template-rows: calc(960 * var(--u)) calc(700 * var(--u)); }
 [data-home-concise] .hero-copy h1 { font-size: calc(82 * var(--u)); line-height: 1.08; letter-spacing: -.045em; }
 [data-home-concise] .hero-description { margin-top: calc(36 * var(--u)); margin-bottom: calc(188 * var(--u)); }
-[data-home-concise] .hero-features { padding-top: calc(248 * var(--u)); gap: calc(24 * var(--u)); }
+[data-home-concise] .hero-features { --hero-feature-inset: calc(100% * 47 / 478); justify-content: flex-end; padding: 0 0 var(--hero-feature-inset) var(--hero-feature-inset); gap: calc(24 * var(--u)); }
 [data-home-concise] .category summary > span:nth-child(2) { white-space: normal; }
 [data-home-concise] .category-list { min-height: calc(310 * var(--u)); }
 [data-home-concise] :is(h1,h2,h3,.inspection-tab-title) { text-transform: capitalize; }

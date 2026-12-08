@@ -34,7 +34,7 @@
  .site[data-home-concise]{--home-section-gap:0px;--home-section-padding:32px}
  .site[data-home-concise] .hero-main{padding-top:98px;padding-bottom:var(--mobile-space-section)}
  .site[data-home-concise] .hero-description{margin-bottom:var(--mobile-space-md)}
- .site[data-home-concise] .hero-features{padding:var(--mobile-space-lg);gap:var(--mobile-space-lg)}
+ .site[data-home-concise] .hero-features{padding:var(--mobile-space-lg) var(--hero-feature-inset) var(--hero-feature-inset);gap:var(--mobile-space-lg)}
  .site[data-home-concise] .category-panel{padding:var(--mobile-space-lg)}
  .site[data-home-concise] .category-list{gap:var(--mobile-space-md);margin-top:var(--mobile-space-lg)}
  .site[data-home-concise] .selection-search,.site[data-home-concise] .search-scenarios{margin-top:var(--mobile-space-lg)}
