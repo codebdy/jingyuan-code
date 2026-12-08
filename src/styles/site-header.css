@@ -78,19 +78,19 @@ main section[id] { scroll-margin-top: calc(var(--site-header-height) + 16px); }
 
 /* Explicit disclosure state prevents invisible desktop dropdowns occupying mobile space. */
 @media screen and (max-width:800px){
- .header #primary-navigation{gap:8px;align-items:stretch}
+ .header #primary-navigation{gap:0;align-items:stretch;padding-block:16px}
  .header #primary-navigation .nav-section{width:100%;flex:none;min-width:0}
  .header #primary-navigation .nav-section-link{display:none}
- .header #primary-navigation .nav-expand{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:8px 0;color:#fff;text-align:left;font:inherit;line-height:1.4}
+ .header #primary-navigation .nav-expand{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:4px 0;color:#fff;text-align:left;font:inherit;line-height:1.4}
  .header #primary-navigation .nav-expand>span:first-child{min-width:0}
  .header #primary-navigation .nav-expand-icon{position:relative;flex:0 0 16px;width:16px;height:16px}
  .header #primary-navigation .nav-expand-icon::before,.header #primary-navigation .nav-expand-icon::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
  .header #primary-navigation .nav-expand-icon::after{transform:translate(-50%,-50%) rotate(90deg);transition:opacity .2s ease}
  .header #primary-navigation .nav-expand[aria-expanded="true"] .nav-expand-icon::after{opacity:0}
  .header #primary-navigation .nav-expand:is(:hover,:focus-visible){color:var(--orange)}
- .header #primary-navigation .nav-submenu{display:none!important;position:static;min-width:0;width:100%;padding:4px 0 8px 12px;visibility:hidden;opacity:0;translate:none;pointer-events:none}
+ .header #primary-navigation .nav-submenu{display:none!important;position:static;min-width:0;width:100%;padding:0 0 4px 12px;visibility:hidden;opacity:0;translate:none;pointer-events:none}
  .header #primary-navigation .nav-section[data-nav-open="true"]>.nav-submenu{display:flex!important;flex-direction:column;gap:0;visibility:visible;opacity:1;pointer-events:auto}
- .header #primary-navigation .nav-submenu a{display:flex;align-items:center;min-height:44px;padding:10px 12px;color:#bababa;background:#000;font-size:14px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+ .header #primary-navigation .nav-submenu a{display:flex;align-items:center;min-height:36px;padding:6px 12px;color:#bababa;background:#000;font-size:14px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
  .header #primary-navigation .nav-submenu a:is(:hover,:focus-visible){color:var(--orange)}
 }
 @media(prefers-reduced-motion:reduce){.header #primary-navigation .nav-expand-icon::after{transition:none}}
