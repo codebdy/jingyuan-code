@@ -7,12 +7,34 @@ import { navigation } from '../data/navigation';
 import { categories } from '../data/home';
 import InquiryDialog from './InquiryDialog.astro';
 const {theme='home',brand='Xinjingyuan'}=Astro.props;
+// Mobile submenus point only to existing pages and document sections.
+const submenuLinks:Record<string,{label:string;href:string}[]>={
+ applications:[{label:'All Applications',href:'/applications/'},{label:'Project Case Study',href:'/applications/project/'}],
+ products:categories.map(category=>({label:category,href:`/products/category/?category=${encodeURIComponent(category)}`})),
+ 'quality-manufacturing':[{label:'Manufacturing & Quality',href:'/quality-manufacturing/'},{label:'Production & Quality Details',href:'/quality-manufacturing/#company-details'},{label:'Licences & Certificates',href:'/certifications/'},{label:'Document Library',href:'/certifications/documents/'}],
+ about:[{label:'Company Profile',href:'/about/'},{label:'Company Information',href:'/about/#company-details'}],
+ news:[{label:'Company News',href:'/news/'},{label:'Cable Guides',href:'/posts/'}],
+ support:[{label:'Service Support',href:'/support/'},{label:'Technical & Order Details',href:'/support/#company-details'}],
+ contact:[{label:'Contact Us',href:'/contact/'},{label:'Privacy Policy',href:'/privacy/'}],
+};
 ---
 <header class:list={['header',`header--${theme}`]} data-node-id="75:27">
   <a class="nav-logo" href="/" aria-label={`${brand} Cable — Home`} aria-current={Astro.url.pathname==='/'?'page':undefined}><img src="/branding/xinjingyuan-logo-white.svg" alt={`${brand} Cable`} width="196" height="200" /></a>
   <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">Menu <span>+</span></button>
   <nav aria-label="Main navigation" id="primary-navigation">
-    {navigation.filter(({slug})=>slug!=='home').map(({ label, slug }) => slug==='products'?<span class="nav-products"><a href="/products/" aria-current={Astro.url.pathname.startsWith('/products/')?'page':undefined}>{label}</a><div class="product-menu">{categories.map(category=><a href={`/products/category/?category=${encodeURIComponent(category)}`}>{category}</a>)}</div></span>:<a href={`/${slug}/`} aria-current={Astro.url.pathname.startsWith(`/${slug}/`)?'page':undefined}>{label.replace('Xinjingyuan',brand)}</a>)}
+    {navigation.filter(({slug})=>slug!=='home').map(({label,slug,title})=>{
+      const heading=label.replace(/ \+$/,'').replace('Xinjingyuan',brand);
+      return <div class:list={['nav-section',slug==='products'&&'nav-products']} data-nav-section={slug} data-nav-open="false">
+        <div class="nav-section-row">
+          <a class="nav-section-link" href={`/${slug}/`} aria-current={Astro.url.pathname.startsWith(`/${slug}/`)?'page':undefined}>{label.replace('Xinjingyuan',brand)}</a>
+          <button type="button" class="nav-expand" aria-expanded="false" aria-controls={`nav-submenu-${slug}`} data-nav-expand><span>{heading}</span><span class="nav-expand-icon" aria-hidden="true"></span></button>
+        </div>
+        <div class:list={['nav-submenu',slug==='products'&&'product-menu']} id={`nav-submenu-${slug}`} aria-label={`${title} links`}>
+          {slug==='products'&&<a class="nav-mobile-overview" href="/products/">All Products</a>}
+          {submenuLinks[slug].map(link=><a href={link.href}>{link.label}</a>)}
+        </div>
+      </div>;
+    })}
   </nav>
   <div class="header-tools">
     <button type="button" class="search-shortcut" aria-label="Search cable products" data-nav-search><span class="nav-search-icon" aria-hidden="true"></span></button>
@@ -29,11 +51,29 @@ const {theme='home',brand='Xinjingyuan'}=Astro.props;
   addEventListener('pageshow', updateHeader);
   updateHeader();
   const menu = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
-  menu.addEventListener('click', () => {
-    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  const mobile=matchMedia('(max-width:800px)');
+  const nav=header.querySelector<HTMLElement>('#primary-navigation')!;
+  const sections=Array.from(nav.querySelectorAll<HTMLElement>('[data-nav-section]'));
+  const setSection=(section:HTMLElement,open:boolean)=>{
+    section.dataset.navOpen=String(open);
+    section.querySelector('[data-nav-expand]')?.setAttribute('aria-expanded',String(open));
+  };
+  const setMenu=(open:boolean)=>{
+    menu.setAttribute('aria-expanded',String(open));
+    menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+    menu.querySelector('span')!.textContent=open?'−':'+';
+    if(!open){sections.forEach(section=>setSection(section,false));nav.scrollTop=0;}
+  };
+  menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+  sections.forEach(section=>section.querySelector('[data-nav-expand]')?.addEventListener('click',()=>{
+    const open=section.dataset.navOpen!=='true';
+    sections.forEach(item=>setSection(item,item===section&&open));
+  }));
+  header.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){event.preventDefault();setMenu(false);menu.focus();}
   });
-  header.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { menu.setAttribute('aria-expanded', 'false'); menu.focus(); } });
-  document.querySelectorAll('#primary-navigation a').forEach(link => link.addEventListener('click', () => menu.setAttribute('aria-expanded', 'false')));
+  nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenu(false)));
+  mobile.addEventListener('change',()=>setMenu(false));
   const searchDialog=document.querySelector<HTMLDialogElement>('#navigation-search')!;
   document.querySelector('[data-nav-search]')?.addEventListener('click',()=>searchDialog.showModal());
   searchDialog.querySelector('button.dialog-close')?.addEventListener('click',()=>searchDialog.close());

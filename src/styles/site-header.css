@@ -34,8 +34,8 @@
 .header--home:not(.is-scrolled) .nav-logo img{filter:brightness(0)}
 .nav-logo:is(:hover,:focus-visible){opacity:.8}
 .header nav { display: flex; align-items: center; gap: calc(53 * var(--u)); margin-right:auto; letter-spacing: calc(-.36 * var(--u)); line-height: normal; }
-.header nav > a, .header .nav-products > a, .header .inquiry, .header .search-shortcut, .header .menu-toggle { color: var(--nav-color); }
-.header nav > a:is(:hover, :focus-visible), .header .nav-products:is(:hover, :focus-within) > a,
+.header .nav-section-link, .header .inquiry, .header .search-shortcut, .header .menu-toggle { color: var(--nav-color); }
+.header .nav-section-link:is(:hover, :focus-visible), .header .nav-products:is(:hover, :focus-within) .nav-section-link,
 .header .inquiry:is(:hover, :focus-visible), .header .search-shortcut:is(:hover, :focus-visible),
 .header .menu-toggle:is(:hover, :focus-visible) { color: var(--nav-hover); }
 .header-tools { display: flex; gap: calc(37 * var(--u)); align-items: flex-start; }
@@ -64,9 +64,33 @@ main section[id] { scroll-margin-top: calc(var(--site-header-height) + 16px); }
   .header-tools { gap: 22px; }
   .header nav { display: none; position: absolute; inset: 74px 0 auto; max-height: calc(100dvh - 74px); overflow-y: auto; background: #000; color: #fff; padding: 24px; font-size: 16px; gap: 20px; }
   .header:has(.menu-toggle[aria-expanded='true']) nav { display: flex; flex-direction: column; align-items: flex-start; }
-  .header nav > a, .header .nav-products > a { color: #fff; }
-  .header nav > a:is(:hover, :focus-visible), .header .nav-products:is(:hover, :focus-within) > a { color: var(--orange); }
+  .header .nav-section-link { color: #fff; }
+  .header .nav-section-link:is(:hover, :focus-visible), .header .nav-products:is(:hover, :focus-within) .nav-section-link { color: var(--orange); }
   .product-menu { position: static; padding-top: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .header,.nav-logo img { transition: none; } }
 @media print { .header, .header.is-scrolled { position: absolute; background: transparent; --nav-color: #000; --nav-hover: #000; } }
+
+/* Desktop keeps direct navigation and the original product hover dropdown. */
+.header .nav-section-row{display:contents}
+.header .nav-expand,.header .nav-mobile-overview,.header .nav-submenu:not(.product-menu){display:none}
+.header :is(.nav-expand,.nav-submenu a):focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+/* Explicit disclosure state prevents invisible desktop dropdowns occupying mobile space. */
+@media screen and (max-width:800px){
+ .header #primary-navigation{gap:8px;align-items:stretch}
+ .header #primary-navigation .nav-section{width:100%;flex:none;min-width:0}
+ .header #primary-navigation .nav-section-link{display:none}
+ .header #primary-navigation .nav-expand{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:8px 0;color:#fff;text-align:left;font:inherit;line-height:1.4}
+ .header #primary-navigation .nav-expand>span:first-child{min-width:0}
+ .header #primary-navigation .nav-expand-icon{position:relative;flex:0 0 16px;width:16px;height:16px}
+ .header #primary-navigation .nav-expand-icon::before,.header #primary-navigation .nav-expand-icon::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+ .header #primary-navigation .nav-expand-icon::after{transform:translate(-50%,-50%) rotate(90deg);transition:opacity .2s ease}
+ .header #primary-navigation .nav-expand[aria-expanded="true"] .nav-expand-icon::after{opacity:0}
+ .header #primary-navigation .nav-expand:is(:hover,:focus-visible){color:var(--orange)}
+ .header #primary-navigation .nav-submenu{display:none!important;position:static;min-width:0;width:100%;padding:4px 0 8px 12px;visibility:hidden;opacity:0;translate:none;pointer-events:none}
+ .header #primary-navigation .nav-section[data-nav-open="true"]>.nav-submenu{display:flex!important;flex-direction:column;gap:0;visibility:visible;opacity:1;pointer-events:auto}
+ .header #primary-navigation .nav-submenu a{display:flex;align-items:center;min-height:44px;padding:10px 12px;color:#bababa;background:#000;font-size:14px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+ .header #primary-navigation .nav-submenu a:is(:hover,:focus-visible){color:var(--orange)}
+}
+@media(prefers-reduced-motion:reduce){.header #primary-navigation .nav-expand-icon::after{transition:none}}
