@@ -395,3 +395,14 @@
 @media print {
   [data-industry-enhanced] .industry-panel { grid-template-rows: 1fr; opacity: 1; }
 }
+
+/* Scope reading size to process copy, including the disclosure wrapper. */
+@media screen and (min-width:801px){
+ [data-home-concise] .process-description .process-body{font-size:clamp(16px,calc(18 * var(--u)),18px);line-height:1.55;letter-spacing:-.02em;margin-top:12px;color:#4c4c4c}
+}
+@media screen and (min-width:801px) and (max-width:1280px){
+ [data-home-concise] .manufacturing{--process-copy-room:max(0px,calc(220px - 250 * var(--u)))}
+ [data-home-concise] .manufacturing>.home-original-frame{height:max(calc(1670 * var(--u) + 2 * var(--process-copy-room)),calc(1197 * var(--u) + 2 * var(--process-copy-room) + 280px))}
+ [data-home-concise] .process-3{top:calc(767 * var(--u) + var(--process-copy-room))}
+ [data-home-concise] .process-5{top:calc(1197 * var(--u) + 2 * var(--process-copy-room))}
+}
