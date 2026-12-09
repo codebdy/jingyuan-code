@@ -395,11 +395,3 @@
 @media print {
   [data-industry-enhanced] .industry-panel { grid-template-rows: 1fr; opacity: 1; }
 }
-
-/* Process copy remains readable after the disclosure script adds its clip wrapper. */
-@media screen and (min-width:801px){
- [data-home-concise] .process-description p:not(.process-tags){font-size:18px;line-height:1.55;letter-spacing:-.02em;margin-top:12px}
-}
-@media screen and (min-width:801px) and (max-width:1279px){
- [data-home-concise] .process-description p:not(.process-tags){font-size:16px}
-}
