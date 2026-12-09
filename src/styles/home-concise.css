@@ -163,7 +163,7 @@
 .concise-range li:last-child { border-bottom: 0; padding-bottom: 0; }
 .range-number { padding-top: 2px; font-size: var(--home-number-size); line-height: var(--home-number-leading); font-weight: 300; letter-spacing: calc(-.3 * var(--u)); font-variant-numeric: tabular-nums; color: var(--ink); }
 .range-item-copy { min-width: 0; position: relative; left: var(--range-copy-offset); }
-.range-symbol { display: block; width: 36px; height: 36px; flex-shrink: 0; color: #000; }
+.range-symbol { display: block; width: clamp(20px,calc(28 * var(--u)),28px); height: clamp(20px,calc(28 * var(--u)),28px); justify-self: center; flex-shrink: 0; color: #000; }
 .range-symbol-art { transform-box: fill-box; transform-origin: center; }
 @keyframes range-symbol-sway {
   0%,100% { transform: rotate(0deg); }
