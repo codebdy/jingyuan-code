@@ -92,7 +92,7 @@ const homeCaseSlides = await Promise.all(factorySlides.map(async ({asset,...slid
               <Asset file="9501d.svg" class="solutions-line solutions-line-top" /><Asset file="9501d.svg" class="solutions-line solutions-line-header" /><Asset file="9501d.svg" class="solutions-line solutions-line-bottom" />
               {solutions.map((solution, i) => <article class:list={['solution-card', { featured: i === 1 }]} id={`solution-${i + 1}`}>
                 <Asset file="3b066.svg" class="solution-vertical" />
-                <div class="solution-label"><span>{i === 1 && <i aria-hidden="true" />}{solution.label}</span><span>[ {i + 1} ]</span></div>
+                <div class="solution-label"><span>{solution.label}</span><span>[ {i + 1} ]</span></div>
                 <div class="solution-image" data-node-id={solution.node}><Asset file="4b6a9.png" alt={solution.label + ' illustration'} style={`left: ${solution.offset}`} /></div>
                 <div class="solution-copy"><h3>{solution.title}</h3><p class="solution-description">{solution.description}</p><div class="tags">{solution.tags.map(tag => <span>{tag}</span>)}</div><div class="solution-specs"><p>Conductor Material: Copper / Aluminium (by model)</p><Asset file="d0e0b.svg" /><p>Conductor Structure: Single Core / Multi-Core</p><Asset file="d0e0b.svg" /></div></div>
                 <Action href={`/applications/?sector=${encodeURIComponent(solution.label)}`} icon={i === 1 ? '1ae74.svg' : '6c854.svg'} />

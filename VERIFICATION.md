@@ -864,3 +864,8 @@
 
 - 桌面取消 `.products > .home-original-frame` 固定 `960u` 高度，改为 `height: auto; padding-bottom: max(0px, calc((100% - 1680 * var(--u)) / 2))`；手机 `.products` 底部留白由 `32px` 调整为 `24px`（`var(--mobile-space-lg)`）。
 - 浏览器实测 1920×1080（左/右/下 120px）、1440×900（90px）、900×800（56.25px）、390×844（24px）三边灰色留白完全一致，无卡片溢出或页面横向溢出。本地预览 `dist/` 样式已同步，因当前终端 `PATH` 未包含 `pnpm` 暂未重新执行完整 `pnpm build`。
+
+## 2026-12-10 首页应用卡片悬停橙点与大标题变橙
+
+- 移除 `src/pages/index.astro` 中第二张应用卡片的静态 `<i>` 橙点；在 `src/styles/home.css` 中为四张 `.solution-card` 统一添加 `::before` `5u` 橙色方点与 `.solution-copy h3` 悬停/聚焦变橙（`#E0452D`），移入时标签右移 `16u`、移出复原，减少动效模式关闭过渡。
+- 浏览器实测 1440×900 与 1280×800：默认四卡均无橙点且左对齐（22.5px / 20px），悬停单卡时仅该卡出现橙点（右移 +12.0px / +10.67px）且大标题变 `#E0452D`，移出完全恢复。本地预览 `dist/` 已同步，`git diff --check` 通过。

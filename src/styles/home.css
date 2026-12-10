@@ -101,12 +101,15 @@ img { display: block; }
 .solution-vertical { position: absolute; left: 0; top: 0; transform: rotate(90deg); transform-origin: 0 0; width: calc(766 * var(--u)); height: calc(1 * var(--u)); }
 .solution-vertical-end { left: 100%; }
 .solution-label { font-size: calc(14 * var(--u)); color: #4c4c4c; line-height: calc(17 * var(--u)); letter-spacing: calc(-.28 * var(--u)); display: flex; justify-content: space-between; align-items: center; white-space: nowrap; }
-.solution-label > span:first-child { display: flex; align-items: center; gap: calc(11 * var(--u)); }
-.solution-label i { display: block; width: calc(5 * var(--u)); height: calc(5 * var(--u)); background: var(--orange); }
+.solution-label > span:first-child { position: relative; display: flex; align-items: center; gap: calc(11 * var(--u)); transition: transform .2s ease; }
+.solution-label > span:first-child::before { content: ""; position: absolute; left: calc(-16 * var(--u)); top: 50%; width: calc(5 * var(--u)); height: calc(5 * var(--u)); transform: translateY(-50%); background: var(--orange); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.solution-card:is(:hover, :focus-within) .solution-label > span:first-child { transform: translateX(calc(16 * var(--u))); }
+.solution-card:is(:hover, :focus-within) .solution-label > span:first-child::before { opacity: 1; }
 .solution-image { margin-top: calc(79 * var(--u)); margin-left: calc(48 * var(--u)); position: relative; width: calc(242 * var(--u)); height: calc(228 * var(--u)); overflow: hidden; mix-blend-mode: darken; }
 .solution-image img { position: absolute; width: 449.59%; height: 238.6%; top: -71.99%; max-width: none; }
 .solution-copy { margin-top: calc(50 * var(--u)); }
-.solution-copy h3 { font-size: calc(24 * var(--u)); font-weight: 500; line-height: calc(29 * var(--u)); letter-spacing: calc(-.48 * var(--u)); color: #000; white-space: nowrap; }
+.solution-copy h3 { font-size: calc(24 * var(--u)); font-weight: 500; line-height: calc(29 * var(--u)); letter-spacing: calc(-.48 * var(--u)); color: #000; white-space: nowrap; transition: color .28s ease; }
+.solution-card:is(:hover, :focus-within) .solution-copy h3 { color: var(--orange); }
 .solution-description { font-size: calc(14 * var(--u)); line-height: calc(18 * var(--u)); color: #868686; margin-top: calc(7 * var(--u)); width: calc(355 * var(--u)); height: calc(54 * var(--u)); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .tags { display: flex; gap: calc(6 * var(--u)); align-items: start; }
 .tags span { background: var(--gray); color: #fff; padding: calc(3 * var(--u)) calc(8 * var(--u)); font-size: calc(12 * var(--u)); line-height: calc(15 * var(--u)); white-space: nowrap; }
@@ -387,6 +390,9 @@ dialog dl > div { display: flex; justify-content: space-between; border-bottom: 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   a,button { transition: none; }
+  .solution-label > span:first-child,
+  .solution-label > span:first-child::before,
+  .solution-copy h3 { transition: none; }
   .action:is(:hover, :focus-visible) .button-arrow,
   .text-link:is(:hover, :focus-visible) .diagonal,
   .selection-guide:is(:hover, :focus-visible) > img { animation: none; }
