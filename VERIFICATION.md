@@ -884,3 +884,8 @@
 
 - 还原 `src/styles/home.css` 与 `src/styles/application-summaries.css` 中与 Figma 原稿一致板块的原始字号与限高；在 `home-concise.css` 中建立 `--home-intro-size: 18u`（首页大标题下描述）、`--home-body-size: 14u`（正文描述）、`--home-tag-size: 12u`（标签类文字）三档比例；同步调整其他页面非原稿模块（`company-details.css`、`interaction-refinements.css`、`news-detail.css`、`StandaloneResource.astro`、`posts/index.astro`）标题下描述与正文为 `14u`、标签类为 `12u`；手机端保持 `14px / 1.6` 正文与 `12px` 标签。
 - 浏览器实测 `/`（1440×900 与 390×844）、`/about/` 与 `/posts/xlpe-vs-pvc-cable/`（1440×900）：原稿板块无重叠无裁切，三档字阶（1440 下单行分别 18px / 15px / 11–13px 行高）准确对齐，0 控制台错误、0 横向溢出。本地预览 `dist/` 已同步，`git diff --check` 通过。
+
+## 2026-12-10 首页产品范围标题描述居左并配 480×320 图片
+
+- 修改 `src/components/HomeProductRange.astro` 与 `src/styles/home-concise.css`：将 `(Product Range)` 标签、`Six Product Lines We Make` 标题及描述统一放入左栏左对齐，并在下方加入厂内实拍电缆盘图片（`/company/finished-power-cable-steel-drum.webp`），桌面 `width: min(100%, 480px); aspect-ratio: 480 / 320; margin-top: calc(32 * var(--u))`，手机等比全宽、`margin-top: 24px`。
+- 浏览器实测 1920×1080（左 120px，图 480×320）、1440×900（左 90px，图 480×320，描述至图间距 24px）、1280×800（左 80px，图 430.93×287.28）与 390×844（左 24px，图 342×228，间距 24px）：图片加载 200、0 重叠、0 横向溢出。本地预览 `dist/` 已同步，`git diff --check` 通过。

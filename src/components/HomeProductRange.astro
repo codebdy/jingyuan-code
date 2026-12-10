@@ -32,10 +32,13 @@ const tail = more.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
 <section class="concise-section concise-range" id="home-product-scope" aria-labelledby="range-title">
   <div class="container range-layout">
     <header class="range-intro">
+      <SectionLabel label="Product Range" class="range-label" />
       <h2 id="range-title">{title}</h2>
       <p class="range-description">{intro}</p>
+      <figure class="range-photo" data-reveal-block data-reveal-kind="image">
+        <img src="/company/finished-power-cable-steel-drum.webp" alt="Finished power cable wound on a steel drum inside the Xinhe workshop" width="480" height="320" loading="lazy" decoding="async" />
+      </figure>
     </header>
-    <SectionLabel label="Product Range" class="range-label" />
     <div class="range-list-layout">
       <ul data-reveal-group>{products.map((product,index) => <li>
         <span class="range-number" aria-hidden="true">({String(index+1).padStart(2,'0')})</span>

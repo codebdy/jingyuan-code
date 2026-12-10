@@ -708,3 +708,7 @@
 ## 2026-12-10 回归原稿字阶与三档描述/标签规范（覆盖上条 18u 统一修改）
 
 - 用户推翻上一轮将全站正文统一改为 18u 的方案，明确新标准：与 Figma 原稿一致的板块完全按设计稿还原（恢复 `home.css` 与 `application-summaries.css` 原稿字号与限高）；首页大标题下描述统一为 `18u`（`--home-intro-size`），首页其余正文描述统一为 `14u`（`--home-body-size`）；其他页面标题下描述及正文统一为 `14u`（涵盖公司资料 `company-details.css`、内页 FAQ `interaction-refinements.css`、文章/指南 `news-detail.css`、独立资源 `StandaloneResource.astro` 与 `posts/index.astro`，原稿固定内页继续按设计稿保留）；标签类文字（小标签、图注、日期、面包屑与元信息标签等）统一为 `12u`（`--home-tag-size`）。手机端继续保持 `14px / 1.6` 正文与 `12px` 标签层级。
+
+## 2026-12-10 首页产品范围标题描述居左并配 480×320 图片
+
+- 用户截图指定首页 `Six Product Lines We Make` 板块标题与描述改为左栏左对齐（取代此前右缩进标题与通栏引言），并在左栏标题及描述下方放置 `480px × 320px` 图片（复用已授权厂内实拍 `/company/finished-power-cable-steel-drum.webp`，通过 `width: min(100%, 480px); aspect-ratio: 480 / 320` 在 `>=1440px` 精确呈现 `480×320`，窄桌面与手机按 `3:2` 等比适配、不溢出）。右栏 `(01)–(06)` 编号列表、小图标及底部按钮保持原有结构与交互。
