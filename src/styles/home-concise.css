@@ -398,6 +398,7 @@
 
 /* Scope reading size to process copy, including the disclosure wrapper. */
 @media screen and (min-width:801px){
+ [data-home-concise] .products>.home-original-frame{height:auto;padding-bottom:max(0px,calc((100% - 1680 * var(--u)) / 2))}
  [data-home-concise] .process-description .process-body{font-size:clamp(16px,calc(18 * var(--u)),18px);line-height:1.55;letter-spacing:-.02em;margin-top:12px;color:#4c4c4c}
 }
 @media screen and (min-width:801px) and (max-width:1280px){

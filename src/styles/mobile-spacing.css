@@ -41,7 +41,8 @@
  .site[data-home-concise] .selection-guide{height:104px}
  .site[data-home-concise] .selection-guide span{margin:var(--mobile-space-lg)}
  .site[data-home-concise] >main>:is(.products,.solutions,.manufacturing,.about){padding-top:var(--mobile-space-section)}
- .site[data-home-concise] >main>:is(.products,.solutions,.manufacturing){padding-bottom:var(--mobile-space-section)}
+ .site[data-home-concise] >main>:is(.solutions,.manufacturing){padding-bottom:var(--mobile-space-section)}
+ .site[data-home-concise] >main>.products{padding-bottom:var(--mobile-space-lg)}
  .site[data-home-concise] .concise-section{padding-block:var(--mobile-space-section)}
  .site[data-home-concise] .product-grid{margin-top:var(--mobile-space-lg);gap:var(--mobile-space-md)}
  .site[data-home-concise] .product-card{min-height:0}
