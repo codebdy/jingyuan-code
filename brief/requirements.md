@@ -704,3 +704,7 @@
 ## 2026-12-10 正文内容文字色号统一为 #4C4C4C
 
 - 用户要求将正文内容文字色号统一为 `#4C4C4C`（覆盖此前 `#585959`、`#868686`、`#999` 等浅色底正文差异）。同步更新首页（`home.css`、`home-concise.css`、`home-editorial.css`）及内页共用正文样式（`company-details.css`、`interaction-refinements.css`、`news-detail.css`、`service-cards.css`、`visual-refinements.css`、`StandaloneResource.astro`、`posts/index.astro`）；深色背景与品牌橙底上的文字继续保持高对比度浅色/深炭黑色，标题、辅助标签与按钮悬停配色不变。
+
+## 2026-12-10 首页各板块正文描述字号统一自适应
+
+- 用户要求整个网页不同板块的正文描述字号在不同屏幕尺寸下保持统一（覆盖 2026-12-10 此前局部将流程正文定为 14u 的处理）。首页桌面端（`>=801px`）全部板块正文描述统一使用 `--home-body-size: calc(18 * var(--u))`、行高 `calc(24 * var(--u))`、字距 `calc(-.36 * var(--u))`（含首屏优势、产品说明、应用卡片、生产流程 01–05 与底部说明、行业、检验、资质说明与证书卡片、关于与数据说明、订购、FAQ、新闻卡片与底部联系卡片；首屏 22u 主导语与产品范围 40u 大引言保留原层级）；手机端（`<=800px`）全部正文统一 `14px / 1.6`。`.solution-description` 三行限高同步按 `3 * var(--home-body-leading)` 适配，`.company-detail-body` 桌面同步为 `18u / 24u`。

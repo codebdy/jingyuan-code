@@ -16,7 +16,7 @@
 .company-detail-topic[open] .company-detail-indicator::after{transform:translate(-50%,-50%) rotate(90deg) scaleX(0);opacity:0}
 .company-detail-topic>summary:is(:hover,:focus-visible) .company-detail-indicator{background:var(--orange)}
 .company-detail-topic>summary:focus-visible,.company-table-scroll:focus-visible{outline:2px solid var(--orange);outline-offset:6px}
-.company-detail-body{margin-top:calc(16 * var(--u));padding:calc(16 * var(--u)) 0 0;border-top:1px solid #dedede;min-width:0;font-size:clamp(14px,calc(16 * var(--u)),16px);line-height:1.5;overflow-wrap:anywhere;color:#4c4c4c}
+.company-detail-body{margin-top:calc(16 * var(--u));padding:calc(16 * var(--u)) 0 0;border-top:1px solid #dedede;min-width:0;font-size:calc(18 * var(--u));line-height:calc(24 * var(--u));letter-spacing:calc(-.36 * var(--u));overflow-wrap:anywhere;color:#4c4c4c}
 .company-detail-body p{margin:0 0 18px}
 .company-detail-body h3{margin:30px 0 16px;font-size:clamp(18px,calc(24 * var(--u)),24px);font-weight:500;line-height:1.25;color:#1e1e1e;letter-spacing:-.02em}
 .company-detail-body h3:first-child{margin-top:0}

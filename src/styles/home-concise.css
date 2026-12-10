@@ -125,7 +125,7 @@
 .documents-statements p { margin: 0; font-size: var(--home-body-size); line-height: var(--home-body-leading); letter-spacing: var(--home-body-tracking); color: #4c4c4c; }
 .documents-statements a { text-decoration: none; transition: color 200ms ease; }
 .documents-statements a:is(:hover,:focus-visible) { color: var(--orange); }
-.documents-note { margin: calc(28 * var(--u)) 0 0; font-size: var(--home-detail-size); line-height: var(--home-detail-leading); letter-spacing: var(--home-detail-tracking); color: #4c4c4c; }
+.documents-note { margin: calc(28 * var(--u)) 0 0; font-size: var(--home-body-size); line-height: var(--home-body-leading); letter-spacing: var(--home-body-tracking); color: #4c4c4c; }
 .concise-credentials { min-width: 0; }
 .concise-credentials .concise-secondary-action { margin-top: 28px; background: #bababa; color: #000; }
 .concise-credentials .concise-secondary-action img { filter: brightness(0); }
@@ -146,7 +146,7 @@
 #home-credential-library .home-certificate-image img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
 #home-credential-library .home-certificate-date { align-self: start; padding: calc(4 * var(--u)) calc(6 * var(--u)); background: #f5f5f3; font-size: var(--home-date-size); line-height: normal; }
 #home-credential-library .home-certificate-card h4 { margin: calc(16 * var(--u)) 0; min-height: 2.7em; font-size: var(--home-certificate-size); line-height: var(--home-certificate-leading); letter-spacing: var(--home-body-tracking); font-weight: 500; }
-#home-credential-library .home-certificate-card p { margin: 0 0 calc(24 * var(--u)); font-size: var(--home-detail-size); line-height: var(--home-certificate-copy-leading); letter-spacing: var(--home-detail-tracking); color: #4c4c4c; }
+#home-credential-library .home-certificate-card p { margin: 0 0 calc(24 * var(--u)); font-size: var(--home-body-size); line-height: var(--home-body-leading); letter-spacing: var(--home-body-tracking); color: #4c4c4c; }
 #home-credential-library .home-certificate-pdf { display: flex; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: calc(16 * var(--u)); border-top: 1px solid #d4d4cf; font-size: var(--home-detail-size); line-height: var(--home-detail-leading); }
 #home-credential-library .home-certificate-card a:is(:hover,:focus-visible) h4 { color: var(--orange); }
 .certificate-library-footer { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.5fr); align-items: start; gap: calc(80 * var(--u)); margin-top: calc(40 * var(--u)); }
@@ -232,7 +232,7 @@
 .concise-faq .container { display: grid; grid-template-columns: minmax(0,683fr) minmax(0,997fr); align-items: start; }
 .concise-faq-intro { min-width: 0; padding-right: calc(64 * var(--u)); }
 .home-concise-content .concise-faq-intro h2 { max-width: none; margin-bottom: calc(6 * var(--u)); }
-.concise-faq-intro > p { margin: 0; font-size: var(--home-detail-size); line-height: var(--home-body-leading); letter-spacing: var(--home-detail-tracking); color: #4c4c4c; }
+.concise-faq-intro > p { margin: 0; font-size: var(--home-body-size); line-height: var(--home-body-leading); letter-spacing: var(--home-body-tracking); color: #4c4c4c; }
 .concise-faq-list { display: grid; gap: calc(12 * var(--u)); min-width: 0; }
 .concise-faq-row { min-width: 0; padding: calc(22 * var(--u)) calc(24 * var(--u)) calc(22 * var(--u)) calc(28 * var(--u)); border: 1px solid #e8e8e8; background: #fefefe; }
 .concise-faq-row h3 { margin: 0; }
@@ -244,7 +244,7 @@
 .concise-faq-icon::after { transform: rotate(90deg); }
 .concise-faq-row [aria-expanded=true] .concise-faq-icon { background: #1e2329; color: #fff; }
 .concise-faq-row [aria-expanded=true] .concise-faq-icon::after { transform: rotate(0); opacity: 0; }
-.concise-faq-row p { font-size: calc(16 * var(--u)); line-height: 1.5; letter-spacing: calc(-.32 * var(--u)); font-weight: 500; color: #4c4c4c; margin: calc(16 * var(--u)) 0 0; padding-top: calc(16 * var(--u)); border-top: 1px solid #dedede; }
+.concise-faq-row p { font-size: var(--home-body-size); line-height: var(--home-body-leading); letter-spacing: var(--home-body-tracking); font-weight: 400; color: #4c4c4c; margin: calc(16 * var(--u)) 0 0; padding-top: calc(16 * var(--u)); border-top: 1px solid #dedede; }
 .concise-faq-row a { text-decoration: underline; text-underline-offset: 4px; }
 .concise-faq-row[data-faq-animated] .faq-answer-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 440ms ease,opacity 360ms; }
 .concise-faq-row[data-open=true] .faq-answer-panel { grid-template-rows: 1fr; opacity: 1; }
@@ -253,7 +253,7 @@
 [data-home-concise] .news-heading h2 .guides-word { color: var(--orange); }
 [data-home-concise] .footer > div a { font-size: inherit; }
 /* Match the legacy certificate specificity; other pages keep their own design. */
-[data-home-concise] .home-product-note { font-size: var(--home-detail-size); line-height: var(--home-detail-leading); letter-spacing: var(--home-detail-tracking); font-weight: 400; }
+[data-home-concise] .home-product-note { font-size: var(--home-body-size); line-height: var(--home-body-leading); letter-spacing: var(--home-body-tracking); font-weight: 400; }
 [data-home-concise] .products .section-intro p { width: 100%; max-width: none; }
 [data-home-concise] .products .home-product-note + .product-grid { margin-top: 60px; }
 [data-home-concise] #home-compliance .home-certificate-heading h4,
@@ -397,8 +397,8 @@
   [data-industry-enhanced] .industry-panel { grid-template-rows: 1fr; opacity: 1; }
 }
 
-/* Keep desktop products bottom margin equal to side margins and scale process copy proportionally with --u. */
+/* Keep desktop products bottom margin equal to side margins and unify process copy to the shared 18u body scale. */
 @media screen and (min-width:801px){
  [data-home-concise] .products>.home-original-frame{height:auto;padding-bottom:max(0px,calc((100% - 1680 * var(--u)) / 2))}
- [data-home-concise] .process-description .process-body{font-size:calc(14 * var(--u));line-height:calc(18 * var(--u));margin-top:calc(20 * var(--u));color:#4c4c4c}
+ [data-home-concise] .process-description .process-body{font-size:var(--home-body-size);line-height:var(--home-body-leading);letter-spacing:var(--home-body-tracking);margin-top:calc(16 * var(--u));color:#4c4c4c}
 }

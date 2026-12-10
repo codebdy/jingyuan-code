@@ -879,3 +879,8 @@
 
 - 将首页及内页共用样式中浅色背景下的正文文字统一改为 `#4C4C4C`（覆盖原 `#585959`、`#868686`、`#999` 等差异），涉及 `home.css`、`home-concise.css`、`home-editorial.css`、`company-details.css`、`interaction-refinements.css`、`news-detail.css`、`service-cards.css`、`visual-refinements.css`、`StandaloneResource.astro`、`posts/index.astro`；深色与品牌橙底文字保持原有高对比度配色。
 - 浏览器 1440×900 逐板块复核首页 14 个区块：浅色底正文均呈现一致清晰的 `#4C4C4C`，深色/橙色区块可读性正常，0 控制台错误与 0 横向溢出。本地预览 `dist/` 样式已同步，`git diff --check` 通过。
+
+## 2026-12-10 首页各板块正文描述字号统一自适应
+
+- 桌面端（`>=801px`）将首页全部板块正文描述统一为 `calc(18 * var(--u))`、行高 `calc(24 * var(--u))`、字距 `calc(-.36 * var(--u))`（含 `home.css`、`home-concise.css`、`application-summaries.css` 及公司资料正文 `company-details.css`）；手机端（`<=800px`）补齐遗漏选择器并统一为 `14px / 1.6`（`mobile-typography.css`）。
+- 浏览器实测 1920×1080 / 1440×900 / 1280×800 / 390×844 四种宽度：`.hero-features`、`.solution-card`（余白 62/46.5/41.37/24px）、`.manufacturing`（0 重叠 0 裁切）、`.about-statistics`（余白 50/37.5/33.34/21px）、`.news-card`（余白 60/45/40.02/16px）、`.contact-information` 全部无重叠、无裁切、无横向溢出。本地预览 `dist/` 已同步，`git diff --check` 通过。
