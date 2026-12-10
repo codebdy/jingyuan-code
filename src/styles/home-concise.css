@@ -263,7 +263,7 @@
 [data-home-concise] .news-heading h2 .guides-word { color: var(--orange); }
 [data-home-concise] .footer > div a { font-size: inherit; }
 /* Match the legacy certificate specificity; other pages keep their own design. */
-[data-home-concise] .home-product-note { font-size: var(--home-body-size); line-height: var(--home-body-leading); letter-spacing: var(--home-body-tracking); font-weight: 400; }
+[data-home-concise] .home-product-note { max-width: none; margin-top: calc(4 * var(--u)); font-size: var(--home-intro-size); line-height: var(--home-intro-leading); letter-spacing: var(--home-intro-tracking); font-weight: 400; }
 [data-home-concise] .products .section-intro p { width: 100%; max-width: none; }
 [data-home-concise] .products .home-product-note + .product-grid { margin-top: 60px; }
 [data-home-concise] #home-compliance .home-certificate-heading h4,

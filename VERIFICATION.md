@@ -889,3 +889,8 @@
 
 - 修改 `src/components/HomeProductRange.astro` 与 `src/styles/home-concise.css`：将 `(Product Range)` 标签、`Six Product Lines We Make` 标题及描述统一放入左栏左对齐，并在下方加入厂内实拍电缆盘图片（`/company/finished-power-cable-steel-drum.webp`），桌面 `width: min(100%, 480px); aspect-ratio: 480 / 320; margin-top: calc(32 * var(--u))`，手机等比全宽、`margin-top: 24px`。
 - 浏览器实测 1920×1080（左 120px，图 480×320）、1440×900（左 90px，图 480×320，描述至图间距 24px）、1280×800（左 80px，图 430.93×287.28）与 390×844（左 24px，图 342×228，间距 24px）：图片加载 200、0 重叠、0 横向溢出。本地预览 `dist/` 已同步，`git diff --check` 通过。
+
+## 2026-12-10 首页 Explore Our Cable Range 副描述对齐 18u
+
+- 将 `src/styles/home-concise.css` 中 `.home-product-note` 由 `14u`（`--home-body-size`）改为与上方 `.section-intro p` 一致的 `18u / 24u / -0.36u`（`--home-intro-size`）并取消 `max-width` 限制，上间距 `4u`。
+- 浏览器 1440×900 实测：`.section-intro p` 与 `.home-product-note` 均为 `x=90px, w=1260px, h=18px`（完全一致），产品区左/右/下灰边距仍精确为 `90px`，0 溢出。本地预览 `dist/` 已同步，`git diff --check` 通过。
