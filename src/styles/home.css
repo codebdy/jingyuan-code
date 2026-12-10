@@ -135,7 +135,7 @@ img { display: block; }
 .process-label > span:first-child { font-weight: 300; }
 .process-toggle { margin-left: auto; font-weight: 300; line-height: calc(18 * var(--u)); }
 .process h3 { font-size: calc(46 * var(--u)); line-height: calc(56 * var(--u)); letter-spacing: calc(-1.84 * var(--u)); font-weight: 500; margin-top: calc(12 * var(--u)); }
-.process-description > p:first-child { font-size: calc(14 * var(--u)); line-height: calc(18 * var(--u)); color: #4c4c4c; margin-top: calc(20 * var(--u)); }
+.process-description .process-body { font-size: calc(14 * var(--u)); line-height: calc(18 * var(--u)); color: #4c4c4c; margin-top: calc(20 * var(--u)); }
 .process-tags { font-size: calc(14 * var(--u)); line-height: calc(18 * var(--u)); color: #868686; margin-top: calc(20 * var(--u)); }
 .manufacturing-outro { position: absolute; top: calc(1421 * var(--u)); left: calc(877 * var(--u)); width: calc(482 * var(--u)); }
 .manufacturing-outro p { font-size: calc(14 * var(--u)); line-height: calc(18 * var(--u)); color: #4c4c4c; height: calc(54 * var(--u)); }

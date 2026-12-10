@@ -869,3 +869,8 @@
 
 - 移除 `src/pages/index.astro` 中第二张应用卡片的静态 `<i>` 橙点；在 `src/styles/home.css` 中为四张 `.solution-card` 统一添加 `::before` `5u` 橙色方点与 `.solution-copy h3` 悬停/聚焦变橙（`#E0452D`），移入时标签右移 `16u`、移出复原，减少动效模式关闭过渡。
 - 浏览器实测 1440×900 与 1280×800：默认四卡均无橙点且左对齐（22.5px / 20px），悬停单卡时仅该卡出现橙点（右移 +12.0px / +10.67px）且大标题变 `#E0452D`，移出完全恢复。本地预览 `dist/` 已同步，`git diff --check` 通过。
+
+## 2026-12-10 首页生产流程正文随屏宽等比缩放
+
+- 将 `src/styles/home.css` 与 `src/styles/home-concise.css` 的桌面 `.process-description .process-body` 恢复为 `font-size: calc(14 * var(--u))`、`line-height: calc(18 * var(--u))`、`margin-top: calc(20 * var(--u))`，移除 16px 固定下限与 `<=1280px` 的 `--process-copy-room` 补丁；手机继续沿用 `14px / 1.6`。
+- 浏览器实测 1920×1080（正文 36px / 标签 18px）、1440×900（27px / 13.5px）、1280×800（24px / 12px）、1024×768（19.2px / 9.6px）与 390×844：五条流程与底部说明 0 重叠、0 裁切、比例完全协调；1440×900 `+` 收起/展开交互正常。本地预览 `dist/` 已同步，`git diff --check` 通过。
