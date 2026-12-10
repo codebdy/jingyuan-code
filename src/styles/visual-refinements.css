@@ -10,7 +10,7 @@
 .design-canvas [data-document-title]{font-size:clamp(13px,calc(18 * var(--u)),18px)!important;line-height:1.3!important;letter-spacing:-.02em!important}
 .design-canvas [data-document-validity]{font-size:clamp(10px,calc(12 * var(--u)),12px)!important;line-height:1.4!important}
 .design-canvas [data-company-document] [data-document-pdf]{font-size:clamp(11px,calc(14 * var(--u)),14px)!important;line-height:1.5!important;overflow-wrap:anywhere}
-.design-canvas[data-page="support"] [data-service-card] [data-service-copy]>p:last-child{color:#585959!important;line-height:1.55!important}
+.design-canvas[data-page="support"] [data-service-card] [data-service-copy]>p:last-child{color:#4c4c4c!important;line-height:1.55!important}
 .design-canvas[data-page="support"] [data-service-card]:is(:hover,:focus-within) [data-service-copy]>p:last-child{color:#d9d9d9!important}
 .design-canvas .company-detail-body{line-height:1.65}
 .design-canvas .company-detail-body>p,.design-canvas .company-detail-body>ul,.design-canvas .company-detail-body>ol{max-width:80ch}

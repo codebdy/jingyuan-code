@@ -12,7 +12,7 @@
 .article-cover img { width:100%;height:100%;object-fit:cover; }
 .article-reading { max-width:900px;margin:calc(80 * var(--u)) auto calc(100 * var(--u)); }
 .article-section-label { font-size:14px;color:#868686;margin-bottom:26px; }
-.article-prose { font-size:22px;line-height:1.75;letter-spacing:-.02em;color:#585959; }
+.article-prose { font-size:22px;line-height:1.75;letter-spacing:-.02em;color:#4c4c4c; }
 .article-prose p+p { margin-top:24px; }
 .article-prose :is(h2,h3) { color:#1d2023;font-size:32px;line-height:1.25;margin:40px 0 20px; }
 .article-back { display:inline-flex;align-items:center;gap:12px;font-size:16px;margin-top:44px; }

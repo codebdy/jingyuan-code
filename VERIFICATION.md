@@ -874,3 +874,8 @@
 
 - 将 `src/styles/home.css` 与 `src/styles/home-concise.css` 的桌面 `.process-description .process-body` 恢复为 `font-size: calc(14 * var(--u))`、`line-height: calc(18 * var(--u))`、`margin-top: calc(20 * var(--u))`，移除 16px 固定下限与 `<=1280px` 的 `--process-copy-room` 补丁；手机继续沿用 `14px / 1.6`。
 - 浏览器实测 1920×1080（正文 36px / 标签 18px）、1440×900（27px / 13.5px）、1280×800（24px / 12px）、1024×768（19.2px / 9.6px）与 390×844：五条流程与底部说明 0 重叠、0 裁切、比例完全协调；1440×900 `+` 收起/展开交互正常。本地预览 `dist/` 已同步，`git diff --check` 通过。
+
+## 2026-12-10 正文内容文字色号统一为 #4C4C4C
+
+- 将首页及内页共用样式中浅色背景下的正文文字统一改为 `#4C4C4C`（覆盖原 `#585959`、`#868686`、`#999` 等差异），涉及 `home.css`、`home-concise.css`、`home-editorial.css`、`company-details.css`、`interaction-refinements.css`、`news-detail.css`、`service-cards.css`、`visual-refinements.css`、`StandaloneResource.astro`、`posts/index.astro`；深色与品牌橙底文字保持原有高对比度配色。
+- 浏览器 1440×900 逐板块复核首页 14 个区块：浅色底正文均呈现一致清晰的 `#4C4C4C`，深色/橙色区块可读性正常，0 控制台错误与 0 横向溢出。本地预览 `dist/` 样式已同步，`git diff --check` 通过。

@@ -700,3 +700,7 @@
 ## 2026-12-10 首页生产流程正文恢复随屏宽等比缩放
 
 - 用户截图反馈五条生产流程正文在中小桌面屏下相对周围文字过大（此前 `clamp(16px, 18u, 18px)` 卡死 16px 下限，覆盖 2026-12-09 固定最小字号处理）。桌面端 `.process-description .process-body` 恢复按 Figma 原稿随 `--u` 等比缩放：`font-size: calc(14 * var(--u))`、`line-height: calc(18 * var(--u))`、`margin-top: calc(20 * var(--u))`，与本板块标签和底部说明保持同一比例；同步移除因 16px 下限引入的 `<=1280px` 位置偏移补丁，消除 1280/1281px 跳变与重叠。手机端继续沿用 `14px / 1.6`。
+
+## 2026-12-10 正文内容文字色号统一为 #4C4C4C
+
+- 用户要求将正文内容文字色号统一为 `#4C4C4C`（覆盖此前 `#585959`、`#868686`、`#999` 等浅色底正文差异）。同步更新首页（`home.css`、`home-concise.css`、`home-editorial.css`）及内页共用正文样式（`company-details.css`、`interaction-refinements.css`、`news-detail.css`、`service-cards.css`、`visual-refinements.css`、`StandaloneResource.astro`、`posts/index.astro`）；深色背景与品牌橙底上的文字继续保持高对比度浅色/深炭黑色，标题、辅助标签与按钮悬停配色不变。

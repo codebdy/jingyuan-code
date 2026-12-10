@@ -12,10 +12,10 @@ const {title,description,eyebrow='Buyer Resources'}=Astro.props;
 <style>
 .resource-header { margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid #ddd; }
 .resource-header h1 { font-size: clamp(36px,calc(64 * var(--u)),76px); line-height: 1.1; letter-spacing: -.04em; font-weight: 500; max-width: 24ch; }
-.resource-content { font-size: 18px; line-height: 1.7; }
+.resource-content { font-size: 18px; line-height: 1.7; color: #4c4c4c; }
 .resource-content :global(.resource-prose) { max-width: 900px; margin: auto; }
 .resource-content :global(.resource-prose p),.resource-content :global(.resource-prose ul) { margin: 0 0 24px; }
-.resource-content :global(.resource-prose h2) { font-size: 30px; font-weight: 500; line-height: 1.2; margin: 40px 0 20px; }
+.resource-content :global(.resource-prose h2) { font-size: 30px; font-weight: 500; line-height: 1.2; margin: 40px 0 20px; color: var(--ink); }
 .resource-content :global(.resource-prose a) { text-decoration: underline; text-underline-offset: 4px; }
 .resource-content :global(.resource-note) { padding: 20px; background: #f2f1ed; margin-bottom: 32px; font-size: 16px; }
 @media(max-width:800px) { .resource-content {font-size:16px;} }
