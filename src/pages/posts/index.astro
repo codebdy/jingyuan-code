@@ -12,8 +12,9 @@ import { cableGuides, guidePath } from '../../data/cable-guides';
 .guide-card img { width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; display: block; }
 .guide-card > div { padding: 28px; }
 .guide-card h2 { font-size: 30px; font-weight: 500; line-height: 1.2; margin: 16px 0; }
-.guide-card p { font-size: 16px; color: #4c4c4c; }
-.guide-card span { display: inline-block; margin-top: 28px; font-size: 16px; }
+.guide-card p { font-size: calc(14 * var(--u)); color: #4c4c4c; }
+.guide-card > div > p:first-child { font-size: calc(12 * var(--u)); }
+.guide-card span { display: inline-block; margin-top: 28px; font-size: calc(14 * var(--u)); }
 .guide-card:is(:hover,:focus-visible) h2 {color:var(--orange);}
 @media(max-width:800px){.guides-grid{grid-template-columns:minmax(0,1fr)}.guide-card h2{font-size:24px}.guide-card>div{padding:24px}}
 </style>

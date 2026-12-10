@@ -45,7 +45,7 @@
 .faq-answer-content{display:flex;flex-direction:column;gap:calc(16 * var(--u));padding-top:calc(16 * var(--u))}
 .design-canvas [data-faq-row]>p,
 .design-canvas [data-faq-row] .faq-answer-content,
-.design-canvas [data-faq-row] .faq-answer-content :is(p,span){color:#4c4c4c!important}
+.design-canvas [data-faq-row] .faq-answer-content :is(p,span){color:#4c4c4c!important;font-size:calc(14 * var(--u))!important;line-height:calc(21 * var(--u))!important}
 .faq-request{font-size:calc(16 * var(--u));line-height:1.6;margin:0}
 @media(prefers-reduced-motion:reduce){.faq-answer-panel,.faq-answer-clip,.faq-indicator,.faq-indicator::after{transition:none!important}}
 @media(max-width:800px){
