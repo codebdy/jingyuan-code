@@ -1,0 +1,65 @@
+---
+// Shared site footer: "Let's Build Connections." call to action, orange link panel, grey contact card
+// and the copyright bar. Content follows the home page footer (verified contact details only).
+import Asset from '../Asset.astro';
+import Button from './Button.astro';
+import cableArt from '../../assets/figma/46f2d.png';
+import { categories } from '../../data/home';
+import { homeContact } from '../../data/home-editorial';
+import { getPosts, postPath } from '../../lib/content';
+
+const guides = (await getPosts('cable-guides')).slice(0, 3);
+const applications = ['Building & Infrastructure', 'Industrial & Manufacturing', 'Transportation', 'Energy & Power'];
+const contact = homeContact.filter(([label]) => label !== 'MOQ & Lead Time');
+// The Figma cable line drawing, used as a mask and tinted by the background colour.
+const art = `mask-image:url(${cableArt.src});-webkit-mask-image:url(${cableArt.src});mask-size:100% 100%;-webkit-mask-size:100% 100%;transform:matrix(-.592876375,.805293441,.805293441,.592876375,0,0);transform-origin:0 0`;
+const columns = [
+  { number: '01.', title: 'Main Product', links: categories.map(label => ({ label, href: `/products/category/?category=${encodeURIComponent(label)}` })) },
+  { number: '02.', title: 'Direction Of Application', links: applications.map(label => ({ label, href: '/applications/' })) },
+  { number: '03.', title: 'Buyer Resources', links: [
+    ...guides.map(post => ({ label: post.data.title, href: postPath(post.id) })),
+    { label: 'Production Licence · PDF', href: '/documents/xin-jingyuan-industrial-production-licence.pdf', external: true },
+    { label: 'Manufacturing & QC', href: '/quality-manufacturing/' },
+  ] },
+];
+---
+<footer class="relative overflow-hidden bg-ink text-[#ececec]" aria-labelledby="footer-title">
+  <div class="pointer-events-none absolute left-[68.8vw] top-[-5.6vw] hidden h-[43.33vw] w-[54.15vw] bg-[#3c3c3c] lg:block" style={art} aria-hidden="true"></div>
+
+  <div class="relative grid lg:grid-cols-[1220fr_700fr]">
+    <div class="site-container py-14 lg:col-start-1 lg:row-start-1 lg:pb-[8.8vw] lg:pt-[6vw] lg:pr-0" data-reveal-block>
+      <h2 id="footer-title" class="text-display font-bold">Let's Build<br /><span class="text-brand">Connections.</span></h2>
+      <p class="mt-6 max-w-[38rem] text-base text-[#999] lg:mt-[1.25vw] lg:max-w-[32.4vw] lg:text-lead">Send your cable designation, voltage, cores, cross-section, length and destination-market requirements for specification review.</p>
+      <Button href="/contact/" label="Discuss Your Project" variant="gray" class="mt-8 w-full lg:mt-[2.6vw] lg:w-[25.1vw]" data-footer-inquiry />
+    </div>
+
+    <nav aria-label="Footer" class="flex flex-wrap gap-x-[6.93vw] gap-y-8 bg-brand px-6 py-10 text-ink lg:col-start-1 lg:row-start-2 lg:flex-nowrap lg:py-[4.375vw] lg:pl-[6.25vw] lg:pr-[3vw]">
+      {columns.map(column => (
+        <div class="min-w-0">
+          <h3 class="mb-4 flex gap-5 whitespace-nowrap text-[13px] text-body lg:mb-[1.15vw] lg:text-[max(0.78vw,12px)]"><span class="font-light">{column.number}</span>{column.title}</h3>
+          <ul class="flex flex-col items-start text-item font-medium tracking-[-0.02em] lg:whitespace-nowrap">
+            {column.links.map(link => <li><a href={link.href} class="transition-colors hover:text-white focus-visible:text-white" {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}>{link.label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </nav>
+
+    <div class="relative overflow-hidden bg-silver px-6 py-12 text-ink lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-end lg:p-[4.375vw] lg:pb-[5vw]" id="contact-information" data-reveal-block>
+      <div class="pointer-events-none absolute left-0 top-0 h-[30.7vw] w-[28.3vw] overflow-hidden opacity-50 lg:opacity-100" aria-hidden="true"><div class="absolute left-[5.26vw] top-[-30.98vw] h-[43.33vw] w-[54.15vw] bg-[#adadad]" style={art}></div></div>
+      <h3 class="relative text-h3 font-medium">Let's Start a Conversation.</h3>
+      <p class="relative mt-5 text-sm text-body lg:mt-[1.25vw] lg:max-w-[25.9vw] lg:text-base">Send your cable model, voltage, cores, cross-section and quantity. We confirm special models and packing per order.</p>
+      <dl class="relative mt-8 flex flex-col gap-6 lg:mt-[2.34vw] lg:gap-[1.56vw]">
+        {contact.map(([label, value]) => <div><dt class="text-sm text-body lg:text-base">{label}</dt><dd class="mt-2 text-title font-medium [overflow-wrap:anywhere]">{value}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+
+  <div class="site-container relative flex flex-col gap-4 py-6 text-xs text-[#999] lg:h-[4.17vw] lg:flex-row lg:items-center lg:justify-between lg:py-0 lg:text-lead">
+    <p class="pr-10 lg:pr-0">Copyright © 2026 Xinjingyuan Cable &nbsp;All Rights Reserved</p>
+    <div class="flex items-center gap-6 lg:gap-[2.3vw]">
+      <span>Powered By Alida</span>
+      <a href="/privacy/" class="hover:text-white">Privacy Policy</a>
+      <a href="#top" aria-label="Back to top" data-back-top class="absolute right-6 top-6 grid size-6 place-items-center lg:static lg:ml-[10vw]"><Asset file="fb11d.svg" class="h-5 w-[17px]" /></a>
+    </div>
+  </div>
+</footer>

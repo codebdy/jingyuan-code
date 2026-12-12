@@ -754,3 +754,5 @@
 - 用户反馈线上"向上滑入的动效最后会顿一下"，并确认网站未上线、要换成最优方案：Tailwind CSS v4 + GSAP（不用 AOS），Figma 坐标渲染的内页一起重写为语义组件，外观按原稿保持一致。两者安装当时最新版并锁定确切版本（tailwindcss 4.3.5、gsap 3.15.1）。
 - 第一步已完成：动效全部改由 GSAP 驱动（`src/scripts/motion.ts`，替代 title-reveal / content-reveal / hero-intro）。标题逐行用 SplitText 遮罩，内容用 ScrollTrigger 触发，原有时长、位移、错开、缓动预设不变；每段动画以 clearProps 结束，收尾不再切换状态，消除结尾顿挫。减少动态效果、无 JavaScript、键盘聚焦、打印时内容直接可见。
 - Tailwind 已接入（`src/styles/global.css`，`@theme` 写品牌色、字体和缓动）；暂不启用 Tailwind 基础重置，避免改写完成前影响现有样式。下一步逐页把原生 CSS 与 `--u` 画板坐标改写为 Tailwind flex/grid 组件。
+- 改写第一页：联系页 `/contact/` 改为 Tailwind 组件（`src/pages/contact.astro`），不再由 contact.json 坐标渲染。共用件：`src/layouts/PageLayout.astro`（Tailwind preflight 经 `src/styles/page-base.css`，不再加载旧 home.css）、`src/components/site/PageBanner.astro`（内页照片首屏与位置栏）、`SiteFooter.astro`（页脚，内容同首页：已核实的联系资料、选型指南与资质 PDF 链接）、`Button.astro`（黑底悬停橙，页脚灰底例外）。之后改写的页面都用这套，改完从 `[...page].astro` 的 `rewritten` 名单里排除。
+- 联系页外观按原稿；原稿表单中重复的 Message 单行框和第二个 Inquiry Type 下拉删去，位置栏写 Home > Contact（原稿误写 products）。占位联系方式按原稿保留，未伪造。

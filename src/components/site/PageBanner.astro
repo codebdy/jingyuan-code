@@ -1,0 +1,28 @@
+---
+// Inner-page photo banner: label chip, page heading, intro, a call to action and the location bar.
+interface Props {
+  image: string; imagePosition?: string; label: string; title: string; description: string;
+  action?: { label: string; href: string }; crumb: string;
+}
+const { image, imagePosition = 'center 40%', label, title, description, action, crumb } = Astro.props;
+---
+<section class="relative bg-ink text-white" aria-labelledby="page-title">
+  <div class="relative flex min-h-[26rem] items-end overflow-hidden lg:h-[46.875vw] lg:min-h-0">
+    <img src={image} alt="" class="absolute inset-0 size-full object-cover" style={`object-position:${imagePosition}`} fetchpriority="high" data-reveal-kind="image" />
+    <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+    <div class="site-container relative flex flex-col gap-8 pb-10 pt-32 lg:flex-row lg:items-end lg:justify-between lg:pb-[6.5vw]">
+      <div class="flex max-w-[36rem] flex-col gap-5 lg:max-w-[32.6vw] lg:gap-[1.04vw]">
+        <div class="flex flex-col gap-3 lg:gap-[0.73vw]">
+          <p class="w-fit bg-black/50 px-2 py-1 text-xs lg:text-sm">{label}</p>
+          <h1 id="page-title" class="text-h1 font-medium tracking-[-0.02em]">{title}</h1>
+        </div>
+        <p class="text-sm text-[#ececec] lg:text-lead">{description}</p>
+      </div>
+      {action && <a href={action.href} class="group inline-flex h-14 w-fit items-center gap-3 bg-brand px-5 text-white transition-colors hover:bg-ink focus-visible:bg-ink lg:h-[4.17vw] lg:w-[13.28vw] lg:justify-between lg:px-[0.9vw] lg:text-lead" data-action><span>{action.label}</span><svg class="size-4 transition-transform group-hover:translate-x-[3px] motion-reduce:transition-none lg:size-5" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.75 7H12.25M7.29167 11.9583L12.25 7L7.29167 2.04167" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>}
+    </div>
+  </div>
+  <nav aria-label="Breadcrumb" class="site-container flex h-12 items-center gap-3 text-xs font-light text-[#ececec] lg:h-[3.125vw] lg:text-sm">
+    <svg class="size-3.5" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M7 1 0.5 6.6h1.9V13h3.4V9h2.4v4h3.4V6.6h1.9z"/></svg>
+    <span>Current Location: <a href="/" class="hover:text-brand">Home</a> &gt; <span aria-current="page">{crumb}</span></span>
+  </nav>
+</section>

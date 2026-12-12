@@ -1,0 +1,27 @@
+/* Base for pages rewritten in Tailwind (src/layouts/PageLayout.astro). Replaces the old home.css
+   there: Tailwind's preflight reset plus the few variables and dialog styles the shared header,
+   search and media dialogs still rely on. Everything here is layered so utilities always win. */
+@import "tailwindcss/preflight.css" layer(base);
+
+:root { --u: calc(100vw / 1920); --orange: #e0452d; --ink: #1d2023; --gray: #bababa; --soft: #ececec; color-scheme: light; }
+@media (max-width: 800px) { :root { --u: 1px; } }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { font-family: var(--font-sans); }
+  a, button, input, summary { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  [hidden] { display: none !important; }
+  .site { overflow: clip; width: 100%; }
+
+  /* Shared dialogs (header search, media preview, product quick view) */
+  dialog { margin: auto; padding: 40px; width: min(580px, calc(100vw - 40px)); color: var(--ink); background: #fff; font-size: 16px; }
+  dialog::backdrop { background: #0009; }
+  dialog h2 { margin-top: 12px; margin-bottom: 24px; font-size: 30px; letter-spacing: -.6px; }
+  dialog dl > div { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 12px 0; gap: 16px; }
+  .dialog-close { position: absolute; top: 12px; right: 18px; font-size: 28px; }
+  .dialog-close:is(:hover, :focus-visible) { color: var(--orange); }
+  .dialog-contact { display: block; background: var(--ink); color: #fff; margin-top: 28px; padding: 14px; text-align: center; }
+  .dialog-contact:is(:hover, :focus-visible) { background: var(--orange); }
+}

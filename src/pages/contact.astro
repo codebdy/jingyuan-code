@@ -1,0 +1,69 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PageBanner from '../components/site/PageBanner.astro';
+import Button from '../components/site/Button.astro';
+
+const details = [
+  { label: 'Message Us', lines: ['XINJINGYUAN@xxxxxx.com'] },
+  { label: 'Call Us', lines: ['+86-xxxx-8466xxxx', '+86-0532-xxxx1500'] },
+];
+const location = 'No,10 Xinghua Road,Licang District,Qingdao, Shangdong,China 266041(模拟地址，可更新实际内容)';
+const social = ['linkedin', 'instagream', 'facebook', 'youtube'];
+const productCategories = ['Low Voltage Power Cables', 'Low-Smoke Halogen-Free Cables', 'Mineral-Insulated Fire-Resistant Cables', 'Building Wires', 'Aluminum Alloy Cables', 'Control Cables'];
+const inquiryTypes = ['Product Consultation', 'Technical Support', 'Quality Inquiry', 'After-Sales Service', 'Other'];
+const field = 'h-12 w-full bg-field px-5 text-sm text-ink placeholder:text-muted outline-none focus-visible:ring-1 focus-visible:ring-body lg:h-[max(3rem,2.6vw)] lg:px-[1.46vw]';
+---
+<PageLayout title="Contact" description="Contact Xinjingyuan Cable about cable models, specifications, quantities and project requirements.">
+  <PageBanner
+    image="/retouched/103a866011d6-964f4.webp"
+    imagePosition="center 30%"
+    label="Precision in Every Process."
+    title="Support You Can Count On."
+    description="From cable manufacturing to quality inspection, Xinjingyuan Cable focuses on production processes, professional equipment, and quality management to deliver dependable wire and cable products."
+    action={{ label: 'Submit an Inquiry', href: '#contact-form' }}
+    crumb="Contact"
+  />
+
+  <section class="site-container grid gap-12 py-14 lg:grid-cols-[619fr_914fr] lg:gap-[7.6vw] lg:py-[6.5vw]" aria-labelledby="contact-title">
+    <div class="flex flex-col gap-10 lg:gap-[3.96vw]">
+      <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+        <h2 id="contact-title" class="text-h2 font-medium text-ink-strong" data-title-reveal>Let's Start a Conversation.</h2>
+        <p class="text-sm text-body lg:max-w-[32vw]">Have a project in mind or looking for reliable cable products? Contact our team to discuss your requirements and explore the right solutions.</p>
+      </div>
+      <div class="flex flex-col divide-y divide-line border-t border-line">
+        <div class="grid grid-cols-2 gap-6 py-6 lg:gap-[2.08vw] lg:py-[1.67vw]" data-reveal-block>
+          {details.map(item => (
+            <div class="flex min-w-0 flex-col gap-3">
+              <p class="text-title text-[#c8c8c8]">{item.label}</p>
+              {item.lines.map(line => <p class="text-item font-medium text-black [overflow-wrap:anywhere]">{line}</p>)}
+            </div>
+          ))}
+        </div>
+        <div class="grid gap-3 py-6 sm:grid-cols-[1fr_1.4fr] lg:py-[1.67vw]" data-reveal-block>
+          <p class="text-title text-[#c8c8c8]">Location</p>
+          <p class="text-item font-medium text-black">{location}</p>
+        </div>
+        <div class="grid gap-3 py-6 sm:grid-cols-[1fr_1.4fr] lg:py-[1.67vw]" data-reveal-block>
+          <p class="text-title text-[#c8c8c8]">Social Media</p>
+          <ul class="flex flex-col gap-2 text-item font-medium text-black">{social.map(name => <li>{name}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+
+    <form id="contact-form" class="grid [&_.inquiry-status]:text-sm [&_.inquiry-status]:text-body [&_.inquiry-status]:sm:col-span-2 scroll-mt-28 content-start gap-3 sm:grid-cols-2 lg:gap-[0.73vw]" data-inquiry-form data-draft-key="jingyuan-contact" data-success-href="/thanks/" novalidate data-reveal-block>
+      <input class={field} type="text" name="full-name" data-field="Full Name" aria-label="Full Name" placeholder="Full Name:" autocomplete="name" required />
+      <input class={field} type="text" name="company-name" data-field="Company Name" aria-label="Company Name" placeholder="Company Name:" autocomplete="organization" />
+      <input class={field} type="email" name="email-address" data-field="Email Address" aria-label="Email Address" placeholder="Email Address:" autocomplete="email" required />
+      <input class={field} type="tel" name="phone-whatsapp" data-field="Phone / WhatsApp" aria-label="Phone / WhatsApp" placeholder="Phone / WhatsApp:" autocomplete="tel" />
+      <select class={`${field} appearance-none`} name="product-category" data-field="Product Category" aria-label="Product Category">
+        <option value="">Product Category:</option>{productCategories.map(option => <option>{option}</option>)}
+      </select>
+      <select class={`${field} appearance-none`} name="inquiry-type" data-field="Inquiry Type" aria-label="Inquiry Type">
+        <option value="">Inquiry Type:</option>{inquiryTypes.map(option => <option>{option}</option>)}
+      </select>
+      <textarea class={`${field} h-40 py-4 sm:col-span-2 lg:h-[max(10rem,8.33vw)] lg:py-[0.9vw]`} name="message" data-field="Message" aria-label="Message" placeholder="Message:" required></textarea>
+      <input type="text" name="phone" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+      <Button type="submit" label="Submit Inquiry" class="mt-2 w-full sm:col-span-2" />
+    </form>
+  </section>
+</PageLayout>
