@@ -6,7 +6,6 @@
  .design-canvas[data-page] .dnode[data-mobile-type="subheading"]{font-size:var(--mobile-subtitle-size)!important;line-height:1.35!important;letter-spacing:-.02em!important}
  .design-canvas[data-page] .dnode[data-mobile-type="section"]{font-size:var(--mobile-section-size)!important;line-height:1.2!important;letter-spacing:-.035em!important}
  .design-canvas[data-page] [data-action] .dnode[data-mobile-type]{font-size:14px!important;line-height:1.4!important}
- .design-canvas[data-page] .dnode[data-order-step-content]>p.dnode{font-size:18px!important;line-height:1.35!important}
  .design-canvas.company-complete .company-details-heading h2{font-size:28px;line-height:1.2}
  .design-canvas.company-complete .company-details-heading>p{font-size:14px;line-height:1.6}
  .design-canvas.company-complete .company-detail-topic>summary h3{font-size:18px;line-height:1.35;letter-spacing:-.02em}

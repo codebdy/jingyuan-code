@@ -1,25 +1,18 @@
 <style is:inline>
-.design-canvas[data-page="about"] [data-company-industry-title]{transition:transform .2s ease}
-.design-canvas[data-page="about"] [data-company-industry-title]::before{content:"";position:absolute;left:calc(-16 * var(--u));top:50%;width:calc(5 * var(--u));height:calc(5 * var(--u));transform:translateY(-50%);background:#e0452d;opacity:0;pointer-events:none;transition:opacity .2s ease}
-.design-canvas[data-page="about"] [data-company-industry-card]:is(:hover,:focus-within) [data-company-industry-title]{transform:translateX(calc(16 * var(--u)))}
-.design-canvas[data-page="about"] [data-company-industry-card]:is(:hover,:focus-within) [data-company-industry-title]::before{opacity:1}
 
 @media(prefers-reduced-motion:reduce){
- .design-canvas[data-page="about"] [data-company-industry-title],.design-canvas[data-page="about"] [data-company-industry-title]::before{transition:none}
-}
+ }
 /* Keep the support photograph visible while shading the overlaid copy. */
 .design-canvas[data-page="support"] [data-node-id="377:150"]::after{
  content:"";position:absolute;inset:0;pointer-events:none;
  background:linear-gradient(0deg,rgba(9,14,19,.86) 0%,rgba(9,14,19,.72) 38%,rgba(9,14,19,.25) 72%,transparent 100%),linear-gradient(90deg,rgba(9,14,19,.6) 0%,rgba(9,14,19,.36) 35%,transparent 65%);
 }
 
-/* About order-process photo: darker lower half behind the white copy. */
 @media(min-width:801px){
  .design-canvas[data-page="quality-manufacturing"]{--qc-section-shift:calc(140px - 42 * var(--u))}
  .design-canvas[data-page="quality-manufacturing"] :is([data-node-id="326:92"],[data-node-id="326:140"],[data-node-id="343:9"]){top:calc(var(--native-top) + var(--qc-section-shift))!important}
  .design-canvas[data-page="quality-manufacturing"] [data-company-original]{height:calc(8414 * var(--u) + var(--qc-section-shift))!important}
 
- .design-canvas[data-page="about"] [data-node-id="356:310"]::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(0deg,rgba(9,14,19,.94) 0%,rgba(9,14,19,.86) 25%,rgba(9,14,19,.66) 55%,rgba(9,14,19,.2) 80%,transparent 100%);
  }
@@ -29,19 +22,12 @@
 
  .design-canvas[data-page="support"] [data-node-id="377:150"]::after{opacity:.4}
 
- .design-canvas[data-page="about"] [data-node-id="353:9"]{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;gap:16px!important}
- .design-canvas[data-page="about"] [data-node-id="353:9"] [data-image-stage]{display:block!important;width:100%!important;min-height:210px!important;height:210px!important;overflow:hidden}
- .design-canvas[data-page="about"] [data-node-id="353:9"] [data-image-stage] img[data-photo]{width:100%!important;max-width:none!important;height:210px!important;max-height:none!important;object-fit:cover!important}
- .design-canvas[data-page="about"] [data-node-id="356:320"]{flex:0 0 auto!important;width:100%!important}
- .design-canvas[data-page="about"] [data-node-id="353:9"] [data-image-stage]>.dnode{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
  .design-canvas[data-page="quality-manufacturing"] [data-node-id="309:991"]{flex:0 0 auto!important;width:100%!important}
  .design-canvas[data-page="quality-manufacturing"] :is([data-node-id="310:1147"],[data-node-id="310:1183"],[data-node-id="310:1196"]){flex-direction:column!important;align-items:stretch!important;gap:12px!important}
  .design-canvas[data-page="quality-manufacturing"] :is([data-node-id="310:1148"],[data-node-id="310:1184"],[data-node-id="310:1197"]){flex:0 0 auto!important;width:100%!important}
  .design-canvas[data-page="support"] [data-service-copy]{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
  .design-canvas[data-page="support"] [data-service-copy]>p{flex:0 0 auto!important;width:100%!important}
  .design-canvas[data-page="quality-manufacturing"] :is([data-node-id="310:1013"],[data-node-id="310:1017"],[data-node-id="310:1019"],[data-node-id="310:1022"]){color:#ececec!important}
- .design-canvas[data-page="about"] [data-company-industry-frame]{display:block!important;width:242px!important;max-width:100%!important;height:228px!important;min-height:228px!important;margin-inline:auto!important;overflow:hidden}
- .design-canvas[data-page="about"] .dnode[data-company-industry-frame]>img.dnode[data-company-industry-icon]{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;flex-shrink:0!important}
  .design-canvas[data-page="quality-manufacturing"] [data-company-quality-icon-frame]{position:relative!important;width:min(336px,100%)!important;min-height:230px!important;height:230px!important;overflow:hidden}
  .design-canvas[data-page="quality-manufacturing"] img[data-company-quality-icon]{position:absolute!important;inset:auto!important;left:var(--native-left)!important;top:var(--native-top)!important;width:var(--native-width)!important;height:var(--native-height)!important;max-width:none!important;object-fit:fill!important}
 }

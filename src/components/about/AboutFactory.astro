@@ -1,0 +1,29 @@
+---
+// "Built In Hebei. Made To Order." 890 x 760u workshop photo from the left page edge with the QC-lab photo
+// laid over it (451 x 230u at 148/248u), 85u gap, then the 730u copy column aligned to the photo's bottom:
+// heading, intro, four grey department chips, closing line and the "Understand quality manufacturing"
+// button (482u; black, orange on hover/focus, confirmed 2026-11-25).
+import Button from '../site/Button.astro';
+
+const departments = ['Production Department', 'Quality Inspection Department', 'Technical Department', 'Buyer Witness Inspection'];
+---
+<section class="grid gap-8 px-6 py-8 lg:grid-cols-[46.35vw_38.02vw] lg:items-end lg:gap-x-[4.43vw] lg:px-0 lg:pb-0 lg:pt-[8.59vw]" aria-labelledby="factory-title">
+  <div class="relative aspect-[890/760] overflow-hidden" data-reveal-block data-reveal-kind="image">
+    <img src="/company/heavy-cabling-armouring-line.webp" alt="Cabling and armouring equipment at the Xinhe workshop" class="absolute inset-0 size-full object-cover" loading="lazy" />
+    <img src="/company/qc-lab-aging-oven-tensile-tester.webp" alt="Ageing oven and tensile tester in the factory QC laboratory" class="absolute left-[16.63%] top-[32.63%] h-[30.26%] w-[50.67%] object-cover" loading="lazy" />
+  </div>
+
+  <div class="flex flex-col">
+    <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+      <h2 id="factory-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong" data-title-reveal>Built In Hebei. Made To Order.</h2>
+      <p class="text-sm text-body" data-reveal-block>Our Xinhe workshops bring conductor processing, extrusion, cabling and armouring together with a QC laboratory and high-voltage test area. Buyers can arrange factory visits and witness inspection with working and local-stay support.</p>
+    </div>
+    <ul class="mt-6 flex flex-col items-start gap-2 lg:mt-[3.125vw] lg:gap-[0.31vw]" aria-label="Departments" data-reveal-block>
+      {departments.map(name => <li class="bg-line px-2 py-0.5 text-xs text-muted lg:px-[0.42vw] lg:text-[max(0.625rem,0.625vw)]">{name}</li>)}
+    </ul>
+    <div class="mt-8 flex flex-col gap-4 lg:mt-[8.33vw] lg:w-[25.1vw] lg:gap-[1.09vw]" data-reveal-block>
+      <p class="text-sm text-body">Production follows your agreed cable specification, with incoming, in-process and finished-product checks before dispatch.</p>
+      <Button href="/quality-manufacturing/" label="Understand quality manufacturing" class="w-fit lg:w-full" />
+    </div>
+  </div>
+</section>

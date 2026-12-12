@@ -1,0 +1,69 @@
+---
+// "Four Strengths. One Commitment To Quality." Confirmed 2026-11-25: item 3 opens by default; every item
+// opens with the identical layout (number box as wide as the "3", 40u lightbulb, title, description, tags)
+// and only the copy from strengths.json changes; closed numbers are light grey. Desktop columns are
+// 280u wide and the open one 740u (soft 440ms width change, 360ms copy fade); the panels reserve the
+// height of the longest copy so switching never moves the next section. Phones stack the numbers.
+// Behaviour: src/scripts/strength-tabs.ts (data-strength-* hooks); without JavaScript item 3 stays open.
+import strengths from '../../data/strengths.json';
+
+const initial = 2;
+const arrow = 'M2.5 10H17.5M10.4167 17.0833L17.5 10L10.4167 2.91667';
+const step = 'grid size-11 place-items-center transition-colors duration-200 hover:bg-brand hover:text-white focus-visible:bg-brand focus-visible:text-white motion-reduce:transition-none lg:size-[max(2rem,2.08vw)]';
+---
+<section class="site-container py-8 lg:pb-0 lg:pt-[8.44vw]" aria-labelledby="strengths-title" data-strength-tabs>
+  <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+    <h2 id="strengths-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong" data-title-reveal>Four Strengths.<br />One Commitment to Quality.</h2>
+    <p class="text-sm text-body lg:max-w-[38.02vw]" data-reveal-block>Factory production, technical review, inspection and order support work together around your cable schedule.</p>
+  </div>
+
+  <ol class="mt-8 flex flex-col lg:mt-[3.125vw] lg:flex-row lg:items-start lg:gap-[1.74vw]" data-reveal-block>
+    {strengths.map((item, i) => (
+      <li
+        class="group/strength min-w-0 border-t border-silver lg:w-[14.58vw] lg:shrink-0 lg:overflow-hidden lg:transition-[width] lg:duration-[440ms] lg:ease-[cubic-bezier(.25,.6,.3,1)] lg:data-[strength-expanded=true]:w-[38.54vw] motion-reduce:transition-none"
+        data-strength-item
+        data-strength-expanded={String(i === initial)}
+      >
+        <div class="flex flex-col py-3 lg:flex-row lg:items-start lg:justify-center lg:py-0 lg:group-data-[strength-expanded=true]/strength:justify-start lg:group-data-[strength-expanded=true]/strength:pl-[2.64vw]">
+          <button
+            type="button"
+            id={`strength-choice-${i + 1}`}
+            class="w-full shrink-0 cursor-pointer text-left text-[2.5rem] lg:w-fit lg:text-center font-bold leading-[1.21] tracking-[-0.04em] text-[#d9d9d9] transition-colors duration-[280ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand group-data-[strength-expanded=true]/strength:text-ink motion-reduce:transition-none lg:text-[10.42vw] lg:group-data-[strength-expanded=true]/strength:w-[6.1vw]"
+            aria-label={`Strength ${i + 1}: ${item.title}`}
+            aria-expanded={String(i === initial)}
+            aria-controls={`strength-panel-${i + 1}`}
+            data-strength-choice
+          >{i + 1}</button>
+          <div
+            id={`strength-panel-${i + 1}`}
+            class="mt-4 flex flex-col gap-4 lg:ml-[2.76vw] lg:mt-[0.21vw] lg:w-[24.69vw] lg:shrink-0 lg:gap-[1.56vw]"
+            role="region"
+            aria-labelledby={`strength-choice-${i + 1}`}
+            hidden={i !== initial}
+            data-strength-panel
+          >
+            <span class="grid size-10 place-items-center lg:size-[2.08vw]" aria-hidden="true">
+              <img src="/figma/95cb0c77d4ec-f53f1.svg" alt="" class="h-[87.6%] w-[69.7%]" />
+            </span>
+            <div class="flex flex-col gap-2 lg:gap-[0.52vw]">
+              <div class="flex flex-col gap-1 lg:gap-[0.21vw]">
+                <h3 class="text-lg/[1.35] font-medium tracking-[-0.04em] text-ink lg:text-title">{item.title}</h3>
+                <p class="text-sm text-muted">{item.description}</p>
+              </div>
+              <p class="text-sm text-muted">{item.tags}</p>
+            </div>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <div class="mt-6 flex gap-2.5 lg:mt-[3.125vw] lg:gap-[0.52vw]" data-reveal-block>
+    <button type="button" class:list={[step, 'bg-[#d9d9d9] text-body']} aria-label="Previous strength" aria-controls="strength-panel-1 strength-panel-2 strength-panel-3 strength-panel-4" data-strength-step="-1">
+      <svg class="size-5 rotate-180 lg:size-[max(1rem,1.04vw)]" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={arrow} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+    <button type="button" class:list={[step, 'bg-ink-strong text-line']} aria-label="Next strength" aria-controls="strength-panel-1 strength-panel-2 strength-panel-3 strength-panel-4" data-strength-step="1">
+      <svg class="size-5 lg:size-[max(1rem,1.04vw)]" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={arrow} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+  </div>
+</section>

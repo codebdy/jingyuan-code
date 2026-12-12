@@ -4,19 +4,29 @@
 // with light text and the rest grey with dark text; Arrow keys + Home/End; previews open in the shared media dialog
 // (download = original PDF); the image frame keeps a fixed ratio so cards keep their size on phones.
 // Behaviour: src/scripts/certificate-tabs.ts (data-certificate-* hooks). Data: src/data/certificate-categories.ts.
+// Shared with About (rows=1): one row of four cards per category, no pagination, an h2 section heading.
 import Button from '../site/Button.astro';
 import { certificateCategories, certificatesPerPage } from '../../data/certificate-categories';
 
+interface Props { heading?: 'h1' | 'h2'; title?: string; description?: string; rows?: number; class?: string }
+const {
+  heading: Heading = 'h1',
+  title = 'Licences, Certificates & Reports.',
+  description = 'Documents are held by Jingyuan Cable Co., Ltd., our legal entity in Xinhe, Hebei. The production licence covers LV power ≤3 kV / ≤400 mm² and control cable ≤37 cores. CCC and test reports apply to listed models; ISO covers management systems. These documents are not destination-market approvals. GB 31247 B1 is a reaction-to-fire grade, not circuit integrity or CPR Euroclass.',
+  rows = 3,
+  class: className = 'py-8 lg:pb-0 lg:pt-[5.625vw]',
+} = Astro.props;
 const [all] = certificateCategories;
-const slots = all.documents.slice(0, certificatesPerPage);
+const slots = all.documents.slice(0, Math.min(certificatesPerPage, rows * 4));
+const paginated = slots.length === certificatesPerPage;
 const pageCount = Math.max(...certificateCategories.map(category => Math.ceil(category.documents.length / certificatesPerPage)));
 const arrow = 'M2.5 10H17.5M10.4167 17.0833L17.5 10L10.4167 2.91667';
 const arrowButton = 'grid size-11 place-items-center text-brand transition-colors disabled:cursor-default disabled:text-body lg:size-[max(1.25rem,1.04vw)]';
 ---
-<section class="site-container py-8 lg:pb-0 lg:pt-[5.625vw]" aria-labelledby="certifications-title">
+<section class:list={['site-container', className]} aria-labelledby="certifications-title">
   <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
-    <h1 id="certifications-title" class="text-h2 font-medium tracking-[-0.04em] text-ink-strong lg:max-w-[29.84vw]" data-title-reveal>Licences, Certificates &amp; Reports.</h1>
-    <p class="text-sm text-body lg:max-w-[32.92vw]" data-reveal-block>Documents are held by Jingyuan Cable Co., Ltd., our legal entity in Xinhe, Hebei. The production licence covers LV power ≤3 kV / ≤400 mm² and control cable ≤37 cores. CCC and test reports apply to listed models; ISO covers management systems. These documents are not destination-market approvals. GB 31247 B1 is a reaction-to-fire grade, not circuit integrity or CPR Euroclass.</p>
+    <Heading id="certifications-title" class="text-h2 font-medium tracking-[-0.04em] text-ink-strong lg:max-w-[29.84vw]" data-title-reveal>{title}</Heading>
+    <p class="text-sm text-body lg:max-w-[32.92vw]" data-reveal-block>{description}</p>
   </div>
 
   <div class="mt-8 grid gap-8 lg:mt-[3.125vw] lg:grid-cols-[428fr_1129fr] lg:items-start lg:gap-[6.4vw]" data-certificate-tabs>
@@ -75,7 +85,7 @@ const arrowButton = 'grid size-11 place-items-center text-brand transition-color
         ))}
       </ul>
 
-      <nav class="mt-4 flex items-center justify-center gap-6 text-sm text-muted lg:mt-[1.56vw] lg:gap-[8.85vw]" aria-label="Document pages" data-certificate-pagination>
+      {paginated && <nav class="mt-4 flex items-center justify-center gap-6 text-sm text-muted lg:mt-[1.56vw] lg:gap-[8.85vw]" aria-label="Document pages" data-certificate-pagination>
         <button type="button" class={arrowButton} aria-label="Previous document page" disabled data-certificate-page-step="-1">
           <svg class="size-5 rotate-180 lg:size-full" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={arrow} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
@@ -94,7 +104,7 @@ const arrowButton = 'grid size-11 place-items-center text-brand transition-color
         <button type="button" class={arrowButton} aria-label="Next document page" data-certificate-page-step="1">
           <svg class="size-5 lg:size-full" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={arrow} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
-      </nav>
+      </nav>}
     </div>
   </div>
 </section>

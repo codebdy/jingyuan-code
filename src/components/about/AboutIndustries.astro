@@ -1,0 +1,54 @@
+---
+// "Industries We Supply In China." Four bordered 420u columns: a 50u label row (sector + [n]), the grey
+// isometric illustration (242 x 228u, confirmed 2026-12-04: illustrations, not factory photos), customer
+// count title, a three-line description clamp (18px lines, 54px box, confirmed 2026-11-25), tags, two
+// ruled statistic lines and "Explore Our Products". Hover / keyboard focus inside a card (confirmed
+// 2026-12-04): a 5u orange dot appears before the sector label, which moves 16u right; the card title and
+// button turn orange. Reduced motion drops the movement and fade but keeps the colours.
+import Button from '../site/Button.astro';
+
+const sector = (name: string) => `/applications/?sector=${encodeURIComponent(name)}`;
+const industries = [
+  { label: 'Construction & Municipal', href: sector('Building & Infrastructure'), icon: '/company-icons/industry-construction-v1.webp', alt: 'Construction and municipal industry illustration: buildings, road and utility conduits', count: 73, title: '73 Construction Customers', text: 'Contractors, municipal installers and property developers form our largest domestic customer group. Cable requirements vary by circuit, installation and project schedule.', tags: ['Construction', 'Municipal', 'Property'] },
+  { label: 'Power Engineering', href: '', icon: '/company-icons/industry-power-v1.webp', alt: 'Power engineering illustration: switchgear cabinets and transformer', count: 32, title: '32 Power Engineering Customers', text: 'Power engineering firms, switchgear assemblers and power-equipment manufacturers use cable for their projects. Confirm voltage, cores, conductor size and required documents with each enquiry.', tags: ['Power Engineering', 'Switchgear', 'Power Equipment'] },
+  { label: 'Industrial Manufacturing', href: sector('Industrial & Manufacturing'), icon: '/company-icons/industry-industrial-v1.webp', alt: 'Industrial manufacturing illustration: factory, processing tank and motor', count: 28, title: '28 Industrial Customers', text: 'We supply customers in steel, mining, chemicals and industrial equipment. Power and control cable constructions are confirmed against each equipment and installation requirement.', tags: ['Steel & Mining', 'Chemicals', 'Equipment'] },
+  { label: 'Electrical Distribution', href: sector('Energy & Power'), icon: '/company-icons/industry-distribution-v1.webp', alt: 'Electrical distribution illustration: cable coils, electrical panel and supply cartons', count: 23, title: '23 Distribution Customers', text: 'Electrical-material, electromechanical and building-supply distributors source cables for their customer schedules. Each order is checked by model, construction and quantity.', tags: ['Electrical Supply', 'Distribution', 'Building Materials'] },
+];
+// Sector label: hidden dot 16u to its left; on card hover/focus the dot fades in and the label shifts 16u.
+const label = 'relative block w-fit transition-transform duration-200 before:pointer-events-none before:absolute before:-left-4 before:top-1/2 before:size-[5px] before:-translate-y-1/2 before:bg-brand before:opacity-0 before:transition-opacity before:duration-200 before:content-[""] group-hover/industry:translate-x-4 group-hover/industry:before:opacity-100 group-focus-within/industry:translate-x-4 group-focus-within/industry:before:opacity-100 motion-reduce:transition-none motion-reduce:before:transition-none lg:before:-left-[0.83vw] lg:before:size-[0.26vw] lg:group-hover/industry:translate-x-[0.83vw] lg:group-focus-within/industry:translate-x-[0.83vw]';
+const rule = 'border-b border-line pb-2 lg:pb-[0.52vw]';
+---
+<section class="site-container py-8 lg:pb-0 lg:pt-[7.29vw]" aria-labelledby="industries-title">
+  <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+    <h2 id="industries-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong" data-title-reveal>Industries We Supply In China.</h2>
+    <p class="text-sm text-body lg:max-w-[36.35vw] lg:text-lead" data-reveal-block>We have supplied 213 customers across at least 25 provincial-level regions in China, including 38 repeat buyers. Four of the main customer groups are shown below.</p>
+  </div>
+
+  <ul class="mt-8 grid border-l border-t border-line sm:grid-cols-2 lg:mt-[2.08vw] lg:grid-cols-4">
+    {industries.map((item, i) => (
+      <li class="group/industry flex flex-col border-b border-r border-line" data-reveal-card data-reveal-group="about-industries" data-own-hover>
+        <div class="flex h-11 items-center justify-between gap-4 border-b border-line px-4 text-sm tracking-[-0.02em] text-body lg:h-[2.6vw] lg:px-[1.56vw] lg:text-[max(0.75rem,0.73vw)]">
+          {item.href ? <a href={item.href} class:list={[label, 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand']}>{item.label}</a> : <p class={label}>{item.label}</p>}
+          <p>[ {i + 1} ]</p>
+        </div>
+        <div class="flex flex-1 flex-col px-4 pb-4 pt-6 lg:px-[1.56vw] lg:pb-[1.46vw] lg:pt-[3.28vw]">
+          <img src={item.icon} alt={item.alt} class="mx-auto aspect-[242/228] w-[242px] max-w-full object-cover lg:w-[12.6vw]" loading="lazy" />
+          <div class="mt-6 flex flex-col gap-4 lg:mt-[2.6vw] lg:gap-[0.89vw]">
+            <div class="flex flex-col gap-2 lg:gap-[0.36vw]">
+              <h3 class="text-lg/[1.35] font-medium tracking-[-0.02em] text-black transition-colors duration-300 group-hover/industry:text-brand group-focus-within/industry:text-brand motion-reduce:transition-none lg:text-[max(1rem,1.25vw)]">{item.title}</h3>
+              <p class="line-clamp-3 h-[54px] text-sm/[18px] text-muted">{item.text}</p>
+            </div>
+            <ul class="flex flex-wrap gap-1.5 lg:gap-[0.31vw]" aria-label="Customer types">
+              {item.tags.map(tag => <li class="bg-silver px-2 py-0.5 text-xs text-white lg:px-[0.42vw] lg:text-[max(0.625rem,0.625vw)]">{tag}</li>)}
+            </ul>
+          </div>
+          <dl class="mt-6 flex flex-col gap-2 text-xs text-muted lg:mb-[4.38vw] lg:mt-[2.08vw] lg:gap-[0.52vw] lg:text-[max(0.625rem,0.625vw)]">
+            <dt class={rule}>China Domestic Customers · {item.count}</dt>
+            <dd class={rule}>Historical Customer Count</dd>
+          </dl>
+          <Button href="/products/" label="Explore Our Products" class="mt-6 w-full group-hover/industry:bg-brand group-focus-within/industry:bg-brand lg:mt-auto" />
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

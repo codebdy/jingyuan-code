@@ -1,6 +1,22 @@
 [
- {"title":"Corporate Strength","description":"With dedicated manufacturing and testing equipment, an organized team structure, and experience serving different engineering projects, Xinjingyuan Cable continues to strengthen its manufacturing and service capabilities to meet diverse customer requirements.","tags":"[ Manufacturing Facilities ] · [ Professional Team ] · [ Project Experience ]"},
- {"title":"Technical Innovation","description":"Xinjingyuan Cable focuses on product development and manufacturing technology improvement. By continuously refining production processes and exploring product applications, we strive to enhance product quality and better respond to changing industry requirements.","tags":"[ Product Development ] · [ Process Improvement ] · [ Technical Innovation ]"},
- {"title":"Service Assurance","description":"Xinjingyuan Cable places customer requirements at the center of its service approach. From product consultation and technical communication to after-sales assistance, we aim to provide responsive support and practical solutions throughout the customer service process.","tags":"[ Customer Consultation ] · [ Technical Assistance ] · [ After-Sales Support ]"},
- {"title":"Quality Assurance","description":"Quality management is integrated throughout Xinjingyuan Cable's manufacturing process, from production operations to finished product inspection. Supported by dedicated testing equipment and relevant certification documentation, we focus on maintaining consistent product quality and meeting applicable requirements.","tags":"[ Quality Management ] · [ Production Inspection ] · [ Product Testing ]"}
+ {
+  "title": "In-House Production",
+  "description": "Our Xinhe factory runs drawing, stranding, cabling, extrusion and armouring. Production, Quality Inspection and Technical departments coordinate each cable order.",
+  "tags": "[ Xinhe, Hebei ] · [ Factory Production ] · [ Technical Team ]"
+ },
+ {
+  "title": "Domestic Customer Experience",
+  "description": "We have supplied 213 customers across at least 25 provincial-level regions in China, including 38 repeat buyers. Customer counts describe our domestic supply history, rather than annual volumes or overseas projects.",
+  "tags": "[ 213 China Customers ] · [ 25 Regions ] · [ 38 Repeat Buyers ]"
+ },
+ {
+  "title": "Made To Your Specification",
+  "description": "Send the standard, construction, voltage, cores, size and quantity on your schedule. Our team checks each model and confirms feasibility, quotation and production arrangements per order.",
+  "tags": "[ Buyer Specifications ] · [ Model Review ] · [ Per-Order Quotation ]"
+ },
+ {
+  "title": "Inspection Before Dispatch",
+  "description": "Incoming materials, production stages and finished cable are checked by our factory QC team. Buyer-appointed inspectors can witness production; certificate and test-report scope is matched to the required model.",
+  "tags": "[ Incoming Inspection ] · [ Process Checks ] · [ Finished Cable ]"
+ }
 ]

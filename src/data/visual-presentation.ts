@@ -9,13 +9,6 @@ export function refinePresentation(source:any, page:string){
  const visit=(node:any,inDocument=false)=>{
   if(typeof node==='string')return;
   const attrs=node.attrs??={},id=attrs['data-node-id'];
-  if(page==='about'){
-   if(id==='356:327')attrs['data-order-flow']='';
-   if(['356:328','356:335','356:342','356:349','356:356'].includes(id))attrs['data-order-step']='';
-   if(['356:329','356:336','356:343','356:350','356:357'].includes(id))attrs['data-order-step-content']='';
-   if(['356:330','356:337','356:344','356:351','356:358'].includes(id))attrs['data-order-number']='';
-   if(['356:334','356:341','356:348','356:355'].includes(id))attrs['data-order-connector']='';
-  }
   if(attrs['data-company-industry-icon']!==undefined)node.style['--native-object-fit']='cover';
   if(node.tag==='p'&&[14,16].includes(Number(node.style?.['--design-font'])))attrs['data-polished-copy']='';
   inDocument ||= attrs['data-company-document']!==undefined;

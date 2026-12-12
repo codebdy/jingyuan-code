@@ -1,9 +1,9 @@
 import { softenSwap } from './motion-feedback';
 import { certificateCategories, certificatesPerPage } from '../data/certificate-categories';
 
-// Five certificate category tabs over a fixed set of card slots. The rewritten Licences & Certificates page
-// (src/components/certifications/CertificateLibrary.astro) uses data-certificate-* hooks; About and Quality &
-// Manufacturing are still rendered from their design JSON and use the legacy node-id path below until rewritten.
+// Five certificate category tabs over a fixed set of card slots. The rewritten Licences & Certificates and About
+// pages (src/components/certifications/CertificateLibrary.astro) use data-certificate-* hooks; Quality &
+// Manufacturing is still rendered from its design JSON and uses the legacy node-id path below until rewritten.
 export function initCertificateTabs() {
   const root = document.querySelector<HTMLElement>('[data-certificate-tabs]');
   if (root) initCertificateLibrary(root);
@@ -100,10 +100,10 @@ function initCertificateLibrary(root: HTMLElement) {
   render(false);
 }
 
-// Legacy design-canvas galleries (About, Quality & Manufacturing). Remove once both pages are rewritten.
+// Legacy design-canvas gallery (Quality & Manufacturing). Remove once that page is rewritten.
 function initDesignCanvasTabs() {
   const page = document.querySelector<HTMLElement>('.design-canvas')?.dataset.page;
-  const panelId = page === 'quality-manufacturing' ? '326:137' : page === 'about' ? '356:411' : '';
+  const panelId = page === 'quality-manufacturing' ? '326:137' : '';
   if (!panelId) return;
   const panel = document.querySelector<HTMLElement>(`[data-node-id="${panelId}"]`);
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-certificate-filter]')];

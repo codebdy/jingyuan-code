@@ -1,0 +1,42 @@
+---
+// "From Enquiry To Dispatch." Desktop: full-width 960u QC-lab photo with the dark gradient
+// over its lower part, white copy and the orange "Contact Our Support Team" action bottom-left, the five
+// order steps bottom-right (36u white circles joined by short dotted lines). Phones (confirmed 2026-12-07):
+// photo above, copy on white, steps as rows with 36px white numbered circles centred with their titles,
+// separated by 1px #e8e8e8 lines, without the dotted connectors.
+import LargeAction from '../site/LargeAction.astro';
+
+const steps = ['Send Your Schedule', 'Confirm Specifications', 'Agree Order Details', 'Production & Inspection', 'Packing & Dispatch'];
+const shade = 'lg:bg-[linear-gradient(0deg,rgba(9,14,19,.94)_0%,rgba(9,14,19,.86)_25%,rgba(9,14,19,.66)_55%,rgba(9,14,19,.2)_80%,transparent_100%)]';
+---
+<section class="relative isolate overflow-hidden lg:mt-[7.4vw] lg:bg-ink lg:text-white" aria-labelledby="order-process-title">
+  <div class="relative mx-6 aspect-[16/10] overflow-hidden lg:absolute lg:inset-0 lg:mx-0 lg:aspect-auto">
+    <img src="/company/qc-lab-aging-oven-tensile-tester.webp" alt="" class="absolute inset-0 size-full object-cover" loading="lazy" data-reveal-block data-reveal-kind="image" />
+    <div class:list={['pointer-events-none absolute inset-0', shade]} aria-hidden="true"></div>
+  </div>
+
+  <div class="site-container relative flex flex-col gap-8 py-8 lg:h-[50vw] lg:flex-row lg:items-end lg:justify-between lg:gap-[3vw] lg:py-0 lg:pb-[5.26vw]">
+    <div class="flex max-w-[36rem] flex-col items-start gap-8 lg:max-w-[32.55vw] lg:gap-[3.33vw]">
+      <div class="flex flex-col gap-4 lg:gap-[1.04vw]">
+        <div class="flex flex-col gap-3 lg:gap-[0.73vw]">
+          <p class="w-fit bg-line px-2 py-1 text-xs text-body lg:bg-black/50 lg:px-[0.42vw] lg:py-[0.21vw] lg:text-sm lg:text-white">Clear Specifications. Practical Support.</p>
+          <h2 id="order-process-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong lg:text-h3 lg:text-white" data-title-reveal>From Enquiry To Dispatch.</h2>
+        </div>
+        <p class="text-sm text-body lg:text-lead lg:text-[#ececec]" data-reveal-block>We confirm each model, MOQ, quotation and production slot per order. Power cables use heat-treated timber drums; small wire uses coils or reels on fumigation-free pallets.</p>
+      </div>
+      <LargeAction href="/contact/" label="Contact Our Support Team" variant="brand" class="lg:min-w-[15.1vw] lg:gap-[1.5vw] lg:whitespace-nowrap" />
+    </div>
+
+    <ol class="flex flex-col lg:mr-[0.9vw] lg:min-w-[14.375vw]" aria-label="Order steps" data-reveal-block>
+      {steps.map((step, i) => (
+        <li class="border-b border-line py-4 last:border-b-0 lg:border-b-0 lg:py-0">
+          <div class="flex items-center gap-4 lg:gap-[1.25vw]">
+            <span class="grid size-9 shrink-0 place-items-center rounded-full border border-line bg-white text-base text-ink-strong lg:size-[1.875vw] lg:border-0 lg:text-[max(0.75rem,0.83vw)]">{i + 1}</span>
+            <span class="text-lg/[1.35] font-medium tracking-[-0.02em] text-ink-strong lg:whitespace-nowrap lg:text-item lg:leading-[1.2] lg:text-line">{step}</span>
+          </div>
+          {i < steps.length - 1 && <span class="ml-[calc(0.94vw-0.5px)] mb-[0.89vw] mt-[0.47vw] hidden h-[1.46vw] w-px bg-[linear-gradient(#fff,#999)] [mask-image:repeating-linear-gradient(#000_0_2px,transparent_2px_4px)] lg:block" aria-hidden="true"></span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

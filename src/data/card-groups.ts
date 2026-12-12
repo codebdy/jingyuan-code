@@ -1,7 +1,6 @@
 // Figma cards that have no catalog/news/certificate semantics of their own.
 const groups: Record<string, string[]> = {
   'category-applications': ['275:2007', '275:2114', '275:2042', '275:2078'],
-  'about-applications': ['356:163', '356:270', '356:198', '356:234'],
   'selection-steps': ['280:36', '280:44', '280:51', '280:58', '280:65', '280:72'],
   'product-benefits': ['275:1887', '275:1895', '275:1902', '275:1911'],
   'project-requirements': ['265:161', '265:181', '265:167', '265:189'],

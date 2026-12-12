@@ -1,0 +1,40 @@
+---
+// About Xin Jingyuan (/about/), rewritten from the company-about.json artboard into Tailwind components.
+import PageLayout from '../layouts/PageLayout.astro';
+import PageBanner from '../components/site/PageBanner.astro';
+import AboutIntro from '../components/about/AboutIntro.astro';
+import AboutStrengths from '../components/about/AboutStrengths.astro';
+import AboutFactory from '../components/about/AboutFactory.astro';
+import AboutIndustries from '../components/about/AboutIndustries.astro';
+import AboutOrderProcess from '../components/about/AboutOrderProcess.astro';
+import CertificateLibrary from '../components/certifications/CertificateLibrary.astro';
+import CompanyDetails from '../components/company/CompanyDetails.astro';
+---
+<PageLayout
+  title="About Xin Jingyuan"
+  description="Meet Xin Jingyuan, established in 2021 in Xinhe, Hebei: in-house cable manufacturing, factory QC and customers across China."
+  brand="Xin Jingyuan"
+>
+  <PageBanner
+    image="/company/factory-exterior-building-wide.webp"
+    imagePosition="50% 55%"
+    label="Precision in Every Process."
+    title="About Xin Jingyuan."
+    description="A wire and cable manufacturer in Xinhe, Hebei, China. We make power, control, building and LSZH cable to your schedule, with in-house production and inspection."
+    action={{ label: 'Contact Us', href: '/contact/' }}
+    crumb="About Us"
+  />
+  <AboutIntro />
+  <AboutStrengths />
+  <AboutFactory />
+  <AboutIndustries />
+  <AboutOrderProcess />
+  <CertificateLibrary
+    heading="h2"
+    title="Licences And Certificates."
+    description="Our Chinese production licence, CCC certificates and ISO systems have defined scopes. Review the original documents and match them to your specification."
+    rows={1}
+    class="py-8 lg:pb-[6.82vw] lg:pt-[7.29vw]"
+  />
+  <CompanyDetails page="about" />
+</PageLayout>

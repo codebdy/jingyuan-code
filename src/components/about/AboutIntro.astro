@@ -1,0 +1,28 @@
+---
+// "Connecting Industries With Quality." Centred 100u heading (second line orange), the company summary
+// (982u), four orange chips and three factory photos (540 x 340u, 30u apart). The photos open in the
+// shared media dialog as one gallery (site-interactions.ts: [data-photo-gallery]).
+const chips = ['In-House Production', 'Technical Department', 'Factory Inspection', 'Per-Order Service'];
+const photos = [
+  { src: '/company/factory-exterior-building-wide.webp', alt: 'Cable factory in Xinhe County, Hebei, China' },
+  { src: '/company/factory-campus-buildings.webp', alt: 'Workshops and drum-handling yard at the Xinhe factory' },
+  { src: '/company/extrusion-line-blue-main.webp', alt: 'Insulation and sheath extrusion equipment at the Xinhe workshop' },
+];
+---
+<section class="site-container py-8 lg:pb-0 lg:pt-[6.25vw]" aria-labelledby="about-intro-title">
+  <div class="flex flex-col items-center gap-5 text-center lg:gap-[1.04vw]">
+    <div class="flex flex-col items-center gap-4 lg:gap-[1.04vw]">
+      <h2 id="about-intro-title" class="text-[clamp(2.25rem,5.21vw,6.25rem)] font-medium capitalize leading-[1.1] tracking-[-0.04em] text-ink-strong lg:max-w-[62.7vw]" data-title-reveal>Connecting Industries<br /><span class="text-brand">with Quality.</span></h2>
+      <p class="text-sm text-body lg:max-w-[51.15vw]" data-reveal-block>Xin Jingyuan manufactures wire and cable in Xinhe County, Xingtai, Hebei, China. Established on 24 May 2021, our legal entity is Jingyuan Cable Co., Ltd. (京源电缆有限公司). 鑫京源 is our registered Class 9 trademark, No. 71575770. Our Production, Quality Inspection and Technical departments support drawing, stranding, cabling, extrusion and armouring at the factory.</p>
+    </div>
+    <ul class="flex flex-wrap justify-center gap-2 lg:gap-[0.31vw]" aria-label="Factory capabilities" data-reveal-block>
+      {chips.map(chip => <li class="bg-brand px-2 py-0.5 text-xs text-ink-strong lg:px-[0.42vw] lg:text-[max(0.625rem,0.625vw)]">{chip}</li>)}
+    </ul>
+  </div>
+
+  <div class="mt-8 grid gap-4 sm:grid-cols-3 lg:mt-[4.17vw] lg:gap-[1.56vw]" data-photo-gallery>
+    {photos.map(photo => (
+      <img src={photo.src} alt={photo.alt} class="aspect-[540/340] w-full object-cover" loading="lazy" data-photo data-reveal-card data-reveal-group="about-photos" data-reveal-kind="image" />
+    ))}
+  </div>
+</section>
