@@ -1,3 +1,24 @@
 /* Home first screen is hidden before first paint (inline flag in index.astro) so the GSAP entrance
    never flashes; src/scripts/motion.ts takes over the hidden state and removes the flag. */
 html[data-hero-intro-pending] [data-home] .hero :is(.hero-description, .hero-copy .banner-action, .hero-features > div, .category-panel) { opacity: 0; }
+
+/* AOS entrances (src/scripts/motion.ts). AOS only adds .aos-animate when an element enters; the
+   transition is defined here so the site keeps its own 1300ms / 180ms / cubic-bezier preset, which
+   AOS's built-in 50ms delay steps and named easings cannot express. The start state keeps the
+   element's own transform and opacity as the end state, so the last frame is the plain layout. */
+/* Only the entrance is animated; hiding at setup is instant. */
+[data-aos][data-aos][data-aos^="reveal-"].aos-animate {
+  transition-property: opacity, transform !important;
+  transition-duration: var(--reveal-duration, 1300ms) !important;
+  transition-delay: var(--reveal-delay, 0ms) !important;
+  transition-timing-function: cubic-bezier(.23, 1, .32, 1) !important;
+}
+[data-aos="reveal-up"]:not(.aos-animate) { opacity: 0 !important; transform: translate3d(0, 16px, 0) var(--reveal-transform,) !important; }
+[data-aos="reveal-fade"]:not(.aos-animate) { opacity: 0 !important; }
+[data-aos^="reveal-"].aos-animate { opacity: var(--reveal-opacity, 1); }
+[data-aos="reveal-up"].aos-animate { transform: var(--reveal-transform, none); }
+/* Hidden content cannot be clicked before it appears. */
+[data-aos^="reveal-"]:not(.aos-animate), [data-aos^="reveal-"]:not(.aos-animate) * { pointer-events: none; }
+@media (prefers-reduced-motion: reduce), print {
+  [data-aos^="reveal-"] { opacity: var(--reveal-opacity, 1) !important; transform: var(--reveal-transform, none) !important; transition: none !important; }
+}

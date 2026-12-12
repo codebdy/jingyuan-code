@@ -1,16 +1,17 @@
-// Site motion on GSAP: heading line reveals (SplitText), content slide-ins (ScrollTrigger) and the
-// home first-screen entrance. Replaces the hand-written title-reveal / content-reveal / hero-intro.
-// The preset is unchanged: headings 1000ms with 100ms per line; content 1300ms, 16px rise, 180ms
-// delay after entering, 200ms stagger within a group; easing cubic-bezier(.23,1,.32,1).
-// Every tween ends by clearing its inline styles, so the final frame is exactly the CSS layout:
-// nothing is swapped or snapped when an animation finishes.
+// Site motion. AOS drives every entrance it can: content cards, copy, images and the home first
+// screen. GSAP is used only for what AOS cannot do: section headings rising line by line, split at
+// their actual line breaks (SplitText), which change with the screen width.
+// Preset (unchanged): content 1300ms, 16px rise, 180ms after entering, 200ms between items of one row;
+// headings 1000ms with 100ms per line; easing cubic-bezier(.23,1,.32,1) (GSAP: power4.out).
+// The transitions themselves live in src/styles/motion.css; AOS only decides when they start.
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import { CustomEase } from 'gsap/CustomEase';
 
-gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
-const ease = CustomEase.create('reveal', '.23,1,.32,1');
+gsap.registerPlugin(ScrollTrigger, SplitText);
+const ease = 'power4.out';
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -26,7 +27,7 @@ const titleSelector = [
 const titleExclusions = '#hero-title, dialog, [data-content-reveal-root], [data-counter], [aria-hidden="true"], [data-catalog-card], [data-case-card], [data-news-card], [data-product-preview], [role="button"]';
 
 function initTitles() {
-  const titles = gsap.utils.toArray<HTMLElement>(titleSelector).filter(title =>
+  const titles = Array.from(document.querySelectorAll<HTMLElement>(titleSelector)).filter(title =>
     title.textContent?.trim() && !title.parentElement?.closest('[data-title-reveal]') && !title.closest(titleExclusions));
   titles.forEach(title => {
     title.dataset.titleRevealState = 'pending';
@@ -86,52 +87,78 @@ const boxes = (element: HTMLElement): HTMLElement[] => {
   return [element];
 };
 
+// Marks one painted box for an AOS entrance. The element's own transform and opacity are kept as the
+// end state (some Figma layers are rotated or intentionally translucent), so the last frame equals
+// the plain CSS layout. Once the entrance has played, the AOS attributes are removed: nothing visible
+// changes, and the element's own hover transitions apply again.
+function reveal(target: HTMLElement, kind: 'up' | 'fade', delay: number, duration: number, done?: () => void) {
+  const style = getComputedStyle(target);
+  if (style.transform !== 'none') target.style.setProperty('--reveal-transform', style.transform);
+  if (style.opacity !== '1') target.style.setProperty('--reveal-opacity', style.opacity);
+  target.style.setProperty('--reveal-delay', `${delay}ms`);
+  target.style.setProperty('--reveal-duration', `${duration}ms`);
+  target.dataset.aos = kind === 'up' ? 'reveal-up' : 'reveal-fade';
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    target.removeEventListener('transitionend', onEnd);
+    target.removeAttribute('data-aos');
+    target.classList.remove('aos-init', 'aos-animate');
+    for (const name of ['--reveal-transform', '--reveal-opacity', '--reveal-delay', '--reveal-duration']) target.style.removeProperty(name);
+    done?.();
+  };
+  // transitionend bubbles from children (button arrows etc.): only the box's own opacity counts.
+  const onEnd = (event: TransitionEvent) => { if (event.target === target && event.propertyName === 'opacity') finish(); };
+  target.addEventListener('transitionend', onEnd);
+  // Started = AOS added .aos-animate; a timer backs up a missed transitionend.
+  new MutationObserver((_, observer) => {
+    if (!target.classList.contains('aos-animate')) return;
+    observer.disconnect();
+    setTimeout(finish, delay + duration + 200);
+  }).observe(target, { attributes: true, attributeFilter: ['class'] });
+  return () => target.classList.add('aos-animate');
+}
+
 function initContent() {
-  const candidates = gsap.utils.toArray<HTMLElement>(contentSelector)
+  const candidates = Array.from(document.querySelectorAll<HTMLElement>(contentSelector))
     .filter(root => !root.closest('header.header, dialog, form, .mobile-banner') && !root.querySelector('h1'));
   const roots = candidates.filter(root => !candidates.some(other => other !== root && other.contains(root)));
   const copy = homeCopy.join(',');
-  const groupStarts = new Map<Element | string, number>();
   roots.forEach(root => {
     root.dataset.contentRevealRoot = '';
     if (!root.dataset.revealKind && root.matches(copy)) root.dataset.revealKind = 'copy';
   });
   if (reduced()) return;
 
-  roots.forEach(root => {
+  const items = roots.map(root => {
     const contentOnly = root.matches('.solution-card, .news-card, [data-application-card]');
     const targets = contentOnly ? Array.from(root.children).flatMap(child => boxes(child as HTMLElement)) : boxes(root);
-    if (!targets.length) return;
-    const group = root.dataset.revealGroup || root.parentElement || root;
-    const rise = root.dataset.revealKind === 'image' ? 0 : 16;
-    // Some Figma layers are intentionally translucent: end on their own opacity, not 1.
-    const opacities = targets.map(target => getComputedStyle(target).opacity);
-    root.dataset.contentRevealState = 'pending';
-    gsap.set(targets, { autoAlpha: 0, y: rise });
+    const box = targets[0]?.getBoundingClientRect();
+    return { root, targets, group: root.dataset.revealGroup || root.parentElement || root, top: box ? box.top + scrollY : 0, left: box?.left ?? 0 };
+  }).filter(item => item.targets.length);
 
-    let tween: gsap.core.Tween | undefined;
-    const play = () => {
-      if (tween) return;
-      // Items of one group entering together follow each other 200ms apart.
-      const now = performance.now();
-      const sequence = Math.max(0, (groupStarts.get(group) ?? -Infinity) + 200 - now);
-      groupStarts.set(group, now + sequence);
-      const delay = 180 + sequence + (root.dataset.revealKind === 'copy' ? 180 : 0);
-      root.dataset.contentRevealState = 'revealing';
-      tween = gsap.to(targets, {
-        autoAlpha: (i: number) => Number(opacities[i]),
-        y: 0,
-        duration: 1.3,
-        delay: delay / 1000,
-        ease,
-        clearProps: 'opacity,visibility,transform',
-        onComplete: () => { root.dataset.contentRevealState = 'complete'; },
-      });
-    };
-    // onEnter also fires when a fast scroll jumps past the trigger, so nothing stays hidden.
-    ScrollTrigger.create({ trigger: targets[0], start: 'top 82%', once: true, onEnter: play });
+  // Items of one group that sit on the same row follow each other 200ms apart, left to right.
+  const order = new Map<HTMLElement, number>();
+  const groups = new Map<unknown, typeof items>();
+  items.forEach(item => groups.set(item.group, [...(groups.get(item.group) ?? []), item]));
+  groups.forEach(members => {
+    members.sort((a, b) => a.top - b.top || a.left - b.left);
+    let rowTop = -Infinity, index = 0;
+    members.forEach(item => {
+      if (Math.abs(item.top - rowTop) > 8) { rowTop = item.top; index = 0; }
+      order.set(item.root, index++);
+    });
+  });
+
+  items.forEach(({ root, targets }) => {
+    const delay = 180 + (order.get(root) ?? 0) * 200 + (root.dataset.revealKind === 'copy' ? 180 : 0);
+    const kind = root.dataset.revealKind === 'image' ? 'fade' : 'up';
+    root.dataset.contentRevealState = 'pending';
+    let left = targets.length;
+    const shows = targets.map(target => reveal(target, kind, delay, 1300, () => { if (--left === 0) root.dataset.contentRevealState = 'complete'; }));
     // Keyboard focus inside hidden content shows it at once.
-    root.addEventListener('focusin', () => { play(); tween?.progress(1); });
+    root.addEventListener('focusin', () => shows.forEach(show => show()), { once: true });
   });
 }
 
@@ -151,11 +178,9 @@ function initHero() {
   // A page restored mid-scroll (or opened on an anchor) skips the entrance.
   if (!hero || !('heroIntroPending' in root.dataset) || reduced() || scrollY > hero.offsetHeight / 2) { release(); return; }
   for (const [selector, delay] of heroSequence) {
-    const items = hero.querySelectorAll<HTMLElement>(selector);
-    if (!items.length) continue;
-    gsap.fromTo(items, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 1, delay, stagger: 0.14, ease, clearProps: 'opacity,visibility,transform' });
+    hero.querySelectorAll<HTMLElement>(selector).forEach((item, index) => reveal(item, 'up', Math.round((delay + index * 0.14) * 1000), 1000));
   }
-  // GSAP now holds the hidden start state; drop the pre-paint flag set in the page head.
+  // The AOS start state now holds these hidden; drop the pre-paint flag set in the page head.
   release();
 }
 
@@ -165,11 +190,19 @@ export function initMotion() {
   initHero();
   initContent();
   if (reduced()) return;
+  // Trigger 18% above the bottom of the screen, as before; play once.
+  AOS.init({ once: true, offset: Math.round(innerHeight * 0.18), duration: 1300, easing: 'ease-out-cubic', disableMutationObserver: true });
+  // Accordions, tabs and late images move content: keep AOS's trigger positions current.
+  let pending = 0;
+  new ResizeObserver(() => { clearTimeout(pending); pending = window.setTimeout(() => AOS.refresh(), 150); }).observe(document.body);
   // Split headings once the web font has loaded so lines match the final wrapping.
   let started = false;
   const start = () => { if (!started) { started = true; initTitles(); } };
   const fallback = setTimeout(start, 2500);
   document.fonts.ready.then(() => { clearTimeout(fallback); start(); }, start);
   // Printing shows everything in its final state.
-  addEventListener('beforeprint', () => gsap.globalTimeline.getChildren(true, true, false).forEach(tween => tween.progress(1)));
+  addEventListener('beforeprint', () => {
+    document.querySelectorAll('[data-aos]').forEach(element => element.classList.add('aos-animate'));
+    gsap.globalTimeline.getChildren(true, true, false).forEach(tween => tween.progress(1));
+  });
 }

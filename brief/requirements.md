@@ -756,3 +756,9 @@
 - Tailwind 已接入（`src/styles/global.css`，`@theme` 写品牌色、字体和缓动）；暂不启用 Tailwind 基础重置，避免改写完成前影响现有样式。下一步逐页把原生 CSS 与 `--u` 画板坐标改写为 Tailwind flex/grid 组件。
 - 改写第一页：联系页 `/contact/` 改为 Tailwind 组件（`src/pages/contact.astro`），不再由 contact.json 坐标渲染。共用件：`src/layouts/PageLayout.astro`（Tailwind preflight 经 `src/styles/page-base.css`，不再加载旧 home.css）、`src/components/site/PageBanner.astro`（内页照片首屏与位置栏）、`SiteFooter.astro`（页脚，内容同首页：已核实的联系资料、选型指南与资质 PDF 链接）、`Button.astro`（黑底悬停橙，页脚灰底例外）。之后改写的页面都用这套，改完从 `[...page].astro` 的 `rewritten` 名单里排除。
 - 联系页外观按原稿；原稿表单中重复的 Message 单行框和第二个 Inquiry Type 下拉删去，位置栏写 Home > Contact（原稿误写 products）。占位联系方式按原稿保留，未伪造。
+
+## 2026-12-12 动效改为 AOS 为主、GSAP 只管标题逐行
+
+- 用户确定规则：能用 AOS 完成的动效用 AOS，AOS 做不到的才用 GSAP，并要求谨慎筛选。逐项判断后：卡片/说明/图片淡入上移、同排依次出现、首页首屏入场、半透明图层入场都改用 AOS（3.0.0-beta.6，与 kingnod-v2 一致）；只有板块大标题按实际换行逐行遮罩上升（响应式下断行不固定，需运行时拆行）保留 GSAP SplitText + ScrollTrigger，去掉 CustomEase。
+- 节奏不变：内容 1300ms、上移 16px、进入后 180ms、同排间隔 200ms、说明再晚 180ms，触发线在视口底部上方 18%，只播一次；首屏 1000ms 依次入场；缓动 cubic-bezier(.23,1,.32,1)。AOS 只负责触发，过渡写在 `src/styles/motion.css`（AOS 自带的 50ms 步进延迟和命名缓动表达不了 180ms 与这条曲线）。
+- 入场终态就是元素本来的 transform/opacity（保留 Figma 图层的旋转与半透明），播完移除 AOS 属性时画面不变、不顿挫，元素自己的悬停过渡恢复。逐帧录制确认收尾前后位置一致。减少动态效果、打印、无 JavaScript、键盘聚焦时内容直接可见。
