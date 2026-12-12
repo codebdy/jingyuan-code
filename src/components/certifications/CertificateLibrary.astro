@@ -1,0 +1,100 @@
+---
+// "Licences, Certificates & Reports." — page heading, the five category tabs (428u column) and the 4 x 3 gallery of
+// original document previews (283u cards) with pagination. Confirmed: whole tab row clickable, selected row black
+// with light text and the rest grey with dark text; Arrow keys + Home/End; previews open in the shared media dialog
+// (download = original PDF); the image frame keeps a fixed ratio so cards keep their size on phones.
+// Behaviour: src/scripts/certificate-tabs.ts (data-certificate-* hooks). Data: src/data/certificate-categories.ts.
+import Button from '../site/Button.astro';
+import { certificateCategories, certificatesPerPage } from '../../data/certificate-categories';
+
+const [all] = certificateCategories;
+const slots = all.documents.slice(0, certificatesPerPage);
+const pageCount = Math.max(...certificateCategories.map(category => Math.ceil(category.documents.length / certificatesPerPage)));
+const arrow = 'M2.5 10H17.5M10.4167 17.0833L17.5 10L10.4167 2.91667';
+const arrowButton = 'grid size-11 place-items-center text-brand transition-colors disabled:cursor-default disabled:text-body lg:size-[max(1.25rem,1.04vw)]';
+---
+<section class="site-container py-8 lg:pb-0 lg:pt-[5.625vw]" aria-labelledby="certifications-title">
+  <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+    <h1 id="certifications-title" class="text-h2 font-medium tracking-[-0.04em] text-ink-strong lg:max-w-[29.84vw]" data-title-reveal>Licences, Certificates &amp; Reports.</h1>
+    <p class="text-sm text-body lg:max-w-[32.92vw]" data-reveal-block>Documents are held by Jingyuan Cable Co., Ltd., our legal entity in Xinhe, Hebei. The production licence covers LV power ≤3 kV / ≤400 mm² and control cable ≤37 cores. CCC and test reports apply to listed models; ISO covers management systems. These documents are not destination-market approvals. GB 31247 B1 is a reaction-to-fire grade, not circuit integrity or CPR Euroclass.</p>
+  </div>
+
+  <div class="mt-8 grid gap-8 lg:mt-[3.125vw] lg:grid-cols-[428fr_1129fr] lg:items-start lg:gap-[6.4vw]" data-certificate-tabs>
+    <div class="flex flex-col gap-6 lg:gap-[2.66vw]" data-reveal-block>
+      <div class="flex flex-col gap-2 lg:gap-[0.52vw]" role="tablist" aria-label="Document categories" aria-orientation="vertical">
+        {certificateCategories.map((category, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`certificate-tab-${category.id}`}
+            aria-controls="certificate-content"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 bg-[#d9d9d9] px-4 py-2 text-left text-sm tracking-[-0.02em] text-body transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-selected:bg-ink-strong aria-selected:text-line motion-reduce:transition-none lg:min-h-0 lg:px-[1.04vw] lg:py-[0.52vw] lg:text-[max(0.875rem,0.78vw)]"
+            data-certificate-tab={category.id}
+          >
+            <span>{category.label}</span>
+            <span class="font-light" aria-hidden="true">+</span>
+          </button>
+        ))}
+      </div>
+      <Button href="/certifications/documents/" label={`View All ${all.documents.length} Documents`} class="w-full" />
+    </div>
+
+    <div id="certificate-content" class="min-w-0" role="tabpanel" aria-labelledby="certificate-tab-all" data-certificate-panel>
+      <ul class="grid border-l border-t border-[#d9d9d9] sm:grid-cols-2 lg:grid-cols-4">
+        {slots.map(document => (
+          <li
+            class="group flex flex-col gap-4 border-b border-r border-[#d9d9d9] bg-[#eee] p-4 data-[certificate-visible=false]:max-lg:hidden data-[certificate-visible=false]:lg:invisible lg:gap-[1.04vw] lg:px-[1.04vw] lg:pb-[1.04vw] lg:pt-[0.52vw]"
+            data-certificate-slot
+            data-certificate-visible="true"
+            data-reveal-card
+            data-reveal-group="certificates"
+            data-own-hover
+          >
+            <div class="relative aspect-[296/398] bg-white shadow-[inset_0_0_0_1px_#e8e8e8]">
+              <img
+                src={document.image}
+                alt={`${document.title} — first page of original PDF`}
+                aria-label={`View ${document.title}`}
+                class="absolute inset-0 size-full cursor-zoom-in bg-[#eee] object-contain p-1.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand lg:p-[0.42vw]"
+                loading="lazy"
+                role="button"
+                tabindex="0"
+                data-lightbox="certificate"
+                data-document-href={document.href}
+                data-certificate-image
+              />
+            </div>
+            <div class="flex flex-col gap-2 lg:gap-[0.52vw]">
+              <p class="w-fit bg-white px-1.5 py-0.5 text-xs text-body lg:px-[0.42vw] lg:py-[0.16vw]" data-certificate-validity>{document.validity}</p>
+              <h3 class="text-lg/[1.3] font-medium tracking-[-0.02em] text-ink-strong transition-colors duration-300 group-hover:text-brand group-focus-within:text-brand motion-reduce:transition-none lg:text-[max(0.875rem,0.94vw)]" data-certificate-title>{document.title}</h3>
+              <a href={document.href} class="text-sm/[1.5] text-body [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-brand" aria-label={`Open ${document.title} original PDF`} data-certificate-pdf>{document.description}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <nav class="mt-4 flex items-center justify-center gap-6 text-sm text-muted lg:mt-[1.56vw] lg:gap-[8.85vw]" aria-label="Document pages" data-certificate-pagination>
+        <button type="button" class={arrowButton} aria-label="Previous document page" disabled data-certificate-page-step="-1">
+          <svg class="size-5 rotate-180 lg:size-full" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={arrow} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <div class="flex items-center lg:gap-[1.04vw]">
+          {Array.from({ length: pageCount }, (_, i) => (
+            <button
+              type="button"
+              class="grid min-h-11 min-w-11 place-items-center transition-colors hover:text-brand aria-[current=page]:text-brand lg:min-h-0 lg:min-w-0"
+              aria-label={`Document page ${i + 1} of ${Math.ceil(all.documents.length / certificatesPerPage)}`}
+              aria-current={i === 0 ? 'page' : 'false'}
+              hidden={i >= Math.ceil(all.documents.length / certificatesPerPage)}
+              data-certificate-page={i}
+            >{i + 1}</button>
+          ))}
+        </div>
+        <button type="button" class={arrowButton} aria-label="Next document page" data-certificate-page-step="1">
+          <svg class="size-5 lg:size-full" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={arrow} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </nav>
+    </div>
+  </div>
+</section>

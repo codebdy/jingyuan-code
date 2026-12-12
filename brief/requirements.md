@@ -770,3 +770,9 @@
 - 已确认交互保留：Questions Before An Order 改用原生 details/summary，同名 `name` 保证同时只展开一条、首条默认展开，整行点击，440ms 高度+透明度开合（`::details-content`，不支持的浏览器直接开合），减少动态效果无过渡；四张服务卡片默认浅灰、悬停或键盘聚焦标签时整卡上抬 4px、文字区深色+浅色标题+橙色底边（卡片加 `data-own-hover`，`motion-feedback.ts` 据此不再给标题加通用橙色悬停）；Contact Our Team 黑底悬停橙；Submit Inquiry 黑底白字，悬停橙底黑字黑箭头；技术支持大图保留 12-04 深色渐变，手机图文分离、遮罩减弱。
 - 有意改动：表单删去原稿重复的单行 Message 框、第二个 Inquiry Type 下拉和看不见的白字 Submit Inquiry 链接（同联系页），补蜜罐字段；正文按改写规范统一 14px（原 1440 宽度下 12px/10.5px），Technical Support 说明色由 #999 统一为同组的 #868686；四项服务承诺按等宽四列排版（原稿列宽 303/335/319/303 不等）；手机端按正常 flex/grid 重排（旧版手机 FAQ 回答在问题之上的错位一并修正）。
 - 询盘已接 rxcms，服务支持页表单说明和隐私页开头去掉“本地预览未接收件接口、不会发送”的过时句子。
+
+## 2026-12-12 荣誉资质页改写为 Tailwind 组件
+
+- 荣誉资质页 `/certifications/` 改为 Tailwind 组件（`src/pages/certifications.astro`，页面组件在 `src/components/certifications/`），不再由 certifications.json 坐标渲染；`[...page].astro` 的 `rewritten` 名单加入 certifications。`/certifications/documents/` 资料库页不变。首屏为原稿无文字照片（40% 遮罩、50% 50% 裁切）加 60u 深色位置栏，页标题 h1 在照片下方；完整资料 FAQ 用共用 CompanyDetails，品牌 Xin Jingyuan。文案、图片、22 份 PDF 链接按改写前实际渲染结果。
+- 已确认交互保留：五个证书分类整行为原生 `role=tab` 按钮（含加号），选中黑底 #1e1e1e 浅字 #e8e8e8、其余灰底 #d9d9d9 深字，方向键（上下及左右）、Home/End 切换；右侧 4×3 统一证书卡片（固定 296:398 图片框、白底日期标签、标题、说明即原 PDF 链接），切换 360ms 淡入；分页数字当前橙色，左右箭头改为可用的上一页/下一页按钮（可用橙色、不可用灰色，与原稿首页状态一致）；点击或 Enter/Space 预览大图，弹窗下载为原 PDF。桌面空位隐藏但保留网格高度，手机空位不占位。分类与资料配置统一到 `src/data/certificate-categories.ts`（原文件为未使用的旧占位配置），`certificate-tabs.ts` 改用 `data-certificate-*` 钩子，关于我们和制造质量页仍走旧画布路径直至改写。
+- 有意改动：卡片按资料原顺序排列（原稿桌面每行第 2/3 张位置互换，手机为原顺序）；分页移到卡片网格下方（原稿压在第三行卡片上）；正文/说明按改写规范 14px、日期 12px，说明色统一 #4c4c4c；手机分类为整宽 44px 行。共用媒体预览弹窗样式补入 `page-base.css`。

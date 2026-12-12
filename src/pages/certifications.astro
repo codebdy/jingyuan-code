@@ -1,0 +1,17 @@
+---
+// Licences & Certificates (/certifications/), rewritten from the certifications.json artboard into Tailwind components.
+// The 22-document library (/certifications/documents/) is a separate page.
+import PageLayout from '../layouts/PageLayout.astro';
+import CertificationsBanner from '../components/certifications/CertificationsBanner.astro';
+import CertificateLibrary from '../components/certifications/CertificateLibrary.astro';
+import CompanyDetails from '../components/company/CompanyDetails.astro';
+---
+<PageLayout
+  title="Licences, Certificates & Test Reports"
+  description="Review 22 original Chinese registration, production licence, CCC, ISO and test documents with defined cable models, dates and scope."
+  brand="Xin Jingyuan"
+>
+  <CertificationsBanner />
+  <CertificateLibrary />
+  <CompanyDetails page="certifications" />
+</PageLayout>
