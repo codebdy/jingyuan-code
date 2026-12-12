@@ -1,0 +1,27 @@
+---
+// One case-detail section in the right column: 36u heading, the grey label / headline / description
+// lines (853u wide), a 1px #ececec rule and the section content (default slot). `rule="top"` puts
+// the rule above the heading instead (Products Applied); `rule="none"` leaves it to the content (the
+// ruled Requirements & Challenges grid). `information` adds the
+// "Project Information:" list after the rule.
+interface Props { id: string; title: string; lines: string[]; information?: string[]; rule?: 'below' | 'top' | 'none'; class?: string }
+const { id, title, lines, information, rule = 'below', class: className } = Astro.props;
+---
+<section class:list={['flex min-w-0 flex-col gap-5 lg:gap-[1.25vw]', rule === 'top' && 'border-t border-[#ececec] pt-1 lg:pt-[0.21vw]', className]} aria-labelledby={id}>
+  <div class="flex flex-col gap-3 lg:max-w-[44.43vw] lg:gap-[1.04vw]">
+    <h2 id={id} class="text-h1 font-medium tracking-[-0.04em] text-black" data-title-reveal>{title}</h2>
+    <div class="text-sm/[1.7] text-muted" data-reveal-block>
+      {lines.map(line => <p>{line}</p>)}
+    </div>
+  </div>
+  {rule === 'below' && <hr class="border-[#ececec]" />}
+  {information && (
+    <div class="flex flex-col gap-2 lg:gap-[0.42vw]" data-reveal-block>
+      <h3 class="text-lg font-medium text-body lg:text-item">Project Information:</h3>
+      <ul class="list-disc pl-10 text-sm/[1.7] text-muted lg:max-w-[22rem] lg:pl-[2.9vw]">
+        {information.map(item => <li>{item}</li>)}
+      </ul>
+    </div>
+  )}
+  <slot />
+</section>

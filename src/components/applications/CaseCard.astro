@@ -1,19 +1,20 @@
 ---
 // One case study: 500 x 300u photo, sector tags, title, a three-line description clamp (18px lines,
 // 54px box, confirmed 2026-11-25), three ruled specification lines and the full-width
-// "Explore Our Products" button into /applications/project/. Hover / keyboard focus inside the card:
+// "Explore Our Products" button into /applications/project/ (also the related projects of the case study,
+// with their own reveal group and photo crop). Hover / keyboard focus inside the card:
 // title and button turn orange, the arrow nudges 3px (data-own-hover: no generic title feedback).
 import Button from '../site/Button.astro';
 
 export interface CaseStudy {
   sector: string; image: string; alt: string; tags: string[]; title: string; description: string; specs: string[]; href: string;
 }
-interface Props { item: CaseStudy }
-const { item } = Astro.props;
+interface Props { item: CaseStudy; group?: string; imagePosition?: string }
+const { item, group = 'application-cases', imagePosition = 'center' } = Astro.props;
 ---
-<li class="group/case flex border-b border-r border-[#363636]/10 p-4 lg:p-[1.56vw]" data-case-card data-case-sector={item.sector} data-reveal-card data-reveal-group="application-cases" data-own-hover>
+<li class="group/case flex border-b border-r border-[#363636]/10 p-4 lg:p-[1.56vw]" data-case-card data-case-sector={item.sector} data-reveal-card data-reveal-group={group} data-own-hover>
   <article class="flex w-full flex-col">
-    <img src={item.image} alt={item.alt} class="aspect-[5/3] w-full object-cover object-center" loading="lazy" />
+    <img src={item.image} alt={item.alt} class="aspect-[5/3] w-full object-cover" style={`object-position:${imagePosition}`} loading="lazy" />
     <div class="mt-5 flex flex-col gap-4 lg:mt-[2.08vw] lg:gap-[1.25vw]">
       <ul class="flex flex-wrap gap-1.5 lg:gap-[0.31vw]" aria-label="Project types">
         {item.tags.map(tag => <li class="bg-[#ececec] px-2 py-0.5 text-xs capitalize text-ink-strong lg:px-[0.42vw] lg:py-[0.16vw] lg:text-[max(0.625rem,0.625vw)]">{tag}</li>)}

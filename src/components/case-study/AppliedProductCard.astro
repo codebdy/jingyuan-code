@@ -1,0 +1,46 @@
+---
+// Products Applied card, 372u wide: 179u #d9d9d9 photo panel (white category chip linking to the
+// category list, the cut-out product photo at its artboard place, 24u dark "+" in the corner) over the
+// #eee 330u body (type, model, ruled specification rows, Read More with its diagonal arrow).
+// The model link covers the whole card (Read More is its visual cue); chip and "+" stay links above it.
+// Hover / keyboard focus inside the card: model and Read More turn orange, the arrow nudges 3px;
+// the "+" turns orange on its own hover / focus.
+import { productPath } from '../../data/product-links';
+
+export interface AppliedProduct {
+  category: string; type: string; model: string;
+  image: string; alt: string; imageClass: string; specs: [string, string][];
+}
+interface Props { product: AppliedProduct }
+const { product } = Astro.props;
+const href = productPath(product.model);
+---
+<li class="group/product relative flex w-full shrink-0 flex-col sm:w-auto lg:w-[19.375vw]" data-reveal-card data-reveal-group="case-products" data-own-hover>
+  <div class="relative h-56 overflow-hidden bg-[#d9d9d9] lg:h-[9.32vw]">
+    <img src={product.image} alt={product.alt} class:list={['absolute left-1/2 top-3 h-52 w-auto max-w-none -translate-x-1/2 object-contain lg:translate-x-0', product.imageClass]} loading="lazy" />
+    <a href={`/products/category/?category=${encodeURIComponent(product.category)}`} class="relative z-10 ml-3 mt-3 inline-block bg-white px-1.5 py-0.5 text-xs text-body transition-colors hover:text-brand focus-visible:text-brand lg:ml-[0.78vw] lg:mt-[0.78vw] lg:px-[0.31vw] lg:py-0 lg:text-[max(0.625rem,0.625vw)] lg:leading-[1.75]">{product.category}</a>
+    <a href={href} class="absolute bottom-3 right-3 z-10 grid size-8 place-items-center bg-ink text-white transition-colors hover:bg-brand focus-visible:bg-brand lg:bottom-[0.625vw] lg:right-[0.625vw] lg:size-[max(1.25vw,1.25rem)]" aria-label={`View ${product.model} details`}>
+      <span class="text-sm font-light leading-none lg:text-[max(0.78vw,0.75rem)]" aria-hidden="true">+</span>
+    </a>
+  </div>
+  <div class="flex flex-1 flex-col gap-4 bg-[#eee] p-4 lg:gap-[1.04vw] lg:px-[0.78vw] lg:py-[0.89vw]">
+    <div class="flex flex-col gap-2 lg:gap-[0.73vw]">
+      <p class="text-sm text-[#999]">{product.type}</p>
+      <h3 class="text-title font-semibold text-black transition-colors duration-300 group-hover/product:text-brand group-focus-within/product:text-brand motion-reduce:transition-none">
+        <a href={href} class="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-brand">{product.model}</a>
+      </h3>
+    </div>
+    <dl class="flex flex-col gap-2 text-xs text-muted lg:gap-[0.42vw]">
+      {product.specs.map(([label, value]) => (
+        <div class="flex justify-between gap-4 border-b border-line pb-2 lg:pb-[0.42vw]">
+          <dt>{label}</dt>
+          <dd class="text-right">{value}</dd>
+        </div>
+      ))}
+    </dl>
+    <span class="mt-auto inline-flex w-fit items-center gap-1.5 text-sm text-ink transition-colors group-hover/product:text-brand group-focus-within/product:text-brand lg:gap-[0.31vw]" aria-hidden="true">
+      Read More
+      <svg class="size-3.5 -rotate-45 transition-transform duration-200 group-hover/product:translate-x-[3px] group-focus-within/product:translate-x-[3px] motion-reduce:transition-none lg:size-[max(0.73vw,0.75rem)]" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.75 7H12.25M7.29167 11.9583L12.25 7L7.29167 2.04167" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </span>
+  </div>
+</li>

@@ -9,7 +9,6 @@
  .site .design-canvas .mobile-banner-copy{gap:var(--mobile-space-sm)}
  .site .design-canvas .dnode.mobile-catalog-card{margin-bottom:var(--mobile-space-md)!important;gap:var(--mobile-space-sm)!important}
  .site .design-canvas .dnode[data-faq-row]{padding:var(--mobile-space-md)!important;margin-bottom:var(--mobile-space-xs)!important}
- .site .design-canvas .dnode[data-case-summary]{padding:var(--mobile-space-md)!important}
  .site .design-canvas .dnode[data-name="fotter"]{padding:var(--mobile-space-lg) var(--mobile-space-md)!important}
 
  /* Keep the complete supplied documents in compact, readable previews. */

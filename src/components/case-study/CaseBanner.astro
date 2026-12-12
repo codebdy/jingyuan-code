@@ -1,0 +1,26 @@
+---
+// Case study photo banner: 960u photo (cable drums, the artboard's 1fe2 crop over a 20% shade) with the
+// three project tags, h1 and intro at the lower left, and the 60u location bar over its bottom edge,
+// its text ending at the right page margin. Phones: a 26rem photo with the copy, then the bar below it.
+interface Props { tags: string[]; title: string; description: string; sector: string }
+const { tags, title, description, sector } = Astro.props;
+---
+<section class="relative bg-ink text-white" aria-labelledby="case-title">
+  <div class="relative flex min-h-[26rem] items-end overflow-hidden lg:h-[50vw] lg:min-h-0">
+    <img src="/retouched/1fe2904ae5e9-b9ea2.webp" alt="" class="absolute inset-0 size-full object-cover object-[50%_40%]" fetchpriority="high" data-reveal-kind="image" />
+    <div class="absolute inset-0 bg-black/20" aria-hidden="true"></div>
+    <div class="site-container relative flex flex-col gap-5 pb-10 pt-32 lg:gap-[1.04vw] lg:pb-[9.06vw] lg:pt-0">
+      <div class="flex flex-col gap-3 lg:gap-[0.73vw]">
+        <ul class="flex flex-wrap gap-1.5 lg:gap-[0.31vw]" aria-label="Project types">
+          {tags.map(tag => <li class="bg-black/50 px-2 py-1 text-xs capitalize lg:px-[0.42vw] lg:py-[0.31vw] lg:text-[max(0.625rem,0.73vw)] lg:leading-none">{tag}</li>)}
+        </ul>
+        <h1 id="case-title" class="text-h1 font-medium capitalize tracking-[-0.04em]">{title}</h1>
+      </div>
+      <p class="max-w-[36rem] text-sm text-[#ececec] lg:max-w-[32.55vw] lg:text-lead">{description}</p>
+    </div>
+  </div>
+  <nav aria-label="Breadcrumb" class="site-container flex min-h-12 items-center gap-3 bg-ink py-2 text-xs font-light text-[#ececec] lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[3.125vw] lg:min-h-0 lg:justify-end lg:gap-[1.56vw] lg:py-0 lg:text-sm">
+    <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M7 1 0.5 6.6h1.9V13h3.4V9h2.4v4h3.4V6.6h1.9z"/></svg>
+    <span>Current Location: <a href="/" class="hover:text-brand">Home</a> &gt; <a href="/applications/" class="hover:text-brand">Case Studies</a> &gt; <span aria-current="page">{sector}</span></span>
+  </nav>
+</section>

@@ -1,0 +1,225 @@
+---
+// Project case study (/applications/project/), rewritten from the applications--project.json artboard
+// into Tailwind components (src/components/case-study/). Desktop: the PROJECT CASE STUDY card sticks in
+// the left column (540u) while the seven detail sections read in the right column (1025u, 115u gap); the
+// two-column block ends with the project gallery, then full-width outcomes, related projects and footer.
+// The wide product, solution and process card rows scroll horizontally inside the right column.
+// Phones: one column in reading order, no sticky card.
+import PageLayout from '../../layouts/PageLayout.astro';
+import CaseBanner from '../../components/case-study/CaseBanner.astro';
+import CaseSummary from '../../components/case-study/CaseSummary.astro';
+import CaseSection from '../../components/case-study/CaseSection.astro';
+import AppliedProductCard, { type AppliedProduct } from '../../components/case-study/AppliedProductCard.astro';
+import CaseOutcomes from '../../components/case-study/CaseOutcomes.astro';
+import CaseCard, { type CaseStudy } from '../../components/applications/CaseCard.astro';
+
+const sector = 'Industrial & Manufacturing';
+const tags = ['Residential buildings', 'public buildings', 'infrastructure projects'];
+const summary = [
+  { label: 'Project Name:', value: 'Industrial Infrastructure Project' },
+  { label: 'Industry:', value: sector, href: `/applications/?sector=${encodeURIComponent(sector)}` },
+  { label: 'Location:', value: 'Project Location' },
+  { label: 'Products:', value: 'Power Cables / Control Cables' },
+];
+const information = [
+  'Project Type: Industrial Infrastructure', 'Application: Power Distribution', 'Industry: Industrial & Manufacturing',
+  'Product Category: Power Cables', 'Project Scope: Cable Supply', 'Project Location: [Location]',
+];
+const overviewPhotos = [
+  { src: '/retouched/c95ce255c892-34771.webp', alt: 'Street light and power cables on a concrete utility pole' },
+  { src: '/retouched/f3bf13b56ac3-09229.webp', alt: 'Multi-core power cable with stripped copper conductors' },
+  { src: '/retouched/0c47fd7c3b71-c0523.webp', alt: 'Blue and orange cables routed along an overhead line' },
+];
+const challenges = [
+  { icon: '/figma/81482cc5b574-949b6.svg', title: 'Electrical Performance', text: 'Selecting cable products according to project voltage and current requirements.' },
+  { icon: '/figma/e0b084e0ccf0-ce7f6.svg', title: 'Application Conditions', text: 'Considering installation environments and operational conditions.' },
+  { icon: '/figma/b3eeb375cba0-e40dc.svg', title: 'Electrical Performance', text: 'Selecting cable products according to project voltage and current requirements.' },
+  { icon: '/figma/75de8287e219-4643c.svg', title: 'Electrical Performance', text: 'Selecting cable products according to project voltage and current requirements.' },
+];
+const solutions = [
+  ['01.', 'Product Selection'], ['02.', 'Specification Matching'], ['03', 'Product Selection'], ['04.', 'Product Selection'],
+];
+const products: AppliedProduct[] = [
+  {
+    category: 'Low Voltage Power Cables', type: 'Low Voltage Power Cable', model: 'JY-YJV-3×25',
+    image: '/retouched/072e184cced2-6f2c7.webp', alt: 'JY-YJV-3×25 low voltage power cable', imageClass: 'lg:left-[4.79vw] lg:top-[0.99vw] lg:h-[10.63vw] lg:w-[9.74vw]',
+    specs: [['Rated Voltage:', '0.6/1kV'], ['Conductor:', 'Copper'], ['Core Configuration:', '3-Core'], ['Conductor Size:', '25 mm²'], ['Insulation:', 'XLPE'], ['Outer Sheath:', 'PVC']],
+  },
+  {
+    category: 'Low Voltage Power Cables', type: 'Low Voltage Power Cable', model: 'JY-YJV-3×25',
+    image: '/retouched/072e184cced2-6f2c7.webp', alt: 'JY-YJV-3×25 low voltage power cable', imageClass: 'lg:left-[4.79vw] lg:top-[0.99vw] lg:h-[10.63vw] lg:w-[9.74vw]',
+    specs: [['Rated Voltage:', '0.6/1kV'], ['Conductor:', 'Copper'], ['Core Configuration:', '3-Core'], ['Conductor Size:', '25 mm²'], ['Insulation:', 'XLPE'], ['Outer Sheath:', 'PVC']],
+  },
+  {
+    category: 'Mineral-Insulated Fire-Resistant Cables', type: 'Mineral-Insulated Cable', model: 'JY-MI-3×10',
+    image: '/retouched/c1614ed8850d-865b8.webp', alt: 'JY-MI-3×10 mineral-insulated cable', imageClass: 'lg:left-[4.43vw] lg:top-[0.21vw] lg:h-[10.36vw] lg:w-[10.36vw]',
+    specs: [['Rated Voltage:', '0.6/1kV (Example)'], ['Conductor:', 'Copper'], ['Core Configuration:', '3-Core'], ['Conductor Size:', '10 mm²'], ['Insulation:', 'Mineral Insulation'], ['Outer Sheath:', 'Copper Sheath (Example)']],
+  },
+  {
+    category: 'Control Cables', type: 'Control Cable', model: 'JY-KVV-10×1.5',
+    image: '/retouched/024bb92fb309-2dcd5.webp', alt: 'JY-KVV-10×1.5 control cable', imageClass: 'object-bottom lg:left-[3.96vw] lg:top-[2.5vw] lg:h-[10.2vw] lg:w-[10.83vw]',
+    specs: [['Rated Voltage:', '450/750V'], ['Conductor:', 'Copper'], ['Core Configuration:', '10-Core'], ['Conductor Size:', '1.5 mm²'], ['Insulation:', 'PVC'], ['Outer Sheath:', 'PVC']],
+  },
+];
+const stages = [
+  { title: 'Wire Drawing & Stranding', image: '/retouched/9b0bc195c2d5-cd3d9.webp', alt: 'Stranded copper conductors in a black cable sheath' },
+  { title: 'Insulation Processing', image: '/retouched/bc04b734b7ab-38b62.webp', alt: 'Insulated cable cores twisted together' },
+  { title: 'Cabling', image: '/retouched/605ca7684dc7-77b7b.webp', alt: 'Bundled cables with coloured cores' },
+  { title: 'Sheathing', image: '/retouched/cb616f5498ee-d85fe.webp', alt: 'Coil of orange sheathed cable' },
+];
+const gallery = [
+  { src: '/retouched/d8209860563e-cf3e9.webp', alt: 'Power cable with copper conductors in front of a distribution panel' },
+  { src: '/retouched/d96b9469be31-9e59b.webp', alt: 'Cable coil on the floor of a car park' },
+  { src: '/retouched/bd3ab766dcd4-bfef6.webp', alt: 'Cables and equipment on a utility pole against the sky' },
+  { src: '/retouched/66cd6723c489-b44a1.webp', alt: 'Close-up of black cables with printed markings' },
+];
+const caseText = {
+  sector: 'Building & Infrastructure', tags, title: 'Building & Construction Solutions', href: '/applications/project/',
+  description: 'Provide cable selection references for residential, commercial buildings and public facilities, meeting the power distribution and installation requirements of different building scenarios.',
+  specs: ['Building power distribution, indoor wiring, public facility power supply', 'Building Wires / Low Voltage Power Cables / LSZH Cables', 'Rated voltage, conductor material, insulating material, laying method'],
+};
+const related: { item: CaseStudy; position: string }[] = [
+  { item: { ...caseText, image: '/retouched/570e0e2b5aa6-b9ea2.webp', alt: 'Cable drums with orange, green and white cable outside a building' }, position: '50% 44%' },
+  { item: { ...caseText, image: '/retouched/9bcb1892594d-e48f5.webp', alt: 'Power cables and fittings on utility poles beside a residential building' }, position: 'center' },
+  { item: { ...caseText, image: '/retouched/87cb768be525-82fea.webp', alt: 'Multi-core power cable with coloured conductors on a cable reel' }, position: 'center' },
+];
+// Desktop rows wider than the 1025u column scroll inside it.
+const row = 'flex gap-4 max-lg:grid max-lg:grid-cols-2 lg:-mb-3 lg:overflow-x-auto lg:overscroll-x-contain lg:pb-3 lg:[scrollbar-width:thin]';
+---
+<PageLayout
+  title="Project Case Study"
+  description="Project Case Study — Xinjingyuan Cable products, manufacturing and professional service."
+>
+  <CaseBanner
+    tags={tags}
+    title="Powering Modern Infrastructure."
+    description="Provide cable selection references for residential, commercial buildings and public facilities, meeting the power distribution and installation requirements of different building scenarios."
+    sector={sector}
+  />
+
+  <div class="site-container flex flex-col gap-8 pb-8 pt-8 lg:grid lg:grid-cols-[28.125vw_minmax(0,1fr)] lg:gap-x-[5.99vw] lg:gap-y-0 lg:pb-[6.25vw] lg:pt-[2.76vw]">
+    <CaseSummary rows={summary} />
+
+    <div class="flex min-w-0 flex-col gap-12 lg:gap-[5.2vw]">
+      <CaseSection id="project-overview" title="Project Overview" information={information} lines={[
+        'Headline: A Project Built on Reliability.',
+        'Description: Every project comes with unique requirements. Xinjingyuan Cable provides dependable cable products designed to support diverse electrical applications and infrastructure needs.',
+      ]}>
+        <ul class="grid grid-cols-3 gap-2 lg:gap-[1.35vw]">
+          {overviewPhotos.map(photo => <li><img src={photo.src} alt={photo.alt} class="aspect-[314/220] w-full object-cover" loading="lazy" data-reveal-card data-reveal-group="case-overview" data-reveal-kind="image" /></li>)}
+        </ul>
+      </CaseSection>
+
+      <CaseSection id="project-background" title="Project Background" information={information} class="lg:-mt-[2.4vw]" lines={[
+        'Section Label: PROJECT BACKGROUND',
+        'Headline: Understanding the Project.',
+        'Description: The project required dependable cable products to support its electrical infrastructure. With demanding application conditions and specific technical requirements, selecting the right cable solutions was essential to ensuring reliable operation.',
+      ]}>
+        <div data-photo-gallery>
+          <img src="/retouched/34e87bb386c1-0bd18.webp" alt="Orange corrugated cable conduit on a utility pole" class="aspect-[995/600] w-full object-cover" loading="lazy" data-photo data-reveal-block data-reveal-kind="image" />
+        </div>
+      </CaseSection>
+
+      <CaseSection id="project-challenges" title="Requirements & Challenges" rule="none" class="lg:-mt-[2.4vw]" lines={[
+        'Section Label: PROJECT CHALLENGES',
+        'Headline: Meeting Demanding Project Requirements.',
+        "Description: Understanding the project's electrical, environmental, and installation requirements was essential to identifying suitable cable products.",
+      ]}>
+        <ul class="grid border-l border-t border-[#ececec] sm:grid-cols-2 lg:mt-[0.31vw]">
+          {challenges.map(item => (
+            <li class="flex flex-col gap-3 border-b border-r border-[#ececec] p-4 lg:gap-[0.73vw] lg:p-[1.67vw]" data-reveal-card data-reveal-group="case-challenges">
+              <img src={item.icon} alt="" class="size-8 object-contain object-left lg:size-[2.08vw]" />
+              <h3 class="text-lg font-medium text-body lg:text-title">{item.title}</h3>
+              <p class="text-sm text-muted lg:max-w-[18.5vw]">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </CaseSection>
+
+      <CaseSection id="our-solution" title="Our Solution" lines={[
+        'Headline: The Right Solution for the Right Application.',
+        "Description:Based on the project's requirements, Xinjingyuan Cable provided suitable cable products and product specifications to support the electrical infrastructure and installation needs.",
+      ]}>
+        <h3 class="text-lg font-medium text-body lg:text-item">Solution Highlights:</h3>
+        <ol class:list={[row, 'lg:gap-[1.04vw]']} aria-label="Solution highlights" data-case-row>
+          {solutions.map(([number, title]) => (
+            <li class="flex shrink-0 flex-col gap-4 bg-[#ececec] p-4 lg:min-h-[7.81vw] lg:w-[14.58vw] lg:gap-[1.35vw] lg:px-[1.46vw] lg:py-[1.3vw]" data-reveal-card data-reveal-group="case-solutions">
+              <p class="text-sm font-light text-body lg:text-[max(0.78vw,0.8125rem)]">{number}</p>
+              <div class="flex flex-col gap-1 lg:gap-[0.52vw]">
+                <h4 class="text-base font-medium text-body lg:text-item lg:leading-tight">{title}</h4>
+                <p class="text-xs text-muted lg:text-[max(0.75rem,0.73vw)]">Application-Based Product Selection</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </CaseSection>
+
+      <CaseSection id="products-applied" title="Products Applied" rule="top" lines={[
+        'Headline: Cable Products for Project Applications.',
+        'Description:Explore the cable products associated with this project and learn more about their specifications and application characteristics.',
+      ]}>
+        <ul class="flex flex-col gap-4 sm:grid sm:grid-cols-2 lg:-mb-3 lg:mt-[1.4vw] lg:flex lg:flex-row lg:gap-[1.5625vw] lg:overflow-x-auto lg:overscroll-x-contain lg:pb-3 lg:[scrollbar-width:thin]" aria-label="Products applied" data-case-row>
+          {products.map(product => <AppliedProductCard product={product} />)}
+        </ul>
+      </CaseSection>
+
+      <CaseSection id="project-execution" title="Project Execution" lines={[
+        'Headline: From Manufacturing to Quality Inspection.',
+        'Description:Every stage of production is managed with attention to process requirements and product quality, supporting dependable cable solutions for project applications.',
+      ]}>
+        <h3 class="text-lg font-medium text-body lg:text-item">Solution Highlights:</h3>
+        <ol class:list={[row, 'lg:gap-[1.04vw]']} aria-label="Production stages" data-case-row>
+          {stages.map(stage => (
+            <li class="flex shrink-0 flex-col border border-[#ececec] bg-white lg:min-h-[13.18vw] lg:w-[14.58vw]" data-reveal-card data-reveal-group="case-stages">
+              <div class="flex flex-1 flex-col gap-1 p-4 lg:gap-[0.52vw] lg:px-[1.46vw] lg:py-[1.3vw]">
+                <h4 class="text-base font-medium text-body lg:text-item lg:leading-tight">{stage.title}</h4>
+                <p class="text-xs text-muted lg:text-[max(0.75rem,0.73vw)]">Application-Based Product Selection</p>
+              </div>
+              <img src={stage.image} alt={stage.alt} class="aspect-[280/150] w-full object-cover" loading="lazy" />
+            </li>
+          ))}
+        </ol>
+      </CaseSection>
+
+      <CaseSection id="project-gallery" title="Project Gallery" lines={[
+        'Headline: A Closer Look at the Project.',
+        'Description:Explore the project environment, cable applications, and installation details through a closer look at the project gallery.',
+      ]}>
+        <div class="-mt-1 flex flex-col gap-3 lg:-mt-[0.21vw] lg:gap-[1.04vw]" data-photo-gallery data-photo-thumbnails>
+          <img src={gallery[0].src} alt={gallery[0].alt} class="aspect-[1025/618] w-full object-cover" loading="lazy" data-photo data-photo-thumbnail-target data-reveal-block data-reveal-kind="image" />
+          <ul class="grid grid-cols-3 gap-2 lg:gap-[1.04vw]" aria-label="Project photos" data-reveal-block>
+            {gallery.slice(1).map(photo => (
+              <li>
+                <button
+                  type="button"
+                  class="block aspect-[328/198] w-full cursor-pointer outline-offset-0 aria-pressed:outline-2 aria-pressed:outline-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  aria-pressed="false"
+                  aria-label={`Show in the large photo: ${photo.alt}`}
+                  data-photo-thumbnail={photo.src}
+                  data-photo-alt={photo.alt}
+                >
+                  <img src={photo.src} alt="" class="size-full object-cover" loading="lazy" data-photo />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </CaseSection>
+    </div>
+  </div>
+
+  <CaseOutcomes />
+
+  <section class="site-container pb-16 pt-8 lg:pb-[4.69vw] lg:pt-[5.94vw]" aria-labelledby="related-projects-title">
+    <div class="flex flex-col gap-3 lg:max-w-[44.43vw] lg:gap-[1.04vw]">
+      <h2 id="related-projects-title" class="text-h1 font-medium tracking-[-0.04em] text-black" data-title-reveal>Related Projects</h2>
+      <div class="text-sm/[1.7] text-muted" data-reveal-block>
+        <p>Headline: More Projects. More Connections.</p>
+        <p>Description:Explore more project applications and discover how Xinjingyuan Cable supports different industries with reliable cable products.</p>
+      </div>
+    </div>
+    <ul class="mt-6 grid border-l border-t border-[#363636]/10 sm:grid-cols-2 lg:mt-[2.08vw] lg:grid-cols-3" aria-label="Related projects">
+      {related.map(({ item, position }) => <CaseCard item={item} group="case-related" imagePosition={position} />)}
+    </ul>
+  </section>
+</PageLayout>

@@ -1,0 +1,49 @@
+---
+// Project Outcomes, full width: 806u cable photo under the artboard's dark gradient (transparent at
+// 15.8%, 60% black at the bottom). Left: orange heading, light copy and the 540u translucent panel
+// of four ruled outcome rows. Right half: the two counters (20+, 12; counted up once by the shared
+// [data-counter] script) at 50% + 50u and 75% + 17u.
+const outcomes = [
+  ['Application Compatibility', 'Cable products selected to match project requirements.'],
+  ['Quality Assurance', 'Product inspection conducted according to applicable requirements.'],
+  ['Reliable Supply', 'Professional manufacturing and project-oriented product support.'],
+  ['Long-Term Value', "Cable solutions designed to support the project's intended application."],
+];
+const stats = [
+  { label: 'Market', value: '20+', title: 'Provinces & Regions', note: 'Covering 12 major categories of wire and cable products', class: 'lg:pl-[2.6vw]' },
+  { label: 'product', value: '12', title: 'Product Categories', note: 'Covering 12 major categories of wire and cable products', class: 'lg:pl-[4.01vw]' },
+];
+---
+<section class="relative overflow-hidden bg-ink text-[#e8e8e8]" aria-labelledby="case-outcomes-title">
+  <img src="/retouched/d1038c6d2ea5-55bac.webp" alt="" class="absolute inset-0 size-full object-cover" loading="lazy" data-reveal-kind="image" />
+  <div class="absolute inset-0 bg-[linear-gradient(180.928deg,rgba(0,0,0,0)_15.798%,rgba(0,0,0,0.6)_98.142%)] max-lg:bg-black/50" aria-hidden="true"></div>
+  <div class="site-container relative flex flex-col gap-8 py-8 lg:grid lg:h-[41.98vw] lg:grid-cols-4 lg:items-end lg:gap-0 lg:pb-[5.73vw] lg:pt-0">
+    <div class="flex flex-col gap-5 lg:col-span-2 lg:w-[28.125vw] lg:gap-[1.04vw]">
+      <div class="flex flex-col gap-3 lg:gap-[0.94vw]">
+        <h2 id="case-outcomes-title" class="text-h1 font-medium tracking-[-0.04em] text-brand" data-title-reveal>Project Outcomes</h2>
+        <div class="text-sm/[1.7]" data-reveal-block>
+          <p>Headline: Delivering Value Through Reliable Solutions.</p>
+          <p>Description:By aligning cable product selection with project requirements, the solution supports dependable electrical infrastructure and application needs.</p>
+        </div>
+      </div>
+      <dl class="flex flex-col gap-2 bg-[rgba(238,238,238,0.2)] p-4 text-xs lg:gap-[0.42vw] lg:px-[1.04vw] lg:py-[1.35vw]" data-reveal-block>
+        {outcomes.map(([label, value]) => (
+          <div class="flex flex-col gap-1 border-b border-[#e8e8e8]/10 pb-2 sm:flex-row sm:justify-between sm:gap-4 lg:pb-[0.42vw]">
+            <dt class="sm:shrink-0">{label}</dt>
+            <dd class="sm:text-right">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    {stats.map(stat => (
+      <div class:list={['flex flex-col gap-3 lg:gap-[1.04vw]', stat.class]} data-reveal-card data-reveal-group="case-outcomes">
+        <p class="text-sm capitalize text-brand">{stat.label}</p>
+        <p class="text-[clamp(3rem,4.17vw,5rem)] font-medium leading-none" data-counter={stat.value}>{stat.value}</p>
+        <div class="flex flex-col gap-2 lg:gap-[0.73vw]">
+          <p class="text-lg font-medium lg:text-item lg:leading-tight">{stat.title}</p>
+          <p class="text-sm text-[#adadad]">{stat.note}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
