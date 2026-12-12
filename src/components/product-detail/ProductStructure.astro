@@ -1,0 +1,23 @@
+---
+// Product Structure panel (962 x 538u, 1px #ececec frame). JY-YJV-3×25 shows the artboard's labelled
+// cross-section drawing (left-aligned, 663u wide); the other models show their product photo contained in the
+// panel (KVV flipped as on the artboard). The 192u translucent list sits in the lower right corner on desktop
+// and below the panel on phones.
+import type { ProductDetail } from '../../data/product-detail';
+interface Props { image: ProductDetail['structureImage']; alt: string }
+const { image, alt } = Astro.props;
+const points = ['Application Compatibility', 'Quality Assurance', 'Reliable Supply', 'Long-Term Value'];
+---
+<div class="flex flex-col gap-3 lg:block" data-reveal-block>
+  <div class="relative aspect-[962/538] overflow-hidden border border-[#ececec]">
+    {image
+      ? <img src={image.src} alt={alt} class:list={['absolute inset-0 size-full object-contain', image.flip && '-scale-y-100']} loading="lazy" />
+      : <img src="/figma/4ab162005f62-1b67b.png" alt={`${alt}: labelled cross-section of conductor, XLPE insulation, filler, wrapping tape, inner sheath, armour and outer sheath`} class="absolute inset-y-0 left-0 h-full w-[68.92%] max-w-none" loading="lazy" />}
+    <ul class="hidden lg:absolute lg:bottom-[1.51vw] lg:right-[1.51vw] lg:flex lg:w-[10vw] lg:flex-col lg:gap-[0.47vw] lg:bg-black/10 lg:p-[0.83vw] lg:text-[max(0.625rem,0.625vw)] lg:text-ink-strong">
+      {points.map(point => <li class="border-b border-black/15 pb-[0.36vw]">{point}</li>)}
+    </ul>
+  </div>
+  <ul class="flex flex-col gap-2 bg-black/10 p-4 text-xs text-ink-strong lg:hidden">
+    {points.map(point => <li class="border-b border-black/15 pb-2">{point}</li>)}
+  </ul>
+</div>

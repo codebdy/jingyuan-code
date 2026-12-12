@@ -5,10 +5,10 @@
 - Astro 静态站（页面全部预渲染），样式 Tailwind CSS v4（入口 `src/styles/global.css`，设计 token 写在 `@theme`），动效按 skill「能用 AOS 的用 AOS，AOS 做不到的才用 GSAP」：卡片、说明、图片和首页首屏入场用 AOS，只有标题按实际换行逐行上升用 GSAP SplitText（`src/scripts/motion.ts`，过渡写在 `src/styles/motion.css`）；Vercel 适配器只用于 `/api/ask-for-quote` 询盘函数（转交 rxcms，密钥见 `.env.example`）。文章和产品不存 rxcms。
 - 桌面 CSS 中 `--u = 100vw / 1920`，其余设计值以此缩放；800px 以下仅对同一内容做可读的响应式重排。
 - 资产来自原稿，位于 `src/assets/figma/`。图片裁切、翻转、蒙版及位置属于设计要求，修改必须核对对应图层。
-- 不将完整设计截图作为页面。除 Tailwind、AOS、GSAP 外不另装 UI、图标或动画库；新增动效先判断 AOS 能否做到，同一元素只由一个库驱动。正在把旧的原生 CSS 与 Figma 坐标渲染（`--u`、DesignNode）逐步改写为 Tailwind 语义组件，改写期间两套并存，新代码只用 Tailwind。
+- 不将完整设计截图作为页面。除 Tailwind、AOS、GSAP 外不另装 UI、图标或动画库；新增动效先判断 AOS 能否做到，同一元素只由一个库驱动。内页已全部由 Figma 坐标渲染（DesignNode）改写为 Tailwind 语义组件，首页仍为原生 CSS（`--u`）；新代码只用 Tailwind。
 - 首页联系资料是原稿占位内容，不伪造真实联系方式或邮件送达结果。
 - 全站卡片式内容统一使用 `src/scripts/motion.ts` 的 AOS 入场预设（1300ms、触发后等待 180ms、间隔 200ms、轻微上移 16px，cubic-bezier(.23,1,.32,1)），新增卡片用 `data-reveal-card`，同组用 `data-reveal-group`。卡片内标题不另加出现动画，不重新引入更快的独立动效。
-- 产品详情统一由 `src/data/product-details.ts` 复用原详情画板和产品集合数据生成；产品入口使用 `productPath`，不要重新接回参数弹窗或指向其他型号。
+- 产品详情统一由 `src/pages/products/[slug].astro`（组件 `src/components/product-detail/`，型号文案 `src/data/product-detail.ts`）按产品集合数据生成；产品入口使用 `productPath`，不要重新接回参数弹窗或指向其他型号。
 - 修改后构建并在已运行的本地预览中验证本次变更。未经用户要求不上传、不发布。
 
 - 最新板块入场参考 PDA（2026-11-26）：大标题按实际换行逐行遮罩上升，1000ms、行间隔 100ms；替代旧模糊动效。卡片和说明使用上述共享预设，独立图片只淡入；不接管滚动。保留首屏打字机、原稿排版及现有操作。

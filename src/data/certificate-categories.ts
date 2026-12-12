@@ -1,4 +1,4 @@
-// The five certificate category tabs of the company pages (Licences & Certificates, and the design-canvas galleries
+// The five certificate category tabs of the company pages (Licences & Certificates, and the certificate galleries
 // on About and Quality & Manufacturing). Documents are the 22 supplied originals in company-documents.json; each
 // category lists only its own group, so CCC is never shown as an ISO certificate and B1 records stay test reports.
 import documents from './company-documents.json';

@@ -1,5 +1,0 @@
-/* All inquiry submissions share the requested orange / black hover treatment. */
-.design-canvas [data-inquiry-form] [type=submit]:is(:hover,:focus-visible),
-.design-canvas [data-inquiry-form] [type=submit]:is(:hover,:focus-visible) [data-button-background]{background:var(--orange)!important;color:#000!important}
-.design-canvas [data-inquiry-form] [type=submit]:is(:hover,:focus-visible) p{color:#000!important}
-.design-canvas [data-inquiry-form] [type=submit]:is(:hover,:focus-visible) img{filter:brightness(0)!important}

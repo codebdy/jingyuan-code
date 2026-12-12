@@ -22,9 +22,9 @@ const titleSelector = [
   '#manufacturing-title', '#application-title', '#about-title',
   '.story-copy h3', '#news-title', '#contact-title', '#home-domestic-title', '#home-resources-title',
   '.home-concise-content h2',
-  '.design-canvas [data-title-reveal]', '.news-detail [data-title-reveal]', '[data-page-main] [data-title-reveal]',
+  '.news-detail [data-title-reveal]', '[data-page-main] [data-title-reveal]',
 ].join(',');
-const titleExclusions = '#hero-title, dialog, [data-content-reveal-root], [data-counter], [aria-hidden="true"], [data-catalog-card], [data-case-card], [data-news-card], [data-product-preview], [role="button"]';
+const titleExclusions = '#hero-title, dialog, [data-content-reveal-root], [data-counter], [aria-hidden="true"], [data-case-card], [role="button"]';
 
 function initTitles() {
   const titles = Array.from(document.querySelectorAll<HTMLElement>(titleSelector)).filter(title =>
@@ -67,8 +67,7 @@ const homeCopy = [
   '.contact-intro > .action', '.footer-links > div',
 ].map(selector => `[data-home] ${selector}`);
 const contentSelector = [
-  '[data-reveal-card]', '[data-reveal-block]', '[data-catalog-card]', '[data-card-hover]',
-  '[data-cert-card]', '[data-news-card]', '[data-case-card]', '[data-faq-row]',
+  '[data-reveal-card]', '[data-reveal-block]', '[data-case-card]', '[data-faq-row]',
   '[data-home] .product-card', '[data-home] .solution-card', '[data-home] .news-card',
   '[data-home] .process', '[data-home] .stat', '[data-home] .contact-information',
   '.concise-industries li', '.concise-inspection li', '.concise-range li',

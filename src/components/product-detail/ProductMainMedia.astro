@@ -1,0 +1,36 @@
+---
+// Main product image: the 967 x 632u #d9d9d9 panel with the model photo at its artboard place (the YJV crop
+// runs past the lower edge; the other models are contained, KVV flipped vertically as on the artboard).
+// Phones: the photo is contained in the panel with a 24px inset (confirmed 2026-12-07).
+// Bottom right: video and zoom buttons (44px, dark with light icons, orange with black icons on hover/focus,
+// confirmed 2026-11-27). Behaviour in src/scripts/product-media.ts: zoom opens the original image in the shared
+// #media-dialog (keeping the flip); video plays the link configured in src/data/product-media.ts, or shows a
+// "video will be available soon" note when none is set.
+import { productVideoLinks } from '../../data/product-media';
+import type { ProductDetail } from '../../data/product-detail';
+interface Props { model: string; photo: ProductDetail['photo'] }
+const { model, photo } = Astro.props;
+const box = `--x:${photo.box.left}%;--y:${photo.box.top}%;--w:${photo.box.width}%;--h:${photo.box.height}%`;
+const button = 'grid size-11 place-items-center bg-ink text-white transition-colors duration-300 hover:bg-brand hover:text-black focus-visible:bg-brand focus-visible:text-black focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-ink motion-reduce:transition-none';
+---
+<div class="relative aspect-[620/522] overflow-hidden bg-[#d9d9d9] lg:aspect-[967/632]" data-product-main-media={model} data-reveal-block data-reveal-kind="image">
+  <img
+    src={photo.src}
+    alt={photo.alt}
+    style={box}
+    class:list={[
+      'absolute inset-0 size-full object-contain p-6 lg:inset-auto lg:left-(--x) lg:top-(--y) lg:h-(--h) lg:w-(--w) lg:max-w-none lg:p-0',
+      !photo.contain && 'lg:object-fill',
+      photo.flip && '-scale-y-100',
+    ]}
+    data-photo
+  />
+  <div class="absolute bottom-3 right-3 z-10 flex gap-2 lg:bottom-4 lg:right-4 lg:gap-2.5" role="group" aria-label="Product media">
+    <button type="button" class={button} data-product-video data-product-video-src={productVideoLinks[model] || undefined} aria-label={`Play ${model} video`} aria-haspopup="dialog" aria-controls="media-dialog" title="Play product video">
+      <svg class="pointer-events-none size-[22px]" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5 17 12 7 18.5Z" fill="currentColor" /></svg>
+    </button>
+    <button type="button" class={button} data-product-zoom aria-label={`Enlarge ${model} image`} aria-haspopup="dialog" aria-controls="media-dialog" title="Enlarge product image">
+      <svg class="pointer-events-none size-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5M7.5 10.5h6m-3-3v6" /></svg>
+    </button>
+  </div>
+</div>

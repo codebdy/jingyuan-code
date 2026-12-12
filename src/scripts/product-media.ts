@@ -13,7 +13,9 @@ export function initProductMedia(openImage: (photo: HTMLImageElement) => void, r
     resetGallery(); openImage(photo);
     title.textContent = `${model} — Product Image`;
     image.alt = `${model} product image`;
-    image.style.transform = photo.style.transform;
+    // Keep the photo's orientation (the KVV photo is flipped with a Tailwind scale utility).
+    const scale = getComputedStyle(photo).scale;
+    if (scale && scale !== 'none') image.style.scale = scale;
     dialog.dataset.mediaKind = 'product-image';
   });
   scope.querySelector<HTMLButtonElement>('[data-product-video]')?.addEventListener('click', event => {

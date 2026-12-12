@@ -47,9 +47,9 @@
 
 参考 PDA 的入场风格，全站卡片进入画面稍深处后，稍等 0.18 秒，再以 1.3 秒柔和淡入、上移 16px，同组依次间隔约 0.2 秒，使用 cubic-bezier(.23,1,.32,1) 缓动。独立图片只淡入，说明稍后跟随，不接管页面滚动。新增卡片使用 `data-reveal-card`，同组标记 `data-reveal-group`，复用 `src/styles/content-reveal.css` 的统一预设；卡片内标题不额外动画。内页导航默认白字、悬停橙色；首页仍为黑字、悬停白字，滚动后全站统一黑底白字、悬停橙色。产品中心六张卡片的文字区默认统一灰底、深色标题和说明，按钮黑底白字及白色图标，悬停时整块文字背景为黑色，名称橙色、说明白色，按钮橙底黑字及黑色图标；产品列表保留原有白色参数区，整卡悬停时仅联动加号按钮背景及产品型号变橙色。
 
-三个型号复用原有详情画板，分别提供图片、型号和已知参数。点击首页、列表及相关产品的图片、型号、加号或 Read More，进入对应型号详情。原稿中尚未提供的技术数据继续保留待确认说明。新闻图片、标题及按钮进入独立详情页，展示标题、时间、类型、主图和正文，底部提供上一篇/下一篇与返回列表。正文按用户确认先用现有摘要占位。三条不同标题各有一个详情路由，列表中的同标题卡片共用对应文章；数据集中在 `src/data/news-articles.ts`。分页以现有记录为准，没有对应记录的页码不可用。部分分类没有对应资料时显示明确的空状态，不复制记录凑页数。
+三个型号详情为 Tailwind 组件页 `src/pages/products/[slug].astro`（组件在 `src/components/product-detail/`，按型号的文案与图片在 `src/data/product-detail.ts`），分别提供图片、型号和已知参数。点击首页、列表及相关产品的图片、型号、加号或 Read More，进入对应型号详情。原稿中尚未提供的技术数据继续保留待确认说明。新闻图片、标题及按钮进入独立详情页，展示标题、时间、类型、主图和正文，底部提供上一篇/下一篇与返回列表。正文按用户确认先用现有摘要占位。三条不同标题各有一个详情路由，列表中的同标题卡片共用对应文章；数据集中在 `src/data/news-articles.ts`。分页以现有记录为准，没有对应记录的页码不可用。部分分类没有对应资料时显示明确的空状态，不复制记录凑页数。
 
-修改时在 Codex 中说明页面和具体位置即可。AI 应先读取 `AGENTS.md`、`brief/`，再按 Figma 图层核对；不用手动编辑大段页面坐标。内页数据在 `src/data/design/`，共用渲染器为 `src/components/DesignNode.astro`，交互为 `src/scripts/site-interactions.ts`，原始素材为 `public/figma/`。首页继续使用原组件与 `src/pages/index.astro`。
+修改时在 Codex 中说明页面和具体位置即可。AI 应先读取 `AGENTS.md`、`brief/`，再按 Figma 图层核对；不用手动编辑大段页面坐标。全部内页已改写为 Tailwind 语义组件（`src/pages/` 下各页面及 `src/components/` 下对应目录），原 Figma 坐标渲染器 DesignNode、`[...page].astro` 与 `src/data/design/*.json` 已删除；共用交互为 `src/scripts/site-interactions.ts`，`public/figma/` 只保留页面仍引用的素材。首页继续使用原组件与 `src/pages/index.astro`。
 
 制造与质量的两个设备分类共用同一套三张卡片布局，切换仅更换对应内容。说明、图片及文字在 `src/data/equipment-categories.ts` 中分开配置；耐火电缆设备素材待提供，目前保留同尺寸待上传内容位。
 
@@ -71,7 +71,7 @@
 
 全页检查脚本：`scripts/audit-all-pages.mjs`（14 页 × 电脑/手机，资源及截图）；`scripts/verify-card-styles.mjs`（正常/减少动态效果、滚动、布局与导航）；`scripts/verify-site-feedback.mjs`（折叠、图库键盘与状态、新闻整卡及内部链接）。截图和验证报告在本机临时目录，不作为网站素材。
 
-证书统一样式以 `src/data/certificate-style.ts` 复用 about 原稿完整卡片，包含图片、日期、标题、说明。分类暂无正式资料时展示同款原稿示例版式，后续在 `src/data/certificate-categories.ts` 按分类填入实际图片、标题、有效期和说明；不要把示例日期或认证名称当成企业实际资质。
+证书统一样式为完整卡片（图片、日期、标题、说明），见 `src/components/certifications/CertificateLibrary.astro`。分类暂无正式资料时展示同款原稿示例版式，后续在 `src/data/certificate-categories.ts` 按分类填入实际图片、标题、有效期和说明；不要把示例日期或认证名称当成企业实际资质。
 
 导航 Inquiry 由 `src/components/InquiryDialog.astro` 提供共用简约询价弹窗，样式在 `src/styles/inquiry-dialog.css`。字段校验、会话草稿和接收地址复用现有询盘处理；弹窗草稿使用独立前缀。产品详情自动带入当前型号，无 JavaScript 时入口回退到联系页。通过 `scripts/verify-inquiry-dialog.mjs` 检查全站、手机、关闭与键盘行为；实际收件仍需配置上述接收接口并联调。
 
@@ -134,7 +134,7 @@
 本次仅更新 `/about/`、`/quality-manufacturing/`、`/certifications/`、`/support/`，沿用原设计板块、Inter Tight、黑灰橙配色、图片框和现有交互。首页、新闻、产品及其余页面的可见内容、样式与页面结构保持不变。
 
 - 来源：SEO 项目 TRUST-01、PROOF-01、PROOF-02、CONV-01、HOME 及客户确认记录。文案压缩放入原有位置，示例产能、奖项、固定交期及假联系方式不发布；网站继续使用 Xinjingyuan，证书主体如实为 Jingyuan Cable Co., Ltd.。
-- 关于我们填充在 `src/data/company-about.json`；原 `src/data/design/about.json` 保留为产品证书卡既有设计参照，避免产品内容被连带替换。
+- 关于我们填充在 `src/data/company-about.json`（2026-12-12 改写为 Tailwind 组件后，原 `src/data/design/` 设计数据已删除）。
 - 真实证书和报告在 `src/data/company-documents.json` 配置，沿用五分类与原卡片；资质页实际分两页显示 22 份资料，其他两页摘要区有完整资料入口。
 - `brief/company-pages-sources.json` 与 `brief/company-document-previews.json` 保存来源和校验；不依赖外部 SEO 目录运行。手机适配仅作用于本次页面，见 `CompanyPageStyles.astro`。
 - 本地预览仍为 `http://127.0.0.1:4321/`，保留 noindex；没有接通询盘收件、没有上传或部署。

@@ -1,11 +1,11 @@
 /* Shared mobile reading scale. Desktop keeps the imported design typography. */
 @media screen and (max-width:800px){
  .site{--mobile-body-size:14px;--mobile-subtitle-size:18px;--mobile-section-size:28px}
- .design-canvas[data-page] .dnode[data-mobile-type="caption"]{font-size:12px!important;line-height:1.5!important}
- .design-canvas[data-page] .dnode[data-mobile-type="body"]{font-size:var(--mobile-body-size)!important;line-height:1.6!important;letter-spacing:-.01em!important}
- .design-canvas[data-page] .dnode[data-mobile-type="subheading"]{font-size:var(--mobile-subtitle-size)!important;line-height:1.35!important;letter-spacing:-.02em!important}
- .design-canvas[data-page] .dnode[data-mobile-type="section"]{font-size:var(--mobile-section-size)!important;line-height:1.2!important;letter-spacing:-.035em!important}
- .design-canvas[data-page] [data-action] .dnode[data-mobile-type]{font-size:14px!important;line-height:1.4!important}
+ 
+ 
+ 
+ 
+ 
  .site[data-home-concise]{--home-card-size:18px;--home-card-leading:24px;--home-card-tracking:-.36px;--home-intro-size:14px;--home-intro-leading:22.4px;--home-intro-tracking:-.14px;--home-body-size:14px;--home-body-leading:22.4px;--home-body-tracking:-.14px;--home-detail-size:14px;--home-detail-leading:20px;--home-tag-size:12px;--home-tag-leading:16px}
  .site[data-home-concise] .concise-certificate-library{--home-certificate-size:18px}
  .site[data-home-concise] :is(.hero-description,.hero-features p,.section-intro p,.solutions-intro p,.solution-description,.story-copy p,.contact-intro p,.home-product-note,.product-information p,.process p,.manufacturing-outro p,.stat-description,.documents-note,#home-credential-library .home-certificate-card p,.application-copy p,.news-copy p,.concise-faq-row p,.concise-faq-intro>p,.range-description,.home-resources-intro,.home-resources-links p){font-size:14px!important;line-height:1.6!important}
@@ -17,8 +17,8 @@
 
 /* Complete mobile coverage for shared resources, dialogs and original nested text. */
 @media screen and (max-width:800px){
- .design-canvas[data-page] .dnode[data-mobile-type] :is(p,span).dnode:not([data-mobile-type]){font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
- .design-canvas[data-page] [data-name="fotter"] a p.dnode{font-size:14px!important;line-height:1.6!important}
+ 
+ 
  .site[data-home-concise] :is(.section-intro h2,.solutions-intro h2,.application-copy h2,.home-concise-content h2,.news-heading h2,.story-copy h3){font-size:28px!important;line-height:1.2!important}
  .site[data-home-concise] :is(.hero-features h2,.category-panel>h2,.selection-search h2,.stat h3,.contact-information h3,.concise-faq-row h3){font-size:18px!important;line-height:1.35!important}
  .site[data-home-concise] :is(.selection-search p,.news-heading p,.home-resources-copy p,.contact-card-description,.search-status){font-size:14px!important;line-height:1.6!important}

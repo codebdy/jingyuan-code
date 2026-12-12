@@ -1,0 +1,40 @@
+---
+// Certificates & Testing content. Right column: the four unified certificate cards (254u, #eee with a #d9d9d9
+// frame, 212 x 285u sample image, white date chip, title, description; confirmed 2026-11-25 as the sample
+// layout until each model's documents arrive). The row auto-scrolls in a seamless loop via
+// src/scripts/certificate-carousel.ts ([data-certificate-carousel]): pauses on hover, focus, touch, an open
+// dialog, a hidden page or off-screen; a mouse drag past 6px scrolls instead of opening the preview; reduced
+// motion turns autoplay off. Clicking a card image opens it in the shared preview dialog.
+// The `gallery` part is the full-width 4 x 2 testing photo grid below (opens in the preview dialog).
+import '../../styles/product-certificates.css';
+interface Props { part: 'carousel' | 'gallery' }
+const { part } = Astro.props;
+const cards = Array.from({ length: 4 });
+const photos = [
+  '685887351295-afd1b', '41dda199d346-40e0b', '5bdcf8484c86-4d8d1', '4939a8c22e17-a80f3',
+  '9775c723d062-8ea6c', 'b31faa5016db-cc395', '8aee36f0b3e9-45ec2', 'e6343b9037cc-4e6f5',
+];
+---
+{part === 'carousel' ? (
+  <div class="flex gap-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] lg:mt-[0.83vw] lg:gap-[1.04vw] [&::-webkit-scrollbar]:hidden" aria-label="Product certificates; drag or swipe to browse, hover or focus to pause" data-certificate-carousel>
+    {cards.map(() => (
+      <article class="flex w-[220px] shrink-0 flex-col border border-[#d9d9d9] bg-[#eee] p-4 lg:w-[13.23vw] lg:px-[1.09vw] lg:pb-[1.09vw] lg:pt-[0.57vw]" data-reveal-card data-reveal-group="product-certificates">
+        <div class="relative aspect-[212/285] bg-[#363636]/10">
+          <img src="/figma/2364feea03eb-a8c6c.png" alt="Sample certificate layout" aria-label="View sample certificate layout" class="absolute inset-0 size-full cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand" loading="lazy" role="button" tabindex="0" data-lightbox="certificate" />
+        </div>
+        <p class="mt-4 w-fit bg-white px-2 py-0.5 text-xs text-body lg:mt-[1.04vw] lg:px-[0.42vw] lg:py-[0.16vw]">2025.04.07 – 2030.04.06</p>
+        <h3 class="mt-2 text-lg/[1.2] font-medium tracking-[-0.02em] text-ink-strong lg:mt-[0.52vw] lg:text-[max(0.875rem,0.9375vw)]">CCC Product Certification</h3>
+        <p class="mt-2 text-sm/[1.45] tracking-[-0.02em] text-[#585959] lg:mt-[0.52vw]">Explore our production facilities, manufacturing equipment</p>
+      </article>
+    ))}
+  </div>
+) : (
+  <ul class="grid grid-cols-2 gap-x-3 gap-y-6 lg:mt-[0.21vw] lg:grid-cols-4 lg:gap-x-[1.51vw] lg:gap-y-[1.56vw]" aria-label="Testing photos" data-photo-gallery>
+    {photos.map((photo, index) => (
+      <li class="flex flex-col gap-3 lg:gap-[0.83vw]" data-reveal-card data-reveal-group="product-testing">
+        <img src={`/retouched/${photo}.webp`} alt={`Cable testing and production photograph ${index + 1}`} class:list={['aspect-[398/238] w-full', index === 6 ? 'object-contain' : 'object-cover']} loading="lazy" data-photo />
+        <p class="text-base/[1.35] font-medium tracking-[-0.02em] text-body lg:text-[max(0.875rem,0.9375vw)]/[1.33]">Conductor Design</p>
+      </li>
+    ))}
+  </ul>
+)}

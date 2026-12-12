@@ -1,0 +1,74 @@
+---
+// First screen of a model page: type, model (h1), introduction and the 606u purchase block on the left, the main
+// image panel (967u) on the right; phones show the image first, then the text.
+// Purchase block (confirmed 2026-11-24): Product Information and Technical Specifications are native
+// details/summary, open by default; the whole dark header bar (with its "+") folds them, so it works with the
+// keyboard and without JavaScript; 440ms height + opacity, none with reduced motion. Folding lets the rest move up.
+// Download Datasheet: black, orange on hover/focus, white text and file icon; it keeps the "data sheet not
+// available" note and product request (a[href*="request=datasheet"] in site-interactions.ts).
+// Send An Inquiry: grey #BABABA, orange on hover/focus, dark text and arrow; jumps to this page's inquiry form.
+import ProductMainMedia from './ProductMainMedia.astro';
+import type { ProductDetail } from '../../data/product-detail';
+interface Props { detail: ProductDetail }
+const { detail } = Astro.props;
+const fold = '[interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:opacity-0 details-content:transition-[height,opacity,content-visibility] details-content:duration-[440ms] details-content:ease-[cubic-bezier(.25,.6,.3,1)] details-content:[transition-behavior:allow-discrete] open:details-content:h-auto open:details-content:opacity-100 motion-reduce:details-content:transition-none print:details-content:h-auto print:details-content:opacity-100 print:details-content:[content-visibility:visible]';
+const summary = 'flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 bg-ink-strong px-3 text-sm text-white select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:min-h-[max(1.5rem,1.5625vw)] lg:px-[0.52vw] lg:text-[max(0.75rem,0.625vw)] [&::-webkit-details-marker]:hidden';
+const plus = 'text-base font-light leading-none text-[#ececec] lg:text-[max(0.8125rem,0.78vw)]';
+const datasheet = `/contact/?request=datasheet&product=${encodeURIComponent(detail.model)}`;
+---
+<section class="site-container pt-6 lg:pt-[10.78vw]" aria-labelledby="product-title">
+  <div class="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_50.36vw] lg:items-start lg:gap-x-[1.04vw]">
+    <div class="flex flex-col lg:max-w-[31.56vw]">
+      <p class="text-sm text-[#999]">{detail.type}</p>
+      <h1 id="product-title" class="mt-2 text-[2rem]/[1.2] font-semibold tracking-[-0.02em] text-black lg:mt-[0.73vw] lg:text-[3.33vw]" data-title-reveal>{detail.model}</h1>
+      <p class="mt-3 text-sm/[1.6] text-body lg:mt-[0.52vw] lg:leading-[1.43]" data-reveal-block>{detail.intro}</p>
+
+      <div class="mt-8 flex flex-col lg:mt-[2.81vw]" data-reveal-block>
+        <details class={fold} open>
+          <summary class={summary}>
+            <span>Product Information</span>
+            <span class={plus} aria-hidden="true">+</span>
+          </summary>
+          <ul class="flex flex-col border border-body px-3 py-3 text-sm/[1.6] tracking-[-0.02em] text-muted lg:px-[0.52vw] lg:py-[0.36vw] lg:leading-[1.57]">
+            {detail.information.map(line => <li>{line}</li>)}
+          </ul>
+        </details>
+        <details class={fold} open>
+          <summary class={summary}>
+            <span>Technical Specifications</span>
+            <span class={plus} aria-hidden="true">+</span>
+          </summary>
+          <dl class="flex flex-col text-sm text-muted lg:text-[max(0.75rem,0.625vw)]">
+            {detail.quickSpecs.map(([label, value]) => (
+              <div class="-mt-px flex min-h-11 items-center justify-between gap-4 border border-body px-3 first:mt-0 lg:min-h-[max(1.5rem,1.5625vw)] lg:px-[0.52vw]">
+                <dt>{label}</dt>
+                <dd class="text-right">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+
+        <div class="flex flex-col sm:grid sm:grid-cols-[60.9%_minmax(0,1fr)]">
+          <a href={datasheet} class="flex min-h-11 items-center justify-center gap-3 bg-black text-sm capitalize tracking-[-0.03em] text-white transition-colors duration-200 hover:bg-brand focus-visible:bg-brand focus-visible:outline-none motion-reduce:transition-none lg:min-h-[max(2.375rem,1.98vw)] lg:gap-[0.78vw] lg:pl-[3.13vw]" data-product-download>
+            <span>Download Datasheet</span>
+            <img src="/figma/aa18aca9b0f2-f183e.svg" alt="" class="h-[19px] w-4 brightness-0 invert lg:h-[0.99vw] lg:w-[0.83vw]" />
+          </a>
+          <div class="flex min-h-11 items-center gap-5 border border-t-0 border-body px-6 lg:min-h-0 lg:gap-[1.04vw] lg:px-[1.41vw]" aria-hidden="true">
+            {['5a86966b4e15-15dc8', 'a3f25b8d1929-44c50', '5856ef1006b4-f47cf', 'a1af5b8664e4-48b04'].map(icon => (
+              <img src={`/figma/${icon}.svg`} alt="" class="size-3.5 object-contain lg:size-[0.73vw]" />
+            ))}
+            <span class="text-[26px] leading-none text-ink-strong lg:text-[1.35vw]">+</span>
+          </div>
+        </div>
+        <a href="#product-inquiry" class="group flex min-h-11 items-center justify-center gap-3 bg-silver text-sm capitalize tracking-[-0.03em] text-ink transition-colors duration-200 hover:bg-brand focus-visible:bg-brand focus-visible:outline-none motion-reduce:transition-none lg:min-h-[max(2.375rem,1.98vw)]" data-product-inquiry>
+          <span>Send an Inquiry</span>
+          <img src="/figma/f7fb1a4660b1-b9757.svg" alt="" class="size-3.5 brightness-0 transition-transform duration-200 group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px] motion-reduce:transition-none lg:size-[0.73vw]" />
+        </a>
+      </div>
+    </div>
+
+    <div class="-order-1 lg:order-none lg:mt-[0.57vw]">
+      <ProductMainMedia model={detail.model} photo={detail.photo} />
+    </div>
+  </div>
+</section>

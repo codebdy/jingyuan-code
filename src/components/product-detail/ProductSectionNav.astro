@@ -1,0 +1,24 @@
+---
+// The section tab bar (confirmed 2026-11-27): one native CSS sticky bar, 60u high on #ececec, sticking below the
+// fixed header (--site-header-height). It must be a direct child of the [data-product-sections] block so it
+// stays sticky through all sections. src/scripts/product-sections.ts turns the current section orange
+// (IntersectionObserver) and fades the bar out (200ms, inert) once the Product Inquiry section has ended,
+// showing it again on the way back. Native links: keyboard, history and no-JS jumps work. Phones: 52px high,
+// scrolls sideways.
+interface Props { sections: { id: string; label: string }[]; class?: string }
+const { sections, class: className } = Astro.props;
+---
+<nav
+  class:list={[
+    'sticky top-(--site-header-height) z-20 flex h-[52px] items-center gap-[22px] overflow-x-auto overscroll-x-contain whitespace-nowrap bg-[#ececec] px-5 text-sm/6 tracking-[-0.02em] text-body [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+    'transition-[opacity,visibility] duration-200 data-[ended=true]:pointer-events-none data-[ended=true]:invisible data-[ended=true]:opacity-0 motion-reduce:transition-none print:static',
+    'lg:h-[3.125vw] lg:gap-[2.6vw] lg:px-[3.28vw] lg:text-[max(0.75rem,0.83vw)]/[1.5]',
+    className,
+  ]}
+  aria-label="Product sections"
+  data-product-section-nav
+>
+  {sections.map((section, index) => (
+    <a href={`#${section.id}`} class="shrink-0 transition-colors duration-[180ms] hover:text-brand focus-visible:text-brand aria-[current]:text-brand motion-reduce:transition-none" aria-current={index === 0 ? 'location' : undefined}>{section.label}</a>
+  ))}
+</nav>

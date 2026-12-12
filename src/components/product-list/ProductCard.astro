@@ -18,13 +18,14 @@ export interface ProductCardItem {
   flip?: boolean;
   specs: [string, string][];
 }
-interface Props { item: ProductCardItem }
-const { item } = Astro.props;
+// group: AOS reveal group (product details reuse the card for Related Products).
+interface Props { item: ProductCardItem; group?: string }
+const { item, group = 'product-list' } = Astro.props;
 const href = productPath(item.model);
 const label = `View ${item.model} details`;
 const crop = `--x:${item.crop.left}%;--y:${item.crop.top}%;--w:${item.crop.width}%;--h:${item.crop.height}%`;
 ---
-<li class="group/product relative flex flex-col border border-[#ececec] bg-white p-4 lg:border-0 lg:bg-transparent lg:p-0" data-product-card data-product-model={item.model} data-product-category={item.category} data-product-search={item.search} data-reveal-card data-reveal-group="product-list" data-own-hover>
+<li class="group/product relative flex flex-col border border-[#ececec] bg-white p-4 lg:border-0 lg:bg-transparent lg:p-0" data-product-card data-product-model={item.model} data-product-category={item.category} data-product-search={item.search} data-reveal-card data-reveal-group={group} data-own-hover>
   <div class="relative h-[260px] overflow-hidden bg-[#d9d9d9] lg:h-auto lg:aspect-[397/260]">
     <a href={href} class="relative z-10 block size-full" tabindex="-1" aria-label={label}>
       <img src={item.image} alt={item.alt} style={crop} class:list={[item.flip && '-scale-y-100', "absolute inset-0 size-full object-contain p-6 lg:inset-auto lg:left-(--x) lg:top-(--y) lg:h-(--h) lg:w-(--w) lg:max-w-none lg:object-fill lg:p-0"]} loading="lazy" />

@@ -1,6 +1,6 @@
 export function initCertificateCarousels() {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll<HTMLElement>('[data-product-certificate-carousel], [data-certificate-carousel]').forEach(viewport => {
+  document.querySelectorAll<HTMLElement>('[data-certificate-carousel]').forEach(viewport => {
     const cards = Array.from(viewport.children) as HTMLElement[];
     if (cards.length < 2) return;
     viewport.tabIndex = 0;
@@ -18,7 +18,7 @@ export function initCertificateCarousels() {
     copy.dataset.carouselCopy = '';
     // Repeat only the visual cards, without duplicate IDs, reveal effects or tab stops.
     copy.querySelectorAll<HTMLElement>('*').forEach(node => {
-      node.removeAttribute('id'); node.removeAttribute('data-node-id');
+      node.removeAttribute('id');
       Array.from(node.attributes).filter(attr => /^(data-content-reveal|data-reveal-|data-title-reveal)/.test(attr.name)).forEach(attr => node.removeAttribute(attr.name));
       if (node.matches('a,button,[tabindex]')) node.tabIndex = -1;
       node.removeAttribute('data-lightbox');

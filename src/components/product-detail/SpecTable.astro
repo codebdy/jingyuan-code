@@ -1,0 +1,26 @@
+---
+// Artboard data table: #1e1e1e header row with #ececec text, #f2f2f2 rows 40u high separated by 1px white
+// lines, #585959 text (14u, at least 12px) 24u from the cell edge. A real table, so every row stays aligned across columns
+// (confirmed 2026-11-27). `widths` are the artboard column widths in u; wide tables scroll sideways on phones.
+interface Props { head: string[]; rows: string[][]; widths: number[]; label: string }
+const { head, rows, widths, label } = Astro.props;
+const total = widths.reduce((sum, width) => sum + width, 0) + widths.length + 1;
+const cell = 'h-11 px-4 text-left text-sm font-normal tracking-[-0.02em] lg:h-[2.08vw] lg:px-[1.25vw] lg:py-[0.3vw] lg:text-[max(0.75rem,0.73vw)]';
+// Unit values (mm²) keep their case; everything else is capitalised as on the artboard.
+const caseOf = (value: string) => /mm²/.test(value) ? '' : 'capitalize';
+---
+<div class="-mx-6 overflow-x-auto px-6 lg:mx-0 lg:overflow-visible lg:px-0" data-reveal-block>
+  <table class:list={['-m-px w-[calc(100%+2px)] border-separate border-spacing-px lg:w-(--w) lg:min-w-0', widths.length > 2 && 'min-w-[36rem]']} style={`--w:${(total / 19.2).toFixed(2)}vw`} aria-label={label}>
+    <colgroup>{widths.map(width => <col style={`width:${(width / total * 100).toFixed(2)}%`} />)}</colgroup>
+    <thead>
+      <tr>{head.map(text => <th scope="col" class:list={[cell, 'bg-ink-strong capitalize text-[#ececec]']}>{text}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map(row => (
+        <tr>{row.map((text, index) => index === 0
+          ? <th scope="row" class:list={[cell, 'bg-field text-[#585959]', caseOf(text)]}>{text}</th>
+          : <td class:list={[cell, 'bg-field text-[#585959]', caseOf(text)]}>{text}</td>)}</tr>
+      ))}
+    </tbody>
+  </table>
+</div>

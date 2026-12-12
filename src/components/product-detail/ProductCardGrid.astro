@@ -1,0 +1,15 @@
+---
+// Four ruled columns (241u each, 1px #ececec lines) with a 200 x 240u photo and a caption, used by Product
+// Features (photo 19u from the top) and Applications (photo 35u from the top, plus a short description).
+interface Props { cards: { title: string; image: string; alt: string; text?: string }[]; group: string; tall?: boolean }
+const { cards, group, tall } = Astro.props;
+---
+<ul class="grid grid-cols-2 border-l border-t border-[#ececec] lg:grid-cols-4">
+  {cards.map(card => (
+    <li class:list={['flex flex-col border-b border-r border-[#ececec] p-3 lg:px-[1.15vw]', tall ? 'lg:pb-[0.47vw] lg:pt-[1.82vw]' : 'lg:pb-[1.09vw] lg:pt-[0.99vw]']} data-reveal-card data-reveal-group={group}>
+      <img src={card.image} alt={card.alt} class="aspect-[200/240] w-full object-cover" loading="lazy" />
+      <h3 class="mt-3 text-base/[1.35] font-medium tracking-[-0.02em] text-body lg:mt-[0.83vw] lg:text-[max(0.875rem,0.9375vw)]/[1.33]">{card.title}</h3>
+      {card.text && <p class="mt-2 text-sm/[1.45] text-body lg:mt-[0.83vw] lg:min-h-[3.75rem] lg:max-w-[10.36vw]">{card.text}</p>}
+    </li>
+  ))}
+</ul>

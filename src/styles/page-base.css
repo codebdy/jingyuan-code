@@ -34,6 +34,13 @@
   .media-dialog .media-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 20px; }
   .media-dialog .media-actions :is(button, a) { padding: 12px 20px; background: var(--ink); color: #fff; }
   .media-dialog .media-actions :is(button, a):is(:hover, :focus-visible) { background: var(--orange); }
+  /* Product video / original image in the same dialog (src/scripts/product-media.ts). */
+  .media-dialog[data-media-kind="product-image"] { width: min(1200px, 94vw); max-width: 94vw; }
+  .product-video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; background: #111; }
+  .product-video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .product-video-file { display: block; width: 100%; max-height: 70vh; }
+  .media-dialog .product-video-external { display: inline-block; margin-top: 16px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+  .media-dialog .product-video-external:is(:hover, :focus-visible) { color: var(--orange); }
   @media (max-width: 800px) {
     .media-dialog h2 { font-size: 24px; line-height: 1.25; }
     .media-dialog p { font-size: 14px; }

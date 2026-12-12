@@ -1,0 +1,33 @@
+---
+// Overview below the first screen: 46u heading, introduction and "Key Information:" on the left, the artboard's
+// 2 x 2 photo grid (470 x 307u, 26u gaps) on the right. The photos open in the shared preview dialog
+// ([data-photo-gallery] in site-interactions.ts).
+import type { ProductDetail } from '../../data/product-detail';
+interface Props { overview: ProductDetail['overview'] }
+const { overview } = Astro.props;
+const photos = [
+  { src: '/retouched/c7deb8b36603-64f25.webp', alt: 'Power cable cross-section with copper conductor and metallic screen' },
+  { src: '/retouched/cfae14d865ab-a1aef.webp', alt: 'White sheathed cables with a stripped multi-core end' },
+  { src: '/retouched/7627ab42e3e5-81969.webp', alt: 'Black cables with printed markings on a drum' },
+  { src: '/retouched/f59ea758c611-93cb3.webp', alt: 'Yellow cables wound on a reel' },
+];
+---
+<section class="site-container pt-12 lg:pt-[4.53vw]" aria-labelledby="product-overview-title">
+  <div class="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_50.31vw] lg:gap-x-[1.04vw]">
+    <div class="flex flex-col lg:max-w-[31.15vw]">
+      <h2 id="product-overview-title" class="text-[1.75rem]/[1.2] font-medium capitalize tracking-[-0.04em] text-ink lg:text-[2.4vw]/[1.22]" data-title-reveal>{overview.title}</h2>
+      <p class="mt-3 text-sm/[1.6] tracking-[-0.02em] text-body lg:mt-[1.15vw] lg:leading-[1.71]" data-reveal-block>{overview.text}</p>
+      <div class="mt-6 flex flex-col gap-2 lg:mt-[1.25vw] lg:gap-[0.52vw]" data-reveal-block>
+        <h3 class="text-lg/[1.35] font-medium tracking-[-0.02em] text-black lg:text-[max(1rem,0.9375vw)]/[1.33]">Key Information:</h3>
+        <ul class="text-sm/[1.6] tracking-[-0.02em] text-body lg:leading-[1.71]">
+          {overview.keyInformation.map(line => <li>{line}</li>)}
+        </ul>
+      </div>
+    </div>
+    <ul class="grid grid-cols-2 gap-2 lg:gap-[1.35vw]" aria-label="Product photos" data-photo-gallery>
+      {photos.map(photo => (
+        <li><img src={photo.src} alt={photo.alt} class="aspect-[470/307] w-full object-cover" loading="lazy" data-photo data-reveal-card data-reveal-group="product-overview" data-reveal-kind="image" /></li>
+      ))}
+    </ul>
+  </div>
+</section>

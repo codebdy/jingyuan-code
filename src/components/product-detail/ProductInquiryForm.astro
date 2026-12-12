@@ -1,0 +1,46 @@
+---
+// Product Inquiry form (right column): "Product name: <model>" bar, then the artboard's fields with this model's
+// known values already filled in (model, rated voltage, conductor material, cores, cross-section). Shares the
+// site inquiry handling (data-inquiry-form → /api/ask-for-quote, /thanks/ on success; drafts per model).
+// The visible phone field is named phone-whatsapp so it is sent as the visitor's number; input[name=phone]
+// is the hidden honeypot, as on the other forms.
+import Button from '../site/Button.astro';
+import type { ProductDetail } from '../../data/product-detail';
+interface Props { inquiry: ProductDetail['inquiry'] }
+const { inquiry } = Astro.props;
+const field = 'h-12 w-full bg-field px-4 text-base text-ink placeholder:text-body outline-none focus-visible:ring-1 focus-visible:ring-body lg:h-[2.6vw] lg:px-[1.41vw] lg:text-[max(0.75rem,0.83vw)]';
+const fields = [
+  { name: 'name', label: 'name', type: 'text', autocomplete: 'name', required: true },
+  { name: 'phone-whatsapp', label: 'phone', type: 'tel', autocomplete: 'tel' },
+  { name: 'email', label: 'email', type: 'email', autocomplete: 'email', required: true },
+  { name: 'country', label: 'country', type: 'text', autocomplete: 'country-name' },
+  { name: 'product-model', label: 'Product Model', type: 'text', value: inquiry.model },
+  { name: 'rated-voltage', label: 'Rated Voltage', type: 'text', value: inquiry.voltage },
+  { name: 'conductor-material', label: 'Conductor Material', type: 'text', value: inquiry.conductor },
+  { name: 'core-number', label: 'Core Number', type: 'text', value: inquiry.cores },
+  { name: 'conductor-cross-section', label: 'Conductor Cross-Section', type: 'text', value: inquiry.size, wide: true },
+  { name: 'required-quantity', label: 'Required Quantity', type: 'text', wide: true },
+];
+---
+<div class="flex flex-col" data-reveal-block>
+  <p class="flex min-h-12 items-center bg-ink-strong px-4 text-base capitalize text-white lg:min-h-[2.6vw] lg:px-[1.51vw] lg:text-[max(0.875rem,0.83vw)]">Product name: {inquiry.model}</p>
+  <form class="mt-3 grid gap-3 sm:grid-cols-2 lg:mt-[0.52vw] lg:gap-x-[0.625vw] lg:gap-y-[0.52vw] [&_.inquiry-status]:text-sm [&_.inquiry-status]:text-body sm:[&_.inquiry-status]:col-span-2" data-inquiry-form data-success-href="/thanks/">
+    {fields.map(item => (
+      <input
+        class:list={[field, item.wide && 'sm:col-span-2']}
+        type={item.type}
+        name={item.name}
+        data-field={item.label}
+        aria-label={item.label}
+        placeholder={`${item.label}:`}
+        value={item.value}
+        autocomplete={item.autocomplete}
+        required={item.required}
+      />
+    ))}
+    <textarea class={`${field} h-40 resize-y py-4 sm:col-span-2 lg:h-[8.33vw] lg:py-[0.9vw]`} name="message" data-field="message" aria-label="message" placeholder="message:"></textarea>
+    <input type="text" name="phone" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+    <!-- Confirmed 2026-11-25: black with white text, orange with black text and arrow on hover/focus. -->
+    <Button type="submit" label="Submit Inquiry" class="w-full hover:text-black focus-visible:text-black sm:col-span-2 sm:ml-auto sm:w-[18.75vw] sm:min-w-[12rem] lg:mt-[0.78vw]" />
+  </form>
+</div>

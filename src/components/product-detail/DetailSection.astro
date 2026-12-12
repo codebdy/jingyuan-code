@@ -1,0 +1,46 @@
+---
+// One numbered detail section below the tab bar: on the left (606u) the "01. Product Features" label, the 32u
+// heading, its description and an optional list ("Key Information:" etc.), on the right (966u from x 834u) the
+// section content (default slot). `wide` puts the content below the text across the full width (Related
+// Products). The `after` slot follows the text on the left (Certificates & Testing button); the `below` slot
+// spans both columns under them (testing photos).
+// The id is a tab bar target ([data-product-section], src/scripts/product-sections.ts); the scroll margin keeps
+// the heading clear of the fixed header and the sticky tab bar.
+export interface ListItem { text: string; href?: string }
+interface Props {
+  id: string; number: string; label: string; title: string; description: string;
+  listTitle?: string; list?: (string | ListItem)[]; ordered?: boolean; wide?: boolean; class?: string;
+}
+const { id, number, label, title, description, listTitle, list, ordered, wide, class: className } = Astro.props;
+const items = (list ?? []).map(item => typeof item === 'string' ? { text: item } : item);
+const List = ordered ? 'ol' : 'ul';
+---
+<section
+  id={id}
+  class:list={['flex min-w-0 scroll-mt-[calc(var(--site-header-height)+68px)]! flex-col gap-6 lg:scroll-mt-[calc(var(--site-header-height)+3.125vw+1rem)]!', !wide && 'lg:grid lg:grid-cols-[minmax(0,1fr)_50.31vw] lg:items-start lg:gap-x-[1.04vw]', className]}
+  aria-labelledby={`${id}-title`}
+  data-product-section
+>
+  <div class="flex flex-col lg:max-w-[31.56vw]">
+    <p class="flex gap-4 text-sm tracking-[-0.02em] text-body lg:gap-[1.04vw] lg:text-[max(0.75rem,0.78vw)]" data-reveal-block>
+      <span class="font-light">{number}</span><span class="capitalize">{label}</span>
+    </p>
+    <h2 id={`${id}-title`} class="mt-3 text-[1.75rem]/[1.2] font-medium capitalize tracking-[-0.04em] text-ink lg:mt-[0.57vw] lg:text-[max(1.5rem,1.67vw)]" data-title-reveal>{title}</h2>
+    <p class="mt-2 text-sm/[1.6] text-body lg:mt-[0.52vw] lg:max-w-[29.375vw] lg:leading-[1.29]" data-reveal-block>{description}</p>
+    {listTitle && (
+      <div class="mt-6 flex flex-col gap-2 lg:mt-[0.99vw] lg:gap-[0.47vw]" data-reveal-block>
+        <h3 class="text-lg/[1.35] font-medium tracking-[-0.02em] text-black lg:text-[max(1rem,0.9375vw)]/[1.33]">{listTitle}</h3>
+        <List class:list={['text-sm/[1.6] tracking-[-0.02em] text-body lg:leading-[1.71]', ordered && 'list-inside list-decimal pl-6 lg:pl-[3.18vw]']}>
+          {items.map(item => (
+            <li>{item.href ? <a href={item.href} class="transition-colors hover:text-brand focus-visible:text-brand">{item.text}</a> : item.text}</li>
+          ))}
+        </List>
+      </div>
+    )}
+    <slot name="after" />
+  </div>
+  <div class="min-w-0">
+    <slot />
+  </div>
+  {Astro.slots.has('below') && <div class="min-w-0 lg:col-span-2 lg:mt-[2.29vw]"><slot name="below" /></div>}
+</section>
