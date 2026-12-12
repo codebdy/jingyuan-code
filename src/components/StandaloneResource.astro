@@ -7,7 +7,7 @@ import SiteHeader from './SiteHeader.astro';
 import SiteInteractions from './SiteInteractions.astro';
 const {title,description,eyebrow='Buyer Resources'}=Astro.props;
 ---
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex, nofollow"/><meta name="description" content={description}/><title>{title} | Xinjingyuan Cable</title></head>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><title>{title} | Xinjingyuan Cable</title></head>
 <body><div class="site" id="top"><SiteHeader theme="plain"/><main class="news-detail"><div class="container"><nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav><header class="resource-header"><p class="article-eyebrow">{eyebrow}</p><h1 data-title-reveal>{title}</h1></header><div class="resource-content"><slot/></div><a class="article-back" href="/">← Back to Home</a></div></main></div><SiteInteractions/></body></html>
 <style>
 .resource-header { margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid #ddd; }
