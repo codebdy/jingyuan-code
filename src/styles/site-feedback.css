@@ -1,5 +1,5 @@
 /* Quiet feedback that keeps Figma's dimensions, transforms and colour exceptions. */
-[data-card-feedback] :is([data-button-background],[data-preview-paint],[data-catalog-model-label],[data-product-center-name],[data-product-center-description]){transition:background-color .28s ease,color .28s ease}
+[data-card-feedback] :is([data-button-background],[data-preview-paint],[data-catalog-model-label]){transition:background-color .28s ease,color .28s ease}
 [data-card-feedback] [data-card-image] img{transition:transform .44s cubic-bezier(.25,.6,.3,1)}
 .design-canvas [data-card-feedback]:is(:hover,:focus-within) [data-action-kind=text]{color:var(--orange)!important}
 .design-canvas [data-card-feedback]:is(:hover,:focus-within) [data-button-background]{background:var(--orange)!important}

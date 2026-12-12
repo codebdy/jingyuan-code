@@ -96,11 +96,11 @@ initPhotoThumbnails();
 
 // Images, headings and buttons use native links. The remaining card
 // area follows the same destination without intercepting controls or selection.
-document.querySelectorAll<HTMLElement>('[data-news-href],[data-category-href]').forEach(card=>{
+document.querySelectorAll<HTMLElement>('[data-news-href]').forEach(card=>{
  card.style.cursor='pointer';
  card.addEventListener('click',event=>{
   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||(event.target as Element).closest('a,button,input,select,textarea,[role=button]')||getSelection()?.toString())return;
-  location.assign((card.dataset.newsHref??card.dataset.categoryHref)!);
+  location.assign(card.dataset.newsHref!);
  });
 });
 

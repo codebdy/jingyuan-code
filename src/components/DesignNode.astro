@@ -1,16 +1,12 @@
 ---
 import { cardGroupById } from '../data/card-groups';
-import { productCenterRoles, productCenterCategories } from '../data/product-center';
-import { productCategoryPath } from '../data/product-categories';
 import { productPath } from '../data/product-links';
 import ProductMediaFrame from './ProductMediaFrame.astro';
-interface Props { node:any; productCenter?:boolean; catalogModel?:string; applicationCard?:boolean; centerCategory?:string }
-const {node,productCenter=false}=Astro.props;
+interface Props { node:any; catalogModel?:string; applicationCard?:boolean }
+const {node}=Astro.props;
 const isText=typeof node==='string';
-const centerCategory=Astro.props.centerCategory??(productCenter&&!isText?productCenterCategories[node.attrs?.['data-node-id']]:undefined);
-const isCategoryImage=!!centerCategory&&!isText&&node.attrs?.['data-image-stage']!==undefined;
 const isBackTop=!isText&&node.attrs?.['data-name']==='andrsrxn:key-shift';
-const Tag=isText?'span':isBackTop||isCategoryImage?'a':node.tag;
+const Tag=isText?'span':isBackTop?'a':node.tag;
 const {class:className,...attrs}=isText?{}:node.attrs??{};
 if(isBackTop){attrs.href='#top';attrs['aria-label']='Back to top';attrs['data-back-top']='';}
 if(attrs['data-inquiry-form']!==undefined)attrs['data-success-href']='/thanks/';
@@ -28,12 +24,6 @@ if(catalogModel&&['data-card-image','data-product-preview','data-action','data-c
   if(attrs['data-card-image']!==undefined){renderStyle.pointerEvents='auto';renderStyle.display??='block';}
   if(attrs['data-card-image']!==undefined||attrs['data-product-preview']!==undefined)attrs['aria-label']=`View ${catalogModel} details`;
 }
-const productRole=productCenter && productCenterRoles[attrs['data-node-id']];
-if(productRole)attrs[`data-product-center-${productRole}`]='';
-if(centerCategory&&productCenterCategories[attrs['data-node-id']]){attrs['data-category-href']=productCategoryPath(centerCategory);attrs['data-product-category-card']=centerCategory;}
-if(centerCategory&&(isCategoryImage||productRole==='name'&&node.tag==='a'||attrs['data-action']!==undefined)){attrs.href=productCategoryPath(centerCategory);attrs['aria-label']=`View ${centerCategory} products`;attrs['data-product-category-link']='';}
-if(isCategoryImage)renderStyle.display??='block';
-const isCategoryTitle=!!centerCategory&&productRole==='name'&&node.tag!=='a';
 const revealGroup=cardGroupById.get(attrs['data-node-id']);
 if(revealGroup){attrs['data-reveal-card']='';attrs['data-reveal-group']=revealGroup;}
 if(revealGroup?.endsWith('-applications')&&['category-applications','about-applications'].includes(revealGroup))attrs['data-application-card']='';
@@ -53,4 +43,4 @@ if(!isText&&designFont>0&&designFont<=64&&children.every(isTextPart)&&/\p{L}/u.t
 }
 if(!isText&&Number(node.style?.['--design-font'])>=32&&children.every(isTextPart)&&attrs['data-action']===undefined&&attrs['data-counter']===undefined&&/\p{L}/u.test(textOf(node)))attrs['data-title-reveal']='';
 ---
-{isText?node:!node.omit&&<Tag {...attrs} class:list={classes} style={renderStyle}>{attrs['data-product-media-slot']?<ProductMediaFrame model={attrs['data-product-media-slot']}><Astro.self node={children.find((child:any)=>child.attrs?.['data-node-id']==='273:1394')}/></ProductMediaFrame>:isSelectionGlyph?<span class="selection-glyph">{children}</span>:isCategoryTitle?<a href={productCategoryPath(centerCategory!)} data-product-category-link aria-label={`View ${centerCategory} products`}>{children.map((child:any)=><Astro.self node={child}/>)}</a>:children.map((child:any)=><Astro.self node={child} productCenter={productCenter} catalogModel={catalogModel} applicationCard={applicationCard} centerCategory={centerCategory}/>)}{attrs['data-faq-toggle']!==undefined&&<span class="faq-indicator" aria-hidden="true"/>}</Tag>}
+{isText?node:!node.omit&&<Tag {...attrs} class:list={classes} style={renderStyle}>{attrs['data-product-media-slot']?<ProductMediaFrame model={attrs['data-product-media-slot']}><Astro.self node={children.find((child:any)=>child.attrs?.['data-node-id']==='273:1394')}/></ProductMediaFrame>:isSelectionGlyph?<span class="selection-glyph">{children}</span>:children.map((child:any)=><Astro.self node={child} catalogModel={catalogModel} applicationCard={applicationCard}/>)}{attrs['data-faq-toggle']!==undefined&&<span class="faq-indicator" aria-hidden="true"/>}</Tag>}

@@ -1,0 +1,19 @@
+---
+// Bordered pagination bar from the artboards (applications, products): grey back arrow, page numbers,
+// orange forward arrow. The supplied records fill one page, so 2, 3 and 8 stay disabled as in the artboard;
+// page 1 scrolls back to the closest [data-pagination-target] (shared [data-pagination] script).
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'nav'> & { label: string };
+const { label, class: className, ...rest } = Astro.props;
+const arrow = 'M2.5 10H17.5M10.4167 17.0833L17.5 10L10.4167 2.91667';
+const pages = [1, 2, 3, '...', 8];
+---
+<nav class:list={['flex h-14 items-center justify-center gap-10 border-x border-b border-[#363636]/10 text-sm text-ink-strong lg:h-[3.125vw] lg:gap-[8.85vw]', className]} aria-label={label} {...rest}>
+  <svg class="size-5 rotate-180 text-body lg:size-[1.04vw]" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={arrow} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  <div class="flex items-center lg:gap-[1.04vw]" data-pagination>
+    {pages.map(page => typeof page === 'number'
+      ? <button type="button" class="grid min-h-11 min-w-8 place-items-center disabled:cursor-default disabled:opacity-45 aria-[current=page]:text-brand lg:min-h-0 lg:min-w-0" aria-label={`Page ${page}`} aria-current={page === 1 ? 'page' : undefined} disabled={page > 1} data-page-button={page}>{page}</button>
+      : <span class="grid min-w-8 place-items-center lg:min-w-0" aria-hidden="true">{page}</span>)}
+  </div>
+  <svg class="size-5 text-brand lg:size-[1.04vw]" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={arrow} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+</nav>

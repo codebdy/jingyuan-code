@@ -1,0 +1,34 @@
+---
+// One product-center category card (confirmed 2026-11-24 / 2026-11-27): 540 x 424u product photo
+// (object-contain, 24u inset on #E8E8E8) above a 199u text area. Default: text area #BABABA, name #1E1E1E,
+// description #4C4C4C, black button with white text and icon. Hover or keyboard focus anywhere in the card:
+// text area black, name orange, description white, button orange with black text and icon (pure CSS).
+// Image, name and Read More are native links to the category list; the name link is stretched over
+// the card so the remaining area follows the same destination.
+import Button from '../site/Button.astro';
+
+export interface CategoryCardItem { category: string; href: string; title: string; description: string; image: string }
+interface Props { item: CategoryCardItem }
+const { item } = Astro.props;
+const label = `View ${item.category} products`;
+---
+<li class="group/card relative flex flex-col" data-reveal-card data-reveal-group="product-categories" data-own-hover>
+  <a href={item.href} aria-label={label} class="relative z-10 block aspect-[4/3] bg-line lg:aspect-[540/424]" tabindex="-1">
+    <img src={item.image} alt="" class="absolute inset-0 size-full object-contain p-5 lg:p-[1.25vw]" loading="lazy" />
+  </a>
+  <div class="flex flex-1 flex-col gap-4 bg-silver p-4 transition-colors duration-[260ms] group-hover/card:bg-black group-focus-within/card:bg-black motion-reduce:transition-none lg:min-h-[10.36vw] lg:justify-between lg:px-[1.04vw] lg:pb-[1.04vw] lg:pt-[1.25vw]">
+    <div class="flex flex-col gap-2 lg:max-w-[24.43vw] lg:gap-[0.36vw]">
+      <h2 class="text-lg/[1.3] font-medium tracking-[-0.02em] text-ink-strong transition-colors duration-[260ms] group-hover/card:text-brand group-focus-within/card:text-brand motion-reduce:transition-none lg:text-title">
+        <a href={item.href} class="outline-none after:absolute after:inset-0 after:content-['']">{item.title}</a>
+      </h2>
+      <p class="text-sm/[1.6] text-body transition-colors duration-[260ms] group-hover/card:text-white group-focus-within/card:text-white motion-reduce:transition-none lg:leading-[1.55]">{item.description}</p>
+    </div>
+    <Button
+      href={item.href}
+      label="Read More"
+      aria-label={label}
+      class="relative z-10 w-full bg-black! text-white group-hover/card:bg-brand! group-hover/card:text-black group-focus-within/card:bg-brand! group-focus-within/card:text-black"
+      arrowClass="group-hover/card:translate-x-[3px] group-focus-within/card:translate-x-[3px]"
+    />
+  </div>
+</li>

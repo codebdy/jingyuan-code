@@ -1,15 +1,5 @@
 /* Optical refinements only: keep the original palette, typography and page geometry. */
-.design-canvas [data-polished-product-visual]{overflow:hidden;background:#e8e8e8}
-.design-canvas[data-page="products"] [data-polished-product-visual]>img{position:absolute!important;inset:0!important;width:100%!important;height:calc(424 * var(--u))!important;object-fit:contain!important;padding:calc(24 * var(--u));box-sizing:border-box}
 @media(max-width:800px){
- .design-canvas[data-page="products"] [data-polished-product-visual]{aspect-ratio:4/3!important}
- .design-canvas[data-page="products"] [data-polished-product-visual]>img{height:100%!important;padding:20px}
- .design-canvas[data-page="products"] [data-product-center-body]{display:flex!important;flex-direction:column!important;gap:16px!important;padding:20px!important}
- .design-canvas[data-page="products"] [data-product-center-body]>[data-button-shell]{order:1;width:100%!important;display:block!important}
- .design-canvas[data-page="products"] [data-product-center-body]>:not([data-button-shell]):not([data-product-center-paint]){order:0;display:flex!important;flex-direction:column!important;gap:12px!important}
- .design-canvas[data-page="products"] [data-product-center-name]{font-size:22px!important;line-height:1.25!important}
- .design-canvas[data-page="products"] [data-product-center-description]{line-height:1.6!important}
- .design-canvas[data-page="products"] [data-product-center-body] [data-action]{width:100%!important;min-height:44px!important}
  .design-canvas[data-product-model] [data-product-info-list]{display:flex!important;flex-direction:column!important;width:100%!important;padding:0!important;border:0!important;gap:8px!important}
  .design-canvas[data-product-model] [data-product-info-list]>p{width:100%!important;font-size:14px!important;line-height:1.6!important}
  .design-canvas[data-product-model] [data-product-quick-row]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:16px!important;width:100%!important;padding:12px 0!important;border-width:0 0 1px!important;border-color:#dedede!important;align-items:baseline}
@@ -18,9 +8,6 @@
  .design-canvas[data-product-model] [data-product-quick-row]>p:last-child{text-align:right;font-weight:500!important}
 }
 
-@media(min-width:1120px){
- .design-canvas [data-polished-copy]{font-size:clamp(12px,calc(var(--design-font) * var(--u)),16px)!important;line-height:1.55!important}
-}
 @media(max-width:800px){
  .design-canvas[data-product-model] [data-product-info-frame]{width:100%!important;border:0!important;padding:16px 0!important}
 }

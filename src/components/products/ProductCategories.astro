@@ -1,0 +1,36 @@
+---
+// "Reliable Cables. Proven Quality." heading, intro, the six category cards (3 x 2, 30u / 60u gaps on
+// desktop) and the artboard's pagination bar. Card links use the shared productCategoryPath, so the
+// category list (/products/category/?category=...) preselects the matching sidebar entry.
+import CategoryCard, { type CategoryCardItem } from './CategoryCard.astro';
+import Pagination from '../site/Pagination.astro';
+import { getProductCategories } from '../../lib/content';
+import { productCategoryPath } from '../../data/product-categories';
+
+// Card copy and photos as rendered before the rewrite, in category order.
+const copy = [
+  { title: 'Powering Modern Buildings.', description: 'Designed for low-voltage power distribution across a wide range of applications.', image: '/retouched/9c2850eb49f4-b374a.webp' },
+  { title: 'LSZH Cables', description: 'Low-smoke, halogen-free cable solutions for applications with specific safety requirements.', image: '/retouched/46d23eb239ce-813bf.webp' },
+  { title: 'Mineral Insulated Cables', description: 'Specialized cable solutions for applications requiring defined fire-resistant performance.', image: '/retouched/6f7ec8732a5b-aa16d.webp' },
+  { title: 'Building Wires', description: 'Reliable wiring products for electrical installations in buildings and infrastructure.', image: '/retouched/8883694cac9e-e240c.webp' },
+  { title: 'Aluminum Alloy Cables', description: 'Lightweight conductor solutions for selected power distribution applications.', image: '/retouched/01c74d3009a3-991f8.webp' },
+  { title: 'Control Cables', description: 'Designed for control circuits, signal transmission, and industrial systems.', image: '/retouched/f59d0cf0aa27-62da0.webp' },
+];
+const categories = await getProductCategories();
+const items: CategoryCardItem[] = categories.map((category, i) => ({
+  category: category.data.name, href: productCategoryPath(category.data.name), ...copy[i],
+}));
+---
+<section class="site-container pb-16 pt-8 lg:pb-[7.29vw] lg:pt-[4.43vw]" aria-labelledby="products-title">
+  <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+    <h1 id="products-title" class="text-h2 font-medium tracking-[-0.04em] text-ink" data-title-reveal>Reliable Cables. Proven Quality.</h1>
+    <p class="text-sm text-body lg:max-w-[36.35vw] lg:text-lead" data-reveal-block>Explore Xinjingyuan Cable's range of wire and cable products designed for diverse electrical applications, infrastructure projects, and industrial needs.</p>
+  </div>
+
+  <div class="mt-8 scroll-mt-24 lg:mt-[3.125vw]" data-pagination-target>
+    <ul class="grid gap-6 sm:grid-cols-2 sm:gap-x-4 lg:grid-cols-3 lg:gap-x-[1.56vw] lg:gap-y-[3.125vw]" aria-label="Product categories">
+      {items.map(item => <CategoryCard item={item} />)}
+    </ul>
+    <Pagination label="Product category pages" class="mt-8 border-t lg:mt-[3.125vw]" />
+  </div>
+</section>

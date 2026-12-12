@@ -1,0 +1,14 @@
+---
+// Products photo banner: the artboard has no copy over the photo (the page heading sits below it).
+// Desktop: 663u photo (portrait source, cover crop 15.7% from the top as in the artboard) with the 60u
+// location bar laid over its bottom edge; phones: a 256px photo strip followed by the bar.
+---
+<section class="relative bg-ink text-white" aria-label="Products">
+  <div class="relative h-64 overflow-hidden lg:h-[34.53vw]">
+    <img src="/retouched/7df55595b476-905aa.webp" alt="" class="absolute inset-0 size-full object-cover object-[50%_15.7%]" fetchpriority="high" data-reveal-kind="image" />
+  </div>
+  <nav aria-label="Breadcrumb" class="site-container flex min-h-12 items-center gap-3 bg-ink py-2 text-xs font-light text-[#ececec] lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[3.125vw] lg:min-h-0 lg:gap-[1.56vw] lg:py-0 lg:text-sm">
+    <svg class="size-3.5 shrink-0" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M7 1 0.5 6.6h1.9V13h3.4V9h2.4v4h3.4V6.6h1.9z"/></svg>
+    <span>Current Location: <a href="/" class="hover:text-brand">Home</a> &gt; <span aria-current="page">Products</span></span>
+  </nav>
+</section>
