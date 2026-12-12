@@ -1,0 +1,34 @@
+---
+// "Committed to Quality. Dedicated to Service." with the extrusion-line photo, then the four service
+// commitments between thin #ececec rules.
+import LargeAction from './LargeAction.astro';
+
+const commitments = [
+  { icon: '/figma/4a4ca54b6d9a-d7444.svg', title: 'Specification Review', text: 'Send the required model or construction, voltage, cores, size, quantity and destination market.' },
+  { icon: '/figma/17946582d146-bc137.svg', title: 'Per-Order Confirmation', text: 'MOQ, quotation, packing and production slot are confirmed for each model. No single MOQ applies across the range.' },
+  { icon: '/figma/540b31cd2823-0b773.svg', title: 'Technical Support', text: 'Discuss cable construction, installation requirements, technical information and inspection needs with our team.' },
+  { icon: '/figma/2c9b6e956955-2bab8.svg', title: 'After-Sales Coordination', text: 'For a product issue, provide order details and the specification concerned so the responsible team can review it.' },
+];
+---
+<section class="site-container py-8 lg:pb-0 lg:pt-[6.51vw]" aria-labelledby="support-intro-title">
+  <div class="grid gap-8 lg:grid-cols-[614fr_829fr] lg:items-center lg:gap-[12.4vw]">
+    <div class="flex flex-col items-start gap-6 lg:gap-[15.42vw]">
+      <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+        <h2 id="support-intro-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong" data-title-reveal>Committed to Quality. Dedicated<br class="max-lg:hidden" /> to Service.</h2>
+        <p class="text-sm text-body" data-reveal-block>Our sales and technical teams work from your cable schedule. We confirm the requested construction, quantity and production arrangements per order, and coordinate document requests, factory visits and product-related support.</p>
+      </div>
+      <LargeAction href="/contact/" label="Contact Our Team" variant="dark" class="lg:w-[13.28vw]" />
+    </div>
+    <img src="/company/extrusion-line-blue-main.webp" alt="" class="aspect-[829/870] w-full object-cover max-lg:aspect-[4/3]" loading="lazy" data-reveal-block data-reveal-kind="image" />
+  </div>
+
+  <ul class="mt-8 grid border-y border-[#ececec] sm:grid-cols-2 lg:mt-[2.6vw] lg:grid-cols-4">
+    {commitments.map(item => (
+      <li class="flex flex-col gap-3 border-[#ececec] py-6 max-sm:[&:not(:first-child)]:border-t sm:px-6 sm:odd:border-r sm:[&:nth-child(n+3)]:border-t lg:[&:nth-child(n+3)]:border-t-0lg:min-h-[11.09vw] lg:justify-center lg:gap-[0.73vw] lg:border-l lg:px-[1.61vw] lg:py-[1.5vw] lg:last:border-r lg:odd:border-r-0" data-reveal-card data-reveal-group="support-commitments">
+        <img src={item.icon} alt="" class="size-8 object-contain lg:size-[max(1.5rem,2.08vw)]" loading="lazy" />
+        <h3 class="text-lg/[1.35] font-medium tracking-[-0.02em] text-body lg:text-title">{item.title}</h3>
+        <p class="text-sm text-muted lg:max-w-[16.67vw]">{item.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>

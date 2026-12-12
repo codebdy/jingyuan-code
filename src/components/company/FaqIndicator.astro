@@ -1,0 +1,10 @@
+---
+// FAQ plus/minus square (confirmed 2026-11-25 / 12-07): grey with a dark plus when closed, dark with a white
+// minus when open, orange while the row is hovered or keyboard-focused. The vertical bar folds away (no glyph swap).
+// Desktop 32u square with 14u x 2u bars; phones 24px with 10 x 1.5px. Needs `group/item` on the <details>
+// and `group/summary` on its <summary>.
+---
+<span class="relative size-6 shrink-0 bg-line text-[#1e2329] transition-colors duration-300 group-open/item:bg-[#1e2329] group-open/item:text-white group-hover/summary:bg-brand group-focus-visible/summary:bg-brand motion-reduce:transition-none lg:size-[max(1.5rem,1.67vw)]" aria-hidden="true">
+  <span class="absolute left-1/2 top-1/2 h-[1.5px] w-2.5 -translate-1/2 bg-current lg:h-[max(1.5px,0.104vw)] lg:w-[max(0.625rem,0.73vw)]"></span>
+  <span class="absolute left-1/2 top-1/2 h-[1.5px] w-2.5 -translate-1/2 rotate-90 bg-current transition-[scale,opacity] duration-[360ms] group-open/item:scale-x-0 group-open/item:opacity-0 motion-reduce:transition-none lg:h-[max(1.5px,0.104vw)] lg:w-[max(0.625rem,0.73vw)]"></span>
+</span>

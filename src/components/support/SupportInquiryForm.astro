@@ -1,0 +1,36 @@
+---
+// "Tell Us What You Need." The artboard's inquiry form in the right-hand 997u column. Shares the site inquiry
+// handling (data-inquiry-form → /api/ask-for-quote, /thanks/ on success). The artboard's duplicated single-line
+// Message field and second Inquiry Type select are dropped, as on the contact page.
+import Button from '../site/Button.astro';
+
+const productCategories = ['Low Voltage Power Cables', 'Low-Smoke Halogen-Free Cables', 'Mineral-Insulated Fire-Resistant Cables', 'Building Wires', 'Aluminum Alloy Cables', 'Control Cables'];
+const inquiryTypes = ['Product Consultation', 'Technical Support', 'Quality Inquiry', 'After-Sales Service', 'Other'];
+const field = 'h-12 w-full bg-field px-5 text-base text-ink placeholder:text-muted outline-none focus-visible:ring-1 focus-visible:ring-body lg:h-[max(3rem,2.6vw)] lg:px-[1.46vw] lg:text-sm';
+---
+<section class="site-container pb-8 lg:pb-[7.29vw]" aria-labelledby="support-form-title">
+  <div class="flex flex-col gap-8 lg:ml-[35.57vw] lg:gap-[2.6vw]">
+    <div class="flex flex-col gap-3 lg:max-w-[35.57vw] lg:gap-[0.31vw]">
+      <h2 id="support-form-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong" data-title-reveal>Tell Us What You Need.</h2>
+      <p class="text-sm text-body" data-reveal-block>Include the cable model or construction, voltage, cores, size, quantity and destination.</p>
+    </div>
+    <div data-reveal-block>
+      <form id="support-form" class="grid scroll-mt-28 content-start gap-3 sm:grid-cols-2 lg:gap-x-[0.68vw] lg:gap-y-[0.73vw] [&_.inquiry-status]:text-sm [&_.inquiry-status]:text-body sm:[&_.inquiry-status]:col-span-2" data-inquiry-form data-draft-key="jingyuan-support" data-success-href="/thanks/" novalidate>
+        <input class={field} type="text" name="full-name" data-field="Full Name" aria-label="Full Name" placeholder="Full Name:" autocomplete="name" required />
+        <input class={field} type="text" name="company-name" data-field="Company Name" aria-label="Company Name" placeholder="Company Name:" autocomplete="organization" />
+        <input class={field} type="email" name="email-address" data-field="Email Address" aria-label="Email Address" placeholder="Email Address:" autocomplete="email" required />
+        <input class={field} type="tel" name="phone-whatsapp" data-field="Phone / WhatsApp" aria-label="Phone / WhatsApp" placeholder="Phone / WhatsApp:" autocomplete="tel" />
+        <select class={`${field} appearance-none`} name="product-category" data-field="Product Category" aria-label="Product Category">
+          <option value="">Product Category:</option>{productCategories.map(option => <option>{option}</option>)}
+        </select>
+        <select class={`${field} appearance-none`} name="inquiry-type" data-field="Inquiry Type" aria-label="Inquiry Type">
+          <option value="">Inquiry Type:</option>{inquiryTypes.map(option => <option>{option}</option>)}
+        </select>
+        <textarea class={`${field} h-40 py-4 sm:col-span-2 lg:h-[max(10rem,8.33vw)] lg:py-[0.73vw]`} name="message" data-field="Message" aria-label="Message" placeholder="Message:" required></textarea>
+        <input type="text" name="phone" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <!-- Confirmed 2026-11-25: black with white text, orange with black text and arrow on hover/focus. -->
+        <Button type="submit" label="Submit Inquiry" class="w-full hover:text-black focus-visible:text-black sm:col-span-2" />
+      </form>
+    </div>
+  </div>
+</section>

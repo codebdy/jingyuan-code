@@ -1,0 +1,34 @@
+---
+// "Questions Before An Order." Native details/summary, one open at a time (shared `name`), the first open by default.
+// The whole question row toggles; the answer opens/closes over 440ms with a fade (confirmed 2026-11-25); browsers
+// without ::details-content support simply open instantly. Answers are #4c4c4c body text (2026-12-10).
+import FaqIndicator from '../company/FaqIndicator.astro';
+
+const faqs = [
+  { q: 'What types of cables do you offer?', a: 'We supply low-voltage power, control, building wire, flexible and screened cord, LSZH and fire-safety cable. Send your required construction, model and size so we can confirm the quotation.' },
+  { q: 'How can I select the right cable?', a: 'Send the application, standard, rated voltage, conductor material, core count, cross-section, installation conditions, quantity and destination market. Our team reviews each item on your schedule.' },
+  { q: 'Can I request specifications and certificates?', a: 'Yes. Tell us the model, voltage, cores and size required. We match the available Chinese licences, CCC certificates and test report summaries to that specification. Original PDFs are available in our document library.' },
+  { q: 'Do you support customized cable requirements?', a: 'Yes. We quote and manufacture to the standard, construction and model named on your schedule. Feasibility, minimum order quantity and production arrangements are confirmed per order.' },
+  { q: 'How can I request a quotation?', a: 'Provide your model or construction, standard, voltage, cores, size, quantity, destination and contact details. Sales checks each item and confirms price, MOQ, packing and production slot. No fixed range-wide MOQ applies.' },
+  { q: 'Can you build to IEC or BS specifications?', a: 'We make cable to your requested specification and confirm the model and quotation per order. Manufacturing to IEC or BS requirements does not mean holding the corresponding third-party certification. Existing certificates and reports apply only to their listed scope.' },
+];
+// Height + opacity transition of the answer (Chromium ::details-content with interpolate-size).
+const motion = '[interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:opacity-0 details-content:transition-[height,opacity,content-visibility] details-content:duration-[440ms] details-content:ease-[cubic-bezier(.25,.6,.3,1)] details-content:[transition-behavior:allow-discrete] open:details-content:h-auto open:details-content:opacity-100 motion-reduce:details-content:transition-none print:details-content:h-auto print:details-content:opacity-100 print:details-content:[content-visibility:visible]';
+---
+<section class="site-container grid gap-8 py-8 lg:grid-cols-[683fr_997fr] lg:gap-0 lg:pb-[7.6vw] lg:pt-[7.29vw]" aria-labelledby="support-faq-title">
+  <div class="flex flex-col gap-3 lg:gap-[0.31vw] lg:pr-[3vw]">
+    <h2 id="support-faq-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong" data-title-reveal>Questions Before An Order.</h2>
+    <p class="text-sm text-body" data-reveal-block>Practical answers on specifications, documents, custom orders and quotations.</p>
+  </div>
+  <div class="flex min-w-0 flex-col gap-3 lg:gap-[0.625vw]">
+    {faqs.map((item, i) => (
+      <details name="support-faq" class:list={['group/item border border-line bg-[#fefefe] p-4 lg:py-[1.15vw] lg:pl-[1.46vw] lg:pr-[1.25vw]', motion]} open={i === 0} data-reveal-card data-reveal-group="support-faq">
+        <summary class="group/summary flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-[#1e2329] outline-offset-[6px] focus-visible:outline-2 focus-visible:outline-brand lg:min-h-0 lg:gap-[1.25vw] [&::-webkit-details-marker]:hidden">
+          <h3 class="min-w-0 flex-1 text-lg/[1.35] font-medium tracking-[-0.02em] lg:text-[max(1rem,1.146vw)]">{item.q}</h3>
+          <FaqIndicator />
+        </summary>
+        <p class="pt-4 text-sm/[1.5] text-body lg:pt-[0.83vw]">{item.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,62 @@
+---
+// Full-detail FAQ cards before the footer of the four company pages (confirmed 2026-12-04 / 12-07):
+// 600u heading column, 80u gap, 1000u card column; bordered cards 12u apart, first card open.
+// Desktop shows each answer in full; on phones a long answer scrolls inside a 500px box with the
+// question and the close button outside it. Content: src/content/company-details/*.md.
+import FaqIndicator from './FaqIndicator.astro';
+import { companyDetailLabels, companyDetailTopics, type CompanyDetailsPage } from '../../data/company-details';
+
+interface Props { page: CompanyDetailsPage }
+const { page } = Astro.props;
+const label = companyDetailLabels[page];
+const topics = companyDetailTopics(page);
+
+// Markdown body: paragraphs, sub-headings, lists, links and the wide tables (wrapped in .company-table-scroll).
+const prose = [
+  '[&_p]:mb-[18px] [&_em]:italic [&_code]:font-[inherit]',
+  '[&_h3]:mb-4 [&_h3]:mt-[30px] [&_h3]:text-lg/[1.25] [&_h3]:font-medium [&_h3]:tracking-[-0.02em] [&_h3]:text-ink-strong [&_h3:first-child]:mt-0 lg:[&_h3]:text-[clamp(18px,1.25vw,24px)]',
+  '[&_ul]:list-disc [&_ol]:list-decimal [&_:is(ul,ol)]:mb-[22px] [&_:is(ul,ol)]:pl-6 [&_li]:my-2 [&_li]:pl-1',
+  '[&_strong]:font-semibold [&_strong]:text-ink-strong',
+  '[&_a]:underline [&_a]:underline-offset-[3px] [&_a:hover]:text-brand',
+  '[&_.company-table-scroll]:mb-7 [&_.company-table-scroll]:mt-[22px] [&_.company-table-scroll]:max-w-full [&_.company-table-scroll]:overflow-x-auto [&_.company-table-scroll]:overscroll-x-contain [&_.company-table-scroll]:[scrollbar-width:thin] [&_.company-table-scroll:focus-visible]:outline-brand',
+  '[&_table]:w-full [&_table]:min-w-[780px] [&_table]:border-collapse [&_table]:text-left [&_table]:text-sm/[1.45]',
+  '[&_:is(th,td)]:border [&_:is(th,td)]:border-[#dedede] [&_:is(th,td)]:px-3 [&_:is(th,td)]:py-3.5 [&_:is(th,td)]:align-top',
+  '[&_th]:bg-[#eee] [&_th]:font-medium [&_th]:text-ink-strong [&_td:first-child]:font-medium [&_td:first-child]:text-ink-strong',
+  'print:[&_.company-table-scroll]:overflow-visible print:[&_table]:min-w-0',
+].join(' ');
+// Phones: long answers scroll inside a 500px box with a thin light-grey scrollbar.
+const phoneScroll = 'max-lg:max-h-[500px] max-lg:overflow-y-auto max-lg:overflow-x-hidden max-lg:overscroll-y-contain max-lg:pr-3 max-lg:[scrollbar-gutter:stable] max-lg:[scrollbar-width:thin] max-lg:[scrollbar-color:#bababa_#f3f3f3] print:max-h-none print:overflow-visible';
+---
+<section id="company-details" class="site-container grid scroll-mt-24 gap-8 py-8 lg:grid-cols-[600fr_1000fr] lg:gap-[4.17vw] lg:pb-[7.29vw] lg:pt-[5.21vw]" aria-labelledby="company-details-title">
+  <header>
+    <p class="mb-3 text-xs text-body lg:mb-5">{label.eyebrow}</p>
+    <h2 id="company-details-title" class="mb-3 text-h2 font-medium leading-[1.1] tracking-[-0.04em] text-ink-strong lg:mb-6" data-title-reveal>
+      {label.title.split('\n').map((line, i) => <>{i > 0 && <br />}{line}</>)}
+    </h2>
+    <p class="max-w-[46ch] text-sm text-body" data-reveal-block>{label.description}</p>
+  </header>
+
+  <div class="flex min-w-0 flex-col gap-3 lg:gap-[0.625vw]" data-reveal-block>
+    {topics.map(({ Content, frontmatter }, i) => (
+      <details
+        id={`detail-${frontmatter.module}`}
+        class="group/item min-w-0 scroll-mt-24 border border-line bg-[#fefefe] p-4 lg:py-[1.15vw] lg:pl-[1.46vw] lg:pr-[1.25vw] print:details-content:[content-visibility:visible]"
+        open={i === 0}
+        data-company-detail={frontmatter.module}
+      >
+        <summary class="group/summary flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-ink-strong outline-offset-[6px] focus-visible:outline-2 focus-visible:outline-brand lg:min-h-0 lg:gap-[1.25vw] [&::-webkit-details-marker]:hidden">
+          <h3 class="min-w-0 flex-1 text-lg/[1.35] font-medium tracking-[-0.02em] lg:text-[max(1rem,1.146vw)] lg:leading-[1.2]">{frontmatter.title}</h3>
+          <FaqIndicator />
+        </summary>
+        <div
+          class:list={['mt-4 min-w-0 border-t border-[#dedede] pt-4 text-sm/[1.5] text-body [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-brand lg:mt-[0.83vw] lg:pt-[0.83vw]', prose, phoneScroll]}
+          role="region"
+          aria-label={frontmatter.title}
+          tabindex="0"
+        >
+          <Content />
+        </div>
+      </details>
+    ))}
+  </div>
+</section>

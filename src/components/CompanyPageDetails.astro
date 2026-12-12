@@ -1,19 +1,14 @@
 ---
 import '../styles/company-details.css';
-const {page}=Astro.props;
-const labels:Record<string,{title:string;description:string}>= {
- about:{title:'Get to Know the Company\nBehind Xin Jingyuan.',description:'Our company, factory organisation, customer sectors and registered milestones.'},
- 'quality-manufacturing':{title:'Inside Our\nManufacturing.',description:'Complete production routes, factory inspection equipment and specification requirements.'},
- certifications:{title:'Document Scope.\nIn Detail.',description:'Review the exact models, standards, validity and scope of our licences, certificates and test reports.'},
- support:{title:'Support for\nEvery Order.',description:'Prepare your cable schedule, review available technical support and confirm the arrangements for your order.'},
-};
-const modules=Object.values(import.meta.glob('../content/company-details/*.md',{eager:true})) as any[];
-const sections=modules.filter(m=>m.frontmatter.page===page).sort((a,b)=>a.frontmatter.order-b.frontmatter.order);
-const label=labels[page];
+import { companyDetailLabels, companyDetailTopics, type CompanyDetailsPage } from '../data/company-details';
+// Legacy design-canvas version, kept for pages not yet rewritten; the Tailwind version is company/CompanyDetails.astro.
+const {page}=Astro.props as {page:CompanyDetailsPage};
+const sections=companyDetailTopics(page);
+const label=companyDetailLabels[page];
 ---
 <section class="company-details" aria-labelledby="company-details-title" id="company-details">
  <header class="company-details-heading">
-  <p class="company-details-eyebrow">{page==='certifications'?'Licences & Test Documents':'Company Information'}</p>
+  <p class="company-details-eyebrow">{label.eyebrow}</p>
   <h2 id="company-details-title" data-title-reveal>{label.title.split('\n').map((line,i)=><>{i>0&&<br/>}{line}</>)}</h2>
   <p>{label.description}</p>
  </header>

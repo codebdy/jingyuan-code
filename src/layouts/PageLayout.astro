@@ -6,8 +6,9 @@ import '../styles/page-base.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import SiteInteractions from '../components/SiteInteractions.astro';
-interface Props { title: string; description: string; headerTheme?: 'photo' | 'plain' }
-const { title, description, headerTheme = 'photo' } = Astro.props;
+// brand: the four company pages (about, quality, certifications, support) use 'Xin Jingyuan' (confirmed 2026-12-04).
+interface Props { title: string; description: string; headerTheme?: 'photo' | 'plain'; brand?: string }
+const { title, description, headerTheme = 'photo', brand = 'Xinjingyuan' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -16,13 +17,13 @@ const { title, description, headerTheme = 'photo' } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <FaviconLinks />
-    <title>{title} | Xinjingyuan Cable</title>
+    <title>{title} | {brand} Cable</title>
   </head>
   <body class="design-body bg-white font-sans text-ink antialiased">
     <div class="site" id="top">
-      <SiteHeader theme={headerTheme} />
+      <SiteHeader theme={headerTheme} brand={brand} />
       <main data-page-main><slot /></main>
-      <SiteFooter />
+      <SiteFooter brand={brand} />
     </div>
     <SiteInteractions />
   </body>

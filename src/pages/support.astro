@@ -1,0 +1,34 @@
+---
+// Service Support (/support/), rewritten from the support.json artboard into Tailwind components.
+import PageLayout from '../layouts/PageLayout.astro';
+import PageBanner from '../components/site/PageBanner.astro';
+import SupportIntro from '../components/support/SupportIntro.astro';
+import ServiceStages from '../components/support/ServiceStages.astro';
+import SupportProcess from '../components/support/SupportProcess.astro';
+import TechnicalSupportBanner from '../components/support/TechnicalSupportBanner.astro';
+import SupportFaq from '../components/support/SupportFaq.astro';
+import SupportInquiryForm from '../components/support/SupportInquiryForm.astro';
+import CompanyDetails from '../components/company/CompanyDetails.astro';
+---
+<PageLayout
+  title="Cable Service & Technical Support"
+  description="Request cable specification review, matching certificates, factory witness inspection or order support. MOQ and production arrangements are confirmed per model."
+  brand="Xin Jingyuan"
+>
+  <PageBanner
+    image="/company/factory-campus-buildings.webp"
+    imagePosition="50% 55%"
+    label="Precision in Every Process."
+    title="Support For Your Cable Order."
+    description="Send your cable schedule, technical question or service request. Our team reviews the model and requirements, matches available documents and confirms the next steps with you."
+    action={{ label: 'Submit an Inquiry', href: '/contact/' }}
+    crumb="Service Support"
+  />
+  <SupportIntro />
+  <ServiceStages />
+  <SupportProcess />
+  <TechnicalSupportBanner />
+  <SupportFaq />
+  <SupportInquiryForm />
+  <CompanyDetails page="support" />
+</PageLayout>

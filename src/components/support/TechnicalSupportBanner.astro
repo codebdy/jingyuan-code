@@ -1,0 +1,30 @@
+---
+// "Technical Knowledge. Practical Support." Full-width photo (960u) with the confirmed 2026-12-04 dark gradient:
+// darker to the left and along the lower half, the top keeps the factory detail. Copy and the orange action sit
+// bottom-left, the frosted list panel bottom-right. Phones show the photo above the copy with a lighter shade.
+import LargeAction from './LargeAction.astro';
+
+const topics = ['Models & Dimensions', 'Cable Construction', 'Certificates & Reports', 'Witness Inspection'];
+const shade = 'bg-[linear-gradient(0deg,rgba(9,14,19,.86)_0%,rgba(9,14,19,.72)_38%,rgba(9,14,19,.25)_72%,transparent_100%),linear-gradient(90deg,rgba(9,14,19,.6)_0%,rgba(9,14,19,.36)_35%,transparent_65%)]';
+---
+<section class="relative isolate overflow-hidden bg-ink text-white" aria-labelledby="technical-support-title">
+  <div class="relative aspect-[16/10] lg:absolute lg:inset-0 lg:aspect-auto">
+    <img src="/company/extrusion-line-blue-main.webp" alt="" class="absolute inset-0 size-full object-cover" loading="lazy" data-reveal-block data-reveal-kind="image" />
+    <div class:list={['pointer-events-none absolute inset-0 opacity-40 lg:opacity-100', shade]} aria-hidden="true"></div>
+  </div>
+  <div class="site-container relative flex flex-col gap-10 py-8 lg:h-[50vw] lg:flex-row lg:items-end lg:justify-between lg:gap-[3vw] lg:py-0 lg:pb-[5.5vw]">
+    <div class="flex max-w-[36rem] flex-col items-start gap-8 lg:max-w-[32.6vw] lg:gap-[3.33vw]">
+      <div class="flex flex-col gap-5 lg:gap-[1.04vw]">
+        <div class="flex flex-col gap-3 lg:gap-[0.73vw]">
+          <p class="w-fit bg-black/50 px-2 py-1 text-xs lg:px-[0.52vw] lg:py-[0.31vw] lg:text-sm">Technical Information For Your Schedule.</p>
+          <h2 id="technical-support-title" class="text-h2 font-medium capitalize tracking-[-0.04em]" data-title-reveal>Technical Knowledge.<br /> Practical Support.</h2>
+        </div>
+        <p class="text-sm text-[#ececec] lg:text-lead" data-reveal-block>Ask for product information and the documents matching your model, voltage, core count and size. Third-party testing, witness inspection and on-site guidance can be discussed with scope, fees and timing agreed per order.</p>
+      </div>
+      <LargeAction href="/contact/" label="Contact Our Support Team" variant="brand" class="lg:min-w-[15.1vw] lg:gap-[1.5vw] lg:whitespace-nowrap" />
+    </div>
+    <ul class="flex w-full flex-col bg-[rgba(238,238,238,0.2)] px-5 py-3 text-base text-line backdrop-blur-[8px] lg:mb-[0.52vw] lg:w-[17.5vw] lg:px-[1.3vw] lg:py-[0.9vw] lg:text-lead lg:backdrop-blur-[0.42vw]" data-reveal-block>
+      {topics.map(topic => <li class="border-b border-[#e8e8e8]/10 py-2 last:border-b-0 lg:py-[0.31vw]">{topic}</li>)}
+    </ul>
+  </div>
+</section>

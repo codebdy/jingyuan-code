@@ -1,0 +1,15 @@
+---
+// The 80u-tall call-to-action blocks of the support artboard (same shape as the PageBanner action).
+// 'dark': Contact Our Team, black and orange on hover/focus (confirmed 2026-11-25).
+// 'brand': Contact Our Support Team on the photo, orange and black on hover/focus.
+interface Props { href: string; label: string; variant?: 'dark' | 'brand'; class?: string }
+const { href, label, variant = 'dark', class: className } = Astro.props;
+const variants = {
+  dark: 'bg-ink-strong hover:bg-brand focus-visible:bg-brand',
+  brand: 'bg-brand hover:bg-ink focus-visible:bg-ink',
+};
+---
+<a href={href} class:list={['group inline-flex min-h-11 w-fit items-center gap-3 px-5 py-3 text-sm text-white transition-colors duration-200 lg:h-[4.17vw] lg:justify-between lg:px-[0.9vw] lg:py-0 lg:text-lead', variants[variant], className]} data-action>
+  <span>{label}</span>
+  <svg class="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px] motion-reduce:transition-none lg:size-5" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.75 7H12.25M7.29167 11.9583L12.25 7L7.29167 2.04167" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>

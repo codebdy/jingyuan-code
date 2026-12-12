@@ -1,0 +1,33 @@
+---
+// "Service for Every Stage." Four staggered cards (397u wide, 30u apart; the artboard offsets each card vertically).
+// Confirmed 2026-11-25: every copy area is light grey with a dark-grey title by default. Hovering the card or
+// keyboard-focusing its tag lifts the whole card 4px (320ms) and turns the copy area dark with a light title and an
+// orange bottom edge; leaving restores it. Reduced motion keeps the colours and drops the lift.
+const lowVoltage = `/products/category/?category=${encodeURIComponent('Low Voltage Power Cables')}`;
+const stages = [
+  { tag: 'Before Ordering', title: 'Product Consultation', text: 'Confirm model, construction, rated voltage, conductor, core count, size, quantity and destination country.', image: '/company/extrusion-line-blue-main.webp', offset: '' },
+  { tag: 'Technical Review', title: 'Technical Assistance', text: 'Discuss drawing, manufacturing, inspection and installation questions against the agreed specification.', image: '/company/qc-lab-optical-profile-projector.webp', offset: 'lg:mt-[6.09vw]' },
+  { tag: 'Before Dispatch', title: 'Quality & Inspection Support', text: 'Match available certificates and test reports to the requested model; arrange witness inspection where required.', image: '/company/qc-lab-aging-oven-tensile-tester.webp', offset: 'lg:mt-[1.82vw]' },
+  { tag: 'After Delivery', title: 'After-Sales Service', text: 'Supply the order reference, affected model and issue details. Service arrangements and terms are agreed for the order.', image: '/company/finished-power-cable-steel-drum.webp', offset: 'lg:-mt-[2.34vw]' },
+];
+---
+<section class="site-container py-8 lg:pb-0 lg:pt-[7.29vw]" aria-labelledby="service-stages-title">
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:items-start lg:gap-x-[1.56vw] lg:gap-y-[1.56vw]">
+    <div class="flex flex-col gap-3 sm:col-span-2 lg:col-span-3 lg:max-w-[31.98vw] lg:gap-[0.31vw]">
+      <h2 id="service-stages-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong" data-title-reveal>Service for Every Stage.</h2>
+      <p class="text-sm text-body" data-reveal-block>Product consultation, technical communication, inspection support and after-sales coordination follow the requirements of your cable order.</p>
+    </div>
+    {stages.map(stage => (
+      <article class:list={['group flex flex-col transition-[translate] duration-[320ms] ease-[cubic-bezier(.25,.6,.3,1)] hover:-translate-y-1 has-[:focus-visible]:-translate-y-1 motion-reduce:translate-none motion-reduce:transition-none lg:row-start-2', stage.offset]} data-reveal-card data-reveal-group="service-stages" data-own-hover>
+        <div class="relative aspect-[397/250] overflow-hidden bg-line">
+          <img src={stage.image} alt="" class="absolute inset-0 size-full object-cover" loading="lazy" />
+          <a href={lowVoltage} class="absolute bottom-3 left-4 bg-white px-1.5 py-0.5 text-xs text-body focus-visible:outline-2 focus-visible:outline-brand lg:bottom-[1vw] lg:left-[1.04vw]">{stage.tag}</a>
+        </div>
+        <div class="flex flex-col gap-3 bg-[#eee] p-5 transition-[background-color,box-shadow] duration-[320ms] group-hover:bg-ink-strong group-hover:shadow-[inset_0_-3px_0_var(--color-brand)] group-has-[:focus-visible]:bg-ink-strong group-has-[:focus-visible]:shadow-[inset_0_-3px_0_var(--color-brand)] motion-reduce:transition-none lg:min-h-[7.29vw] lg:gap-[0.73vw] lg:px-[1.04vw] lg:pb-[1.04vw] lg:pt-[1.35vw]">
+          <h3 class="text-lg/[1.35] font-medium tracking-[-0.02em] text-body transition-colors duration-[320ms] group-hover:text-line group-has-[:focus-visible]:text-line motion-reduce:transition-none lg:text-title">{stage.title}</h3>
+          <p class="text-sm text-body lg:max-w-[18.6vw]">{stage.text}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

@@ -8,6 +8,8 @@ import { categories } from '../../data/home';
 import { homeContact } from '../../data/home-editorial';
 import { getPosts, postPath } from '../../lib/content';
 
+const { brand = 'Xinjingyuan' } = Astro.props as { brand?: string };
+
 const guides = (await getPosts('cable-guides')).slice(0, 3);
 const applications = ['Building & Infrastructure', 'Industrial & Manufacturing', 'Transportation', 'Energy & Power'];
 const contact = homeContact.filter(([label]) => label !== 'MOQ & Lead Time');
@@ -55,7 +57,7 @@ const columns = [
   </div>
 
   <div class="site-container relative flex flex-col gap-4 py-6 text-xs text-[#999] lg:h-[4.17vw] lg:flex-row lg:items-center lg:justify-between lg:py-0 lg:text-lead">
-    <p class="pr-10 lg:pr-0">Copyright © 2026 Xinjingyuan Cable &nbsp;All Rights Reserved</p>
+    <p class="pr-10 lg:pr-0">Copyright © 2026 {brand} Cable &nbsp;All Rights Reserved</p>
     <div class="flex items-center gap-6 lg:gap-[2.3vw]">
       <span>Powered By Alida</span>
       <a href="/privacy/" class="hover:text-white">Privacy Policy</a>

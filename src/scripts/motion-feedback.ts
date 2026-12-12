@@ -17,7 +17,8 @@ export function initSectionFeedback() {
   });
   const cardSelector = '[data-reveal-card],[data-catalog-card],[data-card-hover],[data-cert-card],[data-news-card],[data-case-card],[data-faq-row],.product-card,.solution-card,.news-card,.process';
   document.querySelectorAll<HTMLElement>(cardSelector).forEach(card => {
-    if (!card.querySelector('a,button,[role=button]') || card.matches('[data-faq-row],.process')) return;
+    // data-own-hover: the card defines its own confirmed hover/focus colours (e.g. support service stages).
+    if (!card.querySelector('a,button,[role=button]') || card.matches('[data-faq-row],.process,[data-own-hover]')) return;
     card.dataset.cardFeedback = '';
     const title = [...card.querySelectorAll<HTMLElement>('h2,h3,p')].find(node => !node.closest('[data-action]') && (node.textContent?.length ?? 0) < 120 && (parseFloat(node.style.getPropertyValue('--design-font')) || parseFloat(getComputedStyle(node).fontSize)) >= 18);
     if (title) title.dataset.cardFeedbackTitle = '';

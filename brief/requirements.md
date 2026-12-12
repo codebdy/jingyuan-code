@@ -762,3 +762,11 @@
 - 用户确定规则：能用 AOS 完成的动效用 AOS，AOS 做不到的才用 GSAP，并要求谨慎筛选。逐项判断后：卡片/说明/图片淡入上移、同排依次出现、首页首屏入场、半透明图层入场都改用 AOS（3.0.0-beta.6，与 kingnod-v2 一致）；只有板块大标题按实际换行逐行遮罩上升（响应式下断行不固定，需运行时拆行）保留 GSAP SplitText + ScrollTrigger，去掉 CustomEase。
 - 节奏不变：内容 1300ms、上移 16px、进入后 180ms、同排间隔 200ms、说明再晚 180ms，触发线在视口底部上方 18%，只播一次；首屏 1000ms 依次入场；缓动 cubic-bezier(.23,1,.32,1)。AOS 只负责触发，过渡写在 `src/styles/motion.css`（AOS 自带的 50ms 步进延迟和命名缓动表达不了 180ms 与这条曲线）。
 - 入场终态就是元素本来的 transform/opacity（保留 Figma 图层的旋转与半透明），播完移除 AOS 属性时画面不变、不顿挫，元素自己的悬停过渡恢复。逐帧录制确认收尾前后位置一致。减少动态效果、打印、无 JavaScript、键盘聚焦时内容直接可见。
+
+## 2026-12-12 服务支持页改写为 Tailwind 组件
+
+- 服务支持页 `/support/` 改为 Tailwind 组件（`src/pages/support.astro`，页面组件在 `src/components/support/`），不再由 support.json 坐标渲染；`[...page].astro` 的 `rewritten` 名单加入 support。首屏用共用 PageBanner（厂区照片 50% 55% 裁切），页脚用共用 SiteFooter。文案、图片、链接按改写前实际渲染结果，四页品牌 Xin Jingyuan 保留：`PageLayout` 新增可选 `brand` 参数，同步页面标题、导航 Logo 文字和页脚版权行。
+- 四页共用的完整资料 FAQ 改写为 `src/components/company/CompanyDetails.astro`（600/1000 两列、12u 卡片间隔、首项展开、手机 500px 框内滚动），文案仍取 `src/content/company-details/*.md`，标题配置移到 `src/data/company-details.ts`，旧 `CompanyPageDetails.astro` 共用同一配置，继续供关于我们、生产制造、荣誉资质三页使用至其改写。加减号抽成 `company/FaqIndicator.astro`（桌面 32u、手机 24px，展开黑底白减号，悬停/聚焦橙色）。
+- 已确认交互保留：Questions Before An Order 改用原生 details/summary，同名 `name` 保证同时只展开一条、首条默认展开，整行点击，440ms 高度+透明度开合（`::details-content`，不支持的浏览器直接开合），减少动态效果无过渡；四张服务卡片默认浅灰、悬停或键盘聚焦标签时整卡上抬 4px、文字区深色+浅色标题+橙色底边（卡片加 `data-own-hover`，`motion-feedback.ts` 据此不再给标题加通用橙色悬停）；Contact Our Team 黑底悬停橙；Submit Inquiry 黑底白字，悬停橙底黑字黑箭头；技术支持大图保留 12-04 深色渐变，手机图文分离、遮罩减弱。
+- 有意改动：表单删去原稿重复的单行 Message 框、第二个 Inquiry Type 下拉和看不见的白字 Submit Inquiry 链接（同联系页），补蜜罐字段；正文按改写规范统一 14px（原 1440 宽度下 12px/10.5px），Technical Support 说明色由 #999 统一为同组的 #868686；四项服务承诺按等宽四列排版（原稿列宽 303/335/319/303 不等）；手机端按正常 flex/grid 重排（旧版手机 FAQ 回答在问题之上的错位一并修正）。
+- 询盘已接 rxcms，服务支持页表单说明和隐私页开头去掉“本地预览未接收件接口、不会发送”的过时句子。
