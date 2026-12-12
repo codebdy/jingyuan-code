@@ -748,3 +748,9 @@
 - 用户要求文章 URL 参考 kingnod-v2，文章和产品不存 rxcms，按 Astro 最佳实践存 md；产品图片和文章封面必须显示。`src/content.config.ts` 定义 `posts`、`postCategories`、`products`、`productCategories`：每篇文章/每个产品一个 md，frontmatter 经 schema 校验，图片用 `image()` 构建期优化，文件名即 URL。页面只经 `src/lib/content.ts` 取数。
 - 文章：原 3 篇新闻与 4 篇选型指南合并到 `/posts/<slug>/`，分类 Exhibition Information、Cable Guides；列表 `/posts/`（9 篇一页，第 2 页 `/posts/2/`）与 `/posts/categories/<slug>/`。用户选择列表沿用原稿新闻页卡片样式（封面、日期/分类灰标签、标题、摘要、整宽 Read Article 条，悬停橙色），原 Figma 新闻列表画板不再单独生成。指南无发布日期则不显示日期。导航 Blog 指向 `/posts/`。用户确认网站尚未正式发布、没有旧数据，`/news/` 旧地址不做 301 跳转，直接停用。
 - 产品：3 个型号移到 `src/content/products/`，URL `/products/<slug>/` 不变；首页卡片、详情页生成、分类筛选与搜索都从集合读取，分类名单 `src/content/product-categories.json` 同时供浏览器脚本使用。产品分类列表仍为 `/products/category/?category=…`。
+
+## 2026-12-12 技术栈改为 Tailwind + GSAP
+
+- 用户反馈线上"向上滑入的动效最后会顿一下"，并确认网站未上线、要换成最优方案：Tailwind CSS v4 + GSAP（不用 AOS），Figma 坐标渲染的内页一起重写为语义组件，外观按原稿保持一致。两者安装当时最新版并锁定确切版本（tailwindcss 4.3.5、gsap 3.15.1）。
+- 第一步已完成：动效全部改由 GSAP 驱动（`src/scripts/motion.ts`，替代 title-reveal / content-reveal / hero-intro）。标题逐行用 SplitText 遮罩，内容用 ScrollTrigger 触发，原有时长、位移、错开、缓动预设不变；每段动画以 clearProps 结束，收尾不再切换状态，消除结尾顿挫。减少动态效果、无 JavaScript、键盘聚焦、打印时内容直接可见。
+- Tailwind 已接入（`src/styles/global.css`，`@theme` 写品牌色、字体和缓动）；暂不启用 Tailwind 基础重置，避免改写完成前影响现有样式。下一步逐页把原生 CSS 与 `--u` 画板坐标改写为 Tailwind flex/grid 组件。

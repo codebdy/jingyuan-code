@@ -32,7 +32,7 @@ const homeCaseSlides = await Promise.all(factorySlides.map(async ({asset,...slid
     <meta name="description" content={home.description} />
     <meta name="theme-color" content="#e0452d" /><FaviconLinks/><title>{home.title}</title>
     <script is:inline>
-      // Hide first-screen copy before first paint so the hero entrance (hero-intro.ts) never flashes.
+      // Hide first-screen copy before first paint so the hero entrance (src/scripts/motion.ts) never flashes.
       // Skipped for reduced motion; a 3s fallback shows everything if scripts fail.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.dataset.heroIntroPending = '';

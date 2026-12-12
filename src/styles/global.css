@@ -1,0 +1,26 @@
+/* Tailwind v4 entry. Design tokens from the Figma file live in @theme below.
+   Preflight (Tailwind's base reset) stays off until the legacy hand-written CSS is removed;
+   the theme and utilities are layered, so they never override that legacy CSS meanwhile. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --font-sans: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif;
+
+  /* Brand and neutrals used across the Figma artboards */
+  --color-brand: #e0452d;
+  --color-ink: #1d2023;
+  --color-ink-strong: #1e1e1e;
+  --color-body: #4c4c4c;
+  --color-muted: #868686;
+  --color-line: #e8e8e8;
+  --color-chip: #e8e8e8;
+  --color-field: #f2f2f2;
+  --color-silver: #bababa;
+  --color-sand: #f2f1ed;
+  --color-night: #1d2023;
+
+  /* Shared motion preset (see src/scripts/motion.ts) */
+  --ease-reveal: cubic-bezier(.23, 1, .32, 1);
+}

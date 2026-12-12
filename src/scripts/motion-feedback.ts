@@ -32,7 +32,7 @@ export function initSectionFeedback() {
     stage.dataset.revealKind = 'image';
   });
   document.querySelectorAll<HTMLElement>('.design-canvas h2,[data-home] section h2').forEach(heading => {
-    // The home hero has its own on-load entrance (hero-intro.ts).
+    // The home hero has its own on-load entrance (src/scripts/motion.ts).
     if (heading.closest(cardSelector + ',form,dialog,[data-home] .hero')) return;
     const parent = heading.parentElement;
     [...parent?.children ?? []].forEach(child => {
