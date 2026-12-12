@@ -1,4 +1,5 @@
 ---
+import FaviconLinks from '../components/FaviconLinks.astro';
 import '@fontsource-variable/inter-tight';
 import '../styles/home.css';
 import '../styles/design.css';
@@ -27,5 +28,5 @@ const footerRoot=footer?{...footer,style:{...footer.style,top:'0','--native-top'
 const brand=isCompany?'Xin Jingyuan':'Xinjingyuan';
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={page.description??`${page.title} — Xinjingyuan Cable products, manufacturing and professional service.`}/><title>{page.title} | {brand} Cable</title>{['about','quality-manufacturing','certifications','support'].includes(page.slug)&&<CompanyPageStyles/>}</head>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={page.description??`${page.title} — Xinjingyuan Cable products, manufacturing and professional service.`}/><FaviconLinks/><title>{page.title} | {brand} Cable</title>{['about','quality-manufacturing','certifications','support'].includes(page.slug)&&<CompanyPageStyles/>}</head>
 <body class="design-body"><div class="site" id="top"><SiteHeader theme={page.slug.startsWith('products/jy-')?'plain':'photo'} brand={brand}/><main class:list={["design-canvas",isCompany&&"company-complete"]} data-page={page.slug} data-product-model={page.productModel} data-figma-id={page.id} style={`height:calc(${page.height} * var(--u))`}><DesignNode node={bodyRoot} productCenter={page.slug==='products'}/>{isCompany&&<CompanyPageDetails page={page.slug}/>}{footerRoot&&<div class="company-footer-shell"><DesignNode node={footerRoot}/></div>}</main></div><SiteInteractions/></body></html>

@@ -1,4 +1,5 @@
 ---
+import FaviconLinks from '../../components/FaviconLinks.astro';
 import '@fontsource-variable/inter-tight';
 import '../../styles/home.css';
 import '../../styles/design.css';
@@ -19,7 +20,7 @@ const {article,previous,next}=Astro.props;
   <head>
     <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="description" content={article.description}/>
-    <title>{article.title} | Xinjingyuan Cable Guides</title>
+    <FaviconLinks/><title>{article.title} | Xinjingyuan Cable Guides</title>
   </head>
   <body class="news-detail-body">
     <div class="site" id="top">
