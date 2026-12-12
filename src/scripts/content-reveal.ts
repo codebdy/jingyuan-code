@@ -1,3 +1,14 @@
+// Home section copy that follows its heading: intro notes, calls to action, link lists and
+// carousel controls. Revealed with the shared preset as 'copy', i.e. just after the heading.
+const homeCopy = [
+  '.home-product-note', '.selection-guide', '.range-footer', '.industry-outro',
+  '.home-certificate-controls', '.certificate-library-footer', '.about-intro > .action',
+  '#company-story > .text-link', '.order-tabs > button', '.order-enquiry',
+  '.news-heading > div > p', '.news-heading > div > .action',
+  '.home-resources-copy > ul > li', '.home-resources-copy > p',
+  '.contact-intro > .action', '.footer-links > div',
+].map(selector => `[data-home] ${selector}`);
+
 // One motion preset for all content cards, including Figma's boxless groups.
 export function initContentReveal() {
   const candidates = Array.from(document.querySelectorAll<HTMLElement>([
@@ -6,10 +17,14 @@ export function initContentReveal() {
     '[data-home] .product-card', '[data-home] .solution-card', '[data-home] .news-card',
     '[data-home] .process', '[data-home] .stat', '[data-home] .contact-information',
     '.concise-industries li', '.concise-inspection li', '.concise-range li',
-  ].join(','))).filter(root => !root.closest('header, dialog, form, .mobile-banner') && !root.querySelector('h1'));
+    ...homeCopy,
+  ].join(','))).filter(root => !root.closest('header.header, dialog, form, .mobile-banner') && !root.querySelector('h1'));
   const roots = candidates.filter(root => !candidates.some(other => other !== root && other.contains(root)));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  roots.forEach(root => root.dataset.contentRevealRoot = '');
+  roots.forEach(root => {
+    root.dataset.contentRevealRoot = '';
+    if (!root.dataset.revealKind && root.matches(homeCopy.join(','))) root.dataset.revealKind = 'copy';
+  });
   if (motion.matches || !('IntersectionObserver' in window)) return;
 
   const preset = getComputedStyle(document.documentElement);

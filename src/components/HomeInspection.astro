@@ -24,7 +24,7 @@ const checks = list.split('\n').map((line,index) => {
   <div class="container">
     <div class="inspection-feature">
       <div class="inspection-copy">
-        <header><SectionLabel label="Factory Quality Control" class="inspection-eyebrow" /><h2 id="inspection-title">{title}</h2></header>
+        <header><SectionLabel label="Factory Quality Control" class="inspection-eyebrow" after="inspection-title" /><h2 id="inspection-title">{title}</h2></header>
         <div class="inspection-bottom" data-reveal-block data-reveal-kind="copy"><p>{intro}</p><p>{closing[1]}</p><Action href={closing[3]} label="Manufacturing and QC" /></div>
       </div>
       <div class="inspection-media" data-reveal-block data-reveal-kind="image">

@@ -20,12 +20,24 @@ export function initTitleReveal() {
   const timers = new Map<HTMLElement, ReturnType<typeof setTimeout>>();
   const starts = new Map<HTMLElement, number>();
   const sources = new Map<HTMLElement, HTMLElement>();
+  const measured = new Map<HTMLElement, { width: number; height: number }>();
+  // Line masks are cut from the layout measured just before playback. If the heading is
+  // resized or rewraps while the masks exist, restore the real text instead of showing
+  // clipped, missing or overlapping lines.
+  const resizes = new ResizeObserver(entries => entries.forEach(entry => {
+    const title = entry.target as HTMLElement, size = measured.get(title);
+    if (!size) return;
+    const box = title.getBoundingClientRect();
+    if (Math.abs(box.width - size.width) > 1 || Math.abs(box.height - size.height) > 1) finish(title);
+  }));
   const finish = (title: HTMLElement) => {
     clearTimeout(timers.get(title)); timers.delete(title);
     title.dataset.titleRevealState = 'complete';
     const source = sources.get(title);
     if (source?.parentElement === title) title.replaceChildren(...source.childNodes);
     sources.delete(title);
+    measured.delete(title);
+    resizes.unobserve(title);
     delete title.dataset.titleLines;
     delete title.dataset.titlePositioned;
     title.style.removeProperty('--title-reveal-delay');
@@ -76,15 +88,22 @@ export function initTitleReveal() {
       line.append(content); mask.append(line); title.append(mask);
     });
     title.dataset.titleLines = String(rows.length);
+    measured.set(title, { width: box.width, height: box.height });
+    resizes.observe(title);
     return true;
   };
   const reveal = (title: HTMLElement) => {
-    if (title.dataset.titleRevealState !== 'pending' || !sources.has(title)) return;
+    if (title.dataset.titleRevealState !== 'pending') return;
     observer.unobserve(title);
+    // Measure at playback time: earlier content (images, carousels, accordions) may have
+    // changed this heading's width or wrapping since the page loaded.
+    let ready = false;
+    try { ready = prepare(title); } catch { ready = false; }
+    if (!ready) { finish(title); return; }
     let delay = 0;
     const leadId = title.dataset.titleRevealAfter;
     const lead = leadId ? document.getElementById(leadId) : null;
-    if (lead && sources.has(lead)) {
+    if (lead && (lead.dataset.titleRevealState === 'pending' || lead.dataset.titleRevealState === 'revealing')) {
       reveal(lead);
       delay = Math.max(0, (starts.get(lead) ?? 0) + 220 - performance.now());
     }
@@ -96,7 +115,7 @@ export function initTitleReveal() {
   const observer = new IntersectionObserver(entries => {
     entries.filter(entry => entry.isIntersecting).forEach(entry => reveal(entry.target as HTMLElement));
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
-  const finishAll = () => { observer.disconnect(); titles.forEach(finish); };
+  const finishAll = () => { observer.disconnect(); resizes.disconnect(); titles.forEach(finish); };
   titles.forEach(title => title.dataset.titleRevealState = 'pending');
   // A missing/slow font must never leave readable content hidden indefinitely.
   const startup = setTimeout(finishAll, 2500);
@@ -104,8 +123,7 @@ export function initTitleReveal() {
     clearTimeout(startup);
     titles.forEach(title => {
       if (motion.matches || title.dataset.titleRevealState !== 'pending') return;
-      try { if (prepare(title)) observer.observe(title); else finish(title); }
-      catch { finish(title); }
+      observer.observe(title);
     });
   }).catch(finishAll);
   let scrollFrame = false;

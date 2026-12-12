@@ -1,4 +1,5 @@
 ---
+import FaviconLinks from '../components/FaviconLinks.astro';
 import '@fontsource-variable/inter-tight';
 import '../styles/home.css';
 import '../styles/design.css';
@@ -26,7 +27,15 @@ const homeCaseSlides = await Promise.all(factorySlides.map(async ({asset,...slid
   <head>
     <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={home.description} />
-    <meta name="theme-color" content="#e0452d" /><title>{home.title}</title>
+    <meta name="theme-color" content="#e0452d" /><FaviconLinks/><title>{home.title}</title>
+    <script is:inline>
+      // Hide first-screen copy before first paint so the hero entrance (hero-intro.ts) never flashes.
+      // Skipped for reduced motion; a 3s fallback shows everything if scripts fail.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.dataset.heroIntroPending = '';
+        setTimeout(() => delete document.documentElement.dataset.heroIntroPending, 3000);
+      }
+    </script>
   </head>
   <body><div class="site" id="top" data-home data-home-concise><SiteHeader /><main>
         <section class="hero" aria-labelledby="hero-title" data-node-id="75:29">

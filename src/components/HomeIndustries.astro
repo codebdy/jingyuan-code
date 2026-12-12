@@ -22,7 +22,7 @@ const industries = list.split('\n').map((line,index) => {
 <section class="concise-section concise-industries" id="home-industries" aria-labelledby="industry-title">
   <div class="container industry-layout">
     <header class="industry-header">
-      <SectionLabel label="Domestic Supply" class="industry-section-label" />
+      <SectionLabel label="Domestic Supply" class="industry-section-label" after="industry-title" />
       <div class="industry-intro"><h2 id="industry-title">{title}</h2><p>{intro}</p></div>
     </header>
     <ol class="industry-list" data-industry-list data-reveal-group>

@@ -32,7 +32,8 @@ export function initSectionFeedback() {
     stage.dataset.revealKind = 'image';
   });
   document.querySelectorAll<HTMLElement>('.design-canvas h2,[data-home] section h2').forEach(heading => {
-    if (heading.closest(cardSelector + ',form,dialog')) return;
+    // The home hero has its own on-load entrance (hero-intro.ts).
+    if (heading.closest(cardSelector + ',form,dialog,[data-home] .hero')) return;
     const parent = heading.parentElement;
     [...parent?.children ?? []].forEach(child => {
       if (!child.matches('p') || (child.textContent?.trim().length ?? 0) < 40) return;

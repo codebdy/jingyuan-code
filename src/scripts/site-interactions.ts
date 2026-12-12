@@ -10,6 +10,7 @@ import { productCategoryByModel, resolveProductCategory } from '../data/product-
 import { initTitleReveal } from './title-reveal';
 import { initAnimatedImages, preloadAmbientVideos } from './animated-images';
 import { initContentReveal } from './content-reveal';
+import { initHeroIntro } from './hero-intro';
 import { initProductMedia } from './product-media';
 import { initCertificateCarousels } from './certificate-carousel';
 import { initProductSectionRange } from './product-section-range';
@@ -132,6 +133,7 @@ if(productSectionNav){
 document.querySelectorAll<HTMLAnchorElement>('a[href*="request=datasheet"]').forEach(link=>link.addEventListener('click',event=>{if(!modal||!title||!image||!content)return;event.preventDefault();title.textContent='Product Data Sheet';image.hidden=true;content.replaceChildren();const p=document.createElement('p');p.textContent='This data sheet is not available for download. Please contact our team to request the document.';content.append(p);modal.querySelectorAll<HTMLElement>('[data-gallery-prev],[data-gallery-next],#media-download').forEach(n=>n.hidden=true);const inquiry=modal.querySelector<HTMLAnchorElement>('[data-preview-inquiry]');if(inquiry)inquiry.href='/contact/?request=datasheet'+(currentModel?'&product='+encodeURIComponent(currentModel):'');modal.showModal();}));
 if(page==='applications'&&query.get('sector')){const term=normalize(query.get('sector')!);const choice=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-case-filter]')).find(b=>{const label=normalize(b.dataset.caseFilter??'');return label===term||term.startsWith(label);});choice?.click();}
 initSectionFeedback();
+initHeroIntro();
 initContentReveal();
 initTitleReveal();
 initCertificateCarousels();
