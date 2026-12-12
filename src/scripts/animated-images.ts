@@ -1,8 +1,8 @@
 type DeferredSource = { width: number; src: string };
 
-// Pick the smallest animation that covers the rendered width at this screen density (10% slack).
+// Pick the smallest animation that covers the rendered width at this screen density (15% slack).
 function pickSource(image: HTMLImageElement, sources: DeferredSource[]) {
-  const needed = image.offsetWidth * (window.devicePixelRatio || 1) * 0.9;
+  const needed = image.offsetWidth * (window.devicePixelRatio || 1) * 0.85;
   const sorted = [...sources].sort((a, b) => a.width - b.width);
   return (sorted.find(source => source.width >= needed) ?? sorted[sorted.length - 1]).src;
 }
@@ -12,6 +12,20 @@ const afterPageLoad = (run: () => void) => {
   if (document.readyState === 'complete') idle();
   else window.addEventListener('load', idle, { once: true });
 };
+
+// Ambient background clips start downloading once the page has loaded, so they are ready to play
+// by the time they scroll into view. Hidden instances (e.g. on mobile) and reduced motion skip it.
+export function preloadAmbientVideos(motion: MediaQueryList) {
+  afterPageLoad(() => {
+    if (motion.matches) return;
+    document.querySelectorAll<HTMLVideoElement>('video[data-ambient]').forEach(video => {
+      // Skip hidden clips and ones that already started loading (scrolled into view before page load).
+      if (!video.getClientRects().length || video.readyState > 0 || !video.paused) return;
+      video.preload = 'auto';
+      video.load();
+    });
+  });
+}
 
 export function initAnimatedImages(motion: MediaQueryList) {
   const images = new Map<HTMLImageElement, { source: string; visible: boolean }>();

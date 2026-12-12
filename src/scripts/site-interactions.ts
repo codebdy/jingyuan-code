@@ -8,7 +8,7 @@ import { initEquipmentTabs } from './equipment-tabs';
 import { productPath } from '../data/product-links';
 import { productCategoryByModel, resolveProductCategory } from '../data/product-categories';
 import { initTitleReveal } from './title-reveal';
-import { initAnimatedImages } from './animated-images';
+import { initAnimatedImages, preloadAmbientVideos } from './animated-images';
 import { initContentReveal } from './content-reveal';
 import { initProductMedia } from './product-media';
 import { initCertificateCarousels } from './certificate-carousel';
@@ -72,6 +72,7 @@ if(homeCase){const slides=(window as any).jingyuanCaseSlides??[];let index=0,bus
 document.querySelectorAll<HTMLElement>('.process').forEach((node,index)=>{const focus=()=>{document.querySelectorAll('.process').forEach(p=>p.classList.toggle('is-active',p===node));document.querySelector('.manufacturing')?.setAttribute('data-active-process',String(index));};node.querySelector('.process-toggle')?.addEventListener('click',focus);node.addEventListener('focusin',focus);});
 
 initAnimatedImages(reduced);
+preloadAmbientVideos(reduced);
 const videos=new IntersectionObserver(entries=>entries.forEach(entry=>{const video=entry.target as HTMLVideoElement;if(entry.isIntersecting&&!reduced.matches&&video.muted)video.play().catch(()=>{});else video.pause();}));document.querySelectorAll('video').forEach(v=>videos.observe(v));
 
 // Reuse supplied gallery images for thumbnail selection and zoom.
