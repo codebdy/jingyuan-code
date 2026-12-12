@@ -2,18 +2,18 @@
 
 - 修改前先读 `brief/requirements.md` 和 `brief/image-prompts.md`。
 - 设计来源为 Figma `7fOkjmnjBNfeNgPRNzFPRU` 的 `23:5` 首页及 2026-11-24 提供的完整 11 张内页，画板与路由对照见 README。忠实保留原稿，不扩写文案、模块或视觉元素。
-- Astro 静态首页，使用原生 CSS 和少量客户端 JavaScript。未接 CMS，未配置发布平台。
+- Astro 静态站（页面全部预渲染），原生 CSS 和少量客户端 JavaScript；Vercel 适配器只用于 `/api/ask-for-quote` 询盘函数（转交 rxcms，密钥见 `.env.example`）。文章和产品不存 rxcms。
 - 桌面 CSS 中 `--u = 100vw / 1920`，其余设计值以此缩放；800px 以下仅对同一内容做可读的响应式重排。
 - 资产来自原稿，位于 `src/assets/figma/`。图片裁切、翻转、蒙版及位置属于设计要求，修改必须核对对应图层。
 - 不将完整设计截图作为页面。不要为视觉还原额外安装 UI、图标或动画库。
 - 首页联系资料是原稿占位内容，不伪造真实联系方式或邮件送达结果。
 - 全站卡片式内容统一使用 `content-reveal.css` 的动效预设（1300ms、触发后等待 180ms、间隔 200ms、轻微上移 16px，cubic-bezier(.23,1,.32,1)），新增卡片用 `data-reveal-card`，同组用 `data-reveal-group`。卡片内标题不另加出现动画，不重新引入更快的独立动效。
-- 产品详情统一由 `src/data/product-details.ts` 复用原详情画板和已知型号数据生成；产品入口使用 `productPath`，不要重新接回参数弹窗或指向其他型号。
+- 产品详情统一由 `src/data/product-details.ts` 复用原详情画板和产品集合数据生成；产品入口使用 `productPath`，不要重新接回参数弹窗或指向其他型号。
 - 修改后构建并在已运行的本地预览中验证本次变更。未经用户要求不上传、不发布。
 
 - 最新板块入场参考 PDA（2026-11-26）：大标题按实际换行逐行遮罩上升，1000ms、行间隔 100ms；替代旧模糊动效。卡片和说明使用上述共享预设，独立图片只淡入；不接管滚动。保留首屏打字机、原稿排版及现有操作。
 
-- 新闻详情使用 `src/pages/news/[slug].astro` 与 `src/data/news-articles.ts` 的独立路由。用户已授权按现有风格规划详情页，并确认先用现有摘要作为正文占位；图片、标题、按钮进入对应详情，不恢复旧摘要弹窗。
+- 文章与产品是 Astro 内容集合（`src/content.config.ts`）：文章 `src/content/posts/<slug>.md` → `/posts/<slug>/`，列表 `/posts/` 与 `/posts/categories/<slug>/`；产品 `src/content/products/<slug>.md` → `/products/<slug>/`，封面/产品图写在 frontmatter（`image()`）。页面只经 `src/lib/content.ts` 取数；新增文章或产品只加 md 文件。旧 `/news/…` 由构建后写入的 Vercel 301 跳到 `/posts/…`。
 
 ## GitHub 自动同步（2026-12-08 用户持续授权）
 

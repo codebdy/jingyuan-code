@@ -1,0 +1,14 @@
+---
+import PostsList from '../../components/posts/PostsList.astro';
+import { getPosts, paginate } from '../../lib/content';
+
+// /posts/, /posts/2/, … (kingnod-v2 shape: page 1 has no number).
+export async function getStaticPaths() {
+  return paginate(await getPosts()).map(({ page, totalPages, items }) => ({
+    params: { page: page === 1 ? undefined : String(page) },
+    props: { page, totalPages, posts: items },
+  }));
+}
+const { page, totalPages, posts } = Astro.props;
+---
+<PostsList title="Blog" description="Factory news from Xinhe and cable selection notes on insulation, armour and fire performance." posts={posts} page={page} totalPages={totalPages} basePath="/posts/"/>

@@ -742,3 +742,9 @@
 - 用户要求导航询价弹窗的字段、布局和数据逻辑都按 `D:\workspace\kingnod-v2`。字段改为 Full Name、Email Address*、Phone / WhatsApp、Company、Message*（去掉 Product Model；产品页打开时留言自动带入 `Product: 型号`）。标签在灰色输入框内左侧，留言标签在框内顶部；隐私提示和链接、Send Message 按钮靠右，配色字体保持本站黑灰橙。
 - 全站询盘表单（弹窗、联系页、服务页、产品详情）统一 POST JSON 到 `/api/ask-for-quote`。该接口为同源代理，带 `RXCMS_SITE_KEY` 转交 rxcms `/api/v1/forms/contact`：校验邮箱和留言必填、姓名缺省用邮箱前缀，蜜罐字段 `phone` 静默成功，非询盘模型字段按标签并入留言，转交访客 IP/UA 和来源页。成功后清空草稿并进入 `/thanks/`（不进 sitemap），失败显示错误并保留输入。
 - 为此加 `@astrojs/vercel` 适配器：页面仍全部静态生成，只有 `/api/*` 是函数。`RXCMS_API_BASE`、`RXCMS_SITE_KEY` 本机放 `.env`（不提交），线上在 Vercel 环境变量配置；服务端只读 `process.env`，密钥不进浏览器和构建产物。原 `PUBLIC_INQUIRY_ENDPOINT` 停用。
+
+## 2026-12-12 文章与产品改为 Markdown 内容集合
+
+- 用户要求文章 URL 参考 kingnod-v2，文章和产品不存 rxcms，按 Astro 最佳实践存 md；产品图片和文章封面必须显示。`src/content.config.ts` 定义 `posts`、`postCategories`、`products`、`productCategories`：每篇文章/每个产品一个 md，frontmatter 经 schema 校验，图片用 `image()` 构建期优化，文件名即 URL。页面只经 `src/lib/content.ts` 取数。
+- 文章：原 3 篇新闻与 4 篇选型指南合并到 `/posts/<slug>/`，分类 Exhibition Information、Cable Guides；列表 `/posts/`（9 篇一页，第 2 页 `/posts/2/`）与 `/posts/categories/<slug>/`。用户选择列表沿用原稿新闻页卡片样式（封面、日期/分类灰标签、标题、摘要、整宽 Read Article 条，悬停橙色），原 Figma 新闻列表画板不再单独生成。指南无发布日期则不显示日期。导航 Blog 指向 `/posts/`。旧 `/news/` 与 `/news/<slug>/` 由构建后写入 Vercel 路由的 301 跳转（带或不带结尾斜杠都匹配）。
+- 产品：3 个型号移到 `src/content/products/`，URL `/products/<slug>/` 不变；首页卡片、详情页生成、分类筛选与搜索都从集合读取，分类名单 `src/content/product-categories.json` 同时供浏览器脚本使用。产品分类列表仍为 `/products/category/?category=…`。

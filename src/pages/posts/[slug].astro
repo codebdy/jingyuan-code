@@ -7,47 +7,61 @@ import '../../styles/news-detail.css';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteInteractions from '../../components/SiteInteractions.astro';
 import Asset from '../../components/Asset.astro';
-import Action from '../../components/Action.astro';
+import ArticleFooter from '../../components/posts/ArticleFooter.astro';
 import { Image } from 'astro:assets';
-import { cableGuides, guidePath } from '../../data/cable-guides';
-export function getStaticPaths() {
-  return cableGuides.map((article,index)=>({params:{slug:article.slug},props:{article,previous:cableGuides[index-1],next:cableGuides[index+1]}}));
+import { render } from 'astro:content';
+import { displayDate, getPostCategory, getPosts, isoDate, postCategoryPath, postPath, type Post } from '../../lib/content';
+
+// /posts/<slug>/ — one page per Markdown article (kingnod-v2 URL shape); previous/next stay within the category.
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map(post => {
+    const siblings = posts.filter(other => other.data.category.id === post.data.category.id);
+    const index = siblings.indexOf(post);
+    return { params: { slug: post.id }, props: { post, previous: siblings[index - 1], next: siblings[index + 1] } };
+  });
 }
-const {article,previous,next}=Astro.props;
+interface Props { post: Post; previous?: Post; next?: Post }
+const { post, previous, next } = Astro.props;
+const category = await getPostCategory(post.data.category.id);
+const categoryName = category?.data.name ?? '';
+const { Content } = await render(post);
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="description" content={article.description}/>
-    <FaviconLinks/><title>{article.title} | Xinjingyuan Cable Guides</title>
+    <meta name="description" content={post.data.description}/>
+    <FaviconLinks/><title>{post.data.title} | Xinjingyuan Cable Blog</title>
   </head>
   <body class="news-detail-body">
     <div class="site" id="top">
       <SiteHeader theme="plain"/>
       <main class="news-detail" aria-labelledby="article-title">
         <div class="container">
-          <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#news">Cable Guides</a><span aria-hidden="true">/</span><span aria-current="page">Article</span></nav>
+          <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/posts/">Blog</a><span aria-hidden="true">/</span><a href={postCategoryPath(post.data.category.id)}>{categoryName}</a><span aria-hidden="true">/</span><span aria-current="page">Article</span></nav>
           <article>
             <header class="article-header">
-              <div><p class="article-eyebrow">Cable Selection Notes</p><h1 id="article-title" data-title-reveal>{article.title}</h1></div>
-              <dl class="article-meta"><div><dt>Guide Topic</dt><dd>{article.topic}</dd></div><div><dt>Focus</dt><dd>Specification &amp; Evidence Review</dd></div></dl>
+              <div><p class="article-eyebrow">{categoryName}</p><h1 id="article-title" data-title-reveal>{post.data.title}</h1></div>
+              <dl class="article-meta">
+                {post.data.publishedAt && <div><dt>Published</dt><dd><time datetime={isoDate(post.data.publishedAt)}>{displayDate(post.data.publishedAt)}</time></dd></div>}
+                <div><dt>Category</dt><dd><a href={postCategoryPath(post.data.category.id)}>{categoryName}</a></dd></div>
+                {post.data.topic && <div><dt>Topic</dt><dd>{post.data.topic}</dd></div>}
+              </dl>
             </header>
-            <figure class="article-cover" data-reveal-block data-reveal-kind="image"><Image src={article.image} widths={[800,1200,1587]} sizes="100vw" format="webp" alt={article.alt} loading="eager"/></figure>
+            <figure class="article-cover" data-reveal-block data-reveal-kind="image"><Image src={post.data.cover} widths={[800,1200,1587].filter(width => width <= post.data.cover.width).concat(post.data.cover.width < 800 ? [post.data.cover.width] : [])} sizes="100vw" format="webp" alt={post.data.coverAlt} loading="eager"/></figure>
             <div class="article-reading">
-              <p class="article-section-label">Selection Guide</p>
-              <div class="article-prose" data-reveal-block data-reveal-kind="copy">{article.sections.map(section=><section><h2>{section.title}</h2><p>{section.text}</p></section>)}<p><a href="/documents/xin-jingyuan-industrial-production-licence.pdf" target="_blank" rel="noopener">Review the China production licence (PDF)</a> · <a href="/contact/">Send your specification</a></p></div>
-              <a class="article-back" href="/#news"><span aria-hidden="true">←</span> Back to Cable Guides</a>
+              <p class="article-section-label">{categoryName}</p>
+              <div class="article-prose" data-reveal-block data-reveal-kind="copy"><Content/></div>
+              <a class="article-back" href="/posts/"><span aria-hidden="true">←</span> Back to Blog</a>
             </div>
           </article>
-          <nav class="article-pagination" aria-label="Guide navigation">
-            {[{item:previous,rel:'prev',label:'Previous Guide',empty:'No previous guide'},{item:next,rel:'next',label:'Next Guide',empty:'No next guide'}].map(({item,rel,label,empty})=>item?<a class="article-neighbour" href={guidePath(item.slug)} rel={rel} data-reveal-card data-reveal-group="article-pagination"><span class="article-neighbour-label">{label}<span class:list={['article-neighbour-arrow',{'is-previous':rel==='prev'}]} aria-hidden="true"><Asset file="6c854.svg"/></span></span><h2>{item.title}</h2><p>{item.topic}</p></a>:<div class="article-neighbour is-unavailable" aria-disabled="true" data-reveal-card data-reveal-group="article-pagination"><span class="article-neighbour-label">{label}</span><p>{empty}</p></div>)}
+          <nav class="article-pagination" aria-label="Article navigation">
+            {[{item:previous,rel:'prev',label:'Previous Article',empty:'No previous article'},{item:next,rel:'next',label:'Next Article',empty:'No next article'}].map(({item,rel,label,empty})=>item?<a class="article-neighbour" href={postPath(item.id)} rel={rel} data-reveal-card data-reveal-group="article-pagination"><span class="article-neighbour-label">{label}<span class:list={['article-neighbour-arrow',{'is-previous':rel==='prev'}]} aria-hidden="true"><Asset file="6c854.svg"/></span></span><h2>{item.data.title}</h2>{item.data.publishedAt?<time datetime={isoDate(item.data.publishedAt)}>{displayDate(item.data.publishedAt)}</time>:<p>{item.data.topic}</p>}</a>:<div class="article-neighbour is-unavailable" aria-disabled="true" data-reveal-card data-reveal-group="article-pagination"><span class="article-neighbour-label">{label}</span><p>{empty}</p></div>)}
           </nav>
         </div>
       </main>
-      <footer class="article-footer">
-        <div class="container"><div class="article-footer-top"><div><p>Let's Build</p><h2>Connections.</h2></div><Action href="/contact/" label="Discuss Your Project" icon="1a143.svg"/></div><div class="article-footer-bottom"><a href="/" aria-label="Xinjingyuan Cable — Home"><img src="/branding/xinjingyuan-logo-white.svg" width="56" height="56" alt="Xinjingyuan Cable"/></a><p>© {new Date().getFullYear()} Xinjingyuan Cable</p><a href="#top" data-back-top aria-label="Back to top">Back to top ↑</a></div></div>
-      </footer>
+      <ArticleFooter/>
     </div>
     <SiteInteractions/>
   </body>

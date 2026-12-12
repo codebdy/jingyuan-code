@@ -1,4 +1,4 @@
-import { products, solutions } from './home';
+import { solutions } from './home';
 import extrusion from '../assets/retouched/client/extrusion-line-blue-main.webp';
 import armouring from '../assets/retouched/client/heavy-cabling-armouring-line.webp';
 import laboratory from '../assets/retouched/client/qc-lab-aging-oven-tensile-tester.webp';
@@ -22,11 +22,12 @@ export const categoryNotes = [
   'Catalogue range; feasibility to confirm',
   'Chinese licence: control cables ≤37 cores',
 ];
-export const homeProducts = products.map(product => ({
+// Home-card wording for catalogue products (tag and spec label tweaks keyed by the product's legacy id).
+export const homeProduct = <T extends { id: string; tag: string; specs: [string, string][] }>(product: T): T => ({
   ...product,
   tag: product.id === 'mi' ? 'Specification Enquiries' : product.id === 'kvv' ? 'Control Cables' : product.tag,
-  specs: product.id === 'mi' ? product.specs.map(([key,value]) => key === 'Copper' ? ['Conductor:', 'Copper'] : [key,value]) : product.specs,
-}));
+  specs: product.id === 'mi' ? product.specs.map(([key,value]) => key === 'Copper' ? ['Conductor:', 'Copper'] as [string, string] : [key,value] as [string, string]) : product.specs,
+});
 const applicationCopy = [
   'Review building wire, power and LSZH constructions against the voltage, installation method and fire-safety specification. Match documents to the exact cable requested.',
   'Review power and control connections for transport facilities. Confirm project-specific qualification and fire-performance requirements before selecting a construction.',

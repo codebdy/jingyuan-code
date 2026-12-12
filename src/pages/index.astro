@@ -15,11 +15,14 @@ import HeroCable from '../components/HeroCable.astro';
 import HomeConciseContent from '../components/HomeConciseContent.astro';
 import { categories } from '../data/home';
 import { Image, getImage } from 'astro:assets';
-import { homeContact, homeProducts as products, homeSolutions as solutions, homeProcesses as processes, homeStatistics, homePhotos, factorySlides } from '../data/home-editorial';
-import { productPath } from '../data/product-links';
-import { cableGuides, guidePath } from '../data/cable-guides';
+import { homeContact, homeProduct, homeSolutions as solutions, homeProcesses as processes, homeStatistics, homePhotos, factorySlides } from '../data/home-editorial';
+import { getCatalogProducts, getPosts, postPath, productPath as productSlugPath } from '../lib/content';
 import home from '../data/home-concise.json';
-const news = cableGuides.slice(0,3);
+const products = (await getCatalogProducts()).map(homeProduct);
+const productPath = (model: string) => productSlugPath(products.find(product => product.model === model)!.slug);
+// Home "Cable Guides": the first three guide articles, mapped to the fields the cards use.
+const guidePath = postPath;
+const news = (await getPosts('cable-guides')).slice(0,3).map(post => ({ slug: post.id, title: post.data.title, description: post.data.description, topic: post.data.topic, image: post.data.cover, alt: post.data.coverAlt }));
 const homeCaseSlides = await Promise.all(factorySlides.map(async ({asset,...slide})=>({...slide,image:(await getImage({src:asset,width:1000,format:'webp',quality:84})).src})));
 ---
 <!doctype html>
@@ -85,7 +88,7 @@ const homeCaseSlides = await Promise.all(factorySlides.map(async ({asset,...slid
             <p class="home-product-note">Illustrative configurations are shown below. Final construction and quantity are confirmed per order.</p>
             <div class="product-grid">
               {products.map((product, i) => <article class:list={['product-card', `product-${i + 1}`]} id={`product-${product.id}`} data-product-href={productPath(product.model)} data-keywords={`${product.model} ${product.type} ${product.keywords}`} data-node-id={product.node}>
-                <div class="product-visual"><a class="product-image" href={productPath(product.model)} aria-label={`View ${product.model}`}><Asset file={product.image} alt={product.model + ' cable cross section'} /></a><span class="product-tag">{product.tag}</span><a class="product-plus" href={productPath(product.model)} aria-label={`View ${product.model} details`}>+</a></div>
+                <div class="product-visual"><a class="product-image" href={productPath(product.model)} aria-label={`View ${product.model}`}><Image src={product.image} alt={product.imageAlt} /></a><span class="product-tag">{product.tag}</span><a class="product-plus" href={productPath(product.model)} aria-label={`View ${product.model} details`}>+</a></div>
                 <div class="product-information"><div class="product-heading"><p>{product.type}</p><h3><a href={productPath(product.model)}>{product.model}</a></h3></div>
                   <dl class="specifications">{product.specs.map(([key, value]) => <div><div class="specification-row"><dt>{key}</dt><dd>{value}</dd></div><Asset file="3d36b.svg" class="spec-line" /></div>)}</dl>
                   <a class="text-link" href={productPath(product.model)}>Read More <span class="diagonal"><Asset file="79b79.svg" /></span></a>

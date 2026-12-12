@@ -1,0 +1,32 @@
+[
+  {
+    "id": "low-voltage-power-cables",
+    "name": "Low Voltage Power Cables",
+    "order": 1
+  },
+  {
+    "id": "low-smoke-halogen-free-cables",
+    "name": "Low-Smoke Halogen-Free Cables",
+    "order": 2
+  },
+  {
+    "id": "mineral-insulated-fire-resistant-cables",
+    "name": "Mineral-Insulated Fire-Resistant Cables",
+    "order": 3
+  },
+  {
+    "id": "building-wires",
+    "name": "Building Wires",
+    "order": 4
+  },
+  {
+    "id": "aluminum-alloy-cables",
+    "name": "Aluminum Alloy Cables",
+    "order": 5
+  },
+  {
+    "id": "control-cables",
+    "name": "Control Cables",
+    "order": 6
+  }
+]

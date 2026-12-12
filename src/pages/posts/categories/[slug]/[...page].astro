@@ -1,0 +1,17 @@
+---
+import PostsList from '../../../../components/posts/PostsList.astro';
+import { getPostCategories, getPosts, paginate, postCategoryPath } from '../../../../lib/content';
+
+// /posts/categories/<slug>/ and its later pages.
+export async function getStaticPaths() {
+  const paths = [];
+  for (const category of await getPostCategories()) {
+    for (const { page, totalPages, items } of paginate(await getPosts(category.id))) {
+      paths.push({ params: { slug: category.id, page: page === 1 ? undefined : String(page) }, props: { category, page, totalPages, posts: items } });
+    }
+  }
+  return paths;
+}
+const { category, page, totalPages, posts } = Astro.props;
+---
+<PostsList title={category.data.name} description={`${category.data.name} from Xinjingyuan Cable.`} posts={posts} page={page} totalPages={totalPages} basePath={postCategoryPath(category.id)} activeCategory={category.id}/>

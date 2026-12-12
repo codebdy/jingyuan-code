@@ -13,7 +13,7 @@ const submenuLinks:Record<string,{label:string;href:string}[]>={
  products:categories.map(category=>({label:category,href:`/products/category/?category=${encodeURIComponent(category)}`})),
  'quality-manufacturing':[{label:'Manufacturing & Quality',href:'/quality-manufacturing/'},{label:'Production & Quality Details',href:'/quality-manufacturing/#company-details'},{label:'Licences & Certificates',href:'/certifications/'},{label:'Document Library',href:'/certifications/documents/'}],
  about:[{label:'Company Profile',href:'/about/'},{label:'Company Information',href:'/about/#company-details'}],
- news:[{label:'Blog',href:'/news/'},{label:'Cable Guides',href:'/posts/'}],
+ posts:[{label:'All Articles',href:'/posts/'},{label:'Exhibition Information',href:'/posts/categories/exhibition-information/'},{label:'Cable Guides',href:'/posts/categories/cable-guides/'}],
  support:[{label:'Service Support',href:'/support/'},{label:'Technical & Order Details',href:'/support/#company-details'}],
  contact:[{label:'Contact Us',href:'/contact/'},{label:'Privacy Policy',href:'/privacy/'}],
 };

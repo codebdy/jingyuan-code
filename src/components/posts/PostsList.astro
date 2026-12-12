@@ -1,0 +1,70 @@
+---
+import FaviconLinks from '../FaviconLinks.astro';
+import '@fontsource-variable/inter-tight';
+import '../../styles/home.css';
+import '../../styles/design.css';
+import '../../styles/news-detail.css';
+import '../../styles/posts-list.css';
+import SiteHeader from '../SiteHeader.astro';
+import SiteInteractions from '../SiteInteractions.astro';
+import Asset from '../Asset.astro';
+import ArticleFooter from './ArticleFooter.astro';
+import { Image } from 'astro:assets';
+import { displayDate, getPostCategories, isoDate, postCategoryPath, postPath, type Post } from '../../lib/content';
+
+// Article list in the original news-page card style: cover, date/category chips, title, summary, full-width action bar.
+interface Props { title: string; description: string; posts: Post[]; page: number; totalPages: number; basePath: string; activeCategory?: string }
+const { title, description, posts, page, totalPages, basePath, activeCategory } = Astro.props;
+const categories = await getPostCategories();
+const names = new Map(categories.map(category => [category.id, category.data.name]));
+const pageHref = (n: number) => n === 1 ? basePath : `${basePath}${n}/`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content={description}/>
+    {page > 1 && <link rel="prev" href={pageHref(page - 1)}/>}{page < totalPages && <link rel="next" href={pageHref(page + 1)}/>}
+    <FaviconLinks/><title>{page > 1 ? `${title} – Page ${page}` : title} | Xinjingyuan Cable</title>
+  </head>
+  <body class="news-detail-body">
+    <div class="site" id="top">
+      <SiteHeader theme="plain"/>
+      <main class="news-detail posts-list" aria-labelledby="posts-title">
+        <div class="container">
+          <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>{activeCategory ? <><a href="/posts/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></> : <span aria-current="page">Blog</span>}</nav>
+          <header class="posts-header">
+            <h1 id="posts-title" data-title-reveal>{title}</h1>
+            <p>{description}</p>
+          </header>
+          <nav class="posts-categories" aria-label="Article categories">
+            <a href="/posts/" aria-current={!activeCategory ? 'page' : undefined}>All</a>
+            {categories.map(category => <a href={postCategoryPath(category.id)} aria-current={activeCategory === category.id ? 'page' : undefined}>{category.data.name}</a>)}
+          </nav>
+          <div class="posts-grid">
+            {posts.map(post => {
+              const href = postPath(post.id);
+              return <article class="post-card" data-news-href={href} data-reveal-card data-reveal-group="posts">
+                <a class="post-card-image" href={href} tabindex="-1" aria-hidden="true"><Image src={post.data.cover} widths={[500, 1000].filter(width => width <= post.data.cover.width)} sizes="(max-width: 800px) 100vw, 33vw" format="webp" alt=""/></a>
+                <div class="post-card-meta">
+                  {post.data.publishedAt ? <time datetime={isoDate(post.data.publishedAt)}>{displayDate(post.data.publishedAt)}</time> : post.data.topic && <span>{post.data.topic}</span>}
+                  <span>{names.get(post.data.category.id)}</span>
+                </div>
+                <h2><a href={href}>{post.data.title}</a></h2>
+                <p>{post.data.description}</p>
+                <a class="post-card-action" href={href} aria-label={`Read ${post.data.title}`}><span>Read Article</span><Asset file="6c854.svg"/></a>
+              </article>;
+            })}
+          </div>
+          {totalPages > 1 && <nav class="posts-pagination" aria-label="Pagination">
+            {page > 1 ? <a class="posts-page-arrow is-previous" href={pageHref(page - 1)} rel="prev" aria-label="Previous page"><Asset file="6c854.svg"/></a> : <span class="posts-page-arrow is-previous" aria-hidden="true"><Asset file="6c854.svg"/></span>}
+            <div>{Array.from({ length: totalPages }, (_, i) => i + 1).map(n => <a href={pageHref(n)} aria-current={n === page ? 'page' : undefined}>{n}</a>)}</div>
+            {page < totalPages ? <a class="posts-page-arrow" href={pageHref(page + 1)} rel="next" aria-label="Next page"><Asset file="6c854.svg"/></a> : <span class="posts-page-arrow" aria-hidden="true"><Asset file="6c854.svg"/></span>}
+          </nav>}
+        </div>
+      </main>
+      <ArticleFooter/>
+    </div>
+    <SiteInteractions/>
+  </body>
+</html>

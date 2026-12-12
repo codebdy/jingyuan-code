@@ -10,10 +10,3 @@ export function resolveProductCategory(value: string) {
 export function productCategoryPath(value: string) {
   return `/products/category/?category=${encodeURIComponent(resolveProductCategory(value) ?? value)}`;
 }
-// Classify supplied models explicitly rather than matching incidental words in
-// their captions or search keywords. Missing categories keep an honest empty list.
-export const productCategoryByModel: Record<string,string> = {
-  'JY-YJV-3×25': categories[0],
-  'JY-MI-3×10': categories[2],
-  'JY-KVV-10×1.5': categories[5],
-};

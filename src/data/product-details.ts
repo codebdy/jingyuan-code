@@ -1,13 +1,12 @@
-import { products } from './home';
-import { productPath } from './product-links';
+import type { CatalogProduct } from '../lib/content';
 import { certificateCard } from './certificate-style';
 
 // All model pages use the supplied detail artboard, with existing catalog data.
 // Unknown dimensions, resistance, standards and other unprovided data stay unfilled.
-export function createProductDetails(template: any) {
+export function createProductDetails(template: any, products: CatalogProduct[]) {
   return products.map(product => {
     const page = structuredClone(template);
-    page.slug = productPath(product.model).slice(1, -1);
+    page.slug = `products/${product.slug}`;
     page.title = product.model;
     page.productModel = product.model;
     const variant = product.id !== 'yJV';

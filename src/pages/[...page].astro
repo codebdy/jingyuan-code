@@ -12,12 +12,14 @@ import DesignNode from '../components/DesignNode.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteInteractions from '../components/SiteInteractions.astro';
 import { createProductDetails } from '../data/product-details';
+import { getCatalogProducts } from '../lib/content';
 import { createCaseStudyLayout } from '../data/case-study-layout';
 import companyAbout from '../data/company-about.json';
 import { refinePresentation } from '../data/visual-presentation';
 import CompanyPageStyles from '../components/CompanyPageStyles.astro';
 import CompanyPageDetails from '../components/CompanyPageDetails.astro';
-export function getStaticPaths(){const all=Object.values(import.meta.glob('../data/design/*.json',{eager:true,import:'default'})) as any[];const aboutIndex=all.findIndex(page=>page.slug==='about');if(aboutIndex>=0)all[aboutIndex]=companyAbout;const template=all.find(page=>page.slug==='products/jy-yjv-3x25');return [...all.filter(page=>page!==template),...createProductDetails(template)].map(page=>({params:{page:page.slug},props:{page}}));}
+// The original news list (news.json) is replaced by the /posts/ article list built from the content collection.
+export async function getStaticPaths(){const all=(Object.values(import.meta.glob('../data/design/*.json',{eager:true,import:'default'})) as any[]).filter(page=>page.slug!=='news');const aboutIndex=all.findIndex(page=>page.slug==='about');if(aboutIndex>=0)all[aboutIndex]=companyAbout;const template=all.find(page=>page.slug==='products/jy-yjv-3x25');return [...all.filter(page=>page!==template),...createProductDetails(template,await getCatalogProducts())].map(page=>({params:{page:page.slug},props:{page}}));}
 const {page}=Astro.props;
 const originalRoot=page.slug==='applications/project'?createCaseStudyLayout(page.root):page.root;
 const isCompany=['about','quality-manufacturing','certifications','support'].includes(page.slug);

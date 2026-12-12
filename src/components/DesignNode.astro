@@ -3,26 +3,20 @@ import { cardGroupById } from '../data/card-groups';
 import { productCenterRoles, productCenterCategories } from '../data/product-center';
 import { productCategoryPath } from '../data/product-categories';
 import { productPath } from '../data/product-links';
-import { findNewsArticle, newsPath, type NewsArticle } from '../data/news-articles';
 import ManufacturingVideoButton from './ManufacturingVideoButton.astro';
 import ProductMediaFrame from './ProductMediaFrame.astro';
-interface Props { node:any; productCenter?:boolean; catalogModel?:string; applicationCard?:boolean; newsArticle?:NewsArticle; centerCategory?:string }
+interface Props { node:any; productCenter?:boolean; catalogModel?:string; applicationCard?:boolean; centerCategory?:string }
 const {node,productCenter=false}=Astro.props;
 const isText=typeof node==='string';
-const newsArticle=Astro.props.newsArticle??(!isText&&node.attrs?.['data-news-card']!==undefined?findNewsArticle(node.attrs['data-news-card']):undefined);
-const isNewsImage=!!newsArticle&&!isText&&node.attrs?.['data-image-stage']!==undefined;
 const centerCategory=Astro.props.centerCategory??(productCenter&&!isText?productCenterCategories[node.attrs?.['data-node-id']]:undefined);
 const isCategoryImage=!!centerCategory&&!isText&&node.attrs?.['data-image-stage']!==undefined;
 const isBackTop=!isText&&node.attrs?.['data-name']==='andrsrxn:key-shift';
-const Tag=isText?'span':isBackTop||isNewsImage||isCategoryImage?'a':node.tag;
+const Tag=isText?'span':isBackTop||isCategoryImage?'a':node.tag;
 const {class:className,...attrs}=isText?{}:node.attrs??{};
-if(isNewsImage){attrs.href=newsPath(newsArticle!.title);attrs['aria-label']=`Read ${newsArticle!.title}`;}
-if(newsArticle&&attrs['data-news-card']!==undefined)attrs['data-news-href']=newsPath(newsArticle.title);
-if(newsArticle&&attrs['data-action']!==undefined){attrs.href=newsPath(newsArticle.title);attrs['aria-label']=`Read ${newsArticle.title}`;}
 if(isBackTop){attrs.href='#top';attrs['aria-label']='Back to top';attrs['data-back-top']='';}
 if(attrs['data-inquiry-form']!==undefined)attrs['data-success-href']='/thanks/';
 const classes=isText?'':['dnode',className,node.style?.position==='absolute'?'dn-absolute':'',node.style?.display==='contents'?'dn-contents':'',node.style?.maskImage?'dn-mask':'',node.tag==='div'&&node.style?.background&&!node.children?.length?'dn-paint':''];
-const children=isText?[]:newsArticle&&node.tag==='p'&&node.children?.length===1&&node.children[0]==='Explore Our Products'?['Read Article']:node.children??[];
+const children=isText?[]:node.children??[];
 const isSelectionGlyph=['280:3','280:48','280:55','280:62','280:69','280:76'].includes(attrs['data-node-id']);
 const catalogModel=attrs['data-catalog-model']??Astro.props.catalogModel;
 if(catalogModel&&children.length===1&&typeof children[0]==='string'&&children[0].trim()===catalogModel)attrs['data-catalog-model-label']='';
@@ -55,7 +49,7 @@ const textOf=(value:any):string=>typeof value==='string'?value:(value.children??
 if(attrs['data-action']!==undefined&&textOf(node).trim()==='Discuss Your Project')attrs['data-footer-inquiry']='';
 const applicationCard=Astro.props.applicationCard||attrs['data-application-card']!==undefined;
 if(applicationCard&&node.tag==='p'&&Number(node.style?.['--design-font'])===14&&textOf(node).length>100)attrs['data-application-description']='';
-const isNewsTitle=!!newsArticle&&node.tag==='p'&&textOf(node).trim()===newsArticle.title;
+
 const isTextPart=(value:any):boolean=>typeof value==='string'||(['p','span','br'].includes(value.tag)&&(value.children??[]).every(isTextPart));
 // Use a reading hierarchy on mobile rather than scaling every PC font mechanically.
 const designFont=Number(node.style?.['--design-font']);
@@ -66,4 +60,4 @@ if(!isText&&designFont>0&&designFont<=64&&children.every(isTextPart)&&/\p{L}/u.t
 }
 if(!isText&&Number(node.style?.['--design-font'])>=32&&children.every(isTextPart)&&attrs['data-action']===undefined&&attrs['data-counter']===undefined&&/\p{L}/u.test(textOf(node)))attrs['data-title-reveal']='';
 ---
-{isText?node:!node.omit&&<Tag {...attrs} class:list={classes} style={renderStyle}>{attrs['data-product-media-slot']?<ProductMediaFrame model={attrs['data-product-media-slot']}><Astro.self node={children.find((child:any)=>child.attrs?.['data-node-id']==='273:1394')}/></ProductMediaFrame>:attrs['data-node-id']==='310:1227'?<ManufacturingVideoButton placement="inline"/>:isSelectionGlyph?<span class="selection-glyph">{children}</span>:isCategoryTitle?<a href={productCategoryPath(centerCategory!)} data-product-category-link aria-label={`View ${centerCategory} products`}>{children.map((child:any)=><Astro.self node={child}/>)}</a>:isNewsTitle?<a href={newsPath(newsArticle!.title)} data-news-heading>{children.map((child:any)=><Astro.self node={child} newsArticle={newsArticle} centerCategory={centerCategory}/>)}</a>:children.map((child:any)=><Astro.self node={child} productCenter={productCenter} catalogModel={catalogModel} applicationCard={applicationCard} newsArticle={newsArticle} centerCategory={centerCategory}/>)}{attrs['data-faq-toggle']!==undefined&&<span class="faq-indicator" aria-hidden="true"/>}{attrs['data-node-id']==='305:769'&&<ManufacturingVideoButton/>}</Tag>}
+{isText?node:!node.omit&&<Tag {...attrs} class:list={classes} style={renderStyle}>{attrs['data-product-media-slot']?<ProductMediaFrame model={attrs['data-product-media-slot']}><Astro.self node={children.find((child:any)=>child.attrs?.['data-node-id']==='273:1394')}/></ProductMediaFrame>:attrs['data-node-id']==='310:1227'?<ManufacturingVideoButton placement="inline"/>:isSelectionGlyph?<span class="selection-glyph">{children}</span>:isCategoryTitle?<a href={productCategoryPath(centerCategory!)} data-product-category-link aria-label={`View ${centerCategory} products`}>{children.map((child:any)=><Astro.self node={child}/>)}</a>:children.map((child:any)=><Astro.self node={child} productCenter={productCenter} catalogModel={catalogModel} applicationCard={applicationCard} centerCategory={centerCategory}/>)}{attrs['data-faq-toggle']!==undefined&&<span class="faq-indicator" aria-hidden="true"/>}{attrs['data-node-id']==='305:769'&&<ManufacturingVideoButton/>}</Tag>}

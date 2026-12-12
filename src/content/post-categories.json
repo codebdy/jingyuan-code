@@ -1,0 +1,12 @@
+[
+  {
+    "id": "exhibition-information",
+    "name": "Exhibition Information",
+    "order": 1
+  },
+  {
+    "id": "cable-guides",
+    "name": "Cable Guides",
+    "order": 2
+  }
+]
