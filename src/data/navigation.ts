@@ -1,10 +1,10 @@
 export const navigation = [
   { label: 'Home', slug: 'home', title: 'Home' },
-  { label: 'Applications And Case Studies', slug: 'applications', title: 'Applications And Case Studies' },
+  { label: 'About', slug: 'about', title: 'About Xinjingyuan' },
   { label: 'Products +', slug: 'products', title: 'Products' },
-  { label: 'Quality Manufacturing', slug: 'quality-manufacturing', title: 'Quality Manufacturing' },
-  { label: 'About Xinjingyuan', slug: 'about', title: 'About Xinjingyuan' },
-  { label: 'News', slug: 'news', title: 'News' },
-  { label: 'Service Support', slug: 'support', title: 'Service Support' },
+  { label: 'Applications', slug: 'applications', title: 'Applications And Case Studies' },
+  { label: 'Quality', slug: 'quality-manufacturing', title: 'Quality Manufacturing' },
+  { label: 'Blog', slug: 'news', title: 'Blog' },
+  { label: 'Support', slug: 'support', title: 'Service Support' },
   { label: 'Contact', slug: 'contact', title: 'Contact' },
 ];

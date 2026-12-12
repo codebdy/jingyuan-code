@@ -81,6 +81,7 @@ main section[id] { scroll-margin-top: calc(var(--site-header-height) + 16px); }
  .header #primary-navigation{gap:0;align-items:stretch;padding-block:16px}
  .header #primary-navigation .nav-section{width:100%;flex:none;min-width:0}
  .header #primary-navigation .nav-section-link{display:none}
+ .header #primary-navigation .nav-home .nav-section-link{display:flex;align-items:center;min-height:44px;padding:4px 0;line-height:1.4}
  .header #primary-navigation .nav-expand{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:4px 0;color:#fff;text-align:left;font:inherit;line-height:1.4}
  .header #primary-navigation .nav-expand>span:first-child{min-width:0}
  .header #primary-navigation .nav-expand-icon{position:relative;flex:0 0 16px;width:16px;height:16px}

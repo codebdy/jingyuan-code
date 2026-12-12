@@ -731,3 +731,8 @@
 
 - 用户要求以导航 Logo 制作 favicon。尝试过重画简化图形，用户最终选择直接使用原版 Logo（更圆润），要求尽量清晰地压缩。品牌橙 `#E0452D` 直角方块、白色原 Logo（滤镜抠白方式与导航白色 Logo 一致）。
 - `favicon.ico` 含 16/32/48px 三帧：在线性亮度下缩放并轻度锐化，避免白色细线变灰变细；16/32px 去掉无法辨认的 ®，48px 保留。iPhone 主屏 `apple-touch-icon.png`（180px）使用完整原 Logo。引用在 `FaviconLinks.astro`，地址带 `?v=` 版本号，图标更新时递增。
+
+## 2026-12-12 导航精简
+
+- 用户要求主导航加 Home，每项精简为一个单词。顺序按采购浏览路径：Home · About · Products + · Applications · Quality · Blog · Support · Contact（原 About Xinjingyuan、Applications And Case Studies、Quality Manufacturing、News、Service Support）。用户认为 Quality 比 Manufacturing 更有吸引力；News 改称 Blog。
+- 页面路径与手机二级菜单入口不变；左上角 Logo 继续返回首页，手机菜单中 Home 为直接链接、无展开按钮。

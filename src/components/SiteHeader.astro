@@ -13,7 +13,7 @@ const submenuLinks:Record<string,{label:string;href:string}[]>={
  products:categories.map(category=>({label:category,href:`/products/category/?category=${encodeURIComponent(category)}`})),
  'quality-manufacturing':[{label:'Manufacturing & Quality',href:'/quality-manufacturing/'},{label:'Production & Quality Details',href:'/quality-manufacturing/#company-details'},{label:'Licences & Certificates',href:'/certifications/'},{label:'Document Library',href:'/certifications/documents/'}],
  about:[{label:'Company Profile',href:'/about/'},{label:'Company Information',href:'/about/#company-details'}],
- news:[{label:'Company News',href:'/news/'},{label:'Cable Guides',href:'/posts/'}],
+ news:[{label:'Blog',href:'/news/'},{label:'Cable Guides',href:'/posts/'}],
  support:[{label:'Service Support',href:'/support/'},{label:'Technical & Order Details',href:'/support/#company-details'}],
  contact:[{label:'Contact Us',href:'/contact/'},{label:'Privacy Policy',href:'/privacy/'}],
 };
@@ -22,6 +22,7 @@ const submenuLinks:Record<string,{label:string;href:string}[]>={
   <a class="nav-logo" href="/" aria-label={`${brand} Cable — Home`} aria-current={Astro.url.pathname==='/'?'page':undefined}><img src="/branding/xinjingyuan-logo-white.svg" alt={`${brand} Cable`} width="196" height="200" /></a>
   <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">Menu <span>+</span></button>
   <nav aria-label="Main navigation" id="primary-navigation">
+    <div class="nav-section nav-home"><a class="nav-section-link" href="/" aria-current={Astro.url.pathname==='/'?'page':undefined}>Home</a></div>
     {navigation.filter(({slug})=>slug!=='home').map(({label,slug,title})=>{
       const heading=label.replace(/ \+$/,'').replace('Xinjingyuan',brand);
       return <div class:list={['nav-section',slug==='products'&&'nav-products']} data-nav-section={slug} data-nav-open="false">
