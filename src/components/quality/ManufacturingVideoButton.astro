@@ -1,0 +1,73 @@
+---
+// Circular play buttons of Manufacturing & Quality (confirmed 2026-11-24):
+// - 'hero': grey translucent disc with the orange triangle in the middle of the first-screen photo (80u; phones 56px,
+//   placed above the heading so it never covers the copy).
+// - 'inline': Figma 310:1227 in the top-left corner of the orange section's photo (64u / 60u in, 80u; phones 16px in,
+//   56px), the original 10% white circle with an 11.5px backdrop blur.
+// Hover / keyboard focus: the background brightens and two rings spread from the edge (2.2s each, 1.1s apart, up to
+// 1.24x) and fade; the triangle stays geometrically centred and never moves. Reduced motion keeps the colour change.
+// Each button opens the shared media dialog with its video from src/data/manufacturing-video.ts, or a
+// "coming soon" note while no video is supplied.
+import { manufacturingVideoSrc, manufacturingOverviewVideoSrc } from '../../data/manufacturing-video';
+
+interface Props { placement?: 'hero' | 'inline' }
+const { placement = 'hero' } = Astro.props;
+const inline = placement === 'inline';
+const src = inline ? manufacturingOverviewVideoSrc : manufacturingVideoSrc;
+const title = inline ? 'Company Presentation Video' : 'Manufacturing Video';
+const ring = 'before:pointer-events-none before:absolute before:inset-0 before:rounded-full before:border before:border-white/25 before:opacity-0 before:content-[""] after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:border after:border-white/25 after:opacity-0 after:content-[""]';
+const ripple = 'hover:before:animate-[video-edge-ripple_2200ms_ease-out_infinite] hover:after:animate-[video-edge-ripple_2200ms_ease-out_1100ms_infinite] focus-visible:before:animate-[video-edge-ripple_2200ms_ease-out_infinite] focus-visible:after:animate-[video-edge-ripple_2200ms_ease-out_1100ms_infinite] motion-reduce:before:animate-none motion-reduce:after:animate-none';
+const placements = {
+  hero: 'left-1/2 top-[18%] -translate-1/2 lg:top-1/2 bg-[rgb(76_76_76/.55)] backdrop-blur-[4px] hover:bg-[rgb(100_100_100/.72)] focus-visible:bg-[rgb(100_100_100/.72)] lg:size-[clamp(56px,4.17vw,80px)]',
+  inline: 'left-4 top-4 backdrop-blur-[11.5px] lg:left-[3.33vw] lg:top-[3.125vw] lg:size-[4.17vw]',
+};
+---
+<button
+  type="button"
+  class:list={['group/video absolute z-10 grid size-14 cursor-pointer place-items-center rounded-full text-brand transition-colors duration-[320ms] focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-brand active:scale-[.98] motion-reduce:transition-none motion-reduce:active:scale-100', ring, ripple, placements[placement]]}
+  aria-label={inline ? 'Play company presentation video' : 'Play manufacturing video'}
+  aria-haspopup="dialog"
+  data-manufacturing-video
+  data-video-title={title}
+  data-video-src={src || undefined}
+>
+  <svg class="pointer-events-none relative size-full" viewBox="0 0 80 80" aria-hidden="true">
+    {inline && <circle class="fill-white opacity-10 transition-opacity duration-[320ms] group-hover/video:opacity-[.18] group-focus-visible/video:opacity-[.18] motion-reduce:transition-none" cx="40" cy="40" r="40" />}
+    <path transform="translate(-1.5 0)" d="M47 41.7321C48.3333 40.9623 48.3333 39.0377 47 38.2679L38 33.0718C36.6667 32.302 35 33.2642 35 34.8038V45.1962C35 46.7358 36.6667 47.698 38 46.9282L47 41.7321Z" fill="currentColor" />
+  </svg>
+</button>
+
+<style is:global>
+  @keyframes video-edge-ripple {
+    from { transform: scale(1); opacity: .45; }
+    to { transform: scale(1.24); opacity: 0; }
+  }
+</style>
+
+<script>
+  // Shared media dialog (#media-dialog in SiteInteractions.astro): native video when a source is configured.
+  const dialog = document.querySelector<HTMLDialogElement>('#media-dialog');
+  document.querySelectorAll<HTMLButtonElement>('[data-manufacturing-video]').forEach(button => button.addEventListener('click', () => {
+    if (!dialog) return;
+    const content = dialog.querySelector<HTMLElement>('#media-dialog-content')!;
+    dialog.querySelector<HTMLElement>('#media-dialog-title')!.textContent = button.dataset.videoTitle || 'Video';
+    dialog.querySelector<HTMLImageElement>('#media-dialog-image')!.hidden = true;
+    dialog.querySelectorAll<HTMLElement>('[data-gallery-prev],[data-gallery-next],#media-download').forEach(item => item.hidden = true);
+    dialog.querySelector<HTMLAnchorElement>('[data-preview-inquiry]')!.href = '/contact/';
+    content.replaceChildren();
+    if (button.dataset.videoSrc) {
+      const video = document.createElement('video');
+      video.src = button.dataset.videoSrc;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.style.cssText = 'display:block;width:100%;max-height:70vh';
+      content.append(video);
+    } else {
+      const note = document.createElement('p');
+      note.textContent = 'The video will be available soon.';
+      content.append(note);
+    }
+    dialog.showModal();
+  }));
+</script>

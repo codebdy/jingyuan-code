@@ -1,0 +1,36 @@
+---
+// "Precision At Every Production Stage." 573u heading column, 144u gap, then five 965u rows: 360 x 200u photo,
+// 64u gap, grey stage chip (links to the low-voltage category, as before), 24u title and 14u description,
+// rows 20u apart with a #e8e8e8 rule under each.
+const lowVoltage = `/products/category/?category=${encodeURIComponent('Low Voltage Power Cables')}`;
+const extrusion = { src: '/company/extrusion-line-blue-main.webp', alt: 'Insulation and sheath extrusion equipment at the Xinhe workshop' };
+const cabling = { src: '/company/heavy-cabling-armouring-line.webp', alt: 'Cabling and armouring equipment at the Xinhe workshop' };
+const stages = [
+  { image: cabling, tag: 'Conductor Processing', title: 'Wire Drawing & Stranding', text: 'Copper or aluminium rod is drawn and stranded to the specified conductor construction.' },
+  { image: extrusion, tag: 'Insulation Extrusion', title: 'Insulation Processing', text: 'Insulation is extruded around conductors. Wire and cord are spark-tested after insulation extrusion.' },
+  { image: cabling, tag: 'Cable Assembly', title: 'Cabling', text: 'Insulated cores are assembled; screening, inner sheath and armour are applied where specified.' },
+  { image: extrusion, tag: 'Outer Protection', title: 'Sheathing', text: 'The outer sheath is extruded to the agreed construction before finished-cable inspection.' },
+  { image: { src: '/company/qc-lab-aging-oven-tensile-tester.webp', alt: 'Ageing oven and tensile tester in the factory QC laboratory' }, tag: 'Factory Release', title: 'Inspection & Testing', text: 'Power cable receives a withstand test after sheathing and before warehousing. Wire and cord are inspected before packing.' },
+];
+---
+<section class="site-container grid gap-8 py-8 lg:grid-cols-[573fr_965fr] lg:items-start lg:gap-[7.5vw] lg:pb-0 lg:pt-[7.29vw]" aria-labelledby="production-stages-title">
+  <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+    <h2 id="production-stages-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong" data-title-reveal>Precision at<br />Every Production Stage.</h2>
+    <p class="text-sm text-body" data-reveal-block>Follow the main manufacturing stages below. The detailed route depends on conductor, insulation, screening, armour and sheath requirements.</p>
+  </div>
+
+  <ol class="flex flex-col">
+    {stages.map(stage => (
+      <li class="flex flex-col gap-4 border-b border-line py-5 first:pt-0 sm:flex-row sm:items-center sm:gap-6 lg:gap-[3.33vw] lg:py-[1.04vw]" data-reveal-card data-reveal-group="production-stages">
+        <img src={stage.image.src} alt={stage.image.alt} class="aspect-[360/200] w-full shrink-0 object-cover sm:w-[40%] lg:w-[18.75vw]" loading="lazy" />
+        <div class="flex flex-col gap-3 lg:gap-[0.885vw]">
+          <div class="flex flex-col gap-2 lg:gap-[0.625vw]">
+            <a href={lowVoltage} class="w-fit bg-line px-2 py-0.5 text-xs text-body transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-brand lg:px-[0.42vw] lg:py-[0.16vw] lg:text-[max(0.625rem,0.625vw)]">{stage.tag}</a>
+            <h3 class="text-lg/[1.35] font-medium tracking-[-0.02em] text-ink-strong lg:text-title">{stage.title}</h3>
+          </div>
+          <p class="text-sm text-muted lg:max-w-[25.16vw]">{stage.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

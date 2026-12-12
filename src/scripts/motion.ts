@@ -68,7 +68,7 @@ const homeCopy = [
 ].map(selector => `[data-home] ${selector}`);
 const contentSelector = [
   '[data-reveal-card]', '[data-reveal-block]', '[data-catalog-card]', '[data-card-hover]',
-  '[data-cert-card]', '[data-news-card]', '[data-case-card]', '[data-faq-row]', '.quality-step',
+  '[data-cert-card]', '[data-news-card]', '[data-case-card]', '[data-faq-row]',
   '[data-home] .product-card', '[data-home] .solution-card', '[data-home] .news-card',
   '[data-home] .process', '[data-home] .stat', '[data-home] .contact-information',
   '.concise-industries li', '.concise-inspection li', '.concise-range li',

@@ -1,0 +1,40 @@
+---
+// "Our Factory QC Laboratory." 960u dark band: the 960u square lab photo on the left half, the orange heading,
+// grey description and four 138 x 180u thumbnails (10u apart, 80u below the copy) 103u right of centre.
+// Choosing a thumbnail shows that photo in the large frame (360ms fade) and outlines it orange.
+// Behaviour: src/scripts/photo-thumbnails.ts (data-photo-thumbnail* hooks).
+const thumbnails = [
+  { src: '/company/factory-exterior-building-wide.webp', alt: 'Cable factory in Xinhe County, Hebei, China' },
+  { src: '/company/extrusion-line-blue-main.webp', alt: 'Insulation and sheath extrusion equipment at the Xinhe workshop' },
+  { src: '/company/heavy-cabling-armouring-line.webp', alt: 'Cabling and armouring equipment at the Xinhe workshop' },
+  { src: '/company/qc-lab-aging-oven-tensile-tester.webp', alt: 'Ageing oven and tensile tester in the factory QC laboratory' },
+];
+const [, , , lab] = thumbnails;
+---
+<section class="mt-8 grid bg-ink-strong lg:mt-[7.29vw] lg:h-[50vw] lg:grid-cols-2" aria-labelledby="qc-laboratory-title" data-photo-thumbnails>
+  <div class="relative aspect-square overflow-hidden lg:aspect-auto">
+    <img src={lab.src} alt={lab.alt} class="absolute inset-0 size-full object-cover" loading="lazy" data-photo-thumbnail-target data-reveal-block data-reveal-kind="image" />
+  </div>
+  <div class="flex flex-col justify-center gap-8 px-6 py-8 lg:gap-[4.17vw] lg:py-0 lg:pl-[5.36vw] lg:pr-0">
+    <div class="flex flex-col gap-3 lg:w-[30.99vw] lg:gap-[0.31vw]">
+      <h2 id="qc-laboratory-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-brand" data-title-reveal>Our Factory QC Laboratory.</h2>
+      <p class="text-sm text-silver" data-reveal-block>The factory laboratory holds a resistance bench, tensile tester, ageing oven, torsion tester, profile projector and single-wire flame chamber, alongside a high-voltage test area. Independent reports are separate, model-specific documents.</p>
+    </div>
+    <ul class="flex gap-2.5 lg:gap-[0.52vw]" aria-label="Factory photos" data-reveal-block>
+      {thumbnails.map(photo => (
+        <li class="w-[calc((100%-1.875rem)/4)] max-w-[138px] lg:w-[7.19vw] lg:max-w-none">
+          <button
+            type="button"
+            class="block aspect-[138/180] w-full cursor-pointer bg-white outline-offset-0 aria-pressed:outline-2 aria-pressed:outline-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            aria-pressed="false"
+            aria-label={`Show in the large photo: ${photo.alt}`}
+            data-photo-thumbnail={photo.src}
+            data-photo-alt={photo.alt}
+          >
+            <img src={photo.src} alt="" class="size-full object-cover" loading="lazy" />
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

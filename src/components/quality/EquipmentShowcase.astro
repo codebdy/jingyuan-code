@@ -1,0 +1,64 @@
+---
+// "Equipment For Specialized Cable Manufacturing." Heading left, two 385u category tabs bottom-right; below, one
+// bordered 1680u panel (description row ruled 64u high, then three 520u cards 30u in). Confirmed 2026-11-24:
+// both categories share this panel and its three card slots, so switching keeps every size and the section height
+// and only swaps the content; a category without a photo shows a same-size "pending upload" frame. Switching waits
+// for the new photos and the last choice wins; mouse, Arrow Left/Right, Home/End and Enter/Space.
+// Selected tab black with white text, the other grey #d9d9d9 with #4c4c4c text.
+// Behaviour: src/scripts/equipment-tabs.ts (data-equipment-* hooks). Data: src/data/equipment-categories.ts.
+import { equipmentCategories } from '../../data/equipment-categories';
+
+const [first] = equipmentCategories;
+const badge = 'bg-[rgb(252_252_252/.3)] px-2 py-1.5 text-[10px]/[1.52] font-medium capitalize tracking-[0.03em] text-ink-strong data-[empty=true]:invisible lg:px-[0.42vw] lg:py-[0.31vw] lg:text-[max(0.625rem,0.52vw)]';
+---
+<section class="site-container py-8 lg:pb-0 lg:pt-[7.29vw]" aria-labelledby="equipment-title" data-equipment-tabs>
+  <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-[3vw]">
+    <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+      <h2 id="equipment-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong" data-title-reveal>Equipment for Specialized Cable<br class="max-lg:hidden" /> Manufacturing.</h2>
+      <p class="text-sm text-body lg:max-w-[31.9vw]" data-reveal-block>See our extrusion, cabling and factory inspection equipment. The QC laboratory supports resistance, tensile, ageing, dimensional, flame and withstand checks.</p>
+    </div>
+    <div class="flex flex-col gap-2 sm:flex-row lg:shrink-0 lg:gap-[0.52vw]" role="tablist" aria-label="Cable production equipment" data-reveal-block>
+      {equipmentCategories.map((category, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`equipment-tab-${category.id}`}
+          aria-controls="equipment-content"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          class="flex min-h-11 cursor-pointer items-center justify-between gap-4 bg-[#d9d9d9] px-5 py-2.5 text-left text-sm tracking-[-0.02em] text-body transition-colors duration-[280ms] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-selected:bg-ink-strong aria-selected:text-line motion-reduce:transition-none sm:w-80 lg:min-h-0 lg:w-[20.05vw] lg:px-[1.04vw] lg:py-[0.52vw] lg:text-[max(0.875rem,0.78vw)]"
+          data-equipment-tab={category.id}
+        >
+          <span class="flex gap-3 lg:gap-[0.73vw]"><span class="font-light">{String(i + 1).padStart(2, '0')}.</span><span>{category.label}</span></span>
+          <span class="font-light" aria-hidden="true">+</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div id="equipment-content" class="mt-6 border border-line lg:mt-[3.125vw]" role="tabpanel" aria-labelledby={`equipment-tab-${first.id}`} data-equipment-panel>
+    <p class="border-b border-line px-4 py-3 text-sm text-body lg:flex lg:min-h-[3.33vw] lg:items-center lg:px-[1.61vw] lg:py-[0.52vw]" data-equipment-description>{first.description}</p>
+    <ul class="grid gap-4 p-4 md:grid-cols-3 lg:gap-[1.48vw] lg:px-[1.56vw] lg:py-[1.56vw]">
+      {[0, 1, 2].map(i => {
+        const card = first.cards[i];
+        return (
+          <li class="flex flex-col bg-line" data-reveal-card data-reveal-group="equipment" data-equipment-card>
+            <div class="relative flex aspect-[520/365] gap-1.5 overflow-hidden p-4 lg:gap-[0.31vw] lg:p-[1.25vw]">
+              <img src={card.image} alt={card.title} class="absolute inset-0 size-full object-cover" loading="lazy" data-equipment-image />
+              <span class:list={['relative h-fit', badge]} data-empty={String(!card.badge)} data-equipment-badge>{card.badge}</span>
+              <span class:list={['relative h-fit', badge]} data-empty={String(!card.tag)} data-equipment-tag>{card.tag}</span>
+            </div>
+            <div class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 lg:gap-[0.83vw] lg:p-[1.25vw]">
+              <h3 class="min-w-0 flex-1 text-lg/[1.3] capitalize tracking-[-0.02em] text-ink-strong lg:text-[max(0.875rem,0.94vw)] lg:leading-[1.11]" data-equipment-title>{card.title}</h3>
+              <p class="flex shrink-0 items-center gap-2 text-xs/[1.52] font-medium uppercase text-muted data-[empty=true]:invisible lg:gap-[0.42vw] lg:text-[max(0.625rem,0.625vw)]" data-empty={String(!card.date && !card.time)} data-equipment-meta>
+                <span data-equipment-date>{card.date}</span>
+                <span class="size-0.5 rounded-full bg-muted" aria-hidden="true"></span>
+                <span data-equipment-time>{card.time}</span>
+              </p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

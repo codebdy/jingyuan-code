@@ -11,22 +11,9 @@
  .site .design-canvas .dnode[data-faq-row]{padding:var(--mobile-space-md)!important;margin-bottom:var(--mobile-space-xs)!important}
  .site .design-canvas .dnode[data-case-summary]{padding:var(--mobile-space-md)!important}
  .site .design-canvas .dnode[data-name="fotter"]{padding:var(--mobile-space-lg) var(--mobile-space-md)!important}
- .site .design-canvas[data-page="quality-manufacturing"] [data-node-id="326:140"]{margin-top:var(--mobile-space-lg)!important}
 
  /* Keep the complete supplied documents in compact, readable previews. */
  .site .design-canvas img[data-lightbox="certificate"]{max-height:300px!important}
- .site .design-canvas [data-company-document]{padding:var(--mobile-space-md)!important}
- .site .company-details{padding:var(--mobile-space-section) 0;gap:var(--mobile-space-lg)}
- .site .company-details-heading h2{margin-bottom:var(--mobile-space-sm)}
- .site .company-details-heading .company-details-eyebrow{margin-bottom:var(--mobile-space-sm)}
- .site .company-detail-topics{gap:var(--mobile-space-xs)}
- .site .company-detail-topic{padding:var(--mobile-space-md)}
- .site .company-detail-body{margin-top:var(--mobile-space-sm);padding-top:var(--mobile-space-sm)}
- .site .company-detail-body p{margin-bottom:var(--mobile-space-sm)}
- .site .company-detail-body h3{margin-top:var(--mobile-space-lg);margin-bottom:var(--mobile-space-sm)}
- .site .company-detail-body h3:first-child{margin-top:0}
- .site .company-detail-body :is(ul,ol){margin-bottom:var(--mobile-space-md)}
- .site .company-detail-body li{margin-block:var(--mobile-space-xs)}
  .site .company-table-scroll{margin:var(--mobile-space-md) 0}
 
  /* Homepage sections and cards follow the same 8px spacing scale. */

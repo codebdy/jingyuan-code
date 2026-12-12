@@ -1,0 +1,33 @@
+---
+// "Three Stages Of Quality Control." Five 336u columns ruled in #e8e8e8: a 36u "Step 0n" row, the 220u grey
+// step illustration (crops of one sprite, confirmed 2026-12-04: the original grey icons, not factory photos) and
+// the 45u caption bar. Confirmed 2026-11-25: every caption bar is grey; pointing into a column turns its bar orange
+// and leaving restores it; clicks never keep a selection (CSS hover only, so touch screens stay grey).
+const sprite = '/figma/6b5a7dc5c021-7aff4.png';
+// Position of the sprite inside each 220u frame (from the Figma crops).
+const steps = [
+  { caption: 'Incoming Raw-Material Inspection', alt: 'Incoming raw-material inspection illustration', crop: 'left:1.11%;top:-2.97%;width:496.83%;height:135.5%' },
+  { caption: 'Conductor & Insulation Checks', alt: 'Conductor and insulation inspection illustration', crop: 'left:-101.63%;top:-5.45%;width:505%;height:137.73%' },
+  { caption: 'Spark & Process Checks', alt: 'In-process cable inspection illustration', crop: 'left:-202.49%;top:-3.43%;width:504.23%;height:137.52%' },
+  { caption: 'Finished-Cable Testing', alt: 'Finished-cable electrical testing illustration', crop: 'left:-302.35%;top:-3.53%;width:502.94%;height:137.16%' },
+  { caption: 'Inspection Records', alt: 'Inspection documentation illustration', crop: 'left:-398.1%;top:-2.97%;width:496.83%;height:135.5%' },
+];
+---
+<section class="site-container py-8 lg:pb-0 lg:pt-[7.29vw]" aria-labelledby="quality-stages-title">
+  <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+    <h2 id="quality-stages-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong lg:w-[29.84vw] lg:text-center" data-title-reveal>Three Stages Of Quality Control.</h2>
+    <p class="text-sm text-body lg:max-w-[46.875vw]" data-reveal-block>Incoming materials are inspected before production. Process checks follow the cable through manufacturing, and finished cable is tested before release. Buyer-appointed inspectors can witness production at the plant.</p>
+  </div>
+
+  <ol class="mt-8 grid grid-cols-2 border-l border-t border-line sm:grid-cols-3 lg:mt-[3.125vw] lg:grid-cols-5">
+    {steps.map((step, i) => (
+      <li class="group/step flex flex-col border-b border-r border-line" data-reveal-card data-reveal-group="quality-checks">
+        <p class="flex h-9 items-center border-b border-line px-3 text-sm text-body lg:h-[1.875vw] lg:px-[0.57vw] lg:text-[max(0.75rem,0.78vw)]">Step {String(i + 1).padStart(2, '0')}</p>
+        <div class="relative mx-auto my-4 aspect-square w-full max-w-[220px] overflow-hidden lg:mb-[1.15vw] lg:ml-[3.125vw] lg:mt-[0.99vw] lg:w-[11.46vw] lg:max-w-none">
+          <img src={sprite} alt={step.alt} class="absolute max-w-none" style={step.crop} loading="lazy" />
+        </div>
+        <h3 class="mt-auto flex min-h-11 items-center justify-center bg-silver px-3 py-2 text-center text-sm/[1.3] font-medium tracking-[-0.02em] text-body transition-colors duration-[220ms] group-hover/step:bg-brand group-hover/step:text-ink-strong motion-reduce:transition-none lg:min-h-[2.34vw] lg:px-[0.52vw] lg:py-[0.31vw] lg:text-[max(0.75rem,0.94vw)]">{step.caption}</h3>
+      </li>
+    ))}
+  </ol>
+</section>

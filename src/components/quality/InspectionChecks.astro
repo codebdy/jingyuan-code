@@ -1,0 +1,40 @@
+---
+// "Checked Before Dispatch." Centred heading and note, then the 340u lab photo beside five 523u check rows
+// (10u apart). Confirmed 2026-11-24: on desktop the photo is exactly as tall as the five rows together (top and
+// bottom edges aligned) and follows their height, covering without distortion; phones stack photo and rows.
+// Confirmed 2026-11-25: every row is light grey #e8e8e8 with a dark title by default; only pointer hover or
+// visible keyboard focus turns a row dark with a light title and a 3u orange left edge (inset shadow, so nothing
+// shifts); leaving restores it and a click keeps no dark state. Each row is a native disclosure (open by
+// default): its title toggles the description with the 440ms height/opacity transition (confirmed 2026-11-25).
+const checks = [
+  { title: 'Incoming Materials', text: 'Conductor, insulation and sheath materials are checked before release to production.' },
+  { title: 'Conductor & Dimensions', text: 'A resistance bench and profile projector support conductor and dimensional checks.' },
+  { title: 'Spark & Voltage Tests', text: 'In-line spark tests and finished power-cable withstand tests follow the manufacturing route.' },
+  { title: 'Mechanical & Thermal Checks', text: 'Tensile, ageing, torsion and vertical flame equipment support factory inspection.' },
+  { title: 'Factory Release Records', text: 'Finished goods are released after passing factory inspection; documents are matched to the order.' },
+];
+const disclosure = '[interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:opacity-0 details-content:transition-[height,opacity,content-visibility] details-content:duration-[440ms] details-content:ease-[cubic-bezier(.25,.6,.3,1)] details-content:[transition-behavior:allow-discrete] open:details-content:h-auto open:details-content:opacity-100 motion-reduce:details-content:transition-none print:details-content:h-auto print:details-content:opacity-100 print:details-content:[content-visibility:visible]';
+const dark = 'hover:bg-ink-strong hover:shadow-[inset_max(2px,0.16vw)_0_0_var(--color-brand)] has-[summary:focus-visible]:bg-ink-strong has-[summary:focus-visible]:shadow-[inset_max(2px,0.16vw)_0_0_var(--color-brand)]';
+---
+<section class="site-container py-8 lg:pb-0 lg:pt-[4.375vw]" aria-labelledby="inspection-title">
+  <div class="flex flex-col gap-3 text-center lg:items-center lg:gap-[0.31vw]">
+    <h2 id="inspection-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong" data-title-reveal>Checked Before Dispatch.</h2>
+    <p class="text-sm text-body lg:max-w-[60.5vw]" data-reveal-block>Building wire and cord are spark-tested after insulation extrusion. Power cable receives the specified in-process checks and a withstand test after sheathing, before warehousing.</p>
+  </div>
+
+  <div class="mx-auto mt-8 flex flex-col gap-2.5 lg:mt-[3.125vw] lg:w-[45.47vw] lg:flex-row lg:gap-[0.52vw]">
+    <div class="relative aspect-[340/470] overflow-hidden lg:aspect-auto lg:w-[17.71vw] lg:shrink-0" data-reveal-block data-reveal-kind="image">
+      <img src="/company/qc-lab-aging-oven-tensile-tester.webp" alt="Ageing oven and tensile tester in the factory QC laboratory" class="absolute inset-0 size-full object-cover" loading="lazy" />
+    </div>
+    <div class="flex min-w-0 flex-1 flex-col gap-2.5 lg:gap-[0.52vw]">
+      {checks.map(check => (
+        <details class:list={['group/check bg-line p-4 transition-[background-color,box-shadow] duration-[280ms] motion-reduce:transition-none lg:p-[1.04vw]', dark, disclosure]} open data-reveal-card data-reveal-group="factory-inspection" data-own-hover>
+          <summary class="cursor-pointer list-none outline-none [&::-webkit-details-marker]:hidden">
+            <h3 class="text-lg/[1.35] font-medium tracking-[-0.02em] text-ink-strong transition-colors duration-[280ms] group-hover/check:text-[#ececec] group-has-[summary:focus-visible]/check:text-[#ececec] motion-reduce:transition-none lg:text-[max(0.875rem,0.94vw)] lg:leading-[1.2]">{check.title}</h3>
+          </summary>
+          <p class="pt-3 text-sm text-muted lg:pt-[0.73vw]">{check.text}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

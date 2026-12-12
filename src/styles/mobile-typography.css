@@ -6,14 +6,6 @@
  .design-canvas[data-page] .dnode[data-mobile-type="subheading"]{font-size:var(--mobile-subtitle-size)!important;line-height:1.35!important;letter-spacing:-.02em!important}
  .design-canvas[data-page] .dnode[data-mobile-type="section"]{font-size:var(--mobile-section-size)!important;line-height:1.2!important;letter-spacing:-.035em!important}
  .design-canvas[data-page] [data-action] .dnode[data-mobile-type]{font-size:14px!important;line-height:1.4!important}
- .design-canvas.company-complete .company-details-heading h2{font-size:28px;line-height:1.2}
- .design-canvas.company-complete .company-details-heading>p{font-size:14px;line-height:1.6}
- .design-canvas.company-complete .company-detail-topic>summary h3{font-size:18px;line-height:1.35;letter-spacing:-.02em}
- .design-canvas.company-complete .company-detail-body{font-size:14px;line-height:1.6}
- .design-canvas.company-complete .company-detail-body h3{font-size:18px;line-height:1.35;margin-top:24px;margin-bottom:14px}
- .design-canvas.company-complete .company-detail-body p{margin-bottom:16px}
- .design-canvas.company-complete .company-detail-body table{font-size:14px;line-height:1.6}
- .design-canvas.company-complete .company-detail-body th,.design-canvas.company-complete .company-detail-body td{padding:12px}
  .site[data-home-concise]{--home-card-size:18px;--home-card-leading:24px;--home-card-tracking:-.36px;--home-intro-size:14px;--home-intro-leading:22.4px;--home-intro-tracking:-.14px;--home-body-size:14px;--home-body-leading:22.4px;--home-body-tracking:-.14px;--home-detail-size:14px;--home-detail-leading:20px;--home-tag-size:12px;--home-tag-leading:16px}
  .site[data-home-concise] .concise-certificate-library{--home-certificate-size:18px}
  .site[data-home-concise] :is(.hero-description,.hero-features p,.section-intro p,.solutions-intro p,.solution-description,.story-copy p,.contact-intro p,.home-product-note,.product-information p,.process p,.manufacturing-outro p,.stat-description,.documents-note,#home-credential-library .home-certificate-card p,.application-copy p,.news-copy p,.concise-faq-row p,.concise-faq-intro>p,.range-description,.home-resources-intro,.home-resources-links p){font-size:14px!important;line-height:1.6!important}
@@ -43,10 +35,10 @@
 }
 /* A compact visual toggle; the entire question remains a generous touch target. */
 @media screen and (max-width:800px){
- .site :is(.company-detail-indicator,.concise-faq-icon,.faq-indicator){width:24px!important;height:24px!important;flex:0 0 24px!important}
- .site :is(.company-detail-indicator,.concise-faq-icon,.faq-indicator)::before,.site :is(.company-detail-indicator,.concise-faq-icon,.faq-indicator)::after{width:10px!important;height:1.5px!important}
+ .site :is(.concise-faq-icon,.faq-indicator){width:24px!important;height:24px!important;flex:0 0 24px!important}
+ .site :is(.concise-faq-icon,.faq-indicator)::before,.site :is(.concise-faq-icon,.faq-indicator)::after{width:10px!important;height:1.5px!important}
  .site .concise-faq-icon::before,.site .concise-faq-icon::after{margin-left:-5px!important;margin-top:-.75px!important}
- .site .company-detail-topic>summary,.site .concise-faq-row button{min-height:44px;gap:12px}
+ .site .concise-faq-row button{min-height:44px;gap:12px}
  .site .design-canvas [data-faq-toggle]{min-height:44px!important;padding-right:40px!important}
 }
 

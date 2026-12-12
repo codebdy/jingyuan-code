@@ -1,0 +1,46 @@
+---
+// "In-House Cable Manufacturing." 800u orange band: heading, intro and four dark chips on the left (97u gap),
+// the 930 x 590u yard photo on the right with its 40%-to-bottom shade, the inline video button top-left
+// (Figma 310:1227, confirmed 2026-11-24), the right-aligned three-line note and three one-time counters along
+// the bottom. Phones: photo, then the note and counters on the orange background.
+import ManufacturingVideoButton from './ManufacturingVideoButton.astro';
+
+const chips = ['Drawing & Stranding', 'Extrusion & Cabling', 'Armouring & Sheathing', 'Factory Inspection'];
+const metrics = [
+  { value: '2021', label: 'Established' },
+  { value: '213', label: 'China Customers' },
+  { value: '25', label: 'China Regions' },
+];
+---
+<section class="bg-brand" aria-labelledby="quality-intro-title">
+  <div class="site-container flex flex-col gap-8 py-8 lg:h-[41.67vw] lg:flex-row lg:items-center lg:gap-[5.05vw] lg:py-0">
+    <div class="flex flex-col gap-6 lg:flex-1 lg:gap-[5.57vw]">
+      <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+        <h2 id="quality-intro-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink" data-title-reveal>In-House Cable Manufacturing.</h2>
+        <p class="text-sm text-ink-strong" data-reveal-block>Our Xinhe factory brings low-voltage cable production, fire-resistant cable workshop equipment and factory testing together. Production, Quality Inspection and Technical departments coordinate each order. We make and quote to the standard, construction and model on your schedule; specifications and production arrangements are confirmed before manufacture.</p>
+      </div>
+      <ul class="flex flex-col items-start gap-1.5 lg:gap-[0.31vw]" aria-label="Manufacturing stages" data-reveal-block>
+        {chips.map(chip => <li class="bg-ink-strong px-2 py-0.5 text-xs capitalize text-silver lg:px-[0.42vw] lg:py-[0.16vw] lg:text-[max(0.625rem,0.625vw)]">{chip}</li>)}
+      </ul>
+    </div>
+
+    <div class="flex flex-col gap-6 lg:relative lg:w-[48.44vw] lg:shrink-0">
+      <div class="relative aspect-[930/590] overflow-hidden" data-reveal-block data-reveal-kind="image">
+        <img src="/company/factory-campus-buildings.webp" alt="Workshops and drum-handling yard at the Xinhe factory" class="absolute inset-0 size-full object-cover" loading="lazy" />
+        <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,transparent_40%,rgb(0_0_0/.5))]" aria-hidden="true"></div>
+        <ManufacturingVideoButton placement="inline" />
+      </div>
+      <div class="flex flex-col items-end gap-6 text-ink lg:absolute lg:bottom-[3.125vw] lg:left-[3.33vw] lg:w-[41.82vw] lg:gap-[2.08vw] lg:text-line" data-reveal-block>
+        <p class="text-right text-sm/[1.55] lg:text-[max(0.875rem,0.83vw)]">Established in Xinhe, Hebei.<br />Serving customers across China,<br />with in-house production and QC.</p>
+        <dl class="flex w-full gap-4 border-t border-ink/20 pt-6 lg:gap-[1.25vw] lg:border-line/20 lg:pt-[1.67vw]">
+          {metrics.map(metric => (
+            <div class="flex flex-1 flex-col-reverse justify-end gap-2 lg:w-[12.01vw] lg:flex-none lg:gap-[0.42vw]">
+              <dt class="text-[10px] font-medium uppercase tracking-[0.18em] lg:text-[max(0.625rem,0.573vw)]">{metric.label}</dt>
+              <dd class="text-[2.5rem] leading-none tracking-[-0.02em] lg:text-[2.92vw] lg:text-[#ececec]" data-counter={metric.value}>{metric.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

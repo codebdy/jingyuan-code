@@ -9,12 +9,5 @@ const groups: Record<string, string[]> = {
   'project-outcomes': ['269:645', '269:651'],
   'product-applications': ['300:798', '300:801', '300:804', '300:807'],
   'product-manufacturing': ['300:862', '372:103', '305:8', '305:14', '305:20', '305:26'],
-  'factory-equipment': ['310:1141', '310:1176', '310:1189'],
-  'factory-process': ['316:1410', '316:1411', '316:1422', '316:1431', '316:1440'],
-  'factory-inspection': ['326:7', '326:14', '326:17', '326:20', '326:23'],
-  'service-benefits': ['367:49', '367:57', '367:66', '367:74'],
-  'service-options': ['372:169', '375:199', '372:191', '375:207'],
-  'service-process': ['377:3', '377:94', '377:105', '377:116', '377:127', '377:138'],
-  'contact-methods': ['382:804', '382:807', '382:810', '382:813'],
 };
 export const cardGroupById = new Map(Object.entries(groups).flatMap(([group, ids]) => ids.map(id => [id, group] as const)));

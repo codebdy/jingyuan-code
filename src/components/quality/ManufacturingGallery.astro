@@ -1,0 +1,20 @@
+---
+// "A Closer Look At Our Manufacturing." Centred heading and note, then three 540 x 400u factory photos 30u apart.
+// The photos open in the shared media dialog as one gallery (site-interactions.ts: [data-photo-gallery]).
+const photos = [
+  { src: '/company/factory-campus-buildings.webp', alt: 'Workshops and drum-handling yard at the Xinhe factory' },
+  { src: '/company/heavy-cabling-armouring-line.webp', alt: 'Cabling and armouring equipment at the Xinhe workshop' },
+  { src: '/company/extrusion-line-blue-main.webp', alt: 'Insulation and sheath extrusion equipment at the Xinhe workshop' },
+];
+---
+<section class="site-container py-8 lg:pb-[8.47vw] lg:pt-[7.29vw]" aria-labelledby="manufacturing-gallery-title">
+  <div class="flex flex-col gap-3 text-center lg:items-center lg:gap-[0.31vw]">
+    <h2 id="manufacturing-gallery-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong" data-title-reveal>A Closer Look<br />at Our Manufacturing.</h2>
+    <p class="text-sm text-body" data-reveal-block>Actual views of our Xinhe workshops, factory laboratory and finished cable. Arrange a visit or buyer-appointed witness inspection with our team.</p>
+  </div>
+  <div class="mt-8 grid gap-4 sm:grid-cols-3 lg:mt-[3.125vw] lg:gap-[1.5625vw]" data-photo-gallery>
+    {photos.map(photo => (
+      <img src={photo.src} alt={photo.alt} class="aspect-[540/400] w-full object-cover" loading="lazy" data-photo data-reveal-card data-reveal-group="manufacturing-photos" data-reveal-kind="image" />
+    ))}
+  </div>
+</section>

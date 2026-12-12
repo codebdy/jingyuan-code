@@ -24,11 +24,11 @@ export function initSectionFeedback() {
     if (title) title.dataset.cardFeedbackTitle = '';
   });
   document.querySelectorAll<HTMLElement>('.design-canvas [data-image-stage]').forEach(stage => {
-    if (stage.closest(cardSelector + ',form,[data-certificate-gallery],.mobile-banner')) return;
+    if (stage.closest(cardSelector + ',form,.mobile-banner')) return;
     const width = parseFloat(stage.style.getPropertyValue('--image-native-width'));
     if (width < 200 || width > 1400 || !width) return;
     const rect = stage.getBoundingClientRect();
-    if (rect.top + scrollY < 900 || stage.querySelector('[data-manufacturing-video]')) return;
+    if (rect.top + scrollY < 900) return;
     stage.dataset.revealBlock = '';
     stage.dataset.revealKind = 'image';
   });

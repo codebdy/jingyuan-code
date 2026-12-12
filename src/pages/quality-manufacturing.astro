@@ -1,0 +1,49 @@
+---
+// Manufacturing & Quality (/quality-manufacturing/), rewritten from the quality-manufacturing.json artboard into
+// Tailwind components (src/components/quality/).
+import PageLayout from '../layouts/PageLayout.astro';
+import PageBanner from '../components/site/PageBanner.astro';
+import ManufacturingVideoButton from '../components/quality/ManufacturingVideoButton.astro';
+import QualityIntro from '../components/quality/QualityIntro.astro';
+import EquipmentShowcase from '../components/quality/EquipmentShowcase.astro';
+import ProductionStages from '../components/quality/ProductionStages.astro';
+import QcLaboratory from '../components/quality/QcLaboratory.astro';
+import QualityStages from '../components/quality/QualityStages.astro';
+import InspectionChecks from '../components/quality/InspectionChecks.astro';
+import ManufacturingGallery from '../components/quality/ManufacturingGallery.astro';
+import CertificateLibrary from '../components/certifications/CertificateLibrary.astro';
+import CompanyDetails from '../components/company/CompanyDetails.astro';
+---
+<PageLayout
+  title="Cable Manufacturing & Quality"
+  description="Explore cable drawing, stranding, extrusion and armouring at our Xinhe factory, with in-process checks, factory testing and witness inspection."
+  brand="Xin Jingyuan"
+>
+  <PageBanner
+    image="/company/extrusion-line-blue-main.webp"
+    imagePosition="50% 55%"
+    label="Precision in Every Process."
+    title="Manufacturing And Quality."
+    description="Drawing, stranding, cabling, extrusion and armouring at our Xinhe factory, supported by incoming inspection, in-process checks and finished-product testing."
+    action={{ label: 'Explore Our Products', href: '/products/' }}
+    crumb="Manufacturing & Quality"
+  >
+    <ManufacturingVideoButton />
+  </PageBanner>
+  <QualityIntro />
+  <EquipmentShowcase />
+  <ProductionStages />
+  <QcLaboratory />
+  <QualityStages />
+  <InspectionChecks />
+  {/* Fixed 140px from the last inspection row to the grey licence band (confirmed 2026-12-04), phones included. */}
+  <CertificateLibrary
+    heading="h2"
+    title="Licences And Test Documents."
+    description="Chinese production licence: LV power ≤3 kV and ≤400 mm²; control cable ≤37 cores. CCC, ISO and type-test documents apply within their listed scopes."
+    rows={1}
+    class="mt-[140px] bg-[#eee] py-8 lg:pb-[4.4vw] lg:pt-[5.99vw]"
+  />
+  <ManufacturingGallery />
+  <CompanyDetails page="quality-manufacturing" />
+</PageLayout>
