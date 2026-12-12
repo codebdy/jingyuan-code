@@ -1,0 +1,79 @@
+---
+// "From The Production Process To The Final Product Inspection." (Figma 128:465): #eee block with the
+// wireframe cable clip (db1ff, an MP4 since 2026-12-12) under a white difference layer and four #eee masks,
+// all at 20% opacity, behind five staggered steps. Each step's "+" folds its description (440ms; the title
+// turns orange while the step is focused or toggled); the body copy is 14u / 18u (confirmed 2026-12-10).
+// Phones: one column, no wireframe, 14px body.
+import Button from '../site/Button.astro';
+import AmbientVideo from './AmbientVideo.astro';
+import { homeProcesses } from '../../data/home-editorial';
+import { intro, sectionTitle } from './type';
+
+// Desktop placement on the 1680u content width: left offset per step.
+const offsets = ['lg:ml-[45.677vw]', 'lg:ml-[16.771vw]', 'lg:ml-0', 'lg:ml-[45.677vw]', 'lg:ml-[16.771vw]'];
+const mask = 'absolute bg-[#eee] -rotate-[33.35deg]';
+---
+<section id="manufacturing" class="relative overflow-hidden bg-[#eee] py-8 lg:py-0 lg:pt-[4.167vw]" aria-labelledby="manufacturing-title">
+  <div class="relative lg:h-[86.979vw]">
+    <div class="pointer-events-none absolute inset-0 hidden overflow-hidden opacity-20 lg:block" aria-hidden="true">
+      <div class="absolute left-[2.135vw] top-[1.615vw] flex h-[83.777vw] w-[92.256vw] items-center justify-center">
+        <AmbientVideo name="db1ff" width={960} height={540} class="h-[45.469vw] w-[80.833vw] shrink-0 -rotate-[35.24deg] object-cover" />
+      </div>
+      <div class="absolute left-[25.529vw] top-[3.087vw] h-[80.833vw] w-[45.469vw] rotate-[54.76deg] bg-white mix-blend-difference"></div>
+      <div class:list={[mask, 'left-[-19.531vw] top-[10.323vw] h-[20.365vw] w-[94.916vw]']}></div>
+      <div class:list={[mask, 'left-[9.977vw] top-[56.787vw] h-[20.365vw] w-[98.612vw]']}></div>
+      <div class:list={[mask, 'left-[-2.663vw] top-[43.107vw] h-[50.131vw] w-[24.498vw]']}></div>
+      <div class:list={[mask, 'left-[76.504vw] top-[-12.602vw] h-[50.131vw] w-[24.498vw]']}></div>
+    </div>
+
+    <div class="site-container relative lg:pt-[5.26vw]">
+      <div class="lg:h-[8.646vw]">
+        <h2 id="manufacturing-title" class:list={[sectionTitle, 'text-ink']} data-title-reveal>From The Production Process To The<br class="hidden lg:inline" /> Final Product Inspection.</h2>
+        <p class:list={[intro, 'mt-2 lg:mt-[0.3125vw] lg:w-[31.042vw]']} data-reveal-block data-reveal-kind="copy">Documented low-voltage production combines conductor processing, extrusion and assembly with incoming, in-process and finished-goods inspection.</p>
+      </div>
+
+      <ol class="mt-6 flex flex-col gap-6 lg:mt-0 lg:grid lg:grid-rows-[minmax(13.021vw,auto)_minmax(13.021vw,auto)_minmax(9.375vw,auto)_minmax(13.021vw,auto)_minmax(11.667vw,auto)] lg:gap-0">
+        {homeProcesses.map((process, i) => (
+          <li class:list={['group/process text-ink lg:w-[25.104vw] lg:self-start', offsets[i]]} data-process data-reveal-card data-own-hover data-reveal-group="home-process">
+            <div class="flex items-center gap-5 text-[15px]/[18px] tracking-[-0.02em] text-body lg:h-[0.9375vw] lg:w-[15.625vw] lg:gap-[1.042vw] lg:text-[0.781vw]/[0.9375vw]">
+              <span class="font-light">{String(i + 1).padStart(2, '0')}.</span>
+              <span>{process.label}</span>
+              <button type="button" class="-my-[13px] ml-auto grid min-h-11 min-w-11 place-items-center font-light lg:my-0 transition-colors hover:text-brand focus-visible:text-brand lg:min-h-0 lg:min-w-0" aria-label={`Toggle ${process.title} details`} aria-expanded="true" aria-controls={`process-description-${i}`} data-process-toggle>+</button>
+            </div>
+            <h3 class="mt-2 text-lg/[1.35] font-medium capitalize tracking-[-0.04em] transition-colors duration-200 group-data-[active=true]/process:text-brand motion-reduce:transition-none lg:mt-[0.625vw] lg:text-[2.396vw]/[2.917vw]">{process.title}</h3>
+            <div id={`process-description-${i}`} class="grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-[440ms,320ms] ease-[cubic-bezier(.25,.6,.3,1)] motion-reduce:transition-none data-[open=false]:grid-rows-[0fr] data-[open=false]:opacity-0" data-process-body>
+              <div class="min-h-0 overflow-hidden">
+                <p class="mt-3 text-sm/[1.6] text-body lg:mt-[1.042vw] lg:text-[0.729vw]/[0.9375vw]">{process.description}</p>
+                <p class="mt-3 text-sm/[1.6] text-muted lg:mt-[1.042vw] lg:text-[0.729vw]/[0.9375vw]">{process.tags}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="mt-6 lg:mt-0 lg:ml-[45.677vw] lg:w-[25.104vw]" data-reveal-block data-reveal-kind="copy">
+        <p class="text-sm/[1.6] text-body lg:h-[2.8125vw] lg:text-[0.729vw]/[0.9375vw]">Factory QC supports production checks. Independent laboratory reports and overseas approval requirements must be reviewed separately for the specified cable.</p>
+        <Button href="/quality-manufacturing/" label="Understand quality manufacturing" size="home" class="mt-6 w-fit lg:mt-[1.094vw] lg:w-full" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // "+" folds a step's description; the toggled or focused step's title turns orange.
+  const steps = Array.from(document.querySelectorAll<HTMLElement>('[data-process]'));
+  const focus = (step: HTMLElement) => steps.forEach(other => other.dataset.active = String(other === step));
+  steps.forEach(step => {
+    const toggle = step.querySelector<HTMLButtonElement>('[data-process-toggle]')!;
+    const description = step.querySelector<HTMLElement>('[data-process-body]')!;
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      description.dataset.open = String(open);
+      description.inert = !open;
+      description.setAttribute('aria-hidden', String(!open));
+      focus(step);
+    });
+    step.addEventListener('focusin', () => focus(step));
+  });
+</script>

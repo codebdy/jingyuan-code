@@ -1,0 +1,101 @@
+---
+// "Where Cable Is Checked Before Dispatch" (confirmed 2026-12-01): copy and button on the left, a square-cornered
+// photo on the right, three inspection steps below. Hover (mouse), click / tap, focus, arrow keys and Home/End
+// select a step: its rule darkens and its photo fades in (360ms; reduced motion instant). The laboratory photo
+// shows first. Without JavaScript all three texts stay readable with the laboratory photo and the steps are
+// disabled. Copy comes from src/content/home-concise/m05_inspection.md.
+import { Image } from 'astro:assets';
+import Button from '../site/Button.astro';
+import SectionLabel from './SectionLabel.astro';
+import { bodySize, cardTitle, conciseSection, intro, sectionTitle, tag } from './type';
+import source from '../../content/home-concise/m05_inspection.md?raw';
+import { homePhotos } from '../../data/home-editorial';
+
+const [heading, description, list, footer] = source.trim().split(/\n\n/);
+const title = heading.replace(/^##\s+/, '');
+const closing = footer.match(/^(.*) Details: \[([^\]]+)\]\(([^)]+)\)\.$/);
+if (!closing) throw new Error('Unexpected format in concise inspection footer.');
+const visuals = [
+  { image: homePhotos.extrusion, alt: 'Cable extrusion line inside the Xinhe factory', caption: 'Xinhe factory · Extrusion line', fill: 'M13 2L4 14H11L10 22L20 9H13Z', outline: 'M13 2L4 14H11L10 22L20 9H13Z' },
+  { image: homePhotos.drums, alt: 'Finished cable on a steel drum inside the Xinhe workshop', caption: 'Xinhe factory · Finished cable', fill: 'M12 3L20 6V12C20 17 16 20 12 22Z', outline: 'M12 3L20 6V12C20 17 16 20 12 22C8 20 4 17 4 12V6L12 3ZM8 12L11 15L16 10' },
+  { image: homePhotos.laboratory, alt: 'Ageing oven and tensile testing equipment in the Xinhe factory QC laboratory', caption: 'Xinhe factory · QC laboratory', fill: 'M6 14H18L21 20H3Z', outline: 'M8 3H16M10 3V9L3 20Q2.5 21 4 21H20Q21.5 21 21 20L14 9V3M6 14H18' },
+];
+const checks = list.split('\n').map((line, index) => {
+  const match = line.match(/^\d+\. \*\*(.+)\*\* (.+)$/);
+  if (!match) throw new Error('Unexpected format in concise inspection source.');
+  return { title: match[1], description: match[2], ...visuals[index] };
+});
+const initial = 2;
+---
+<section id="home-inspection" class:list={['bg-white text-ink', conciseSection]} aria-labelledby="inspection-title" data-inspection>
+  <div class="site-container">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-[5vw]">
+      <div class="flex min-w-0 flex-col justify-between gap-6 lg:gap-[3.333vw] lg:py-[1.25vw]">
+        <header>
+          <SectionLabel label="Factory Quality Control" after="inspection-title" class="mb-4 lg:mb-[1.042vw]" />
+          <h2 id="inspection-title" class:list={[sectionTitle, 'lg:max-w-[18ch]']} data-title-reveal>{title}</h2>
+        </header>
+        <div data-reveal-block data-reveal-kind="copy">
+          <p class:list={[intro, 'mb-5 lg:mb-[1.042vw] lg:max-w-[56ch]']}>{description}</p>
+          <p class:list={[intro, 'lg:max-w-[56ch]']}>{closing[1]}</p>
+          <Button href={closing[3]} label="Manufacturing and QC" size="home" class="mt-6 w-fit lg:mt-[1.458vw] lg:w-[14.583vw]" />
+        </div>
+      </div>
+      <div class="relative aspect-[1.06] min-w-0 overflow-hidden bg-[#f2f1ed]" data-reveal-block data-reveal-kind="image">
+        {checks.map((check, i) => (
+          <figure class="absolute inset-0 after:pointer-events-none after:absolute after:inset-[75%_0_0] after:bg-linear-to-b after:from-transparent after:to-[#0008] after:content-['']" id={`inspection-photo-${i}`} role="tabpanel" aria-labelledby={`inspection-tab-${i}`} hidden={i !== initial} data-inspection-panel>
+            <Image src={check.image} widths={[480, 960, 1587]} sizes="(max-width:1023px) 100vw,45vw" format="webp" quality={84} alt={check.alt} loading="lazy" class="size-full object-cover" />
+            <figcaption class:list={[tag, 'absolute bottom-4 left-4 z-[1] text-white lg:bottom-[1.25vw] lg:left-[1.25vw]']}>{check.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-6 grid border-t border-[#deded8] lg:mt-[3.333vw] lg:grid-cols-3 lg:gap-[1.667vw]" role="tablist" aria-label="Cable inspection stages">
+      {checks.map((check, i) => (
+        <button type="button" class="group/tab relative grid grid-cols-[28px_minmax(0,1fr)] content-start gap-4 border-b border-[#deded8] py-4 text-left text-muted transition-colors duration-300 before:absolute before:inset-x-0 before:-top-px before:h-0.5 before:bg-ink before:opacity-0 before:transition-opacity before:duration-300 before:content-[''] hover:text-ink focus-visible:text-ink focus-visible:outline-2 focus-visible:outline-offset-[5px] focus-visible:outline-brand disabled:cursor-default aria-selected:text-ink aria-selected:before:opacity-100 motion-reduce:transition-none motion-reduce:before:transition-none lg:grid-cols-[1.458vw_minmax(0,1fr)] lg:gap-[0.833vw] lg:border-b-0 lg:pb-0 lg:pt-[1.458vw]"
+          id={`inspection-tab-${i}`} role="tab" aria-selected={i === initial ? 'true' : 'false'} aria-controls={`inspection-photo-${i}`} aria-labelledby={`inspection-label-${i}`} aria-describedby={`inspection-description-${i}`} tabindex={i === initial ? 0 : -1} disabled data-inspection-tab data-reveal-card data-own-hover data-reveal-group="home-inspection">
+          <svg class="size-7 lg:size-[1.458vw]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={check.fill} fill="currentColor" fill-opacity=".2" stroke="none" /><path d={check.outline} /></svg>
+          <span class="min-w-0">
+            <span class:list={[cardTitle, 'mb-2 block lg:mb-[0.625vw]']} id={`inspection-label-${i}`}>{check.title}</span>
+            <span class:list={[bodySize, 'block text-muted group-hover/tab:text-body group-focus-visible/tab:text-body group-aria-selected/tab:text-body']} id={`inspection-description-${i}`}>{check.description}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { softenSwap } from '../../scripts/motion-feedback';
+  document.querySelectorAll<HTMLElement>('[data-inspection]').forEach(section => {
+    const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-inspection-tab]'));
+    const panels = Array.from(section.querySelectorAll<HTMLElement>('[data-inspection-panel]'));
+    let selected = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+    const activate = (index: number) => {
+      if (selected === index) return;
+      selected = index;
+      tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
+      panels.forEach((panel, i) => panel.hidden = i !== index);
+      panels[index].querySelector('img')!.loading = 'eager';
+      softenSwap(panels[index]);
+    };
+    tabs.forEach((tab, index) => {
+      tab.disabled = false;
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('focus', () => activate(index));
+      tab.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' && matchMedia('(hover:hover)').matches) activate(index);
+      });
+      tab.addEventListener('keydown', event => {
+        let next = index;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault(); tabs[next].focus();
+      });
+    });
+  });
+</script>

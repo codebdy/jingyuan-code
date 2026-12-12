@@ -1,5 +1,11 @@
 # 京源电缆网站
 
+## 2026-12-12 样式现状：全站 Tailwind
+
+首页与全部内页都用 Tailwind CSS v4 语义组件（flex/grid），共用 `src/layouts/PageLayout.astro`（Tailwind preflight 在 `src/styles/page-base.css`、`SiteHeader`、共用 `SiteFooter`）。设计 token 在 `src/styles/global.css` 的 `@theme`；桌面尺寸按 1920 画板换算为 vw（px ÷ 19.2），`lg`（1024px）以下为手机/平板重排。首页组件在 `src/components/home/`（字阶 `type.ts`，保留首页确认的 46u/24u/18u/14u/12u 层级）。
+
+剩余样式文件只有：`global.css`（token）、`page-base.css`（基础与共用弹窗）、`site-header.css`（导航、搜索弹窗、回顶反馈）、`motion.css`（AOS/GSAP 入场过渡与卡片标题悬停）、`inquiry-dialog.css`、`product-certificates.css`（证书轮播）。旧的 `home.css`、`home-concise.css`、`home-editorial.css`、`design.css`、`site-feedback.css`、`mobile-*.css`、`catalog-hover.css`、`application-summaries.css`，旧 `Home*.astro`、`HomeConciseContent.astro`、`Action.astro`、`faq.ts` 以及只服务旧首页的数据文件（`case-images.json`、`home-domestic-profile.json`、`home-manufacturing.json`、`home-resources.json`）已删除；下文较早的记录中提到它们的地方仅为历史说明。
+
 ## 2026-11-27 首页资料填充
 
 保留原首页框架，将客户 `Jingyuan/` 目录中核对过的信息填入现有板块；工厂位于河北新河，三份资质 PDF 可直接打开，三个选型指南摘要已有独立阅读页。完整对照、资料边界和未迁移内页见 [首页内容对照](brief/home-content-review.md)，资产与源文稿校验值见 `brief/home-content-sources.json`。

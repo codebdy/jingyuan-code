@@ -1,0 +1,20 @@
+---
+// "Before You Send A Cable Schedule." (restored 2026-12-04): the braided-cable poster in grayscale multiplied over
+// orange, darkened towards the right and fading into the #1d2023 footer; copy in the right 62% (phones full
+// width). Text from src/content/home-concise/resources.md. The 80u gap above stays inside the dark background.
+import Resources from '../../content/home-concise/resources.md';
+import { bodySize, sectionTitle } from './type';
+---
+<section id="home-guides" class="scroll-mt-[70px] bg-ink pt-8 text-white lg:pt-[4.167vw]" aria-labelledby="resources-title">
+  <div class="relative isolate overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-[#ce4a2e] after:absolute after:inset-0 after:bg-[linear-gradient(0deg,#1d2023_0%,#1d2023f5_3%,#1d202300_32%),linear-gradient(#25100a8c,#25100ab8)] after:content-[''] lg:after:bg-[linear-gradient(0deg,#1d2023_0%,#1d2023f5_5%,#1d202300_42%),linear-gradient(90deg,#180b071a_0%,#25100aa3_46%,#25100ab8_100%)]" aria-hidden="true">
+      <img src="/videos/home-braided-cable-poster.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async" class="size-full object-cover object-[40%_center] opacity-90 mix-blend-multiply grayscale contrast-[1.12] lg:object-[35%_center]" />
+    </div>
+    <div class="site-container pb-12 pt-8 lg:pb-[120px] lg:pt-[90px]">
+      <div class="lg:ml-auto lg:w-[62%]">
+        <h2 id="resources-title" class:list={[sectionTitle, 'mb-5 max-w-[25ch] text-white lg:mb-6']} data-title-reveal>Before you send<br />a cable schedule.</h2>
+        <div class:list={[bodySize, '[&_a]:underline [&_a]:underline-offset-4 [&_a:is(:hover,:focus-visible)]:decoration-2 [&_li]:border-t [&_li]:border-white/40 [&_li]:py-[18px] [&_p]:mb-6 [&_p:last-child]:mb-0 [&_p:last-child]:text-base [&_p:last-child]:font-bold [&_p:last-child]:uppercase lg:[&_p:last-child]:text-[calc(0.729vw+2px)] [&_strong]:font-medium [&_ul]:my-8 [&>p:first-of-type]:text-sm/[1.6] lg:[&>p:first-of-type]:text-[0.9375vw]/[1.25vw]']} data-reveal-block data-reveal-kind="copy"><Resources /></div>
+      </div>
+    </div>
+  </div>
+</section>

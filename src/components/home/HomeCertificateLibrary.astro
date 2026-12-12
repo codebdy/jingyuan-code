@@ -1,0 +1,56 @@
+---
+// "Cable Quality, Documented" (confirmed 2026-12-01): a white full-width rail of seven supplied certificates,
+// about 4.5 cards visible on desktop. Each card: the first PDF page contained in a #f5f5f3 frame (360u high,
+// 24u padding; phones 280px / 16px), the validity date, a 24u title, the scope note and View PDF. The shared
+// seamless carousel (src/scripts/certificate-carousel.ts) autoplays, drags (6px threshold), scrolls with the
+// prev / pause / next controls (shown only with JavaScript) and arrow keys, pauses on hover / focus / dialogs and
+// stops with reduced motion; the native scrollbar is hidden (overflow stays scrollable). The closing note of
+// m04_documents.md and the grey "View all licences and reports" button sit below the rail.
+import { Image } from 'astro:assets';
+import Button from '../site/Button.astro';
+import SectionLabel from './SectionLabel.astro';
+import { body, intro, sectionTitle, tag } from './type';
+import { homeCertificates } from '../../data/selected-certificates';
+import source from '../../content/home-concise/m04_documents.md?raw';
+import '../../styles/product-certificates.css';
+
+const note = source.trim().split(/\n\n/)[3];
+const control = 'min-h-11 min-w-11 bg-[#ececea] px-3 py-2 text-sm/5 transition-colors hover:bg-brand hover:text-black focus-visible:bg-brand focus-visible:text-black lg:min-h-10 lg:min-w-10 lg:text-[0.729vw]/[1.042vw]';
+---
+<section id="home-credential-library" class="bg-white py-8 text-ink lg:pb-[calc(clamp(56px,4.583vw,110px)+4.167vw)] lg:pt-[calc(clamp(56px,4.583vw,110px)+4.167vw)]" aria-labelledby="certificate-library-title">
+  <div class="site-container min-w-0" id="home-certificate-gallery" data-home-certificate-gallery>
+    <div class="mb-6 flex flex-col items-start gap-4 lg:mb-[2.917vw] lg:flex-row lg:items-end lg:justify-between lg:gap-[2.5vw]">
+      <header class="min-w-0 lg:max-w-[45.313vw]">
+        <SectionLabel label="Certificate Library" after="certificate-library-title" class="mb-4 lg:mb-[1.25vw]" />
+        <h2 id="certificate-library-title" class:list={[sectionTitle, 'mb-5 lg:mb-6']} data-title-reveal>Cable Quality, Documented</h2>
+        <p class:list={[intro, 'lg:max-w-[68ch]']} data-reveal-block data-reveal-kind="copy">Browse our production licence, CCC product certificates and ISO management-system certificates. Open each PDF to review its listed scope, models and validity.</p>
+      </header>
+      <div class="flex shrink-0 gap-2" data-carousel-controls hidden data-reveal-block data-reveal-kind="copy">
+        <button type="button" class={control} data-carousel-prev aria-label="Previous certificate">←</button>
+        <button type="button" class={control} data-carousel-autoplay aria-label="Pause certificate autoplay" aria-pressed="false">Pause</button>
+        <button type="button" class={control} data-carousel-next aria-label="Next certificate">→</button>
+      </div>
+    </div>
+
+    <div class="flex w-full gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] lg:gap-[1.25vw] [&::-webkit-scrollbar]:hidden [&_.certificate-carousel-group]:gap-4 [&_.certificate-carousel-track]:gap-4 lg:[&_.certificate-carousel-group]:gap-[1.25vw] lg:[&_.certificate-carousel-track]:gap-[1.25vw]" data-certificate-carousel aria-label="Company certificates; drag or swipe to browse, hover or focus to pause">
+      {homeCertificates.map(certificate => (
+        <article class="w-[clamp(260px,76vw,320px)] min-w-0 shrink-0 lg:w-[18.333vw]" data-reveal-card data-own-hover data-reveal-group="home-certificates">
+          <a href={`/documents/${certificate.file}`} target="_blank" rel="noopener" class="group flex h-full flex-col" aria-label={`View ${certificate.title} PDF, opens in a new tab`}>
+            <div class="mb-3 grid h-[280px] w-full place-items-center bg-[#f5f5f3] p-4 lg:mb-[0.833vw] lg:h-[18.75vw] lg:p-[1.25vw]">
+              <Image src={certificate.image} widths={[360, 720]} sizes="(max-width:1023px) 80vw,19vw" format="webp" quality={88} alt={certificate.title + ' — original supplied document, first page'} loading="lazy" class="size-full min-h-0 min-w-0 object-contain" />
+            </div>
+            <span class="self-start bg-[#f5f5f3] px-1.5 py-1 text-xs/normal lg:px-[0.3125vw] lg:py-[0.208vw] lg:text-[0.625vw]">{certificate.date}</span>
+            <h3 class="mb-2 mt-3 text-lg/[1.35] font-medium tracking-[-0.012em] transition-colors group-hover:text-brand group-focus-visible:text-brand lg:my-[0.833vw] lg:min-h-[2.7em] lg:text-[1.25vw]/normal">{certificate.title}</h3>
+            <p class:list={[body, 'mb-3 lg:mb-[1.25vw] lg:leading-[1.042vw]']}>{certificate.description}</p>
+            <span class:list={[tag, 'mt-auto flex min-h-11 items-center justify-between gap-4 border-t border-[#d4d4cf] pt-3 lg:min-h-0 lg:items-start lg:pt-[0.833vw]']}>View PDF <span aria-hidden="true">↗</span></span>
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-6 grid gap-4 lg:mt-[2.083vw] lg:grid-cols-[minmax(0,1fr)_minmax(0,.5fr)] lg:items-start lg:gap-[4.167vw]" data-reveal-block data-reveal-kind="copy">
+      <p class={body}>{note}</p>
+      <Button href="/certifications/documents/" label="View all licences and reports" variant="silver" size="home" class="w-fit lg:w-full" />
+    </div>
+  </div>
+</section>

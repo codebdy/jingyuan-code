@@ -1,0 +1,88 @@
+---
+// "Inside Our Hebei Factory" (Figma 271:366): factory photo (920fr) beside the dark copy panel (1000fr) with
+// orange title, tags and ruled facts, and the NEXT (#e8e8e8) / PREV (#bababa) controls that turn orange on hover
+// or focus (confirmed case-control exception). The controls and a horizontal swipe step through the three
+// supplied factory slides (photo and copy fade, the last request wins); without JavaScript they link to the
+// manufacturing page.
+import { Image, getImage } from 'astro:assets';
+import { factorySlides, homePhotos } from '../../data/home-editorial';
+
+const slides = await Promise.all(factorySlides.map(async ({ asset, ...slide }) => ({ ...slide, image: (await getImage({ src: asset, width: 1000, format: 'webp', quality: 84 })).src })));
+const [first] = factorySlides;
+const control = 'flex min-h-11 items-center justify-between gap-2.5 px-4 py-2.5 text-sm text-ink transition-colors hover:bg-brand focus-visible:bg-brand lg:gap-0 lg:px-[1.5625vw] lg:py-0 lg:text-[0.833vw] lg:tracking-[-0.02em] lg:whitespace-nowrap';
+---
+<section class="flex flex-col lg:grid lg:h-[50vw] lg:grid-cols-[920fr_1000fr]" aria-labelledby="application-title" data-factory data-factory-slides={JSON.stringify(slides)}>
+  <div class="relative h-[440px] overflow-hidden lg:h-auto" data-reveal-block data-reveal-kind="image">
+    <Image src={homePhotos.extrusion} widths={[480, 960, 1587]} sizes="(max-width:1023px) 100vw,48vw" format="webp" quality={84} alt="Cable extrusion line inside the Xinhe, Hebei factory" loading="lazy" class="absolute inset-0 size-full object-cover" data-factory-photo />
+  </div>
+  <div class="flex flex-col bg-ink">
+    <div class="flex flex-col gap-6 px-6 py-8 lg:h-[44.792vw] lg:gap-[6.25vw] lg:px-0 lg:pb-0 lg:pl-[4.01vw] lg:pt-[11.5625vw]" data-factory-copy>
+      <div class="lg:w-[32.5vw]">
+        <h2 id="application-title" class="text-[28px]/[1.2] font-medium capitalize tracking-[-0.04em] text-brand lg:whitespace-nowrap lg:text-[2.396vw]/[2.917vw]" data-title-reveal data-factory-title>{first.title}</h2>
+        <p class="mt-2 text-sm/[1.6] tracking-[-0.01em] text-silver lg:mt-[0.3125vw] lg:text-[0.9375vw]/[1.25vw] lg:tracking-[-0.02em]" data-factory-text>{first.description}</p>
+      </div>
+      <div class="lg:w-[32.5vw]" data-reveal-block data-reveal-kind="copy">
+        <ul class="flex flex-wrap gap-1.5 lg:flex-nowrap lg:gap-[0.3125vw]" aria-label="Highlights">
+          {first.tags.map(item => <li class="whitespace-nowrap bg-brand px-2 py-0.5 text-xs/4 text-ink-strong lg:px-[0.417vw] lg:py-[0.156vw] lg:text-[0.625vw]/[0.781vw]" data-factory-tag>{item}</li>)}
+        </ul>
+        <dl class="mt-6 flex flex-col gap-2.5 text-sm lg:mt-[2.083vw] lg:gap-[0.521vw] lg:text-[0.729vw]">
+          {first.specs.map((value, i) => (
+            <div class="flex justify-between gap-5 border-b border-white/10 pb-2.5 leading-[17px] lg:gap-[1.042vw] lg:pb-[0.521vw] lg:leading-[0.885vw]">
+              <dt class="shrink-0 text-muted">{['Production', 'Documents', 'Scope'][i]}</dt>
+              <dd class="max-w-[75%] text-right text-silver lg:max-w-[82%]" data-factory-spec>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+    <div class="grid lg:h-[5.208vw] lg:grid-cols-2">
+      <a href="/quality-manufacturing/" class:list={[control, 'bg-line']} data-factory-next><span>NEXT</span><span class="uppercase" data-factory-name>{factorySlides[1].title}</span></a>
+      <a href="/quality-manufacturing/" class:list={[control, 'bg-silver']} data-factory-prev><span>PREV</span><span class="uppercase" data-factory-name>{factorySlides[2].title}</span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Factory slides: NEXT / PREV and a 50px horizontal swipe. Photo and copy fade out (140ms) and back in
+  // (180ms); clicks during a change queue up. Reduced motion switches at once.
+  document.querySelectorAll<HTMLElement>('[data-factory]').forEach(section => {
+    const slides: { title: string; description: string; tags: string[]; specs: string[]; image: string }[] = JSON.parse(section.dataset.factorySlides ?? '[]');
+    if (slides.length < 2) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const photo = section.querySelector<HTMLImageElement>('[data-factory-photo]')!;
+    const copy = section.querySelector<HTMLElement>('[data-factory-copy]')!;
+    const initial = { src: photo.src, srcset: photo.getAttribute('srcset'), sizes: photo.getAttribute('sizes') };
+    let index = 0, busy = false, queued = 0;
+    const select = async (delta: number) => {
+      if (busy) { queued += delta; return; }
+      busy = true;
+      index = (index + delta + slides.length) % slides.length;
+      const slide = slides[index];
+      if (!reduced.matches) await Promise.all([photo, copy].map(node => node.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' }).finished));
+      photo.src = index === 0 ? initial.src : slide.image;
+      for (const key of ['srcset', 'sizes'] as const) {
+        const value = index === 0 ? initial[key] : null;
+        if (value) photo.setAttribute(key, value); else photo.removeAttribute(key);
+      }
+      photo.alt = slide.title;
+      section.querySelector('[data-factory-title]')!.textContent = slide.title;
+      section.querySelector('[data-factory-text]')!.textContent = slide.description;
+      section.querySelectorAll('[data-factory-tag]').forEach((node, i) => node.textContent = slide.tags[i]);
+      section.querySelectorAll('[data-factory-spec]').forEach((node, i) => node.textContent = slide.specs[i]);
+      section.querySelector('[data-factory-next] [data-factory-name]')!.textContent = slides[(index + 1) % slides.length].title;
+      section.querySelector('[data-factory-prev] [data-factory-name]')!.textContent = slides[(index - 1 + slides.length) % slides.length].title;
+      await photo.decode().catch(() => {});
+      [photo, copy].forEach(node => {
+        node.getAnimations().forEach(animation => animation.cancel());
+        if (!reduced.matches) node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180 });
+      });
+      busy = false;
+      if (queued) { const step = queued; queued = 0; select(step); }
+    };
+    section.querySelector('[data-factory-next]')?.addEventListener('click', event => { event.preventDefault(); select(1); });
+    section.querySelector('[data-factory-prev]')?.addEventListener('click', event => { event.preventDefault(); select(-1); });
+    let touch = 0;
+    section.addEventListener('touchstart', event => touch = event.changedTouches[0].clientX, { passive: true });
+    section.addEventListener('touchend', event => { const delta = event.changedTouches[0].clientX - touch; if (Math.abs(delta) > 50) select(delta < 0 ? 1 : -1); }, { passive: true });
+  });
+</script>

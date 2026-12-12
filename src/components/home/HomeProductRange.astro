@@ -1,0 +1,76 @@
+---
+// "Six Product Lines We Make" (confirmed 2026-12-01 .. 12-10): warm grey block; left column with the label,
+// title, 18u description and the 480 x 320 drum photo; right column with the (01)-(06) list on solid rules.
+// Titles and descriptions sit 120u left of their grid column (2026-12-01), the closing note and the button
+// share that edge. Line icons (black outline, 20% fill) are clamp(20px, 28u, 28px) in a 36px column and sway
+// once when the pointer enters them or the row's link has keyboard focus (2026-12-04 / 12-09).
+// Copy comes straight from src/content/home-concise/m02_range.md.
+import Button from '../site/Button.astro';
+import SectionLabel from './SectionLabel.astro';
+import { body, cardTitle, conciseSection, intro, number, sectionTitle } from './type';
+import source from '../../content/home-concise/m02_range.md?raw';
+
+const [heading, description, list, more] = source.trim().split(/\n\n/);
+const title = heading.replace(/^##\s+/, '');
+const products = list.split('\n').map(line => {
+  const match = line.match(/^- \*\*\[([^\]]+)\]\(([^)]+)\)\*\* (.+)$/);
+  if (!match) throw new Error('Unexpected format in concise product range source.');
+  return { title: match[1], href: match[2], text: match[3] };
+});
+// The site's service-icon style: black rounded outlines and 20% black fills.
+const bolt = 'M13 2L4 14H11L10 22L20 9H13L13 2Z';
+const sliders = 'M7 3H11V9H7ZM13 9H17V15H13ZM7 15H11V21H7Z';
+const cord = 'M1.5 7C1.5 1 10.5 1 10.5 7V17C10.5 19 13.5 19 13.5 17V7C13.5 1 22.5 1 22.5 7A1.5 1.5 0 0 1 19.5 7C19.5 5 16.5 5 16.5 7V17C16.5 23 7.5 23 7.5 17V7C7.5 5 4.5 5 4.5 7A1.5 1.5 0 0 1 1.5 7Z';
+const flame = 'M12 2C14 7 19 9 19 14A7 7 0 0 1 5 14C5 11 7 8 9 6C9 10 11 11 12 12C14 10 14 7 12 2Z';
+const icons: { fill: string; outline: string; rails?: string }[] = [
+  { fill: bolt, outline: bolt },
+  { fill: sliders, outline: sliders, rails: 'M3 6H7M11 6H21M3 12H13M17 12H21M3 18H7M11 18H21' },
+  { fill: 'M12 3H19V21H12Z', outline: 'M5 21V3H19V21H5ZM9 7H11M13 7H15M9 11H11M13 11H15M9 15H11M13 15H15M10 21V18H14V21' },
+  { fill: cord, outline: cord },
+  { fill: 'M12 3A9 9 0 0 1 12 21Z', outline: 'M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M8 8V16M12 6V18M16 8V16' },
+  { fill: flame, outline: flame },
+];
+const tail = more.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
+  const match = text.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+  return match ? { text: match[1], href: match[2] } : { text };
+});
+// Row columns: number, copy, icon (phones 40px / 1fr / 28px).
+const row = 'grid grid-cols-[40px_minmax(0,1fr)_28px] gap-3 lg:grid-cols-[minmax(64px,.5fr)_minmax(0,1fr)_36px] lg:gap-6';
+const shift = 'relative lg:-left-[6.25vw]';
+---
+<section id="home-product-scope" class:list={['bg-[#efeeeb] text-ink', conciseSection]} aria-labelledby="range-title">
+  <div class="site-container grid gap-8 lg:grid-cols-[minmax(0,.4fr)_minmax(0,.6fr)] lg:items-start lg:gap-x-[3.333vw] lg:gap-y-[2.083vw]">
+    <header class="flex min-w-0 flex-col items-start lg:row-span-2">
+      <SectionLabel label="Product Range" after="range-title" class="mb-4 lg:mb-[1.042vw]" />
+      <h2 id="range-title" class:list={[sectionTitle, 'mb-3 lg:mb-[0.833vw] lg:max-w-[14ch]']} data-title-reveal>{title}</h2>
+      <p class:list={[intro, 'lg:max-w-[480px]']} data-reveal-block data-reveal-kind="copy">{description}</p>
+      <figure class="mt-6 aspect-[480/320] w-full overflow-hidden bg-[#d9d9d9] lg:mt-[1.667vw] lg:w-[min(100%,480px)]" data-reveal-block data-reveal-kind="image">
+        <img src="/company/finished-power-cable-steel-drum.webp" alt="Finished power cable wound on a steel drum inside the Xinhe workshop" width="480" height="320" loading="lazy" decoding="async" class="size-full object-cover" />
+      </figure>
+    </header>
+
+    <ul class="min-w-0">
+      {products.map((product, i) => (
+        <li class:list={[row, 'group/range border-b border-[#cbc9c4] py-4 text-body first:pt-0 last:border-b-0 last:pb-0 lg:py-6']} data-reveal-card data-own-hover data-reveal-group="home-range">
+          <span class:list={[number, 'pt-0.5 tracking-[-0.02em] text-ink']} aria-hidden="true">({String(i + 1).padStart(2, '0')})</span>
+          <div class:list={['min-w-0', shift]}>
+            <h3 class:list={[cardTitle, 'mb-3 text-ink']}><a href={product.href} class="transition-colors hover:text-brand focus-visible:text-brand">{product.title}</a></h3>
+            <p class:list={[body, 'max-w-[52ch]']}>{product.text}</p>
+          </div>
+          <svg class="group/symbol size-7 shrink-0 justify-self-center text-black lg:size-[clamp(20px,1.458vw,28px)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <g class="origin-center [transform-box:fill-box] motion-safe:group-focus-within/range:animate-sway motion-safe:pointer-fine:group-hover/symbol:animate-sway">
+              <path d={icons[i].fill} fill="currentColor" fill-opacity=".2" stroke="none" />
+              {icons[i].rails && <path d={icons[i].rails} />}
+              <path d={icons[i].outline} />
+            </g>
+          </svg>
+        </li>
+      ))}
+    </ul>
+
+    <div class:list={[row, 'gap-y-6']} data-reveal-block data-reveal-kind="copy">
+      <p class:list={[body, shift, 'col-span-3 lg:col-span-2 lg:col-start-2']}>{tail.map(part => part.href ? <a href={part.href} class="underline underline-offset-4 transition-colors hover:text-brand focus-visible:text-brand">{part.text}</a> : part.text)}</p>
+      <Button href="/products/" label="Explore Our Products" size="home" class:list={[shift, 'col-span-3 w-fit lg:col-span-2 lg:col-start-2 lg:w-full lg:max-w-[482px]']} />
+    </div>
+  </div>
+</section>

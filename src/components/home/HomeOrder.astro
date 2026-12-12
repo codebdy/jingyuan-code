@@ -1,0 +1,120 @@
+---
+// "MOQ, Packing And Per-Order Details" (confirmed 2026-12-01): a warm overview with three orange-dot points, then
+// an orange band with a framed drum photo (grayscale, multiplied) beside two numbered per-order topics.
+// Hover (mouse), click, focus, arrow keys and Home/End switch the topic (selected row black with white text, the
+// detail fades in over 360ms, the last request wins). Without JavaScript the tabs stay hidden and both details
+// show. Request a Cable Quote is black and turns white with black text on hover / focus (2026-12-01 exception).
+// Copy comes from src/content/home-concise/m07_order.md.
+import { Image } from 'astro:assets';
+import Button from '../site/Button.astro';
+import SectionLabel from './SectionLabel.astro';
+import { bodySize, body, cardTitle, conciseSection, intro, number, sectionTitle, tag } from './type';
+import { homePhotos } from '../../data/home-editorial';
+import source from '../../content/home-concise/m07_order.md?raw';
+
+const [heading, description, list, outro] = source.trim().split(/\n\n/);
+const title = heading.replace(/^##\s+/, '');
+const items = list.split('\n').map(line => {
+  const match = line.match(/^- \*\*([^*]+)\*\*: (.+)$/);
+  if (!match) throw new Error('Unexpected concise order source.');
+  return { title: match[1], text: match[2] };
+});
+const links = outro.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
+  const match = text.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+  return match ? { text: match[1], href: match[2] } : { text };
+});
+const line = 'border-[#1d20234d]';
+---
+<section id="home-rfq" class="scroll-mt-[100px] bg-[#f5f0e8] text-ink" aria-labelledby="order-title" data-order-section>
+  <div class={conciseSection}>
+    <div class="site-container">
+      <header class="lg:max-w-[58.333vw]">
+        <SectionLabel label="Order & Packing" after="order-title" class="mb-4 lg:mb-[1.25vw]" />
+        <h2 id="order-title" class:list={[sectionTitle, 'mb-5 lg:mb-6']} data-title-reveal>{title}</h2>
+        <p class:list={[intro, 'lg:max-w-[74ch]']} data-reveal-block data-reveal-kind="copy">{description}</p>
+      </header>
+      <ul class="mt-6 grid gap-6 lg:mt-[3.333vw] lg:grid-cols-3 lg:gap-[3.333vw]">
+        {items.slice(0, 3).map(item => (
+          <li class="relative min-w-0 pl-7 before:absolute before:left-0 before:top-[7px] before:size-3 before:rounded-full before:bg-brand before:content-[''] lg:pl-[1.667vw] lg:before:top-[0.26vw] lg:before:size-[0.729vw]" data-reveal-card data-own-hover data-reveal-group="home-order">
+            <h3 class:list={[cardTitle, 'mb-3 lg:mb-[0.833vw]']}>{item.title}</h3>
+            <p class={body}>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="bg-brand pb-8 pt-4 lg:pb-[3.333vw] lg:pt-[2.083vw]">
+    <div class:list={['site-container grid', 'lg:grid-cols-2']}>
+      <div class:list={['grid border lg:col-span-2 lg:grid-cols-2', line]}>
+        <figure class:list={['relative aspect-[1.2] overflow-hidden border-b lg:aspect-auto lg:min-h-[30.208vw] lg:border-b-0 lg:border-r', line]} data-reveal-block data-reveal-kind="image">
+          <Image src={homePhotos.drums} widths={[480, 960]} sizes="(max-width:1023px) 100vw,44vw" format="webp" quality={84} alt="Finished power cable packed on a steel cable drum inside the workshop" loading="lazy" class="absolute inset-0 size-full object-cover opacity-80 mix-blend-multiply grayscale" />
+          <figcaption class:list={[tag, line, 'absolute inset-x-0 bottom-0 border-t bg-brand px-4 py-3 text-ink lg:px-[1.25vw] lg:py-[0.9375vw]']}>Power cable · Packing confirmed per order</figcaption>
+        </figure>
+        <div class="flex min-w-0 flex-col">
+          <div role="tablist" aria-label="Per-order requirements" aria-orientation="vertical" hidden data-order-tabs>
+            {items.slice(3).map((item, i) => (
+              <button type="button" id={`order-tab-${i}`} role="tab" aria-controls={`order-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+                class:list={[line, 'grid min-h-14 w-full grid-cols-[48px_minmax(0,1fr)_36px] items-stretch border-b text-left text-lg/[1.35] capitalize tracking-[-0.02em] transition-colors duration-300 hover:bg-ink hover:text-white focus-visible:bg-ink focus-visible:text-white focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white aria-selected:bg-ink aria-selected:text-white motion-reduce:transition-none lg:min-h-[3.333vw] lg:grid-cols-[3.75vw_minmax(0,1fr)_2.5vw] lg:text-[1.25vw]/[1.51vw]']} data-reveal-block data-reveal-kind="copy">
+                <span class:list={[number, line, 'flex items-center justify-center border-r']} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="flex items-center px-4 py-3.5 lg:px-[1.25vw] lg:py-[0.833vw]">{item.title}</span>
+                <span class="flex items-center justify-center" aria-hidden="true">↗</span>
+              </button>
+            ))}
+          </div>
+          <div class="flex flex-1 flex-col gap-6 p-4 lg:min-h-[11.458vw] lg:gap-[1.667vw] lg:p-[2.083vw]">
+            {items.slice(3).map((item, i) => (
+              <section id={`order-panel-${i}`} role="tabpanel" aria-labelledby={`order-tab-${i}`} tabindex="0" class="focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ink" data-order-panel>
+                <h3 class:list={[cardTitle, 'mb-3 lg:mb-[1.042vw]']}>{item.title}</h3>
+                <p class={bodySize}>{item.text}</p>
+              </section>
+            ))}
+          </div>
+          <div class:list={[line, 'border-t p-4 lg:px-[2.083vw] lg:py-[1.667vw]']} data-reveal-block data-reveal-kind="copy">
+            <p class={bodySize}>{links.map(part => part.href ? <a href={part.href} class="underline underline-offset-4 transition-colors hover:text-white focus-visible:text-white">{part.text}</a> : part.text)}</p>
+            <Button href="/contact/" label="Request a Cable Quote" variant="invert" size="home" class="mt-4 w-fit lg:mt-[1.458vw] lg:w-full" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { softenSwap } from '../../scripts/motion-feedback';
+  document.querySelectorAll<HTMLElement>('[data-order-section]').forEach(section => {
+    const list = section.querySelector<HTMLElement>('[data-order-tabs]')!;
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role=tab]'));
+    const panels = Array.from(section.querySelectorAll<HTMLElement>('[data-order-panel]'));
+    let selected = -1;
+    const activate = (index: number) => {
+      if (selected === index) return;
+      const initial = selected < 0;
+      selected = index;
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+      if (!initial) softenSwap(panels[index]);
+    };
+    activate(0);
+    list.hidden = false;
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('focus', () => activate(index));
+      tab.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' && matchMedia('(hover:hover)').matches && !panels[selected].contains(document.activeElement)) activate(index);
+      });
+      tab.addEventListener('keydown', event => {
+        let next = index;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault(); tabs[next].focus();
+      });
+    });
+  });
+</script>

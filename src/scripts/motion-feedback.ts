@@ -7,34 +7,15 @@ export function softenSwap(element: HTMLElement | null) {
   void animation.finished.then(() => swaps.delete(element)).catch(() => {});
 }
 
-// Reveal supporting copy and standalone visuals with the existing card preset.
-// Never animate hero backgrounds, image fragments, controls or nested cards twice.
+// Card titles turn orange on hover / focus unless the card defines its own feedback (data-own-hover).
 export function initSectionFeedback() {
-  const cardSelector = '[data-reveal-card],[data-case-card],[data-faq-row],.product-card,.solution-card,.news-card,.process';
+  const cardSelector = '[data-reveal-card],[data-case-card]';
   document.querySelectorAll<HTMLElement>(cardSelector).forEach(card => {
     // data-own-hover: the card defines its own confirmed hover/focus colours (e.g. support service stages).
-    if (!card.querySelector('a,button,[role=button]') || card.matches('[data-faq-row],.process,[data-own-hover]')) return;
+    if (!card.querySelector('a,button,[role=button]') || card.matches('[data-own-hover]')) return;
     card.dataset.cardFeedback = '';
     const title = [...card.querySelectorAll<HTMLElement>('h2,h3,p')].find(node => !node.closest('[data-action]') && (node.textContent?.length ?? 0) < 120 && (parseFloat(node.style.getPropertyValue('--design-font')) || parseFloat(getComputedStyle(node).fontSize)) >= 18);
     if (title) title.dataset.cardFeedbackTitle = '';
-  });
-  document.querySelectorAll<HTMLElement>('[data-home] section h2').forEach(heading => {
-    // The home hero has its own on-load entrance (src/scripts/motion.ts).
-    if (heading.closest(cardSelector + ',form,dialog,[data-home] .hero')) return;
-    const parent = heading.parentElement;
-    [...parent?.children ?? []].forEach(child => {
-      if (!child.matches('p') || (child.textContent?.trim().length ?? 0) < 40) return;
-      (child as HTMLElement).dataset.revealBlock = '';
-      (child as HTMLElement).dataset.revealKind = 'copy';
-    });
-  });
-  document.querySelectorAll<HTMLElement>('[data-home] .hero-photo,[data-home] .application-photo,[data-home] .story-photo').forEach(image => {
-    image.dataset.revealBlock = '';
-    image.dataset.revealKind = 'image';
-  });
-  document.querySelectorAll<HTMLElement>('[data-home] .manufacturing-outro,[data-home] .application-specifications,[data-home] .story-copy > p').forEach(copy => {
-    copy.dataset.revealBlock = '';
-    copy.dataset.revealKind = 'copy';
   });
   // Imported decorative wrappers must not hide their newly interactive images.
   document.querySelectorAll<HTMLElement>('img[tabindex="0"]').forEach(image => {

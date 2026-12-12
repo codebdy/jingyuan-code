@@ -1,0 +1,48 @@
+---
+// "Explore Our Cable Range" (Figma 107:152): #bababa block, full-width description (2026-12-04), a fixed 60px
+// gap to the three product cards, and a bottom padding equal to the side margins (2026-12-10; phones 24px).
+// Each card opens its model page (productPath): image, model, plus and Read More are links and the rest of
+// the card follows the same destination ([data-product-href], site-interactions.ts). The cut-out images keep
+// their artboard crops on desktop (the KVV image is flipped); phones fit them inside the frame (2026-12-07).
+import { Image } from 'astro:assets';
+import Asset from '../Asset.astro';
+import { cardTitle, intro, sectionTitle, tag } from './type';
+import { homeProduct } from '../../data/home-editorial';
+import { getCatalogProducts, productPath } from '../../lib/content';
+
+const products = (await getCatalogProducts()).map(homeProduct);
+// Artboard crops: [image box, image inside the box], by card position.
+const crops = [
+  { box: 'lg:left-[4.948vw] lg:top-[1.302vw] lg:h-[17.865vw] lg:w-[16.458vw]', img: 'lg:left-[11.95%] lg:top-[.23%] lg:h-[86.24%] lg:w-[85.81%]' },
+  { box: 'lg:left-[4.948vw] lg:top-[1.302vw] lg:h-[17.865vw] lg:w-[16.458vw]', img: 'lg:left-[8.56%] lg:top-[-5.64%] lg:h-[84.14%] lg:w-[91.33%]' },
+  { box: '-scale-y-100 lg:left-[5.677vw] lg:top-[3.646vw] lg:h-[14.844vw] lg:w-[15.729vw]', img: 'lg:inset-0 lg:size-full' },
+];
+---
+<section id="products" class="bg-silver pb-6 pt-8 lg:pb-[6.25vw] lg:pt-[9.01vw]" aria-labelledby="products-title">
+  <div class="site-container">
+    <h2 id="products-title" class:list={[sectionTitle, 'text-ink']} data-title-reveal>Explore Our Cable Range</h2>
+    <p class:list={[intro, 'mt-2 lg:mt-[0.3125vw]']} data-reveal-block data-reveal-kind="copy">Explore power and control cable configurations. Send your schedule for other constructions and special models.</p>
+    <p class:list={[intro, 'mt-1 lg:mt-[0.208vw]']} data-reveal-block data-reveal-kind="copy">Illustrative configurations are shown below. Final construction and quantity are confirmed per order.</p>
+    <ul class="mt-[60px] grid gap-4 lg:grid-cols-3 lg:gap-[1.5625vw]">
+      {products.map((product, i) => (
+        <li class="group/product relative cursor-pointer bg-white lg:h-[31.771vw]" id={`product-${product.id}`} data-product-href={productPath(product.slug)} data-reveal-card data-own-hover data-reveal-group="home-products">
+          <div class="relative h-[260px] overflow-hidden bg-[#d9d9d9] lg:h-[13.542vw]">
+            <a href={productPath(product.slug)} aria-label={`View ${product.model}`} class:list={['absolute inset-[48px_32px_20px] lg:inset-auto lg:overflow-hidden', crops[i].box]}>
+              <Image src={product.image} alt={product.imageAlt} class:list={['absolute inset-0 size-full object-contain lg:object-fill transition-[scale] duration-300 group-hover/product:scale-[1.02] group-focus-within/product:scale-[1.02] motion-reduce:transition-none lg:inset-auto lg:max-w-none', crops[i].img]} />
+            </a>
+            <span class:list={[tag, 'absolute left-5 top-5 bg-white px-2 py-0.5 text-body lg:left-[1.042vw] lg:top-[1.042vw] lg:px-[0.417vw] lg:py-[0.156vw]']}>{product.tag}</span>
+            <a href={productPath(product.slug)} aria-label={`View ${product.model} details`} class="absolute bottom-5 right-5 grid size-[34px] place-items-center bg-ink text-[15px] font-light text-white transition-colors hover:bg-brand focus-visible:bg-brand lg:bottom-[1.042vw] lg:right-[1.042vw] lg:size-[1.771vw] lg:text-[0.781vw]">+</a>
+          </div>
+          <div class="p-4 lg:px-[1.042vw] lg:pb-[1.042vw] lg:pt-[1.302vw]">
+            <p class="text-sm/[17px] text-[#999] lg:text-[0.729vw]/[0.885vw]">{product.type}</p>
+            <h3 class="mt-3.5 text-lg/[1.35] font-semibold tracking-[-0.02em] text-black transition-colors duration-200 group-hover/product:text-brand group-focus-within/product:text-brand motion-reduce:transition-none lg:mt-[0.729vw] lg:text-[1.5625vw]/[1.875vw]"><a href={productPath(product.slug)}>{product.model}</a></h3>
+            <dl class="mt-5 flex flex-col gap-2 text-xs text-muted lg:mt-[1.042vw] lg:gap-[0.417vw] lg:text-[0.625vw]">
+              {product.specs.map(([key, value]) => <div class="flex justify-between gap-4 border-b border-line pb-[7px] leading-[15px] lg:pb-[calc(0.417vw-1px)] lg:leading-[0.781vw]"><dt>{key}</dt><dd class="text-right">{value}</dd></div>)}
+            </dl>
+            <a href={productPath(product.slug)} class="group/link mt-4 inline-flex items-center gap-1.5 text-sm tracking-[-0.03em] text-ink transition-colors hover:text-brand focus-visible:text-brand lg:mt-[1.042vw] lg:gap-[0.3125vw] lg:text-[0.729vw]">Read More <span class="inline-flex size-5 items-center justify-center transition-transform duration-200 group-hover/link:translate-x-[3px] group-focus-visible/link:translate-x-[3px] motion-reduce:transition-none lg:size-[1.031vw]"><Asset file="79b79.svg" class="size-3.5 -rotate-45 brightness-0 transition-[filter] group-hover/link:filter-none group-focus-visible/link:filter-none lg:size-[0.729vw]" /></span></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

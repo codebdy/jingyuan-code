@@ -1,0 +1,98 @@
+---
+// Home first screen (Figma 75:29). Desktop: a 1442fr / 478fr grid. Left: the orange title block (960u) with
+// the typewriter title, description, Request a Quote and the cable animation, above the braided-cable video
+// (700u). Right: the grey list of four strengths, bottom aligned with a 47/478 left and bottom inset
+// (confirmed 2026-12-08), the dark product-category panel with model search, and the orange selection-guide link.
+// Phones stack the same content. data-hero-intro gives each first-screen item its entrance delay in ms
+// (src/scripts/motion.ts; hidden before first paint by the inline flag in src/pages/index.astro).
+import Asset from '../Asset.astro';
+import LargeAction from '../site/LargeAction.astro';
+import HeroTitle from './HeroTitle.astro';
+import HeroCable from './HeroCable.astro';
+import { categories } from '../../data/home';
+import home from '../../data/home-concise.json';
+
+const scenarios: [string, string][] = [
+  ['Low-voltage power distribution', categories[0]],
+  ['Control and signal connection', categories[5]],
+  ['Building wiring', categories[3]],
+  ['Low smoke and halogen-free', categories[1]],
+];
+---
+<section class="grid lg:grid-cols-[1442fr_478fr] lg:grid-rows-[50vw_36.458vw]" aria-labelledby="hero-title">
+  <div class="relative flex flex-col items-start overflow-hidden bg-brand px-6 pb-8 pt-[98px] text-ink lg:col-start-1 lg:row-start-1 lg:block lg:p-0">
+    <HeroCable />
+    <div class="contents lg:relative lg:z-[1] lg:ml-[6.25vw] lg:block lg:w-[39.948vw] lg:pt-[9.792vw]">
+      <HeroTitle lines={['Electric Wire and Cable', 'Manufacturer', 'in Hebei, China']} title="Electric Wire and Cable Manufacturer in Hebei, China"
+        class="order-0 w-full max-w-full text-[clamp(30px,7.4vw,58px)]/[1.1] font-medium capitalize tracking-[-0.04em] lg:text-[4.271vw]/[1.08] lg:font-bold lg:tracking-[-0.045em]" />
+      <p class="order-2 mb-4 w-full text-sm/[1.6] tracking-[-0.01em] lg:mb-[9.792vw] lg:ml-[0.286vw] lg:mt-[1.875vw] lg:w-[39.375vw] lg:text-[1.146vw]/[1.5625vw] lg:tracking-[-0.02em]" data-hero-intro="320">{home.hero.description}</p>
+      <LargeAction href="/contact/" label="Request a Quote" variant="banner" size="home" class="order-3" data-hero-intro="460" />
+    </div>
+  </div>
+
+  <div class="relative aspect-[1442/700] overflow-hidden lg:col-start-1 lg:row-start-2 lg:aspect-auto" data-reveal-block data-reveal-kind="image">
+    <video class="absolute inset-0 size-full object-cover" controls muted loop playsinline preload="metadata" poster="/videos/home-braided-cable-poster.webp" aria-label="Braided cable presentation">
+      <source src="/videos/home-braided-cable.mp4" type="video/mp4" /><a href="/videos/home-braided-cable.mp4">Watch the cable video</a>
+    </video>
+  </div>
+
+  <aside class="flex flex-col lg:col-start-2 lg:row-span-2 lg:row-start-1" aria-label="Cable products and selection">
+    <div class="flex flex-col justify-end gap-6 bg-silver pb-[9.83%] pl-[9.83%] pr-[9.83%] pt-6 text-black lg:h-[31.354vw] lg:gap-[1.25vw] lg:pr-0 lg:pt-0">
+      {home.hero.features.map((feature, i) => (
+        <div class="lg:w-[17.448vw]" data-hero-intro={420 + i * 140}>
+          <h2 class="mb-1.5 text-lg/[1.35] capitalize tracking-[-0.02em] lg:mb-[0.3125vw] lg:text-[1.042vw]/[1.25vw]">{feature.title}</h2>
+          <p class="text-sm/[1.6] tracking-[-0.02em] text-body lg:text-[0.781vw]/[0.9375vw]">{feature.text}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="bg-ink p-6 text-[#ececec] lg:h-[45.3125vw] lg:pb-0 lg:pl-[2.448vw] lg:pr-[2.396vw] lg:pt-[3.802vw]" data-hero-intro="1000">
+      <h2 class="text-lg/[1.35] capitalize tracking-[-0.02em] lg:text-[1.042vw]/[1.25vw]">Product Categories</h2>
+      <div class="mt-6 flex flex-col gap-4 lg:mt-[1.5625vw] lg:min-h-[16.146vw] lg:gap-[1.042vw]">
+        {home.categories.map((category, i) => (
+          <details class="group/category" name="product-category" open={i === 0}>
+            <summary class="flex cursor-pointer list-none items-center gap-3 text-[13px]/[18px] tracking-[-0.02em] lg:gap-[1.042vw] lg:text-[0.781vw]/[0.9375vw] [&::-webkit-details-marker]:hidden">
+              <span class="min-w-4 font-light lg:min-w-[1.042vw]">{String(i + 1).padStart(2, '0')}.</span>
+              <span>{category.label}</span>
+              <span class="ml-auto font-light transition-transform group-open/category:-rotate-45 motion-reduce:transition-none" aria-hidden="true">+</span>
+            </summary>
+            <div class="mt-2.5 flex flex-col border border-dashed border-body py-2.5 pl-10 opacity-60 lg:mt-[0.521vw] lg:py-[0.521vw] lg:pl-[2.083vw]">
+              <a href={category.href} class="flex items-center gap-2 text-sm/[17px] font-light tracking-[-0.02em] lg:gap-[0.396vw] lg:text-[0.729vw]/[0.885vw]"><Asset file="c24f2.svg" class="size-3 lg:size-[0.625vw]" />{category.note}</a>
+            </div>
+          </details>
+        ))}
+      </div>
+
+      <div class="mt-6 border-t border-[#4c4c4c99] pt-6 lg:mt-[1.51vw] lg:pt-[1.51vw]" id="selection-guide">
+        <h2 class="text-lg/[1.35] capitalize tracking-[-0.02em] lg:text-[1.042vw]/[1.25vw]">Start by looking for it based on the model or the usage scenario.</h2>
+        <form role="search" class="mt-6 flex h-[50px] gap-1 lg:mt-[1.5625vw] lg:h-[2.604vw] lg:gap-[0.208vw]" action="/products/category/" method="get" data-home-search>
+          <label class="sr-only" for="search-input">Model, product name or keywords</label>
+          <input id="search-input" type="search" name="q" placeholder="Please enter the key words." autocomplete="off"
+            class="min-w-0 flex-1 rounded-none border-0 bg-black px-4 text-sm tracking-[-0.02em] text-[#ececec] placeholder:text-silver focus:shadow-[inset_0_0_0_1px_#4c4c4c] focus:outline-none lg:w-[17.24vw] lg:flex-none lg:px-[0.781vw] lg:text-[0.729vw]" />
+          <button type="submit" aria-label="Search products" class="grid w-[50px] shrink-0 place-items-center bg-brand text-white lg:w-[2.604vw]"><Asset file="13657.svg" class="h-5 w-5 brightness-0 invert lg:h-[1.052vw] lg:w-[1.058vw]" /></button>
+        </form>
+        <p class="mt-2 text-xs/[1.6] font-light tracking-[-0.02em] text-body lg:mt-[0.469vw] lg:text-[0.625vw]/[0.781vw]">Enter the model number, product name or key words, such as YJV, BV, control cable.</p>
+        <ul class="mt-6 flex flex-col items-start gap-2.5 lg:mt-[2.083vw] lg:gap-[0.521vw]">
+          {scenarios.map(([label, category]) => <li><a href={`/products/category/?category=${encodeURIComponent(category)}`} class="block text-left text-sm/[17px] tracking-[-0.02em] text-silver transition-colors hover:text-brand focus-visible:text-brand lg:text-[0.729vw]/[0.885vw]">{label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <a href="/support/" class="group relative flex h-[104px] overflow-hidden bg-brand text-white lg:h-[9.792vw]">
+      <span class="relative z-[1] m-6 text-lg/6 tracking-[-0.03em] lg:mb-0 lg:ml-[2.448vw] lg:mt-[3.646vw] lg:text-[1.042vw]/[1.25vw]">Don't know the model?<br />Check the selection guide.</span>
+      <Asset file="b462c.svg" class="absolute right-[25px] top-[15px] size-[100px] -rotate-45 brightness-0 invert transition-transform duration-200 group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px] motion-reduce:transition-none lg:left-[15.729vw] lg:right-auto lg:top-[0.729vw] lg:size-[8.333vw]" />
+    </a>
+  </aside>
+</section>
+
+<script>
+  // Model search: the icon nudges 3px (220ms, confirmed 2026-11-24) before the results page opens;
+  // reduced motion searches at once. Without JavaScript the form submits natively.
+  document.querySelectorAll<HTMLFormElement>('[data-home-search]').forEach(form => form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const input = form.querySelector<HTMLInputElement>('input')!;
+    const icon = form.querySelector('button img');
+    if (icon?.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) await icon.animate([{ translate: '0 0' }, { translate: '3px 0' }, { translate: '0 0' }], { duration: 220 }).finished.catch(() => {});
+    location.href = `/products/category/?q=${encodeURIComponent(input.value)}`;
+  }));
+</script>

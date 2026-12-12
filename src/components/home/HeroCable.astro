@@ -1,0 +1,28 @@
+---
+// Home first-screen cable animation (confirmed 2026-11-24 / 12-07 / 12-12). The light poster paints first;
+// animated-images.ts swaps in the 1x or 2x animation after page load (rendered width x DPR, 15% slack),
+// pauses it off-screen and keeps the poster with reduced motion or without JavaScript.
+// Desktop: the pre-rotated, trimmed WebP sits at its original place in the 540u x 960u column of the orange
+// first screen. Phones: the cable lies horizontally between the title and the description, left aligned,
+// in an 80px box with 12px above and below.
+import animation1x from '../../assets/optimized/figma/hero-cable-170.webp';
+import animation2x from '../../assets/optimized/figma/hero-cable-340.webp';
+import poster from '../../assets/figma/hero-cable-retina-poster.webp';
+import metadata from '../../data/hero-cable.json';
+
+const { crop, fullWidth, fullHeight } = metadata;
+const placement = [
+  `--cable-left:${crop.left / fullWidth * 100}%`,
+  `--cable-top:${crop.top / fullHeight * 100}%`,
+  `--cable-width:${crop.width / fullWidth * 100}%`,
+  `--cable-height:${crop.height / fullHeight * 100}%`,
+  '--cable-length:min(280px,calc(100vw - 80px))',
+].join(';');
+const sources = JSON.stringify([{ width: animation1x.width, src: animation1x.src }, { width: animation2x.width, src: animation2x.src }]);
+---
+<div class="relative order-1 my-3 h-20 w-(--cable-length) shrink-0 lg:absolute lg:left-[46.979vw] lg:top-0 lg:my-0 lg:h-[50vw] lg:w-[28.125vw]" style={placement} aria-hidden="true">
+  <img src={poster.src} width={animation2x.width} height={animation2x.height} alt=""
+    class="absolute left-1/2 top-1/2 h-(--cable-length) w-auto max-w-none -translate-1/2 rotate-90 object-contain motion-reduce:left-[calc(var(--cable-length)*.3773087071)] lg:left-(--cable-left) lg:top-(--cable-top) lg:h-(--cable-height) lg:w-(--cable-width) lg:translate-none lg:rotate-0 lg:object-fill motion-reduce:lg:left-(--cable-left)"
+    loading="eager" fetchpriority="high" decoding="async" data-asset="hero-cable-retina.webp"
+    data-animated data-animated-poster={poster.src} data-animated-sources={sources} />
+</div>

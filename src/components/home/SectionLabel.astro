@@ -1,0 +1,9 @@
+---
+// Bracketed lead-in label above a home section title, e.g. "(Product Range)" (confirmed 2026-12-01:
+// 12u, grey #585959, no capitals change). `after`: id of the section heading this label follows in the
+// shared title reveal (about 220ms later, src/scripts/motion.ts).
+import { tag } from './type';
+interface Props { label: string; after?: string; class?: string }
+const { label, after, class: className } = Astro.props;
+---
+<p class:list={[tag, 'text-[#585959]', className]} data-title-reveal-after={after}>({label})</p>

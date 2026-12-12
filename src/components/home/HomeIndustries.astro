@@ -1,0 +1,121 @@
+---
+// "Industries We Supply In China" (confirmed 2026-12-01): four rows, one open at a time, the second open
+// first. The open row has the darker warm grey; its panel shows a factory photo, the large customer count,
+// the description and a button. Hover over a title, click, keyboard focus, Up/Down and Home/End switch rows;
+// the panel opens over 440ms (instant with reduced motion). Closed panels are inert. Without JavaScript the
+// rows are native details. Copy comes from src/content/home-concise/m06_record.md.
+import { Image } from 'astro:assets';
+import Button from '../site/Button.astro';
+import SectionLabel from './SectionLabel.astro';
+import { body, cardTitle, conciseSection, intro, number, sectionTitle, tag } from './type';
+import source from '../../content/home-concise/m06_record.md?raw';
+import { homePhotos } from '../../data/home-editorial';
+
+const [heading, description, list, notes] = source.trim().split(/\n\n/);
+const title = heading.replace(/^##\s+/, '');
+const visuals = [
+  { image: homePhotos.factory, alt: 'Factory building and loading entrance in Xinhe, Hebei', href: '/applications/?sector=Building%20%26%20Infrastructure' },
+  { image: homePhotos.extrusion, alt: 'Cable extrusion equipment inside the Xinhe factory', href: '/applications/?sector=Energy%20%26%20Power' },
+  { image: homePhotos.armouring, alt: 'Cabling and armouring equipment inside the Xinhe workshop', href: '/applications/?sector=Industrial%20%26%20Manufacturing' },
+  { image: homePhotos.drums, alt: 'Finished cable on a steel drum inside the Xinhe workshop', href: '/products/' },
+];
+const industries = list.split('\n').map((line, index) => {
+  const match = line.match(/^- \*\*(\d+) (.+)\*\* (.+)$/);
+  if (!match) throw new Error('Unexpected format in concise industry source.');
+  return { count: match[1], title: `${match[1]} ${match[2]}`, description: match[3], ...visuals[index] };
+});
+// Shared two-column grid: number / label column and the content column.
+const columns = 'grid grid-cols-[40px_minmax(0,1fr)] gap-x-4 lg:grid-cols-[minmax(0,.4fr)_minmax(0,.6fr)] lg:gap-x-[3.333vw]';
+---
+<section id="home-industries" class:list={['bg-[#f8f7f1] text-ink', conciseSection]} aria-labelledby="industry-title">
+  <div class="site-container">
+    <header class="mb-6 grid gap-6 lg:mb-[5.208vw] lg:grid-cols-[minmax(0,.4fr)_minmax(0,.6fr)] lg:gap-[3.333vw]">
+      <SectionLabel label="Domestic Supply" after="industry-title" class="lg:pt-[0.417vw]" />
+      <div>
+        <h2 id="industry-title" class:list={[sectionTitle, 'mb-5 lg:mb-6 lg:max-w-[18ch]']} data-title-reveal>{title}</h2>
+        <p class={intro} data-reveal-block data-reveal-kind="copy">{description}</p>
+      </div>
+    </header>
+
+    <ol class="border-b border-[#d4d3c9]" data-industry-list>
+      {industries.map((industry, i) => (
+        <li class="border-t border-[#d4d3c9]" data-reveal-card data-own-hover data-reveal-group="home-industries">
+          <details class="transition-colors duration-[360ms] motion-reduce:transition-none [&[open]:not([data-active=false])]:bg-[#eae9df]" name="home-industry" open={i === 1} data-industry-row>
+            <summary class:list={[columns, 'cursor-pointer list-none p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand lg:p-[1.667vw] [&::-webkit-details-marker]:hidden']} id={`industry-trigger-${i}`} aria-controls={`industry-panel-${i}`}>
+              <span class:list={[number, 'text-[#787974]']} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="block min-w-0">
+                <SectionLabel label="Domestic Customers" class="mb-2 lg:mb-[0.521vw]" />
+                <h3 class={cardTitle}>{industry.title}</h3>
+              </span>
+            </summary>
+            <div class="grid grid-rows-[1fr] opacity-100 transition-[grid-template-rows,opacity] duration-[440ms,360ms] motion-reduce:transition-none data-[open=false]:grid-rows-[0fr] data-[open=false]:opacity-0 print:grid-rows-[1fr]! print:opacity-100!" id={`industry-panel-${i}`} role="region" aria-labelledby={`industry-trigger-${i}`} data-industry-panel>
+              <div class="min-h-0 overflow-hidden">
+                <div class="grid items-end gap-6 px-4 pb-6 lg:grid-cols-[minmax(0,.4fr)_minmax(0,.6fr)] lg:gap-x-[3.333vw] lg:px-[1.667vw] lg:pb-[1.667vw] lg:pt-[1.25vw]">
+                  <figure class="relative aspect-[1.65] w-full overflow-hidden bg-ink after:pointer-events-none after:absolute after:inset-[45%_0_0] after:bg-linear-to-b after:from-transparent after:to-[#000a] after:content-[''] lg:w-[min(100%,20.833vw)]">
+                    <Image src={industry.image} widths={[480, 800]} sizes="(max-width:1023px) 85vw,22vw" format="webp" quality={84} alt={industry.alt} loading="lazy" class="size-full object-cover" />
+                    <figcaption class:list={[tag, 'absolute bottom-4 left-4 z-[1] text-white lg:bottom-[0.833vw] lg:left-[0.833vw]']}>Xinhe, Hebei · Factory</figcaption>
+                  </figure>
+                  <div class="grid min-w-0 items-end gap-6 lg:grid-cols-[minmax(0,1fr)_11.458vw] lg:gap-[1.667vw]">
+                    <div>
+                      <p class="mb-4 flex flex-wrap items-baseline gap-3 text-[72px]/none font-medium tracking-[-0.04em] lg:mb-[1.042vw] lg:gap-[0.833vw] lg:text-[5.208vw]">{industry.count}<span class:list={[tag, 'font-normal']}>Customers in China</span></p>
+                      <p class={body}>{industry.description}</p>
+                    </div>
+                    <Button href={industry.href} label={i === 3 ? 'Explore Our Products' : 'Explore Applications'} size="home" class="w-fit lg:w-full" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </li>
+      ))}
+    </ol>
+
+    <div class:list={[columns, 'mt-8 lg:mt-[2.083vw]']}>
+      <p class:list={[body, 'col-span-2 lg:col-span-1 lg:col-start-2']} data-reveal-block data-reveal-kind="copy">{notes}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // One row open at a time: hover over a title (mouse), click, focus, Up/Down, Home/End. Native details
+  // remain the no-JS fallback; once enhanced every details stays open and the panels animate instead.
+  document.querySelectorAll<HTMLElement>('[data-industry-list]').forEach(list => {
+    const rows = Array.from(list.querySelectorAll<HTMLDetailsElement>('[data-industry-row]'));
+    const triggers = rows.map(row => row.querySelector<HTMLElement>('summary')!);
+    const panels = rows.map(row => row.querySelector<HTMLElement>('[data-industry-panel]')!);
+    let selected = Math.max(0, rows.findIndex(row => row.open));
+    const activate = (index: number) => {
+      selected = index;
+      rows.forEach((row, i) => {
+        const active = i === index;
+        row.dataset.active = String(active);
+        panels[i].dataset.open = String(active);
+        triggers[i].setAttribute('aria-expanded', String(active));
+        panels[i].inert = !active;
+        panels[i].setAttribute('aria-hidden', String(!active));
+      });
+    };
+    rows.forEach(row => row.removeAttribute('name'));
+    activate(selected);
+    rows.forEach(row => row.open = true);
+    triggers.forEach((trigger, index) => {
+      trigger.addEventListener('click', event => { event.preventDefault(); activate(index); });
+      trigger.addEventListener('focus', () => activate(index));
+      trigger.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse' || !matchMedia('(hover:hover)').matches) return;
+        // Keep a keyboard-focused panel available until focus moves to another row.
+        if (panels[selected].contains(document.activeElement)) return;
+        activate(index);
+      });
+      trigger.addEventListener('keydown', event => {
+        let next = index;
+        if (event.key === 'ArrowDown') next = (index + 1) % rows.length;
+        else if (event.key === 'ArrowUp') next = (index + rows.length - 1) % rows.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = rows.length - 1;
+        else return;
+        event.preventDefault(); triggers[next].focus();
+      });
+    });
+  });
+</script>

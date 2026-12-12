@@ -1,0 +1,50 @@
+---
+// "Cable Guides" (Figma 190:350, "Guides" orange since 2026-12-03): dark block, 100u title, subtitle and
+// description beside it with the #bababa Read Selection Guide (orange on hover / focus), then three guide cards
+// between faint white rules. Cards: cover 500:245 (grows 2% on hover / focus), topic tags, title (white on the
+// middle card, orange on hover), summary and the #4c4c4c Read Guide button (orange on hover / focus). The whole
+// card opens the guide ([data-news-href], src/scripts/site-interactions.ts). Phones: single column, bordered cards.
+import { Image } from 'astro:assets';
+import Button from '../site/Button.astro';
+import LargeAction from '../site/LargeAction.astro';
+import { getPosts, postPath } from '../../lib/content';
+
+const guides = (await getPosts('cable-guides')).slice(0, 3);
+const rule = 'border-white/10';
+---
+<section id="news" class="bg-ink py-8 text-[#ececec] lg:pb-[6.927vw] lg:pt-[6.979vw]" aria-labelledby="news-title">
+  <div class="site-container">
+    <div class="flex flex-col items-start gap-6 lg:h-[10.521vw] lg:flex-row lg:items-center lg:justify-between lg:gap-0">
+      <h2 id="news-title" class="text-[28px]/[1.2] font-medium tracking-[-0.04em] text-line lg:text-[5.208vw]/[6.302vw]" data-title-reveal>Cable <span class="text-brand">Guides</span></h2>
+      <div class="lg:w-[27.604vw]">
+        <h3 class="text-lg/[1.35] font-medium tracking-[-0.02em] text-[#999] lg:text-[1.25vw]/[1.25vw]" data-title-reveal-after="news-title">Specify Clearly. Choose the Construction.</h3>
+        <p class="mt-2 text-sm/[1.6] tracking-[-0.02em] text-[#999] lg:mt-[0.521vw] lg:text-[0.9375vw]/[1.25vw]" data-reveal-block data-reveal-kind="copy">Selection notes on insulation, low-smoke materials and fire performance, adapted from your technical specification questions.</p>
+        <LargeAction href={postPath(guides[0].id)} label="Read Selection Guide" variant="silver" size="home" class="mt-6 lg:mt-[2.083vw]" data-reveal-block data-reveal-kind="copy" />
+      </div>
+    </div>
+
+    <div class:list={['mt-6 grid gap-4 lg:mt-[3.125vw] lg:grid-cols-3 lg:gap-0 lg:border-y', rule]}>
+      {guides.map((guide, i) => {
+        const href = postPath(guide.id);
+        return (
+          <article class:list={['group/news relative cursor-pointer border border-[#393c3f] lg:h-[30.26vw] lg:border-0 lg:border-l lg:last:border-r', rule]} data-news-href={href}>
+            <div class="flex h-full flex-col p-4 lg:px-[1.5625vw] lg:py-[1.615vw]" data-reveal-card data-own-hover data-reveal-group="home-guides">
+              <a href={href} aria-label={`Read ${guide.data.title}`} class="block h-[230px] overflow-hidden lg:h-[12.76vw]" tabindex="-1">
+                <Image src={guide.data.cover} widths={[500, 1000]} sizes="(max-width:1023px) 100vw,26vw" format="webp" quality={82} alt={guide.data.coverAlt} loading="lazy" class="size-full object-cover transition-[scale] duration-300 group-hover/news:scale-[1.02] group-focus-within/news:scale-[1.02] motion-reduce:transition-none" />
+              </a>
+              <div class="mt-4 flex justify-between gap-3 text-[10px]/[15px] text-silver lg:mt-[2.083vw] lg:text-[0.625vw]/[0.781vw]">
+                <span class="bg-body px-2 py-[3px] lg:px-[0.417vw] lg:py-[0.156vw]">Selection Notes</span>
+                <span class="bg-body px-2 py-[3px] lg:px-[0.417vw] lg:py-[0.156vw]">{guide.data.topic}</span>
+              </div>
+              <div class:list={['mt-6 lg:mt-[1.25vw]', i === 1 ? 'text-white' : 'text-silver']}>
+                <h3 class="text-lg/[1.35] font-medium tracking-[-0.02em] transition-colors group-hover/news:text-brand lg:text-[1.25vw]/[1.51vw]"><a href={href} class="focus-visible:text-brand focus-visible:outline-none">{guide.data.title}</a></h3>
+                <p class="mt-3.5 text-sm/[1.6] lg:mt-[0.729vw] lg:text-[0.729vw]/[0.885vw]">{guide.data.description}</p>
+              </div>
+              <Button href={href} label="Read Guide" variant="graphite" size="home" class="mt-4 w-full lg:mt-auto" tabindex="-1" />
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

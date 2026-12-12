@@ -1,6 +1,5 @@
-/* Base for pages rewritten in Tailwind (src/layouts/PageLayout.astro). Replaces the old home.css
-   there: Tailwind's preflight reset plus the few variables and dialog styles the shared header,
-   search and media dialogs still rely on. Everything here is layered so utilities always win. */
+/* Base for every page (src/layouts/PageLayout.astro): Tailwind's preflight reset plus the few
+   variables and dialog styles the shared header, search and media dialogs still rely on. Everything here is layered so utilities always win. */
 @import "tailwindcss/preflight.css" layer(base);
 
 :root { --u: calc(100vw / 1920); --orange: #e0452d; --ink: #1d2023; --gray: #bababa; --soft: #ececec; color-scheme: light; }
@@ -25,7 +24,7 @@
   .dialog-contact { display: block; background: var(--ink); color: #fff; margin-top: 28px; padding: 14px; text-align: center; }
   .dialog-contact:is(:hover, :focus-visible) { background: var(--orange); }
 
-  /* Image / certificate preview (#media-dialog in SiteInteractions.astro), same look as design.css. */
+  /* Image / certificate preview (#media-dialog in SiteInteractions.astro). */
   .media-dialog { position: fixed; inset: 0; width: min(1050px, 92vw); max-width: 92vw; height: max-content; max-height: 92vh; margin: auto; padding: 32px; border: 0; overflow: auto; }
   .media-dialog::backdrop { background: #000b; }
   .media-dialog img { display: block; max-width: 100%; max-height: 70vh; width: auto; height: auto; margin: auto; object-fit: contain; }

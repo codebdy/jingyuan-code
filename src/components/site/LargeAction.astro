@@ -2,14 +2,24 @@
 // The 80u-tall call-to-action blocks of the company pages (same shape as the PageBanner action).
 // 'dark': Contact Our Team, black and orange on hover/focus (confirmed 2026-11-25).
 // 'brand': Contact Our Support Team on the photo, orange and black on hover/focus.
-interface Props { href: string; label: string; variant?: 'dark' | 'brand'; class?: string }
-const { href, label, variant = 'dark', class: className } = Astro.props;
+// Home (size 'home', the 255u x 80u artboard block with the label in its lower half):
+// 'banner' Request a Quote stays black and only the arrow moves (confirmed 2026-11-18);
+// 'silver' Read Selection Guide is #bababa with dark text and turns orange (confirmed news exception).
+interface Props { href: string; label: string; variant?: 'dark' | 'brand' | 'banner' | 'silver'; size?: 'default' | 'home'; class?: string; [key: string]: unknown }
+const { href, label, variant = 'dark', size = 'default', class: className, ...rest } = Astro.props;
 const variants = {
-  dark: 'bg-ink-strong hover:bg-brand focus-visible:bg-brand',
-  brand: 'bg-brand hover:bg-ink focus-visible:bg-ink',
+  dark: 'bg-ink-strong text-white hover:bg-brand focus-visible:bg-brand',
+  brand: 'bg-brand text-white hover:bg-ink focus-visible:bg-ink',
+  banner: 'bg-ink text-white',
+  silver: 'bg-silver text-ink hover:bg-brand focus-visible:bg-brand',
 };
+const sizes = {
+  default: 'min-h-11 w-fit items-center gap-3 px-5 py-3 text-sm lg:h-[4.17vw] lg:justify-between lg:px-[0.9vw] lg:py-0 lg:text-lead',
+  home: 'min-h-11 w-fit items-center gap-3 px-4 py-2.5 text-sm/[1.4] lg:h-[4.167vw] lg:w-[13.281vw] lg:items-start lg:justify-between lg:px-[0.885vw] lg:pb-0 lg:pt-[2.135vw] lg:text-[0.9375vw]/normal lg:tracking-[-0.03em]',
+};
+const arrows = { default: 'size-4 lg:size-5', home: 'size-4 lg:mt-[0.052vw] lg:size-[1.042vw]' };
 ---
-<a href={href} class:list={['group inline-flex min-h-11 w-fit items-center gap-3 px-5 py-3 text-sm text-white transition-colors duration-200 lg:h-[4.17vw] lg:justify-between lg:px-[0.9vw] lg:py-0 lg:text-lead', variants[variant], className]} data-action>
+<a href={href} class:list={['group inline-flex transition-colors duration-200', sizes[size], variants[variant], className]} data-action {...rest}>
   <span>{label}</span>
-  <svg class="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px] motion-reduce:transition-none lg:size-5" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.75 7H12.25M7.29167 11.9583L12.25 7L7.29167 2.04167" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class:list={['shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px] motion-reduce:transition-none', arrows[size]]} viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.75 7H12.25M7.29167 11.9583L12.25 7L7.29167 2.04167" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a>

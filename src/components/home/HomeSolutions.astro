@@ -1,0 +1,52 @@
+---
+// "Cable Solutions" (Figma 89:273): 100u title with "Solutions" in orange, then four 420u ruled columns.
+// Each column: sector label and [n], the grey isometric illustration (one sprite, shifted per card), title,
+// three-line description (18u lines, 54u box, confirmed 2026-11-25), tags, two ruled conductor lines and
+// Explore Our Products. Hover / keyboard focus (confirmed 2026-12-10): a 5u orange dot appears before the
+// label, which moves 16u right, the title turns orange and the illustration grows 2%. The rules stay still
+// while the column content rises in.
+import Asset from '../Asset.astro';
+import Button from '../site/Button.astro';
+import { homeSolutions } from '../../data/home-editorial';
+import { tag } from './type';
+
+const label = 'relative block w-fit transition-transform duration-200 before:pointer-events-none before:absolute before:-left-4 before:top-1/2 before:size-[5px] before:-translate-y-1/2 before:bg-brand before:opacity-0 before:transition-opacity before:duration-200 before:content-[""] group-hover/solution:translate-x-4 group-hover/solution:before:opacity-100 group-focus-within/solution:translate-x-4 group-focus-within/solution:before:opacity-100 motion-reduce:transition-none motion-reduce:before:transition-none lg:before:-left-[0.833vw] lg:before:size-[0.26vw] lg:group-hover/solution:translate-x-[0.833vw] lg:group-focus-within/solution:translate-x-[0.833vw]';
+const rule = 'border-b border-line pb-2.5 lg:pb-[0.521vw]';
+---
+<section id="applications" class="bg-white py-8 lg:pb-[7.76vw] lg:pt-[10.052vw]" aria-labelledby="solutions-title">
+  <div class="site-container">
+    <div class="lg:w-[44.531vw]">
+      <h2 id="solutions-title" class="text-[28px]/[1.2] font-medium capitalize tracking-[-0.04em] text-ink lg:text-[5.208vw]/[5.208vw]" data-title-reveal>Cable <span class="text-brand">Solutions</span></h2>
+      <h3 class="mt-3 text-lg/[1.35] capitalize tracking-[-0.02em] text-ink lg:mt-[1.25vw] lg:text-[1.25vw]/[1.5625vw]" data-title-reveal-after="solutions-title">Select by Circuit and Installation.</h3>
+      <p class="mt-3 text-sm/[1.6] tracking-[-0.01em] text-body lg:mt-[0.833vw] lg:text-[0.9375vw]/[1.354vw] lg:tracking-[-0.02em]" data-reveal-block data-reveal-kind="copy">Power and control connections for buildings, industrial equipment, transport and energy projects.</p>
+    </div>
+
+    <ul class="mt-6 grid gap-4 lg:mt-[3.125vw] lg:h-[39.948vw] lg:grid-cols-4 lg:gap-0 lg:border-y lg:border-line">
+      {homeSolutions.map((solution, i) => (
+        <li class="group/solution relative border border-[#eee] lg:border-0 lg:border-l lg:border-line lg:last:border-r lg:before:absolute lg:before:inset-x-0 lg:before:top-[2.552vw] lg:before:h-px lg:before:bg-line lg:before:content-['']" id={`solution-${i + 1}`} data-own-hover>
+          <div class="flex h-full flex-col p-4 lg:px-[1.5625vw] lg:pb-[1.51vw] lg:pt-[0.833vw]" data-reveal-card data-own-hover data-reveal-group="home-solutions">
+            <div class="flex items-center justify-between whitespace-nowrap text-sm/[17px] tracking-[-0.02em] text-body lg:text-[0.729vw]/[0.885vw]">
+              <span class={label}>{solution.label}</span>
+              <span>[ {i + 1} ]</span>
+            </div>
+            <div class="relative mx-auto mt-6 h-[228px] w-[242px] shrink-0 overflow-hidden mix-blend-darken lg:mx-0 lg:ml-[2.5vw] lg:mt-[4.115vw] lg:h-[11.875vw] lg:w-[12.604vw]">
+              <Asset file="4b6a9.png" alt={`${solution.label} illustration`} class="absolute top-[-71.99%] h-[238.6%] w-[449.59%] max-w-none transition-[scale] duration-[440ms] group-focus-within/solution:scale-[1.02] motion-safe:group-hover/solution:scale-[1.02] motion-reduce:scale-100 motion-reduce:transition-none" style={`left: ${solution.offset}`} />
+            </div>
+            <div class="mt-4 lg:mt-[2.604vw]">
+              <h3 class="text-lg/[1.35] font-medium capitalize tracking-[-0.02em] text-black transition-colors duration-[280ms] group-hover/solution:text-brand group-focus-within/solution:text-brand motion-reduce:transition-none lg:whitespace-nowrap lg:text-[1.25vw]/[1.51vw]">{solution.title}</h3>
+              <p class="mt-1.5 line-clamp-3 h-[54px] text-sm/[18px] text-body lg:mt-[0.365vw] lg:h-[2.8125vw] lg:w-[18.49vw] lg:text-[0.729vw]/[0.9375vw]">{solution.description}</p>
+              <ul class="mt-4 flex flex-wrap gap-1.5 lg:mt-[0.885vw] lg:flex-nowrap lg:gap-[0.3125vw]" aria-label="Project types">
+                {solution.tags.map(item => <li class:list={[tag, 'whitespace-nowrap bg-silver px-2 py-0.5 text-white lg:px-[0.417vw] lg:py-[0.156vw]']}>{item}</li>)}
+              </ul>
+              <dl class="mt-4 flex flex-col gap-2.5 text-xs/[15px] text-muted lg:mt-[2.083vw] lg:w-[18.75vw] lg:gap-[0.521vw] lg:text-[0.625vw]/[0.781vw]">
+                <dt class={rule}>Conductor Material: Copper / Aluminium (by model)</dt>
+                <dd class={rule}>Conductor Structure: Single Core / Multi-Core</dd>
+              </dl>
+            </div>
+            <Button href={`/applications/?sector=${encodeURIComponent(solution.label)}`} label="Explore Our Products" size="home" class="mt-6 w-fit lg:mt-auto lg:w-[18.75vw]" />
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

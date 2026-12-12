@@ -17,13 +17,7 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------------- Headings: masked line rise ----------------
 
-const titleSelector = [
-  '#products-title', '#solutions-title', '[data-title-reveal-after]',
-  '#manufacturing-title', '#application-title', '#about-title',
-  '.story-copy h3', '#news-title', '#contact-title', '#home-domestic-title', '#home-resources-title',
-  '.home-concise-content h2',
-  '[data-page-main] [data-title-reveal]',
-].join(',');
+const titleSelector = '[data-page-main] [data-title-reveal], [data-title-reveal-after]';
 const titleExclusions = '#hero-title, dialog, [data-content-reveal-root], [data-counter], [aria-hidden="true"], [data-case-card], [role="button"]';
 
 function initTitles() {
@@ -57,27 +51,11 @@ function initTitles() {
 
 // ---------------- Content: cards, copy and images ----------------
 
-// Home section copy that follows its heading, revealed just after it ('copy').
-const homeCopy = [
-  '.home-product-note', '.selection-guide', '.range-footer', '.industry-outro',
-  '.home-certificate-controls', '.certificate-library-footer', '.about-intro > .action',
-  '#company-story > .text-link', '.order-tabs > button', '.order-enquiry',
-  '.news-heading > div > p', '.news-heading > div > .action',
-  '.home-resources-copy > ul > li', '.home-resources-copy > p',
-  '.contact-intro > .action', '.footer-links > div',
-].map(selector => `[data-home] ${selector}`);
-const contentSelector = [
-  '[data-reveal-card]', '[data-reveal-block]', '[data-case-card]', '[data-faq-row]',
-  '[data-home] .product-card', '[data-home] .solution-card', '[data-home] .news-card',
-  '[data-home] .process', '[data-home] .stat', '[data-home] .contact-information',
-  '.concise-industries li', '.concise-inspection li', '.concise-range li',
-  ...homeCopy,
-].join(',');
+const contentSelector = '[data-reveal-card], [data-reveal-block]';
 
 const isLine = (element: HTMLElement) => {
   const rect = element.getBoundingClientRect();
-  return element.matches('.solution-vertical, .news-vertical') ||
-    (!element.textContent?.trim() && rect.width > 0 && rect.height > 0 && Math.min(rect.width, rect.height) < 3);
+  return (!element.textContent?.trim() && rect.width > 0 && rect.height > 0 && Math.min(rect.width, rect.height) < 3);
 };
 // Figma groups are often display:contents; animate their painted children instead. Divider lines stay put.
 const boxes = (element: HTMLElement): HTMLElement[] => {
@@ -123,16 +101,11 @@ function initContent() {
   const candidates = Array.from(document.querySelectorAll<HTMLElement>(contentSelector))
     .filter(root => !root.closest('header.header, dialog, form, .mobile-banner') && !root.querySelector('h1'));
   const roots = candidates.filter(root => !candidates.some(other => other !== root && other.contains(root)));
-  const copy = homeCopy.join(',');
-  roots.forEach(root => {
-    root.dataset.contentRevealRoot = '';
-    if (!root.dataset.revealKind && root.matches(copy)) root.dataset.revealKind = 'copy';
-  });
+  roots.forEach(root => { root.dataset.contentRevealRoot = ''; });
   if (reduced()) return;
 
   const items = roots.map(root => {
-    const contentOnly = root.matches('.solution-card, .news-card');
-    const targets = contentOnly ? Array.from(root.children).flatMap(child => boxes(child as HTMLElement)) : boxes(root);
+    const targets = boxes(root);
     const box = targets[0]?.getBoundingClientRect();
     return { root, targets, group: root.dataset.revealGroup || root.parentElement || root, top: box ? box.top + scrollY : 0, left: box?.left ?? 0 };
   }).filter(item => item.targets.length);
@@ -163,22 +136,16 @@ function initContent() {
 
 // ---------------- Home first screen ----------------
 
-const heroSequence: [selector: string, delay: number][] = [
-  ['.hero-description', 0.32],
-  ['.hero-copy .banner-action', 0.46],
-  ['.hero-features > div', 0.42],
-  ['.category-panel', 1],
-];
-
+// Items marked data-hero-intro="<delay in ms>" rise in on page load, 1000ms each (description, Request a
+// Quote, the four strengths and the category panel, in that order).
 function initHero() {
   const root = document.documentElement;
   const release = () => delete root.dataset.heroIntroPending;
-  const hero = document.querySelector<HTMLElement>('[data-home] .hero');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-intro]'));
+  const hero = items[0]?.closest('section');
   // A page restored mid-scroll (or opened on an anchor) skips the entrance.
   if (!hero || !('heroIntroPending' in root.dataset) || reduced() || scrollY > hero.offsetHeight / 2) { release(); return; }
-  for (const [selector, delay] of heroSequence) {
-    hero.querySelectorAll<HTMLElement>(selector).forEach((item, index) => reveal(item, 'up', Math.round((delay + index * 0.14) * 1000), 1000));
-  }
+  items.forEach(item => reveal(item, 'up', Number(item.dataset.heroIntro) || 0, 1000));
   // The AOS start state now holds these hidden; drop the pre-paint flag set in the page head.
   release();
 }

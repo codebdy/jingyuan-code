@@ -9,11 +9,4 @@ export const solutions = [
   { label: 'Industrial & Manufacturing', title: 'Industrial Manufacturing', description: 'Provide power and control connection solutions for industrial production lines, manufacturing plants and automation equipment. According to the operating environment, load requirements and control system requirements of different devices, reasonably configure cable specifications and structures to support stable and efficient electrical connections between industrial equipment.', tags: ['Factory', 'Automation', 'Machinery'], offset: '-229.46%', node: '82:127' },
   { label: 'Energy & Power', title: 'Energy And Power System', description: buildingDescription, tags: ['Power Grid', 'Solar', 'Wind'], offset: '-340.86%', node: '82:154' },
 ];
-export const processes = [
-  { title: 'Wire Drawing & Stranding', label: 'Conductor Processing', description: 'Copper or aluminum conductors are drawn and stranded to achieve the required diameter, structure, and electrical characteristics.', tags: '[ Conductor ] · [ Diameter ] ·[ Stranding ]', node: '115:393' },
-  { title: 'Insulation Processing', label: 'Insulation Extrusion', description: 'Insulation materials are extruded around conductors to provide electrical insulation and meet the specified dimensional requirements.', tags: '[ Insulation ] · [ Extrusio ] ·[ Protection ]', node: '115:362' },
-  { title: 'Cabling', label: 'CABLE ASSEMBLY', description: 'Insulated cores are assembled and twisted together according to the cable design to form the required multi-core structure.', tags: '[ Core Assembly ] · [ Twisting ] ·[ Structure ]', node: '115:383' },
-  { title: 'Sheathing', label: 'Sheath Extrusion', description: 'An outer sheath is applied to the cable assembly to provide protection according to the product design and application requirements.', tags: '[ Outer Sheath ] · [ Protection ] ·[ Finishing ]', node: '115:400' },
-  { title: 'Inspection & Testing', label: 'Quality Inspection', description: 'Finished cables undergo applicable inspections and tests to verify compliance with relevant product specifications and quality requirements.', tags: '[ Inspection ] · [ Testing ] ·[ Compliance]', node: '115:433' },
-];
 // Articles moved to src/content/posts/*.md (content collection).

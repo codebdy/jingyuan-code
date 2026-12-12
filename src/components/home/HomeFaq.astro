@@ -1,0 +1,38 @@
+---
+// "Quick Answers. Clear Support." (confirmed 2026-12-01): title and description on the left (683fr), eight
+// bordered question cards on the right (997fr, 12u apart). Native details/summary: one open at a time (shared
+// `name`), the first open, the whole row toggles, 440ms height + fade (::details-content), no transition with
+// reduced motion. The plus/minus is the shared FAQ square without the orange hover (home original). Six answers
+// are drafts marked in src/data/home-concise.json.
+import home from '../../data/home-concise.json';
+import { bodySize, conciseSection, intro, sectionTitle } from './type';
+
+const inline = (value: string) => value.split(/(\[[^\]]+\]\([^)]+\))/).map(text => {
+  const link = text.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+  return link ? { text: link[1], href: link[2] } : { text };
+});
+const motion = '[interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:opacity-0 details-content:transition-[height,opacity,content-visibility] details-content:duration-[440ms] details-content:ease-[cubic-bezier(.25,.6,.3,1)] details-content:[transition-behavior:allow-discrete] open:details-content:h-auto open:details-content:opacity-100 motion-reduce:details-content:transition-none print:details-content:h-auto print:details-content:opacity-100 print:details-content:[content-visibility:visible]';
+const bar = 'absolute left-1/2 top-1/2 h-[1.5px] w-2.5 -translate-1/2 bg-current lg:h-[0.083vw] lg:w-[0.729vw]';
+---
+<section id="home-faq" class:list={['scroll-mt-[100px] bg-white text-ink', conciseSection]} aria-labelledby="faq-title">
+  <div class="site-container grid gap-6 lg:grid-cols-[minmax(0,683fr)_minmax(0,997fr)] lg:items-start lg:gap-0">
+    <header class="min-w-0 lg:pr-[3.333vw]">
+      <h2 id="faq-title" class:list={[sectionTitle, 'mb-3 lg:mb-[0.3125vw]']} data-title-reveal>{home.faqIntro.title}</h2>
+      <p class={intro} data-reveal-block data-reveal-kind="copy">{home.faqIntro.description}</p>
+    </header>
+    <div class="grid min-w-0 gap-3 lg:gap-[0.625vw]">
+      {home.faqs.map((item, i) => (
+        <details name="home-faq" class:list={['group/item min-w-0 border border-line bg-[#fefefe] p-4 lg:py-[1.146vw] lg:pl-[1.458vw] lg:pr-[1.25vw]', motion]} open={i === 0} data-reveal-card data-own-hover data-reveal-group="home-faq">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-left outline-offset-[6px] focus-visible:outline-2 focus-visible:outline-brand lg:min-h-0 lg:gap-[1.25vw] [&::-webkit-details-marker]:hidden">
+            <h3 class="min-w-0 text-lg/[1.35] font-medium tracking-[-0.02em] lg:text-[1.146vw]/[1.2]">{item.question}</h3>
+            <span class="relative size-6 shrink-0 bg-line text-[#1e2329] transition-colors duration-300 group-open/item:bg-[#1e2329] group-open/item:text-white motion-reduce:transition-none lg:size-[1.667vw]" aria-hidden="true">
+              <span class={bar}></span>
+              <span class:list={[bar, 'rotate-90 transition-[scale,opacity] duration-[360ms] group-open/item:scale-x-0 group-open/item:opacity-0 motion-reduce:transition-none']}></span>
+            </span>
+          </summary>
+          <p class:list={[bodySize, 'mt-3 border-t border-[#dedede] pt-3 text-body lg:mt-[0.833vw] lg:pt-[0.833vw]']}>{inline(item.answer).map(part => part.href ? <a href={part.href} class="underline underline-offset-4 transition-colors hover:text-brand focus-visible:text-brand">{part.text}</a> : part.text)}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
