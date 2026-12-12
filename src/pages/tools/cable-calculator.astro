@@ -1,13 +1,14 @@
 ---
-import StandaloneResource from '../../components/StandaloneResource.astro';
+import ResourcePage from '../../components/resources/ResourcePage.astro';
+import ResourceProse from '../../components/resources/ResourceProse.astro';
 ---
-<StandaloneResource title="Cable Size Calculator" eyebrow="Sizing Reference" description="Inputs and scope for a proposed low-voltage armoured cable calculator.">
-  <div class="resource-prose">
-    <p class="resource-note">The supplied material defines a calculator specification. Interactive calculation is not available in this preview.</p>
+<ResourcePage title="Cable Size Calculator" eyebrow="Sizing Reference" description="Inputs and scope for a proposed low-voltage armoured cable calculator.">
+  <ResourceProse>
+    <p class="bg-sand p-4 lg:p-5">The supplied material defines a calculator specification. Interactive calculation is not available in this preview.</p>
     <h2>Prepare your circuit details</h2>
     <p>The specification covers low-voltage multicore armoured copper power cable sizing by load and one-way run length. The required inputs also include the protective device rating, installation method, insulation type, derating factors and allowable voltage drop.</p>
     <ul><li>Design load current and protective device rating</li><li>One-way circuit length and supply voltage</li><li>Installation reference method, ambient conditions and circuit grouping</li><li>PVC or XLPE insulation and equipment terminal-temperature limits</li><li>Allowable voltage drop and destination-market wiring requirements</li></ul>
     <p>The supplied specification requires preliminary results to be checked by a qualified electrical engineer against the applicable local wiring regulations.</p>
     <p><a href="/contact/">Send your cable schedule for specification review</a> or read <a href="/posts/xlpe-vs-pvc-cable/">XLPE versus PVC cable</a>.</p>
-  </div>
-</StandaloneResource>
+  </ResourceProse>
+</ResourcePage>

@@ -104,28 +104,4 @@
  .site [data-home] #home-compliance .home-certificate-card h4{min-height:0;margin:var(--mobile-space-sm) 0 var(--mobile-space-xs)}
  .site [data-home] #home-compliance .home-certificate-card p{margin-bottom:var(--mobile-space-sm)}
  .site [data-home] #home-compliance .home-certificate-pdf{margin-top:0;padding-top:var(--mobile-space-sm);min-height:44px}
- .site .resource-content .guides-grid{gap:var(--mobile-space-md)}
- .site .resource-content .guide-card>div{padding:var(--mobile-space-md)}
- .site .resource-content .guide-card h2{margin:var(--mobile-space-sm) 0}
- .site .resource-content .guide-card span{margin-top:var(--mobile-space-md);min-height:44px;display:inline-flex;align-items:center}
-
- /* News, guides, document lists and privacy pages share the same reading rhythm. */
- .site .news-detail{padding:98px 0 var(--mobile-space-section)}
- .site .article-breadcrumb{margin-bottom:var(--mobile-space-lg)}
- .site .article-header{gap:var(--mobile-space-lg);padding-bottom:var(--mobile-space-lg)}
- .site .article-eyebrow{margin-bottom:var(--mobile-space-sm)}
- .site .article-cover{margin-top:var(--mobile-space-lg)}
- .site .article-reading{margin:var(--mobile-space-lg) 0 var(--mobile-space-section)}
- .site .article-section-label{margin-bottom:var(--mobile-space-sm)}
- .site .article-prose p+p{margin-top:var(--mobile-space-md)}
- .site .article-prose :is(h2,h3){margin:var(--mobile-space-lg) 0 var(--mobile-space-sm)}
- .site .article-back{margin-top:var(--mobile-space-lg);min-height:44px}
- .site .article-pagination{padding-top:var(--mobile-space-lg)}
- .site .article-neighbour{padding:var(--mobile-space-md);gap:var(--mobile-space-md)}
- .site .article-footer{padding:var(--mobile-space-section) 0 var(--mobile-space-lg)}
- .site .article-footer-top{gap:var(--mobile-space-lg);padding-bottom:var(--mobile-space-lg)}
- .site .resource-header{margin-bottom:var(--mobile-space-lg);padding-bottom:var(--mobile-space-lg)}
- .site .resource-content .resource-prose :is(p,ul){margin-bottom:var(--mobile-space-md)}
- .site .resource-content .resource-prose h2{margin:var(--mobile-space-lg) 0 var(--mobile-space-sm)}
- .site .resource-content .resource-note{padding:var(--mobile-space-md);margin-bottom:var(--mobile-space-lg)}
 }

@@ -1,5 +1,8 @@
 ---
-import StandaloneResource from '../components/StandaloneResource.astro';
+import ResourcePage from '../components/resources/ResourcePage.astro';
+import ResourceProse from '../components/resources/ResourceProse.astro';
 import Policy from '../content/home-concise/privacy.md';
 ---
-<StandaloneResource title="Privacy Policy" eyebrow="Client-provided Policy · Preview" description="Client-provided privacy notice for Xinjingyuan quotation enquiries."><div class="resource-prose"><p class="resource-note">The policy below is the supplied operating notice for the enquiry service.</p><Policy /></div></StandaloneResource>
+<ResourcePage title="Privacy Policy" eyebrow="Client-provided Policy · Preview" description="Client-provided privacy notice for Xinjingyuan quotation enquiries.">
+  <ResourceProse><p class="bg-sand p-4 lg:p-5">The policy below is the supplied operating notice for the enquiry service.</p><Policy /></ResourceProse>
+</ResourcePage>

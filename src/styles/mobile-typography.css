@@ -10,9 +10,6 @@
  .site[data-home-concise] .concise-certificate-library{--home-certificate-size:18px}
  .site[data-home-concise] :is(.hero-description,.hero-features p,.section-intro p,.solutions-intro p,.solution-description,.story-copy p,.contact-intro p,.home-product-note,.product-information p,.process p,.manufacturing-outro p,.stat-description,.documents-note,#home-credential-library .home-certificate-card p,.application-copy p,.news-copy p,.concise-faq-row p,.concise-faq-intro>p,.range-description,.home-resources-intro,.home-resources-links p){font-size:14px!important;line-height:1.6!important}
  .site[data-home-concise] :is(.hero-features h3,.product-card h3,.process h3,.solution-copy h3,.news-copy h3,.news-heading h3,.solutions-intro h3,.concise-faq-row button,.order-tabs button,.home-resources-links a){font-size:18px!important;line-height:1.35!important;letter-spacing:-.02em!important}
- .news-detail-body .article-prose{font-size:14px;line-height:1.6}
- .news-detail-body .article-prose :is(h2,h3),.news-detail-body .article-neighbour h2{font-size:18px;line-height:1.35}
- .news-detail-body .article-neighbour.is-unavailable p{font-size:14px}
 }
 
 /* Complete mobile coverage for shared resources, dialogs and original nested text. */
@@ -23,12 +20,6 @@
  .site[data-home-concise] :is(.hero-features h2,.category-panel>h2,.selection-search h2,.stat h3,.contact-information h3,.concise-faq-row h3){font-size:18px!important;line-height:1.35!important}
  .site[data-home-concise] :is(.selection-search p,.news-heading p,.home-resources-copy p,.contact-card-description,.search-status){font-size:14px!important;line-height:1.6!important}
  .site[data-home-concise] .footer-links a,.site[data-home-concise] .contact-information dd{font-size:14px;line-height:1.6}
- .site .resource-header h1{font-size:32px!important;line-height:1.2!important}
- .site .resource-content,.site .resource-content :is(p,ul,ol){font-size:14px!important;line-height:1.6!important}
- .site .resource-content :is(h2,h3,h4){font-size:18px!important;line-height:1.35!important}
- .site .resource-content #home-document-title{font-size:28px!important;line-height:1.2!important}
- .site .resource-content .guide-card span{font-size:14px!important;line-height:1.6!important}
- .news-detail-body .article-neighbour p{font-size:14px;line-height:1.6}
  .site :is(.inquiry-dialog,.navigation-search,.media-dialog) h2{font-size:24px!important;line-height:1.25!important}
  .site :is(.inquiry-dialog,.navigation-search,.media-dialog) p{font-size:14px!important;line-height:1.6!important}
  .site .inquiry-dialog-submit{font-size:14px}

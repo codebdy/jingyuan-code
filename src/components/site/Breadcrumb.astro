@@ -1,0 +1,12 @@
+---
+// Plain-header breadcrumb (blog list, articles, resource pages): grey 12u labels with slashes, links turn orange.
+// The last item is the current page.
+interface Props { items: { label: string; href?: string }[]; class?: string }
+const { items, class: className } = Astro.props;
+---
+<nav aria-label="Breadcrumb" class:list={['flex flex-wrap gap-2.5 text-xs text-muted lg:gap-3 lg:text-[max(0.625rem,0.625vw)]', className]}>
+  {items.map((item, index) => <>
+    {index > 0 && <span aria-hidden="true">/</span>}
+    {item.href ? <a href={item.href} class="transition-colors hover:text-brand focus-visible:text-brand">{item.label}</a> : <span aria-current="page">{item.label}</span>}
+  </>)}
+</nav>

@@ -1,0 +1,7 @@
+---
+// Running text of the resource pages (Markdown or hand-written): 900px reading width, 30px headings,
+// underlined links, bulleted lists.
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<div class:list={['mx-auto max-w-[900px] [&_:is(p,ul)]:mb-6 [&_ul]:list-disc [&_ul]:pl-10 [&_strong]:font-bold [&_h2]:mb-4 [&_h2]:mt-8 [&_h2]:text-lg/[1.35] [&_h2]:font-medium [&_h2]:text-ink lg:[&_h2]:mb-5 lg:[&_h2]:mt-10 lg:[&_h2]:text-[30px]/[1.2] [&_a]:underline [&_a]:underline-offset-4', className]}><slot /></div>

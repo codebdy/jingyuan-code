@@ -22,7 +22,7 @@ const titleSelector = [
   '#manufacturing-title', '#application-title', '#about-title',
   '.story-copy h3', '#news-title', '#contact-title', '#home-domestic-title', '#home-resources-title',
   '.home-concise-content h2',
-  '.news-detail [data-title-reveal]', '[data-page-main] [data-title-reveal]',
+  '[data-page-main] [data-title-reveal]',
 ].join(',');
 const titleExclusions = '#hero-title, dialog, [data-content-reveal-root], [data-counter], [aria-hidden="true"], [data-case-card], [role="button"]';
 

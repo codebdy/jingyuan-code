@@ -7,8 +7,10 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import SiteInteractions from '../components/SiteInteractions.astro';
 // brand: the four company pages (about, quality, certifications, support) use 'Xin Jingyuan' (confirmed 2026-12-04).
-interface Props { title: string; description: string; headerTheme?: 'photo' | 'plain'; brand?: string }
-const { title, description, headerTheme = 'photo', brand = 'Xinjingyuan' } = Astro.props;
+// documentTitle replaces the whole <title> (articles keep "<title> | Xinjingyuan Cable Blog"); the "head" slot adds
+// page-specific head tags such as the list pages' rel=prev/next.
+interface Props { title: string; description: string; headerTheme?: 'photo' | 'plain'; brand?: string; documentTitle?: string }
+const { title, description, headerTheme = 'photo', brand = 'Xinjingyuan', documentTitle } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -16,8 +18,9 @@ const { title, description, headerTheme = 'photo', brand = 'Xinjingyuan' } = Ast
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <slot name="head" />
     <FaviconLinks />
-    <title>{title} | {brand} Cable</title>
+    <title>{documentTitle ?? `${title} | ${brand} Cable`}</title>
   </head>
   <body class="design-body bg-white font-sans text-ink antialiased">
     <div class="site" id="top">

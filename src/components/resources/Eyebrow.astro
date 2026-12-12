@@ -1,0 +1,6 @@
+---
+// Small label with the 6px orange square, above article and resource headings.
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<p class:list={['flex items-center gap-2.5 text-xs text-body before:size-1.5 before:shrink-0 before:bg-brand lg:text-[max(0.625rem,0.625vw)]', className]}><slot /></p>

@@ -1,0 +1,21 @@
+---
+// Text pages under the plain header (privacy, thanks, cable calculator, document library): breadcrumb, orange-square
+// eyebrow, large heading over a hairline, the page content and a Back to Home link. Shared PageLayout and footer.
+import PageLayout from '../../layouts/PageLayout.astro';
+import Breadcrumb from '../site/Breadcrumb.astro';
+import Eyebrow from './Eyebrow.astro';
+import BackLink from './BackLink.astro';
+interface Props { title: string; description: string; eyebrow?: string }
+const { title, description, eyebrow = 'Buyer Resources' } = Astro.props;
+---
+<PageLayout title={title} description={description} headerTheme="plain">
+  <div class="site-container pb-8 pt-6 lg:pb-[6.25vw] lg:pt-[9.58vw]">
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: title }]} class="mb-6 lg:mb-[3.65vw]" />
+    <header class="mb-8 border-b border-[#ddd] pb-6 lg:mb-12 lg:pb-8">
+      <Eyebrow class="mb-3 lg:mb-6">{eyebrow}</Eyebrow>
+      <h1 class="max-w-[24ch] text-[2rem]/[1.2] font-medium tracking-[-0.04em] text-ink lg:text-[clamp(2.25rem,3.33vw,4.75rem)]/[1.1]" data-title-reveal>{title}</h1>
+    </header>
+    <div class="text-sm/[1.6] text-body lg:leading-[1.7]"><slot /></div>
+    <BackLink href="/" label="Back to Home" class="mt-6 lg:mt-11" />
+  </div>
+</PageLayout>

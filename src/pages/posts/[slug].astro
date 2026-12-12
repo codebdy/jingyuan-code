@@ -1,18 +1,16 @@
 ---
-import FaviconLinks from '../../components/FaviconLinks.astro';
-import '@fontsource-variable/inter-tight';
-import '../../styles/home.css';
-import '../../styles/design.css';
-import '../../styles/news-detail.css';
-import SiteHeader from '../../components/SiteHeader.astro';
-import SiteInteractions from '../../components/SiteInteractions.astro';
-import Asset from '../../components/Asset.astro';
-import ArticleFooter from '../../components/posts/ArticleFooter.astro';
+// /posts/<slug>/: one page per Markdown article (kingnod-v2 URL shape). Breadcrumb, orange-square category label,
+// heading rising line by line, meta column (date only when the article has one, category, topic), the cover fading
+// in, then the body at a 900px reading width and the previous/next cards. Previous/next stay within the category;
+// at either end the card shows a disabled state instead of wrapping round.
+import PageLayout from '../../layouts/PageLayout.astro';
+import Breadcrumb from '../../components/site/Breadcrumb.astro';
+import Eyebrow from '../../components/resources/Eyebrow.astro';
+import BackLink from '../../components/resources/BackLink.astro';
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import { displayDate, getPostCategory, getPosts, isoDate, postCategoryPath, postPath, type Post } from '../../lib/content';
 
-// /posts/<slug>/ — one page per Markdown article (kingnod-v2 URL shape); previous/next stay within the category.
 export async function getStaticPaths() {
   const posts = await getPosts();
   return posts.map(post => {
@@ -25,44 +23,63 @@ interface Props { post: Post; previous?: Post; next?: Post }
 const { post, previous, next } = Astro.props;
 const category = await getPostCategory(post.data.category.id);
 const categoryName = category?.data.name ?? '';
+const categoryHref = postCategoryPath(post.data.category.id);
 const { Content } = await render(post);
+const cover = post.data.cover;
+const label = 'text-xs lg:text-[max(0.625rem,0.625vw)]';
+const neighbours = [
+  { item: previous, rel: 'prev', label: 'Previous Article', empty: 'No previous article' },
+  { item: next, rel: 'next', label: 'Next Article', empty: 'No next article' },
+];
+const prose = [
+  'text-sm/[1.6] tracking-[-0.02em] text-body lg:leading-[1.57]',
+  '[&_p+p]:mt-4 lg:[&_p+p]:mt-6',
+  '[&_:is(h2,h3)]:mb-3 [&_:is(h2,h3)]:mt-6 [&_:is(h2,h3)]:text-lg/[1.35] [&_:is(h2,h3)]:font-bold [&_:is(h2,h3)]:text-ink',
+  'lg:[&_:is(h2,h3)]:mb-5 lg:[&_:is(h2,h3)]:mt-10 lg:[&_:is(h2,h3)]:text-[32px]/[1.25]',
+].join(' ');
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="description" content={post.data.description}/>
-    <FaviconLinks/><title>{post.data.title} | Xinjingyuan Cable Blog</title>
-  </head>
-  <body class="news-detail-body">
-    <div class="site" id="top">
-      <SiteHeader theme="plain"/>
-      <main class="news-detail" aria-labelledby="article-title">
-        <div class="container">
-          <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/posts/">Blog</a><span aria-hidden="true">/</span><a href={postCategoryPath(post.data.category.id)}>{categoryName}</a><span aria-hidden="true">/</span><span aria-current="page">Article</span></nav>
-          <article>
-            <header class="article-header">
-              <div><p class="article-eyebrow">{categoryName}</p><h1 id="article-title" data-title-reveal>{post.data.title}</h1></div>
-              <dl class="article-meta">
-                {post.data.publishedAt && <div><dt>Published</dt><dd><time datetime={isoDate(post.data.publishedAt)}>{displayDate(post.data.publishedAt)}</time></dd></div>}
-                <div><dt>Category</dt><dd><a href={postCategoryPath(post.data.category.id)}>{categoryName}</a></dd></div>
-                {post.data.topic && <div><dt>Topic</dt><dd>{post.data.topic}</dd></div>}
-              </dl>
-            </header>
-            <figure class="article-cover" data-reveal-block data-reveal-kind="image"><Image src={post.data.cover} widths={[800,1200,1587].filter(width => width <= post.data.cover.width).concat(post.data.cover.width < 800 ? [post.data.cover.width] : [])} sizes="100vw" format="webp" alt={post.data.coverAlt} loading="eager"/></figure>
-            <div class="article-reading">
-              <p class="article-section-label">{categoryName}</p>
-              <div class="article-prose" data-reveal-block data-reveal-kind="copy"><Content/></div>
-              <a class="article-back" href="/posts/"><span aria-hidden="true">←</span> Back to Blog</a>
-            </div>
-          </article>
-          <nav class="article-pagination" aria-label="Article navigation">
-            {[{item:previous,rel:'prev',label:'Previous Article',empty:'No previous article'},{item:next,rel:'next',label:'Next Article',empty:'No next article'}].map(({item,rel,label,empty})=>item?<a class="article-neighbour" href={postPath(item.id)} rel={rel} data-reveal-card data-reveal-group="article-pagination"><span class="article-neighbour-label">{label}<span class:list={['article-neighbour-arrow',{'is-previous':rel==='prev'}]} aria-hidden="true"><Asset file="6c854.svg"/></span></span><h2>{item.data.title}</h2>{item.data.publishedAt?<time datetime={isoDate(item.data.publishedAt)}>{displayDate(item.data.publishedAt)}</time>:<p>{item.data.topic}</p>}</a>:<div class="article-neighbour is-unavailable" aria-disabled="true" data-reveal-card data-reveal-group="article-pagination"><span class="article-neighbour-label">{label}</span><p>{empty}</p></div>)}
-          </nav>
+<PageLayout title={post.data.title} description={post.data.description} headerTheme="plain" documentTitle={`${post.data.title} | Xinjingyuan Cable Blog`}>
+  <div class="site-container pb-8 pt-6 lg:pb-[6.25vw] lg:pt-[9.58vw]">
+    <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/posts/' }, { label: categoryName, href: categoryHref }, { label: 'Article' }]} class="mb-6 lg:mb-[3.65vw]" />
+    <article aria-labelledby="article-title">
+      <header class="grid gap-6 border-b border-[#ddd] pb-6 lg:grid-cols-[minmax(0,1fr)_15.1vw] lg:items-end lg:gap-[5.21vw] lg:pb-[3.33vw]">
+        <div>
+          <Eyebrow class="mb-3 lg:mb-6">{categoryName}</Eyebrow>
+          <h1 id="article-title" class="text-[42px]/[1.08] font-semibold tracking-[-0.045em] text-ink [overflow-wrap:break-word] lg:max-w-[64.06vw] lg:text-[4.375vw]/[1.06]" data-title-reveal>{post.data.title}</h1>
         </div>
-      </main>
-      <ArticleFooter/>
-    </div>
-    <SiteInteractions/>
-  </body>
-</html>
+        <dl class="flex flex-wrap gap-x-[30px] gap-y-5 text-sm/[1.5] lg:flex-col lg:flex-nowrap lg:gap-6">
+          {post.data.publishedAt && <div><dt class:list={[label, 'mb-[7px] text-muted']}>Published</dt><dd class="text-ink"><time datetime={isoDate(post.data.publishedAt)}>{displayDate(post.data.publishedAt)}</time></dd></div>}
+          <div><dt class:list={[label, 'mb-[7px] text-muted']}>Category</dt><dd class="text-ink"><a href={categoryHref}>{categoryName}</a></dd></div>
+          {post.data.topic && <div><dt class:list={[label, 'mb-[7px] text-muted']}>Topic</dt><dd class="text-ink">{post.data.topic}</dd></div>}
+        </dl>
+      </header>
+      <figure class="mt-6 aspect-[4/3] overflow-hidden bg-[#eee] lg:mt-[2.71vw] lg:aspect-[2.2]" data-reveal-block data-reveal-kind="image">
+        <Image src={cover} widths={[800, 1200, 1587].filter(width => width <= cover.width).concat(cover.width < 800 ? [cover.width] : [])} sizes="100vw" format="webp" alt={post.data.coverAlt} loading="eager" class="size-full object-cover" />
+      </figure>
+      <div class="mx-auto mb-8 mt-6 max-w-[900px] lg:mb-[5.21vw] lg:mt-[4.17vw]">
+        <p class:list={[label, 'mb-3 text-muted lg:mb-[26px]']}>{categoryName}</p>
+        <div class={prose} data-reveal-block data-reveal-kind="copy"><Content /></div>
+        <BackLink href="/posts/" label="Back to Blog" class="mt-6 lg:mt-11" />
+      </div>
+    </article>
+    <nav class="grid gap-4 border-t border-[#ddd] pt-6 lg:grid-cols-2 lg:gap-[1.5625vw] lg:pt-[2.6vw]" aria-label="Article navigation">
+      {neighbours.map(({ item, rel, label: heading, empty }) => item ? (
+        <a href={postPath(item.id)} rel={rel} class="group flex min-w-0 flex-col gap-4 bg-[#eee] p-4 text-ink transition-[background-color,color,translate] duration-[320ms] hover:-translate-y-1 hover:bg-ink hover:text-white focus-visible:-translate-y-1 focus-visible:bg-ink focus-visible:text-white motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:focus-visible:translate-y-0 lg:gap-6 lg:p-[1.82vw]" data-reveal-card data-reveal-group="article-pagination">
+          <span class:list={[label, 'flex items-center justify-between text-[#585959] transition-colors duration-[320ms] group-hover:text-brand group-focus-visible:text-brand']}>
+            {heading}
+            <svg class:list={['size-5 text-black transition-colors duration-[320ms] group-hover:text-brand group-focus-visible:text-brand', rel === 'prev' && 'rotate-180']} viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.75 7H12.25M7.29167 11.9583L12.25 7L7.29167 2.04167" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </span>
+          <h2 class="max-w-[90%] text-lg/[1.35] font-medium tracking-[-0.035em] lg:text-[1.5625vw]/[1.2]">{item.data.title}</h2>
+          {item.data.publishedAt
+            ? <time datetime={isoDate(item.data.publishedAt)} class:list={[label, 'mt-auto text-muted']}>{displayDate(item.data.publishedAt)}</time>
+            : <p class="text-sm/[1.6] lg:text-base/[normal]">{item.data.topic}</p>}
+        </a>
+      ) : (
+        <div class="flex min-w-0 flex-col gap-4 bg-[#f7f7f7] p-4 text-muted lg:gap-6 lg:p-[1.82vw]" aria-disabled="true" data-reveal-card data-reveal-group="article-pagination">
+          <span class:list={[label, 'text-[#585959]']}>{heading}</span>
+          <p class="text-sm/[1.6] lg:text-xl/[normal]">{empty}</p>
+        </div>
+      ))}
+    </nav>
+  </div>
+</PageLayout>

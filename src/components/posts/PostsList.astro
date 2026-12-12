@@ -1,70 +1,73 @@
 ---
-import FaviconLinks from '../FaviconLinks.astro';
-import '@fontsource-variable/inter-tight';
-import '../../styles/home.css';
-import '../../styles/design.css';
-import '../../styles/news-detail.css';
-import '../../styles/posts-list.css';
-import SiteHeader from '../SiteHeader.astro';
-import SiteInteractions from '../SiteInteractions.astro';
-import Asset from '../Asset.astro';
-import ArticleFooter from './ArticleFooter.astro';
+// Article list (/posts/, /posts/<n>/, /posts/categories/<slug>/) in the original news-page card style (Figma 362:1309):
+// header with intro, category chips, a 3-column grid of 500u cards with hairline dividers, 500×245 cover, grey
+// date/category chips (guides without a date show their topic), title, summary and a full-width Read Article bar.
+// Hover or keyboard focus: cover zooms 3%, title and bar turn orange. The whole card follows the article link
+// ([data-news-href] in site-interactions.ts); cover, title and bar are native links.
+import PageLayout from '../../layouts/PageLayout.astro';
+import Breadcrumb from '../site/Breadcrumb.astro';
 import { Image } from 'astro:assets';
 import { displayDate, getPostCategories, isoDate, postCategoryPath, postPath, type Post } from '../../lib/content';
 
-// Article list in the original news-page card style: cover, date/category chips, title, summary, full-width action bar.
 interface Props { title: string; description: string; posts: Post[]; page: number; totalPages: number; basePath: string; activeCategory?: string }
 const { title, description, posts, page, totalPages, basePath, activeCategory } = Astro.props;
 const categories = await getPostCategories();
 const names = new Map(categories.map(category => [category.id, category.data.name]));
 const pageHref = (n: number) => n === 1 ? basePath : `${basePath}${n}/`;
+const crumbs = activeCategory ? [{ label: 'Home', href: '/' }, { label: 'Blog', href: '/posts/' }, { label: title }] : [{ label: 'Home', href: '/' }, { label: 'Blog' }];
+const chip = 'px-3.5 py-2 text-sm/[1.4] transition-colors duration-[240ms] hover:bg-brand hover:text-black focus-visible:bg-brand focus-visible:text-black';
+const arrow = 'M1.75 7H12.25M7.29167 11.9583L12.25 7L7.29167 2.04167';
+const pageArrow = 'grid size-11 place-items-center lg:size-8';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="description" content={description}/>
-    {page > 1 && <link rel="prev" href={pageHref(page - 1)}/>}{page < totalPages && <link rel="next" href={pageHref(page + 1)}/>}
-    <FaviconLinks/><title>{page > 1 ? `${title} – Page ${page}` : title} | Xinjingyuan Cable</title>
-  </head>
-  <body class="news-detail-body">
-    <div class="site" id="top">
-      <SiteHeader theme="plain"/>
-      <main class="news-detail posts-list" aria-labelledby="posts-title">
-        <div class="container">
-          <nav class="article-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span>{activeCategory ? <><a href="/posts/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></> : <span aria-current="page">Blog</span>}</nav>
-          <header class="posts-header">
-            <h1 id="posts-title" data-title-reveal>{title}</h1>
-            <p>{description}</p>
-          </header>
-          <nav class="posts-categories" aria-label="Article categories">
-            <a href="/posts/" aria-current={!activeCategory ? 'page' : undefined}>All</a>
-            {categories.map(category => <a href={postCategoryPath(category.id)} aria-current={activeCategory === category.id ? 'page' : undefined}>{category.data.name}</a>)}
-          </nav>
-          <div class="posts-grid">
-            {posts.map(post => {
-              const href = postPath(post.id);
-              return <article class="post-card" data-news-href={href} data-reveal-card data-reveal-group="posts">
-                <a class="post-card-image" href={href} tabindex="-1" aria-hidden="true"><Image src={post.data.cover} widths={[500, 1000].filter(width => width <= post.data.cover.width)} sizes="(max-width: 800px) 100vw, 33vw" format="webp" alt=""/></a>
-                <div class="post-card-meta">
-                  {post.data.publishedAt ? <time datetime={isoDate(post.data.publishedAt)}>{displayDate(post.data.publishedAt)}</time> : post.data.topic && <span>{post.data.topic}</span>}
-                  <span>{names.get(post.data.category.id)}</span>
-                </div>
-                <h2><a href={href}>{post.data.title}</a></h2>
-                <p>{post.data.description}</p>
-                <a class="post-card-action" href={href} aria-label={`Read ${post.data.title}`}><span>Read Article</span><Asset file="6c854.svg"/></a>
-              </article>;
-            })}
-          </div>
-          {totalPages > 1 && <nav class="posts-pagination" aria-label="Pagination">
-            {page > 1 ? <a class="posts-page-arrow is-previous" href={pageHref(page - 1)} rel="prev" aria-label="Previous page"><Asset file="6c854.svg"/></a> : <span class="posts-page-arrow is-previous" aria-hidden="true"><Asset file="6c854.svg"/></span>}
-            <div>{Array.from({ length: totalPages }, (_, i) => i + 1).map(n => <a href={pageHref(n)} aria-current={n === page ? 'page' : undefined}>{n}</a>)}</div>
-            {page < totalPages ? <a class="posts-page-arrow" href={pageHref(page + 1)} rel="next" aria-label="Next page"><Asset file="6c854.svg"/></a> : <span class="posts-page-arrow" aria-hidden="true"><Asset file="6c854.svg"/></span>}
-          </nav>}
-        </div>
-      </main>
-      <ArticleFooter/>
+<PageLayout title={page > 1 ? `${title} – Page ${page}` : title} description={description} headerTheme="plain">
+  <Fragment slot="head">{page > 1 && <link rel="prev" href={pageHref(page - 1)} />}{page < totalPages && <link rel="next" href={pageHref(page + 1)} />}</Fragment>
+  <div class="site-container pb-8 pt-6 lg:pb-[6.25vw] lg:pt-[9.58vw]">
+    <Breadcrumb items={crumbs} class="mb-6 lg:mb-[3.65vw]" />
+    <header class="grid items-end gap-3 border-b border-line pb-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-8 lg:pb-8">
+      <h1 id="posts-title" class="text-[28px]/[1.1] font-medium tracking-[-0.04em] text-ink lg:text-[clamp(2.25rem,3.33vw,4.75rem)]" data-title-reveal>{title}</h1>
+      <p class="text-sm/[1.6] text-body">{description}</p>
+    </header>
+
+    <nav class="my-6 flex flex-wrap gap-2 lg:mb-10 lg:mt-8" aria-label="Article categories">
+      <a href="/posts/" class:list={[chip, activeCategory ? 'bg-line text-body' : 'bg-ink text-white']} aria-current={!activeCategory ? 'page' : undefined}>All</a>
+      {categories.map(category => <a href={postCategoryPath(category.id)} class:list={[chip, activeCategory === category.id ? 'bg-ink text-white' : 'bg-line text-body']} aria-current={activeCategory === category.id ? 'page' : undefined}>{category.data.name}</a>)}
+    </nav>
+
+    <div class="grid border-l border-t border-line md:grid-cols-2 lg:grid-cols-3">
+      {posts.map(post => {
+        const href = postPath(post.id);
+        return (
+          <article class="group flex min-w-0 cursor-pointer flex-col gap-3 border-b border-r border-line px-4 pb-6 pt-4 lg:gap-[1.25vw] lg:px-[1.5625vw] lg:pb-[2.08vw] lg:pt-[1.5625vw]" data-news-href={href} data-reveal-card data-reveal-group="posts">
+            <a href={href} tabindex="-1" aria-hidden="true" class="block aspect-[500/245] overflow-hidden bg-[#eee]">
+              <Image src={post.data.cover} widths={[500, 1000].filter(width => width <= post.data.cover.width)} sizes="(max-width: 800px) 100vw, 33vw" format="webp" alt="" class="block size-full object-cover transition-[scale] duration-[600ms] ease-reveal group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+            </a>
+            <div class="mt-1 flex flex-wrap gap-2 lg:mt-[0.83vw]">
+              {post.data.publishedAt ? <time datetime={isoDate(post.data.publishedAt)} class="bg-line px-2.5 py-1 text-xs/[1.4] capitalize text-muted lg:text-[max(0.625rem,0.625vw)]">{displayDate(post.data.publishedAt)}</time> : post.data.topic && <span class="bg-line px-2.5 py-1 text-xs/[1.4] capitalize text-muted lg:text-[max(0.625rem,0.625vw)]">{post.data.topic}</span>}
+              <span class="bg-line px-2.5 py-1 text-xs/[1.4] capitalize text-muted lg:text-[max(0.625rem,0.625vw)]">{names.get(post.data.category.id)}</span>
+            </div>
+            <h2 class="text-lg/[1.2] font-medium tracking-[-0.02em] text-ink-strong transition-colors duration-[240ms] group-hover:text-brand group-focus-within:text-brand lg:text-[max(1.125rem,1.25vw)]"><a href={href}>{post.data.title}</a></h2>
+            <p class="line-clamp-3 text-sm/[1.6] text-body lg:-mt-[0.52vw]">{post.data.description}</p>
+            <a href={href} aria-label={`Read ${post.data.title}`} class="mt-auto flex min-h-11 items-center justify-center gap-3 bg-line px-4 py-2 text-sm text-body transition-colors duration-[240ms] group-hover:bg-brand group-hover:text-black group-focus-within:bg-brand group-focus-within:text-black lg:min-h-[max(2.375rem,1.98vw)]">
+              <span>Read Article</span>
+              <svg class="size-3.5 text-black/70 transition-[translate,color] duration-[240ms] group-hover:translate-x-[3px] group-hover:text-black group-focus-within:translate-x-[3px] group-focus-within:text-black motion-reduce:transition-none" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d={arrow} stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+          </article>
+        );
+      })}
     </div>
-    <SiteInteractions/>
-  </body>
-</html>
+
+    {totalPages > 1 && (
+      <nav class="mt-8 flex min-h-[52px] items-center justify-center gap-6 border border-line text-sm lg:mt-[3.125vw] lg:min-h-[3.125vw] lg:gap-[8.85vw]" aria-label="Pagination">
+        {page > 1
+          ? <a href={pageHref(page - 1)} rel="prev" aria-label="Previous page" class:list={[pageArrow, 'text-black transition-colors hover:text-brand focus-visible:text-brand']}><svg class="size-5 rotate-180" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d={arrow} stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+          : <span aria-hidden="true" class:list={[pageArrow, 'text-black opacity-25']}><svg class="size-5 rotate-180" viewBox="0 0 14 14" fill="none"><path d={arrow} stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /></svg></span>}
+        <div class="flex gap-4 lg:gap-[1.04vw]">
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => <a href={pageHref(n)} aria-current={n === page ? 'page' : undefined} class="grid min-h-11 min-w-6 place-items-center text-ink-strong transition-colors hover:text-brand focus-visible:text-brand aria-[current=page]:text-brand lg:min-h-0">{n}</a>)}
+        </div>
+        {page < totalPages
+          ? <a href={pageHref(page + 1)} rel="next" aria-label="Next page" class:list={[pageArrow, 'text-black transition-colors hover:text-brand focus-visible:text-brand']}><svg class="size-5" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d={arrow} stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+          : <span aria-hidden="true" class:list={[pageArrow, 'text-black opacity-25']}><svg class="size-5" viewBox="0 0 14 14" fill="none"><path d={arrow} stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /></svg></span>}
+      </nav>
+    )}
+  </div>
+</PageLayout>
