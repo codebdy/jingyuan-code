@@ -122,7 +122,7 @@ img { display: block; }
 .manufacturing-intro { position: absolute; top: calc(101 * var(--u)); left: 0; }
 .wireframe { position: absolute; inset: 0; opacity: .2; overflow: hidden; }
 .wireframe-base { position: absolute; left: calc(41 * var(--u)); top: calc(31 * var(--u)); width: calc(1771.307 * var(--u)); height: calc(1608.526 * var(--u)); display: flex; align-items: center; justify-content: center; }
-.wireframe-base img { width: calc(1552 * var(--u)); height: calc(873 * var(--u)); flex: none; transform: rotate(-35.24deg); object-fit: cover; }
+.wireframe-base img, .wireframe-base video { width: calc(1552 * var(--u)); height: calc(873 * var(--u)); flex: none; transform: rotate(-35.24deg); object-fit: cover; }
 .wireframe-invert { position: absolute; width: calc(872.998 * var(--u)); height: calc(1552 * var(--u)); background: #fff; mix-blend-mode: difference; left: calc(490.1545 * var(--u)); top: calc(59.2625 * var(--u)); transform: rotate(54.76deg); }
 .wireframe-mask { position: absolute; background: #eee; transform: rotate(-33.35deg); }
 .mask-1 { width: calc(1822.395 * var(--u)); height: calc(391 * var(--u)); left: calc(-374.9915 * var(--u)); top: calc(198.195 * var(--u)); }
@@ -171,7 +171,7 @@ img { display: block; }
 .stat-description { font-size: calc(14 * var(--u)); line-height: calc(17 * var(--u)); letter-spacing: calc(-.28 * var(--u)); width: calc(400 * var(--u)); color: #4c4c4c; margin-top: calc(14 * var(--u)); }
 .about-story-area { position: relative; height: calc(965 * var(--u)); }
 .about-background { position: absolute; left: calc(-122 * var(--u)); top: calc(-1 * var(--u)); width: calc(1923 * var(--u)); height: calc(966 * var(--u)); opacity: .2; overflow: hidden; }
-.about-background img { position: absolute; width: 89.3%; height: 100%; left: 10.68%; top: -4.5%; }
+.about-background img, .about-background video { position: absolute; width: 89.3%; height: 100%; left: 10.68%; top: -4.5%; }
 .story-column { position: relative; left: calc(520 * var(--u)); width: calc(640 * var(--u)); height: calc(965 * var(--u)); padding-top: calc(144 * var(--u)); display: flex; flex-direction: column; align-items: center; background: #ffffff1a; backdrop-filter: blur(calc(5.4 * var(--u))); }
 .story-top-line { position: absolute; left: 0; top: calc(-3 * var(--u)); width: calc(640 * var(--u)); height: calc(3 * var(--u)); }
 .story-vertical { position: absolute; width: calc(1393 * var(--u)); height: calc(1 * var(--u)); top: calc(-430 * var(--u)); transform: rotate(90deg); transform-origin: top left; }

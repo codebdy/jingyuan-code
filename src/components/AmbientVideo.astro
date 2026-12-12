@@ -1,0 +1,15 @@
+---
+import type { ImageMetadata } from 'astro';
+// Decorative looping background clip that replaces a heavy GIF. Muted videos are played only
+// while in view (and never with reduced motion) by site-interactions; preload="none" means
+// hidden instances, such as on mobile, download nothing.
+const clips = import.meta.glob<string>('../assets/optimized/figma/*.mp4', { eager: true, query: '?url', import: 'default' });
+const posters = import.meta.glob<{ default: ImageMetadata }>('../assets/optimized/figma/*-poster.webp', { eager: true });
+interface Props { name: string; width: number; height: number; }
+const { name, width, height } = Astro.props;
+const src = clips[`../assets/optimized/figma/${name}.mp4`];
+const poster = posters[`../assets/optimized/figma/${name}-poster.webp`]?.default;
+if (!src || !poster) throw new Error(`Missing ambient video: ${name}`);
+---
+<video src={src} poster={poster.src} width={width} height={height} muted loop playsinline preload="none"
+  disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-asset={`${name}.mp4`}></video>

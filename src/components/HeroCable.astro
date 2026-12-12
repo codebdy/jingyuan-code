@@ -1,5 +1,6 @@
 ---
-import animation from '../assets/figma/hero-cable-retina.webp';
+import animation1x from '../assets/optimized/figma/hero-cable-170.webp';
+import animation2x from '../assets/optimized/figma/hero-cable-340.webp';
 import poster from '../assets/figma/hero-cable-retina-poster.webp';
 import metadata from '../data/hero-cable.json';
 
@@ -10,14 +11,13 @@ const placement={
   '--cable-width':`${crop.width/fullWidth*100}%`,
   '--cable-height':`${crop.height/fullHeight*100}%`,
 };
+// The light poster paints first; animated-images swaps in the 1x or 2x animation after page load.
+const sources=JSON.stringify([{width:animation1x.width,src:animation1x.src},{width:animation2x.width,src:animation2x.src}]);
 ---
 <div class="hero-cable" aria-hidden="true" style={placement}>
   <div class="hero-cable-frame">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset={poster.src}/>
-      <img src={animation.src} width={animation.width} height={animation.height} alt=""
-        loading="eager" fetchpriority="high" decoding="async" data-asset="hero-cable-retina.webp"
-        data-animated data-animated-poster={poster.src}/>
-    </picture>
+    <img src={poster.src} width={animation2x.width} height={animation2x.height} alt=""
+      loading="eager" fetchpriority="high" decoding="async" data-asset="hero-cable-retina.webp"
+      data-animated data-animated-poster={poster.src} data-animated-sources={sources}/>
   </div>
 </div>
