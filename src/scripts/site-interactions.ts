@@ -10,6 +10,7 @@ import { initAnimatedImages, preloadAmbientVideos } from './animated-images';
 import { initMotion } from './motion';
 import { initProductMedia } from './product-media';
 import { initCertificateCarousels } from './certificate-carousel';
+import { initCaseFilters } from './case-filters';
 import { initProductSectionRange } from './product-section-range';
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -56,7 +57,6 @@ function selectCatalogCategory(value:string){
 }
 if(cards.length&&query.get('category'))selectCatalogCategory(query.get('category')!);
 document.querySelectorAll<HTMLButtonElement>('[data-category-filter]').forEach(button=>button.addEventListener('click',()=>{const value=resolveProductCategory(button.dataset.categoryFilter!)??button.dataset.categoryFilter!;selectCatalogCategory(value);const url=new URL(location.href);url.searchParams.set('category',value);url.searchParams.delete('q');history.replaceState(null,'',url);}));
-document.querySelectorAll<HTMLButtonElement>('[data-case-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-case-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));const words=normalize(button.dataset.caseFilter!).split(' ').filter(w=>w.length>2);document.querySelectorAll<HTMLElement>('[data-case-card]').forEach(card=>card.hidden=!words.every(w=>normalize(card.dataset.caseCard??'').includes(w)));const visible=Array.from(document.querySelectorAll<HTMLElement>('[data-case-card]')).filter(c=>!c.hidden).length;const grid=document.querySelector<HTMLElement>('[data-node-id=\"242:434\"]');if(grid)grid.hidden=visible===0;let status=document.querySelector<HTMLElement>('.case-filter-status');if(!status&&canvas){status=document.createElement('p');status.className='case-filter-status';status.setAttribute('role','status');status.style.cssText='position:absolute;left:calc(120 * var(--u));top:calc(995 * var(--u));width:calc(1680 * var(--u));padding:calc(40 * var(--u));font-size:calc(18 * var(--u));background:white';(canvas.firstElementChild??canvas).append(status);}if(status){status.hidden=visible>0;status.textContent='No case studies in this category are currently available.';}if(innerWidth>800&&canvas){const delta=visible?0:2144;const footer=document.querySelector<HTMLElement>('[data-node-id=\"271:368\"]');if(footer)footer.style.top=`calc(${3521-delta} * var(--u))`;canvas.style.height=`calc(${4871-delta} * var(--u))`;['243:435','244:447'].forEach(id=>{const n=document.querySelector<HTMLElement>(`[data-node-id=\"${id}\"]`);if(n)n.hidden=!visible;});}const url=new URL(location.href);url.searchParams.set('sector',button.dataset.caseFilter!);history.replaceState(null,'',url);}));
 initFaq();
 // Enquiry forms post to /api/ask-for-quote; drafts are kept in the session until a send succeeds.
 const enquiryKeys:Record<string,string>={'name':'name','full-name':'name','email':'email','email-address':'email','company':'company','company-name':'company','mobile':'mobile','phone-whatsapp':'mobile','message':'message'};
@@ -107,7 +107,7 @@ document.querySelectorAll<HTMLElement>('[data-news-href],[data-category-href]').
 });
 
 // A single page of supplied records does not create fictitious additional pages.
-document.querySelectorAll<HTMLElement>('[data-pagination]').forEach(nav=>{const buttons=Array.from(nav.querySelectorAll<HTMLButtonElement>('[data-page-button]'));buttons.forEach(button=>{const number=Number(button.dataset.pageButton);if(number>1){button.disabled=true;button.setAttribute('aria-disabled','true');}else{button.setAttribute('aria-current','page');button.addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('page','1');history.replaceState(null,'',u);(cards[0]??canvas)?.scrollIntoView({behavior:motion(),block:'start'});});}});});
+document.querySelectorAll<HTMLElement>('[data-pagination]').forEach(nav=>{const buttons=Array.from(nav.querySelectorAll<HTMLButtonElement>('[data-page-button]'));buttons.forEach(button=>{const number=Number(button.dataset.pageButton);if(number>1){button.disabled=true;button.setAttribute('aria-disabled','true');}else{button.setAttribute('aria-current','page');button.addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('page','1');history.replaceState(null,'',u);(nav.closest<HTMLElement>('[data-pagination-target]')??cards[0]??canvas)?.scrollIntoView({behavior:motion(),block:'start'});});}});});
 
 initCertificateTabs();
 
@@ -131,7 +131,7 @@ if(productSectionNav){
 }
 // Missing PDFs are reported explicitly instead of downloading a fabricated file.
 document.querySelectorAll<HTMLAnchorElement>('a[href*="request=datasheet"]').forEach(link=>link.addEventListener('click',event=>{if(!modal||!title||!image||!content)return;event.preventDefault();title.textContent='Product Data Sheet';image.hidden=true;content.replaceChildren();const p=document.createElement('p');p.textContent='This data sheet is not available for download. Please contact our team to request the document.';content.append(p);modal.querySelectorAll<HTMLElement>('[data-gallery-prev],[data-gallery-next],#media-download').forEach(n=>n.hidden=true);const inquiry=modal.querySelector<HTMLAnchorElement>('[data-preview-inquiry]');if(inquiry)inquiry.href='/contact/?request=datasheet'+(currentModel?'&product='+encodeURIComponent(currentModel):'');modal.showModal();}));
-if(page==='applications'&&query.get('sector')){const term=normalize(query.get('sector')!);const choice=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-case-filter]')).find(b=>{const label=normalize(b.dataset.caseFilter??'');return label===term||term.startsWith(label);});choice?.click();}
+initCaseFilters();
 initSectionFeedback();
 initMotion();
 initCertificateCarousels();

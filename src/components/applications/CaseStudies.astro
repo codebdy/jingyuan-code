@@ -1,0 +1,60 @@
+---
+// "Case Studies" heading, intro, the four sector filters, the 3 x 3 bordered case grid and pagination.
+// Filters ([data-case-filters], src/scripts/case-filters.ts): native buttons with aria-pressed; selected
+// orange #E0452D with dark text, others #E8E8E8 / #4C4C4C. A filter shows only the cases of that sector,
+// with a status line instead of the grid and pagination when there are none; ?sector=<label> preselects
+// one (links from the home, about and footer pages; "Transportation & Mobility" matches Transportation).
+// Pagination: the supplied records fill one page; 2, 3 and 8 stay disabled as in the artboard.
+import CaseCard, { type CaseStudy } from './CaseCard.astro';
+
+interface Props { sectors: string[]; selected: string }
+const { sectors, selected } = Astro.props;
+
+const tags = ['Residential buildings', 'public buildings', 'infrastructure projects'];
+const description = 'Provide cable selection references for residential, commercial buildings and public facilities, meeting the power distribution and installation requirements of different building scenarios.';
+const specs = ['Building power distribution, indoor wiring, public facility power supply', 'Building Wires / Low Voltage Power Cables / LSZH Cables', 'Rated voltage, conductor material, insulating material, laying method'];
+// The artboard repeats one building example; each column keeps its own photograph.
+const photos = [
+  { image: '/retouched/5d1e6976ab9f-b9ea2.webp', alt: 'Cable drums wound with orange, green and white building wires' },
+  { image: '/retouched/10a40f06e8ab-e48f5.webp', alt: 'Power cables and fittings on utility poles beside a residential building' },
+  { image: '/retouched/7a59b47cb6e5-82fea.webp', alt: 'Multi-core power cable with coloured conductors on a cable reel' },
+];
+const cases: CaseStudy[] = Array.from({ length: 9 }, (_, i) => ({
+  sector: 'Building & Infrastructure', ...photos[i % 3], tags, title: 'Building & Construction Solutions', description, specs, href: '/applications/project/',
+}));
+const arrow = 'M2.5 10H17.5M10.4167 17.0833L17.5 10L10.4167 2.91667';
+const pages = [1, 2, 3, '...', 8];
+---
+<section class="site-container pb-16 pt-8 lg:pb-[8.44vw] lg:pt-[4.43vw]" aria-labelledby="case-studies-title">
+  <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+    <h1 id="case-studies-title" class="text-h2 font-medium tracking-[-0.04em] text-ink" data-title-reveal>Case Studies</h1>
+    <p class="text-sm text-body lg:max-w-[36.35vw] lg:text-lead" data-reveal-block>We are committed to delivering dependable cable solutions through quality-focused manufacturing, consistent performance, and professional service.</p>
+  </div>
+
+  <div class="mt-6 flex flex-wrap gap-2 lg:mt-[2.19vw] lg:gap-[0.52vw]" role="group" aria-label="Filter case studies by sector" data-case-filters data-reveal-block>
+    {sectors.map(sector => (
+      <button
+        type="button"
+        class="min-h-11 bg-line px-4 text-sm text-body transition-colors duration-300 hover:text-ink aria-pressed:bg-brand aria-pressed:text-ink-strong motion-reduce:transition-none lg:min-h-0 lg:px-[1.04vw] lg:py-[0.52vw] lg:text-base lg:leading-[0.94]"
+        aria-pressed={String(sector === selected)}
+        data-case-filter={sector}
+      >{sector}</button>
+    ))}
+  </div>
+
+  <div class="mt-8 scroll-mt-24 lg:mt-[2.66vw]" data-pagination-target>
+    <ul class="grid border-l border-t border-[#363636]/10 sm:grid-cols-2 lg:grid-cols-3" aria-label="Case studies" data-case-list>
+      {cases.map(item => <CaseCard item={item} />)}
+    </ul>
+    <p class="border border-[#363636]/10 p-6 text-base text-ink lg:p-[2.08vw] lg:text-lead" role="status" hidden data-case-status>No case studies in this category are currently available.</p>
+    <nav class="flex h-14 items-center justify-center gap-10 border-x border-b border-[#363636]/10 text-sm text-ink-strong lg:h-[3.125vw] lg:gap-[8.85vw]" aria-label="Case study pages" data-case-pagination>
+      <svg class="size-5 rotate-180 text-body lg:size-[1.04vw]" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={arrow} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <div class="flex items-center lg:gap-[1.04vw]" data-pagination>
+        {pages.map(page => typeof page === 'number'
+          ? <button type="button" class="grid min-h-11 min-w-8 place-items-center disabled:cursor-default disabled:opacity-45 aria-[current=page]:text-brand lg:min-h-0 lg:min-w-0" aria-label={`Page ${page}`} aria-current={page === 1 ? 'page' : undefined} disabled={page > 1} data-page-button={page}>{page}</button>
+          : <span class="grid min-w-8 place-items-center lg:min-w-0" aria-hidden="true">{page}</span>)}
+      </div>
+      <svg class="size-5 text-brand lg:size-[1.04vw]" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d={arrow} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </nav>
+  </div>
+</section>

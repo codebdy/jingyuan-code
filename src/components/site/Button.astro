@@ -3,9 +3,9 @@
 // the footer enquiry button is the confirmed grey exception. The arrow nudges 3px on hover.
 import type { HTMLAttributes } from 'astro/types';
 type Props = (HTMLAttributes<'a'> & HTMLAttributes<'button'>) & {
-  href?: string; label: string; variant?: 'dark' | 'gray'; type?: 'button' | 'submit'; class?: string;
+  href?: string; label: string; variant?: 'dark' | 'gray'; type?: 'button' | 'submit'; class?: string; arrowClass?: string;
 };
-const { href, label, variant = 'dark', type = 'button', class: className, ...rest } = Astro.props;
+const { href, label, variant = 'dark', type = 'button', class: className, arrowClass, ...rest } = Astro.props;
 const Tag = href ? 'a' : 'button';
 const variants = {
   dark: 'h-11 lg:h-[max(2.375rem,1.98vw)] gap-3 px-6 bg-ink text-white hover:bg-brand focus-visible:bg-brand text-sm',
@@ -20,7 +20,7 @@ const variants = {
   {...rest}
 >
   <span>{label}</span>
-  <svg class:list={['size-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px] motion-reduce:transition-none']} viewBox="0 0 14 14" fill="none" aria-hidden="true">
+  <svg class:list={['size-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] group-focus-visible:translate-x-[3px] motion-reduce:transition-none', arrowClass]} viewBox="0 0 14 14" fill="none" aria-hidden="true">
     <path d="M1.75 7H12.25M7.29167 11.9583L12.25 7L7.29167 2.04167" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
   </svg>
 </Tag>

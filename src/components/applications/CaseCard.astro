@@ -1,0 +1,31 @@
+---
+// One case study: 500 x 300u photo, sector tags, title, a three-line description clamp (18px lines,
+// 54px box, confirmed 2026-11-25), three ruled specification lines and the full-width
+// "Explore Our Products" button into /applications/project/. Hover / keyboard focus inside the card:
+// title and button turn orange, the arrow nudges 3px (data-own-hover: no generic title feedback).
+import Button from '../site/Button.astro';
+
+export interface CaseStudy {
+  sector: string; image: string; alt: string; tags: string[]; title: string; description: string; specs: string[]; href: string;
+}
+interface Props { item: CaseStudy }
+const { item } = Astro.props;
+---
+<li class="group/case flex border-b border-r border-[#363636]/10 p-4 lg:p-[1.56vw]" data-case-card data-case-sector={item.sector} data-reveal-card data-reveal-group="application-cases" data-own-hover>
+  <article class="flex w-full flex-col">
+    <img src={item.image} alt={item.alt} class="aspect-[5/3] w-full object-cover object-center" loading="lazy" />
+    <div class="mt-5 flex flex-col gap-4 lg:mt-[2.08vw] lg:gap-[1.25vw]">
+      <ul class="flex flex-wrap gap-1.5 lg:gap-[0.31vw]" aria-label="Project types">
+        {item.tags.map(tag => <li class="bg-[#ececec] px-2 py-0.5 text-xs capitalize text-ink-strong lg:px-[0.42vw] lg:py-[0.16vw] lg:text-[max(0.625rem,0.625vw)]">{tag}</li>)}
+      </ul>
+      <div class="flex flex-col gap-3 lg:gap-[0.73vw]">
+        <h2 class="text-lg/[1.3] font-medium tracking-[-0.04em] text-ink transition-colors duration-300 group-hover/case:text-brand group-focus-within/case:text-brand motion-reduce:transition-none lg:text-title">{item.title}</h2>
+        <p class="line-clamp-3 h-[54px] text-sm/[18px] text-muted">{item.description}</p>
+        <ul class="mt-2 border-t border-black/10 text-sm/[18px] text-muted lg:mt-[0.31vw] lg:w-[96%]">
+          {item.specs.map(spec => <li class="border-b border-black/10 py-2 lg:py-[0.52vw]">{spec}</li>)}
+        </ul>
+      </div>
+    </div>
+    <Button href={item.href} label="Explore Our Products" class="mt-6 w-full group-hover/case:bg-brand group-focus-within/case:bg-brand lg:mt-[2.97vw]" arrowClass="group-hover/case:translate-x-[3px] group-focus-within/case:translate-x-[3px]" />
+  </article>
+</li>

@@ -1,0 +1,18 @@
+---
+// Applications & Case Studies (/applications/), rewritten from the applications.json artboard into Tailwind
+// components. The case study detail (/applications/project/) is still rendered by [...page].astro.
+import PageLayout from '../../layouts/PageLayout.astro';
+import ApplicationsBanner from '../../components/applications/ApplicationsBanner.astro';
+import CaseStudies from '../../components/applications/CaseStudies.astro';
+
+const sectors = ['Building & Infrastructure', 'Industrial & Manufacturing', 'Transportation', 'Energy & Power'];
+// The artboard's selected sector; ?sector= switches it on load (src/scripts/case-filters.ts).
+const selected = 'Industrial & Manufacturing';
+---
+<PageLayout
+  title="Applications and Case Studies"
+  description="Applications and Case Studies — Xinjingyuan Cable products, manufacturing and professional service."
+>
+  <ApplicationsBanner sector={selected} />
+  <CaseStudies sectors={sectors} selected={selected} />
+</PageLayout>
