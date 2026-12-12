@@ -736,3 +736,9 @@
 
 - 用户要求主导航加 Home，每项精简为一个单词。顺序按采购浏览路径：Home · About · Products + · Applications · Quality · Blog · Support · Contact（原 About Xinjingyuan、Applications And Case Studies、Quality Manufacturing、News、Service Support）。用户认为 Quality 比 Manufacturing 更有吸引力；News 改称 Blog。
 - 页面路径与手机二级菜单入口不变；左上角 Logo 继续返回首页，手机菜单中 Home 为直接链接、无展开按钮。
+
+## 2026-12-12 询价表单对齐 kingnod-v2
+
+- 用户要求导航询价弹窗的字段、布局和数据逻辑都按 `D:\workspace\kingnod-v2`。字段改为 Full Name、Email Address*、Phone / WhatsApp、Company、Message*（去掉 Product Model；产品页打开时留言自动带入 `Product: 型号`）。标签在灰色输入框内左侧，留言标签在框内顶部；隐私提示和链接、Send Message 按钮靠右，配色字体保持本站黑灰橙。
+- 全站询盘表单（弹窗、联系页、服务页、产品详情）统一 POST JSON 到 `/api/ask-for-quote`。该接口为同源代理，带 `RXCMS_SITE_KEY` 转交 rxcms `/api/v1/forms/contact`：校验邮箱和留言必填、姓名缺省用邮箱前缀，蜜罐字段 `phone` 静默成功，非询盘模型字段按标签并入留言，转交访客 IP/UA 和来源页。成功后清空草稿并进入 `/thanks/`（不进 sitemap），失败显示错误并保留输入。
+- 为此加 `@astrojs/vercel` 适配器：页面仍全部静态生成，只有 `/api/*` 是函数。`RXCMS_API_BASE`、`RXCMS_SITE_KEY` 本机放 `.env`（不提交），线上在 Vercel 环境变量配置；服务端只读 `process.env`，密钥不进浏览器和构建产物。原 `PUBLIC_INQUIRY_ENDPOINT` 停用。

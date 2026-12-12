@@ -5,15 +5,18 @@ import '../styles/inquiry-dialog.css';
 <dialog id="navigation-inquiry" class="inquiry-dialog" aria-labelledby="navigation-inquiry-title">
   <button class="dialog-close" type="button" aria-label="Close inquiry">×</button>
   <h2 id="navigation-inquiry-title">Send An Inquiry.</h2>
-  <form data-inquiry-form data-draft-key="jingyuan-navigation-inquiry" data-endpoint={import.meta.env.PUBLIC_INQUIRY_ENDPOINT}>
+  <!-- Fields, order and inline labels follow kingnod-v2's enquiry form; it posts to /api/ask-for-quote. -->
+  <form data-inquiry-form data-draft-key="jingyuan-navigation-inquiry" data-success-href="/thanks/">
     <div class="inquiry-dialog-fields">
-      <label>Full Name <span aria-hidden="true">*</span><input name="full-name" data-field="Full Name" autocomplete="name" required /></label>
-      <label>Email Address <span aria-hidden="true">*</span><input name="email-address" data-field="Email Address" type="email" autocomplete="email" required /></label>
-      <label>Company Name<input name="company-name" data-field="Company Name" autocomplete="organization" /></label>
-      <label>Product Model<input name="product-model" data-field="Product Model" placeholder="YJV, MI, KVV…" /></label>
-      <label class="inquiry-dialog-message">Message <span aria-hidden="true">*</span><textarea name="message" data-field="Message" rows="4" required></textarea></label>
+      <label class="inquiry-field"><span>Full Name</span><input name="name" data-field="Full Name" autocomplete="name" /></label>
+      <label class="inquiry-field"><span>Email Address<b aria-hidden="true">*</b></span><input name="email" data-field="Email Address" type="email" autocomplete="email" required /></label>
+      <label class="inquiry-field inquiry-field--wide"><span>Phone / WhatsApp</span><input name="mobile" data-field="Phone / WhatsApp" type="tel" autocomplete="tel" /></label>
+      <label class="inquiry-field inquiry-field--wide"><span>Company</span><input name="company" data-field="Company" autocomplete="organization" /></label>
+      <label class="inquiry-field inquiry-field--message"><span>Message<b aria-hidden="true">*</b></span><textarea name="message" data-field="Message" rows="6" required></textarea></label>
     </div>
-    <button class="inquiry-dialog-submit" type="submit"><span>Submit Inquiry</span><Asset file="6c854.svg" /></button>
+    <div class="inquiry-honeypot" aria-hidden="true"><input type="text" name="phone" tabindex="-1" autocomplete="off" /></div>
+    <p class="inquiry-privacy">Your details stay private. <a href="/privacy/">Privacy Policy</a></p>
+    <div class="inquiry-dialog-actions"><button class="inquiry-dialog-submit" type="submit"><span>Send Message</span><Asset file="6c854.svg" /></button></div>
   </form>
 </dialog>
 <script>

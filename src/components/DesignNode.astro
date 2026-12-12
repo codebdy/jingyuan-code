@@ -20,7 +20,7 @@ if(isNewsImage){attrs.href=newsPath(newsArticle!.title);attrs['aria-label']=`Rea
 if(newsArticle&&attrs['data-news-card']!==undefined)attrs['data-news-href']=newsPath(newsArticle.title);
 if(newsArticle&&attrs['data-action']!==undefined){attrs.href=newsPath(newsArticle.title);attrs['aria-label']=`Read ${newsArticle.title}`;}
 if(isBackTop){attrs.href='#top';attrs['aria-label']='Back to top';attrs['data-back-top']='';}
-if(attrs['data-inquiry-form']!==undefined&&import.meta.env.PUBLIC_INQUIRY_ENDPOINT)attrs['data-endpoint']=import.meta.env.PUBLIC_INQUIRY_ENDPOINT;
+if(attrs['data-inquiry-form']!==undefined)attrs['data-success-href']='/thanks/';
 const classes=isText?'':['dnode',className,node.style?.position==='absolute'?'dn-absolute':'',node.style?.display==='contents'?'dn-contents':'',node.style?.maskImage?'dn-mask':'',node.tag==='div'&&node.style?.background&&!node.children?.length?'dn-paint':''];
 const children=isText?[]:newsArticle&&node.tag==='p'&&node.children?.length===1&&node.children[0]==='Explore Our Products'?['Read Article']:node.children??[];
 const isSelectionGlyph=['280:3','280:48','280:55','280:62','280:69','280:76'].includes(attrs['data-node-id']);

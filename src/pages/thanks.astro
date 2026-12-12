@@ -1,0 +1,13 @@
+---
+import StandaloneResource from '../components/StandaloneResource.astro';
+import Action from '../components/Action.astro';
+// Destination after a successful enquiry (same flow and copy as kingnod-v2's /thanks). Kept out of the sitemap.
+---
+<StandaloneResource title="Thank You" eyebrow="Enquiry Received" description="Thank you for your enquiry. Our team will review your requirements and get back to you as soon as possible.">
+  <div class="resource-prose">
+    <h2>Thank you for your enquiry</h2>
+    <p>We have received your message. Our team will review your requirements and get back to you as soon as possible.</p>
+    <div class="thanks-actions"><Action href="/" label="Return to Home" /><Action href="/products/" label="Explore Our Products" /></div>
+  </div>
+</StandaloneResource>
+<style>.thanks-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}</style>

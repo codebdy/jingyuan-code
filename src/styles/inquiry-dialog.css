@@ -2,14 +2,22 @@
 .inquiry-dialog::backdrop{background:#000b}
 .inquiry-dialog h2{margin:0 32px 28px 0;font-size:32px;line-height:1.15;letter-spacing:-.045em;font-weight:700}
 .inquiry-dialog .dialog-close{position:absolute;right:14px;top:10px;width:32px;height:32px;font-size:28px;line-height:1;display:grid;place-items:center}
-.inquiry-dialog-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.inquiry-dialog label{display:block;font-size:14px;line-height:1.4}
-.inquiry-dialog label>span{color:var(--orange)}
-.inquiry-dialog :is(input,textarea){display:block;width:100%;min-width:0;margin-top:8px;padding:13px 14px;border:0;border-radius:0;background:#f2f2f2;color:#1d2023;font:inherit;font-size:16px;line-height:1.4;box-shadow:none}
-.inquiry-dialog :is(input,textarea):focus{outline:1px solid #4c4c4c;outline-offset:0}
-.inquiry-dialog textarea{resize:vertical;min-height:110px;max-height:240px}
-.inquiry-dialog-message{grid-column:1/-1}
-.inquiry-dialog-submit{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin-top:24px;padding:12px 20px;background:#1d2023;color:#fff;font-size:16px;transition:background-color .24s ease,color .24s ease}
+.inquiry-dialog-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+/* Inline labels (kingnod-v2 "label-inline"): the label sits inside the grey field, the input fills the rest. */
+.inquiry-field{position:relative;display:flex;align-items:center;min-width:0;background:#f2f2f2;cursor:text}
+.inquiry-field>span{flex:none;padding-left:14px;color:#1d2023;opacity:.7;font-size:14px;line-height:1.4;white-space:nowrap;pointer-events:none}
+.inquiry-field>span b{margin-left:4px;color:var(--orange);font-weight:400}
+.inquiry-dialog .inquiry-field :is(input,textarea){display:block;flex:1;width:100%;min-width:0;margin:0;padding:13px 14px;border:0;border-radius:0;background:transparent;color:#1d2023;font:inherit;font-size:16px;line-height:1.4;box-shadow:none;outline:none}
+.inquiry-field:focus-within{outline:1px solid #4c4c4c;outline-offset:0}
+.inquiry-field--wide,.inquiry-field--message{grid-column:1/-1}
+.inquiry-field--message{flex-direction:column;align-items:stretch}
+.inquiry-field--message>span{padding-top:12px}
+.inquiry-dialog .inquiry-field textarea{resize:vertical;min-height:132px;max-height:260px;padding-top:6px}
+.inquiry-honeypot{display:none}
+.inquiry-privacy{margin:16px 0 0;color:#4c4c4c;font-size:14px;line-height:1.5}
+.inquiry-privacy a{color:var(--orange);text-decoration:underline;text-underline-offset:2px}
+.inquiry-dialog-actions{display:flex;justify-content:flex-end}
+.inquiry-dialog-submit{display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px;margin-top:20px;padding:12px 48px;background:#1d2023;color:#fff;font-size:16px;transition:background-color .24s ease,color .24s ease}
 .inquiry-dialog-submit img{width:16px;height:16px;filter:brightness(0) invert(1);transition:translate .24s ease}
 .inquiry-dialog-submit:is(:hover,:focus-visible){background:var(--orange);color:#000}
 .inquiry-dialog-submit:is(:hover,:focus-visible) img{filter:brightness(0);translate:3px 0}
@@ -19,5 +27,5 @@
 .inquiry-dialog[open]{animation:inquiry-enter .28s ease-out}
 html:has(.inquiry-dialog[open]){overflow:hidden}
 @keyframes inquiry-enter{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
-@media(max-width:800px){.inquiry-dialog{width:calc(100vw - 32px);max-height:calc(100dvh - 32px);padding:28px 24px}.inquiry-dialog h2{font-size:28px;margin-bottom:24px}.inquiry-dialog-fields{grid-template-columns:1fr;gap:16px}}
+@media(max-width:800px){.inquiry-dialog{width:calc(100vw - 32px);max-height:calc(100dvh - 32px);padding:28px 24px}.inquiry-dialog h2{font-size:28px;margin-bottom:24px}.inquiry-dialog-fields{grid-template-columns:1fr;gap:12px}.inquiry-dialog-actions{display:block}.inquiry-dialog-submit{width:100%}}
 @media(prefers-reduced-motion:reduce){.inquiry-dialog[open]{animation:none}.inquiry-dialog-submit,.inquiry-dialog-submit img{transition:none}.inquiry-dialog-submit:is(:hover,:focus-visible) img{translate:none}}
