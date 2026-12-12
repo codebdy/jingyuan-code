@@ -1,0 +1,43 @@
+---
+// Selection guide on the full-width orange band (843u on the artboard): "Need Help Choosing The Right Cable?"
+// (100u/500) with its description on the left (855u), the six selection steps and "Explore Our Products" on the
+// right (276u, 224u gap). Steps: black 36u circles joined by short dotted grey lines, 20u/500 labels; they
+// enter one after another from 1 to 6 (confirmed 2026-11-25, shared card preset).
+// Digits are centred optically (confirmed 2026-11-25): each Inter Tight 400 digit gets its own measured
+// correction, applied inside a fixed 36px typesetting box that is then scaled with the design unit (--u),
+// so fractional font sizes never move the baseline. Phones (--u = 1px) use the same rule.
+import LargeAction from '../site/LargeAction.astro';
+
+const steps = [
+  { label: 'Application Requirements', x: -0.0415, y: 0.0455 },
+  { label: 'Rated Voltage', x: -0.0111, y: -0.0224 },
+  { label: 'Conductor Material', x: -0.0382, y: -0.0121 },
+  { label: 'Insulation Type', x: -0.0265, y: -0.0213 },
+  { label: 'Installation Environment', x: -0.0058, y: -0.002 },
+  { label: 'Applicable Standards', x: 0.0094, y: -0.0098 },
+];
+---
+<section class="bg-brand lg:mt-[7.29vw]" aria-labelledby="selection-guide-title" id="selection-guide">
+  <div class="site-container flex flex-col gap-8 py-8 lg:flex-row lg:gap-[11.67vw] lg:pb-[8.49vw] lg:pt-[5.52vw]">
+    <div class="flex flex-col gap-3 lg:w-[44.53vw] lg:gap-[1.25vw]">
+      <h2 id="selection-guide-title" class="text-[1.75rem]/[1.1] font-medium capitalize tracking-[-0.04em] text-ink lg:text-[5.21vw]/[1]" data-title-reveal>Need Help Choosing the Right Cable?</h2>
+      <p class="text-sm text-body lg:text-lead lg:leading-[1.45] lg:tracking-[-0.02em]" data-reveal-block>Explore our range of cable products designed for power transmission, electrical installation, industrial control, and specialized application requirements.</p>
+    </div>
+    <div class="flex flex-col gap-8 lg:w-[14.375vw] lg:gap-[1.98vw]">
+      <ol class="flex flex-col" aria-label="Selection steps">
+        {steps.map((step, i) => (
+          <li class="flex flex-col" data-reveal-card data-reveal-group="selection-steps">
+            <div class="flex items-center gap-6 lg:gap-[1.25vw]">
+              <span class="relative size-9 shrink-0 rounded-full bg-black text-white lg:size-[1.875vw]" aria-hidden="true">
+                <span class="absolute left-1/2 top-1/2 -ml-[18px] -mt-[18px] flex size-9 items-center justify-center text-base font-normal leading-none [transform:scale(calc(var(--u)/1px))_translate(var(--dx),var(--dy))]" style={`--dx:${step.x}em;--dy:${step.y}em`}>{i + 1}</span>
+              </span>
+              <span class="text-lg/[1.35] font-medium tracking-[-0.02em] text-ink-strong lg:whitespace-nowrap lg:text-[max(0.875rem,1.04vw)]/[1.2]"><span class="sr-only">Step {i + 1}: </span>{step.label}</span>
+            </div>
+            {i < steps.length - 1 && <span class="my-2.5 ml-[17.5px] block h-7 w-px bg-[repeating-linear-gradient(to_bottom,#868686_0_2px,transparent_2px_4px)] [mask-image:linear-gradient(to_bottom,#000,transparent)] lg:my-[0.52vw] lg:ml-[0.91vw] lg:h-[1.46vw]" aria-hidden="true"></span>}
+          </li>
+        ))}
+      </ol>
+      <LargeAction href="/products/" label="Explore Our Products" class="whitespace-nowrap text-[#e8e8e8] hover:bg-ink-strong! focus-visible:bg-ink-strong! lg:w-[13.28vw] lg:text-[max(0.875rem,0.94vw)]" />
+    </div>
+  </div>
+</section>

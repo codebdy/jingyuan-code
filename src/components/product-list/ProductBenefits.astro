@@ -1,0 +1,27 @@
+---
+// "Quality Built into Every Cable." with the four benefit cells: 4 x 420u columns, 194u tall, #ececec rules
+// on every side; 40u line icon, 24u/500 #4c4c4c title and 14u/18u #868686 description (320u wide).
+const benefits = [
+  { icon: '/figma/26e468b79ffb-852f3.svg', title: 'Quality Assurance', text: 'Quality-focused manufacturing and inspection processes.' },
+  { icon: '/figma/39016c357364-4b591.svg', title: 'Manufacturing Expertise', text: 'Considering installation environments and operational conditions.' },
+  { icon: '/figma/b2c9fbc5eca0-4ba5e.svg', title: 'Product Diversity', text: 'A range of products for different application needs.' },
+  { icon: '/figma/9c30ac0ef4a3-6cb6a.svg', title: 'Professional Support', text: 'Product information and selection assistance for customers.' },
+];
+---
+<section class="site-container py-8 lg:pb-0 lg:pt-[7.29vw]" aria-labelledby="product-benefits-title">
+  <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+    <h2 id="product-benefits-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong" data-title-reveal>Quality Built into Every Cable.</h2>
+    <p class="text-sm text-body lg:max-w-[36.35vw] lg:text-lead lg:tracking-[-0.02em]" data-reveal-block>Through professional manufacturing, careful material selection, and consistent quality control, Xinjingyuan Cable focuses on delivering dependable cable products for diverse applications.</p>
+  </div>
+  <ul class="mt-8 grid border-l border-t border-[#ececec] sm:grid-cols-2 lg:mt-[2.08vw] lg:grid-cols-4">
+    {benefits.map(item => (
+      <li class="flex flex-col gap-3 border-b border-r border-[#ececec] p-4 lg:min-h-[10.1vw] lg:gap-[0.73vw] lg:px-[2.71vw] lg:pb-[1.04vw] lg:pt-[2.5vw]" data-reveal-card data-reveal-group="product-benefits">
+        <img src={item.icon} alt="" class="size-8 object-contain object-left lg:size-[1.875vw]" loading="lazy" />
+        <div class="flex flex-col gap-2 lg:max-w-[16.67vw] lg:gap-[0.73vw]">
+          <h3 class="text-lg/[1.35] font-medium tracking-[-0.02em] text-body lg:text-title/[1]">{item.title}</h3>
+          <p class="text-sm/[18px] text-muted">{item.text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

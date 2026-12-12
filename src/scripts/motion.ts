@@ -132,7 +132,7 @@ function initContent() {
   if (reduced()) return;
 
   const items = roots.map(root => {
-    const contentOnly = root.matches('.solution-card, .news-card, [data-application-card]');
+    const contentOnly = root.matches('.solution-card, .news-card');
     const targets = contentOnly ? Array.from(root.children).flatMap(child => boxes(child as HTMLElement)) : boxes(root);
     const box = targets[0]?.getBoundingClientRect();
     return { root, targets, group: root.dataset.revealGroup || root.parentElement || root, top: box ? box.top + scrollY : 0, left: box?.left ?? 0 };

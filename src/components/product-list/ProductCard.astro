@@ -1,0 +1,57 @@
+---
+// Product list card (/products/category/), 397u wide on desktop: a 260u #d9d9d9 photo panel (white category
+// chip linking to its category list, the cut-out product photo at its artboard place, cropped by the panel,
+// 34u dark "+" in the corner) over the white 1px #ececec bordered spec area (type, model, ruled specification
+// rows, text-style Read More with its diagonal arrow).
+// Hover anywhere on the card or keyboard focus inside it (confirmed 2026-11-24): the "+" background and the
+// model turn orange #E0452D; nothing else changes (Read More turns orange only on its own hover/focus).
+// Image, model, "+" and Read More are native links to productPath; the model link also covers the card.
+// Phones (confirmed 2026-12-07): the photo is contained in the panel with a 24px inset.
+// data-product-* hooks are read by src/scripts/product-filter.ts (category filter and model search).
+import { productPath } from '../../data/product-links';
+import { productCategoryPath } from '../../data/product-categories';
+
+export interface ProductCardItem {
+  model: string; type: string; category: string; image: string; alt: string; search: string;
+  // Photo box inside the 397 x 260u panel, in percent of the panel (artboard crop).
+  crop: { left: number; top: number; width: number; height: number };
+  flip?: boolean;
+  specs: [string, string][];
+}
+interface Props { item: ProductCardItem }
+const { item } = Astro.props;
+const href = productPath(item.model);
+const label = `View ${item.model} details`;
+const crop = `--x:${item.crop.left}%;--y:${item.crop.top}%;--w:${item.crop.width}%;--h:${item.crop.height}%`;
+---
+<li class="group/product relative flex flex-col border border-[#ececec] bg-white p-4 lg:border-0 lg:bg-transparent lg:p-0" data-product-card data-product-model={item.model} data-product-category={item.category} data-product-search={item.search} data-reveal-card data-reveal-group="product-list" data-own-hover>
+  <div class="relative h-[260px] overflow-hidden bg-[#d9d9d9] lg:h-auto lg:aspect-[397/260]">
+    <a href={href} class="relative z-10 block size-full" tabindex="-1" aria-label={label}>
+      <img src={item.image} alt={item.alt} style={crop} class:list={[item.flip && '-scale-y-100', "absolute inset-0 size-full object-contain p-6 lg:inset-auto lg:left-(--x) lg:top-(--y) lg:h-(--h) lg:w-(--w) lg:max-w-none lg:object-fill lg:p-0"]} loading="lazy" />
+    </a>
+    <a href={productCategoryPath(item.category)} class="absolute left-3 top-3 z-10 bg-white px-2 py-0.5 text-xs text-body transition-colors hover:text-brand focus-visible:text-brand lg:left-[1.04vw] lg:top-[1.04vw] lg:px-[0.42vw] lg:py-[0.16vw] lg:text-[max(0.625rem,0.625vw)]">{item.category}</a>
+    <a href={href} class="absolute bottom-3 right-3 z-10 grid size-9 place-items-center bg-ink text-white transition-colors duration-300 group-hover/product:bg-brand group-focus-within/product:bg-brand motion-reduce:transition-none lg:bottom-[1.04vw] lg:right-[1.2vw] lg:size-[max(1.5rem,1.77vw)]" aria-label={label}>
+      <span class="text-base font-light leading-none lg:text-[max(0.75rem,0.78vw)]" aria-hidden="true">+</span>
+    </a>
+  </div>
+  <div class="flex flex-1 flex-col gap-4 pt-4 lg:gap-[1.04vw] lg:border lg:border-[#ececec] lg:bg-white lg:px-[1.04vw] lg:pb-[1.04vw] lg:pt-[1.3vw]">
+    <div class="flex flex-col gap-2 lg:gap-[0.73vw]">
+      <p class="text-sm text-[#999]">{item.type}</p>
+      <h3 class="text-[1.375rem]/[1.2] font-semibold tracking-[-0.02em] text-ink-strong transition-colors duration-300 group-hover/product:text-brand group-focus-within/product:text-brand motion-reduce:transition-none lg:text-[max(1.25rem,1.5625vw)]">
+        <a href={href} class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-brand">{item.model}</a>
+      </h3>
+    </div>
+    <dl class="flex flex-col gap-2 text-sm text-muted lg:gap-[0.42vw] lg:text-[max(0.625rem,0.625vw)]">
+      {item.specs.map(([label, value]) => (
+        <div class="flex justify-between gap-4 border-b border-line pb-2 lg:pb-[0.42vw]">
+          <dt>{label}</dt>
+          {value && <dd class="text-right">{value}</dd>}
+        </div>
+      ))}
+    </dl>
+    <a href={href} class="group/readmore relative z-10 mt-auto inline-flex min-h-11 w-fit items-center gap-1.5 text-sm tracking-[-0.03em] text-ink transition-colors duration-300 hover:text-brand focus-visible:text-brand motion-reduce:transition-none lg:min-h-0 lg:gap-[0.31vw]" aria-label={`Read more about ${item.model}`}>
+      Read More
+      <svg class="size-3.5 -rotate-45 transition-transform duration-200 group-hover/readmore:translate-x-[3px] motion-reduce:transition-none lg:size-[max(0.75rem,0.73vw)]" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.75 7H12.25M7.29167 11.9583L12.25 7L7.29167 2.04167" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a>
+  </div>
+</li>

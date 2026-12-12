@@ -1,0 +1,24 @@
+---
+// Product list (/products/category/, also the header search results page), rewritten from the
+// products--category.json artboard into Tailwind components. ?category= preselects a category (old aliases
+// "LSZH Cables" and "Mineral Insulated Cables" included) and ?q= searches models: src/scripts/product-filter.ts.
+// The product details (/products/<slug>/) are still rendered by [...page].astro.
+import PageLayout from '../../layouts/PageLayout.astro';
+import ProductsBanner from '../../components/products/ProductsBanner.astro';
+import ProductCatalog from '../../components/product-list/ProductCatalog.astro';
+import ProductBenefits from '../../components/product-list/ProductBenefits.astro';
+import ApplicationCards from '../../components/product-list/ApplicationCards.astro';
+import SelectionGuide from '../../components/product-list/SelectionGuide.astro';
+import ProductFaq from '../../components/product-list/ProductFaq.astro';
+---
+<PageLayout
+  title="Cable Products"
+  description="Cable Products — Xinjingyuan Cable products, manufacturing and professional service."
+>
+  <ProductsBanner categoryCrumb />
+  <ProductCatalog />
+  <ProductBenefits />
+  <ApplicationCards />
+  <SelectionGuide />
+  <ProductFaq />
+</PageLayout>

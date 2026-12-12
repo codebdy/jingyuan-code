@@ -24,7 +24,6 @@
 .navigation-search input:is(:focus,:focus-visible){border:0;outline:none;box-shadow:none}
 .design-canvas [data-card-feedback] [data-news-heading]{transition:color .28s ease}
 .design-canvas [data-news-card]:focus-within [data-news-heading]{color:var(--orange)!important}
-.design-canvas [data-category-filter]{transition:background-color .28s ease,color .28s ease}
 .design-canvas :is(input,textarea,select){transition:outline-color .24s ease,background-color .24s ease}
 .design-canvas :is(input,textarea,select):focus-visible{outline:1px solid #4c4c4c;outline-offset:0}
 .header a,.header button,.footer-links a{transition:color .24s ease}

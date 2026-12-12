@@ -1,0 +1,77 @@
+---
+// "Find the Right Cable." heading and intro, the category menu (385u) and the product grid (3 x 397u, 30u gaps)
+// with the artboard's pagination bar. Desktop: menu and grid sit side by side (43u gap), so the section is
+// always as tall as the full menu, even when a filter has no results (confirmed 2026-11-27).
+// Category buttons ([data-product-category-filter], aria-pressed) and ?category= / ?q= are handled by
+// src/scripts/product-filter.ts; the third category's feature list shows while that category is selected.
+// Cards: the artboard's nine slots, filled from the products collection in its rotating order.
+import Pagination from '../site/Pagination.astro';
+import ProductCard, { type ProductCardItem } from './ProductCard.astro';
+import { getCatalogProducts, getProductCategories } from '../../lib/content';
+
+// Artboard photo and crop per product (percent of the 397 x 260u photo panel); the KVV photo is flipped
+// vertically on the artboard (kept on phones too).
+const photos: Record<string, Pick<ProductCardItem, 'image' | 'crop' | 'flip'>> = {
+  'jy-yjv-3x25': { image: '/retouched/005cc2a16e06-6f2c7.webp', crop: { left: 18.83, top: 9.92, width: 68.3, height: 113.77 } },
+  'jy-mi-3x10': { image: '/retouched/1bd45e000bda-865b8.webp', crop: { left: 17.39, top: 2.18, width: 72.69, height: 111 } },
+  'jy-kvv-10x1-5': { image: '/retouched/aee515ab510f-2dcd5.webp', crop: { left: 11.59, top: 26.92, width: 76.07, height: 109.62 }, flip: true },
+};
+const products = await getCatalogProducts();
+const cards: ProductCardItem[] = products.map(product => ({
+  model: product.model,
+  type: product.type,
+  category: product.category,
+  image: photos[product.slug]?.image ?? product.image.src,
+  crop: photos[product.slug]?.crop ?? { left: 6, top: 6, width: 88, height: 88 },
+  flip: photos[product.slug]?.flip,
+  alt: product.imageAlt,
+  // Same text the old card search matched: chip tag, type, model, specification rows and keywords.
+  search: [product.tag, product.category, product.type, product.model, ...product.specs.flat(), product.keywords].join(' '),
+  specs: product.specs,
+}));
+// Nine slots as on the artboard (rows rotate: 1 2 3 / 2 3 1 / 3 1 2); more products simply list in order.
+const slots = cards.length >= 9 ? cards : Array.from({ length: cards.length ? 9 : 0 }, (_, i) => cards[(Math.floor(i / 3) + i % 3) % cards.length]);
+
+const categories = (await getProductCategories()).map(category => category.data.name);
+// Feature list under "03. Mineral-Insulated Fire-Resistant Cables" (artboard; its repeated row is shown once).
+const details: Record<string, string[]> = { [categories[2]]: ['Mineral insulation', 'Emergency power supply'] };
+---
+<section class="site-container pb-8 pt-8 lg:pb-0 lg:pt-[4.43vw]" aria-labelledby="product-list-title" data-product-catalog>
+  <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+    <h1 id="product-list-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink" data-title-reveal>Find the Right Cable.</h1>
+    <p class="text-sm text-body lg:max-w-[36.35vw] lg:text-lead lg:tracking-[-0.02em]" data-reveal-block>Browse our product collection by category and explore cable solutions tailored to your application needs.</p>
+  </div>
+
+  <div class="mt-8 flex flex-col gap-8 lg:mt-[3.125vw] lg:flex-row lg:items-start lg:gap-[2.24vw]">
+    <nav class="lg:w-[20.05vw] lg:shrink-0" aria-label="Product categories">
+      <ul class="flex flex-col gap-2 lg:gap-[1.04vw]">
+        {categories.map((name, i) => (
+          <li class="flex flex-col">
+            <button type="button" class="peer group/filter flex min-h-11 w-full items-center justify-between gap-4 bg-[#d9d9d9] px-4 py-2 text-left text-sm text-body transition-colors duration-300 aria-pressed:bg-brand aria-pressed:text-black motion-reduce:transition-none lg:min-h-[2.03vw] lg:gap-[1.04vw] lg:px-[1.04vw] lg:py-[0.36vw] lg:text-[max(0.75rem,0.78vw)] lg:tracking-[-0.02em]" aria-pressed="false" data-product-category-filter={name}>
+              <span class="flex gap-[1.04vw]"><span class="min-w-6 font-light lg:min-w-0">{String(i + 1).padStart(2, '0')}.</span><span>{name}</span></span>
+              <span class="font-light text-body transition-transform duration-300 group-aria-pressed/filter:rotate-45 motion-reduce:transition-none" aria-hidden="true">+</span>
+            </button>
+            {details[name] && (
+              <ul class="mt-2 hidden flex-col gap-2 border border-dashed border-silver px-4 py-3 peer-aria-pressed:flex lg:mt-[0.52vw] lg:gap-[0.52vw] lg:px-[2.14vw] lg:py-[0.57vw]" aria-label={`${name} features`}>
+                {details[name].map(feature => (
+                  <li class="flex items-center gap-2 text-sm font-light tracking-[-0.02em] text-body lg:gap-[0.42vw]">
+                    <svg class="size-3 shrink-0 lg:size-[0.625vw]" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M9.875 3.509L5.2465 8.1375C5.15274 8.23124 5.02558 8.28389 4.893 8.28389C4.76042 8.28389 4.63326 8.23124 4.5395 8.1375L2.125 5.723" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="relative min-w-0 flex-1 scroll-mt-24" data-pagination-target>
+      <p class="mb-4 text-sm text-body lg:absolute lg:bottom-full lg:mb-[0.52vw]" role="status" data-product-status hidden></p>
+      <ul class="grid gap-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-[1.5625vw]" aria-label="Products" data-product-grid>
+        {slots.map(item => <ProductCard item={item} />)}
+      </ul>
+      <Pagination label="Product pages" class="mt-6 border-t lg:mt-[1.5625vw]" />
+    </div>
+  </div>
+</section>
