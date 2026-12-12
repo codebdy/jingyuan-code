@@ -718,4 +718,4 @@
 - 用户反馈线上首页动态素材加载慢。画面与位置不变，只换更高效的格式和加载方式；优化文件在 `src/assets/optimized/figma/`，原始素材保留。
 - 首屏电缆先显示静态封面，页面加载完再按屏幕密度下载动画：普通屏及手机用 1 倍版 `hero-cable-170.webp`（4.2MB），高清屏用 2 倍版 `hero-cable-340.webp`（9.6MB，q80，完整 Alpha），替代 17.8MB 原文件；离开视口暂停、减少动态效果时只显示封面。无 JavaScript 时显示静态封面。
 - 流程区线框 db1ff（10.7MB GIF）与公司故事背景 d54f4（2.2MB GIF）改为静音循环 MP4（1.1MB / 0.45MB），经 `AmbientVideo.astro` 输出，preload="none"，进入视口才播放，手机隐藏时不下载。应用卡片插画 4b6a9 改为逐像素一致的无损 WebP（1.24MB → 0.61MB）。
-- 首页动态素材合计约 32MB → 普通屏约 6MB / 高清屏约 11MB。首页大视频 home-braided-cable.mp4 按原要求不转码。
+- 首页动态素材合计约 32MB → 普通屏约 6.6MB / 高清屏约 12MB。首页大视频 home-braided-cable.mp4 按原要求不转码。
