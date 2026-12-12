@@ -13,7 +13,7 @@
 
 - 最新板块入场参考 PDA（2026-11-26）：大标题按实际换行逐行遮罩上升，1000ms、行间隔 100ms；替代旧模糊动效。卡片和说明使用上述共享预设，独立图片只淡入；不接管滚动。保留首屏打字机、原稿排版及现有操作。
 
-- 文章与产品是 Astro 内容集合（`src/content.config.ts`）：文章 `src/content/posts/<slug>.md` → `/posts/<slug>/`，列表 `/posts/` 与 `/posts/categories/<slug>/`；产品 `src/content/products/<slug>.md` → `/products/<slug>/`，封面/产品图写在 frontmatter（`image()`）。页面只经 `src/lib/content.ts` 取数；新增文章或产品只加 md 文件。旧 `/news/…` 由构建后写入的 Vercel 301 跳到 `/posts/…`。
+- 文章与产品是 Astro 内容集合（`src/content.config.ts`）：文章 `src/content/posts/<slug>.md` → `/posts/<slug>/`，列表 `/posts/` 与 `/posts/categories/<slug>/`；产品 `src/content/products/<slug>.md` → `/products/<slug>/`，封面/产品图写在 frontmatter（`image()`）。页面只经 `src/lib/content.ts` 取数；新增文章或产品只加 md 文件。网站正式发布前没有旧地址，不加 301 跳转。
 
 ## GitHub 自动同步（2026-12-08 用户持续授权）
 

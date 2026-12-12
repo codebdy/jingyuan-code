@@ -746,5 +746,5 @@
 ## 2026-12-12 文章与产品改为 Markdown 内容集合
 
 - 用户要求文章 URL 参考 kingnod-v2，文章和产品不存 rxcms，按 Astro 最佳实践存 md；产品图片和文章封面必须显示。`src/content.config.ts` 定义 `posts`、`postCategories`、`products`、`productCategories`：每篇文章/每个产品一个 md，frontmatter 经 schema 校验，图片用 `image()` 构建期优化，文件名即 URL。页面只经 `src/lib/content.ts` 取数。
-- 文章：原 3 篇新闻与 4 篇选型指南合并到 `/posts/<slug>/`，分类 Exhibition Information、Cable Guides；列表 `/posts/`（9 篇一页，第 2 页 `/posts/2/`）与 `/posts/categories/<slug>/`。用户选择列表沿用原稿新闻页卡片样式（封面、日期/分类灰标签、标题、摘要、整宽 Read Article 条，悬停橙色），原 Figma 新闻列表画板不再单独生成。指南无发布日期则不显示日期。导航 Blog 指向 `/posts/`。旧 `/news/` 与 `/news/<slug>/` 由构建后写入 Vercel 路由的 301 跳转（带或不带结尾斜杠都匹配）。
+- 文章：原 3 篇新闻与 4 篇选型指南合并到 `/posts/<slug>/`，分类 Exhibition Information、Cable Guides；列表 `/posts/`（9 篇一页，第 2 页 `/posts/2/`）与 `/posts/categories/<slug>/`。用户选择列表沿用原稿新闻页卡片样式（封面、日期/分类灰标签、标题、摘要、整宽 Read Article 条，悬停橙色），原 Figma 新闻列表画板不再单独生成。指南无发布日期则不显示日期。导航 Blog 指向 `/posts/`。用户确认网站尚未正式发布、没有旧数据，`/news/` 旧地址不做 301 跳转，直接停用。
 - 产品：3 个型号移到 `src/content/products/`，URL `/products/<slug>/` 不变；首页卡片、详情页生成、分类筛选与搜索都从集合读取，分类名单 `src/content/product-categories.json` 同时供浏览器脚本使用。产品分类列表仍为 `/products/category/?category=…`。
