@@ -1,11 +1,8 @@
 import type { APIRoute } from 'astro';
 
-// Googlebot is blocked for now; other crawlers may index the site.
-const rules = `User-agent: Googlebot
+// Site not yet launched: block all crawlers. On launch, change Disallow to Allow.
+const rules = `User-agent: *
 Disallow: /
-
-User-agent: *
-Allow: /
 `;
 
 export const GET: APIRoute = ({ site }) => {
