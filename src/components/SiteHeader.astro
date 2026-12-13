@@ -4,14 +4,15 @@ import '../styles/site-header.css';
 import { navigation } from '../data/navigation';
 import { categories } from '../data/home';
 import InquiryDialog from './InquiryDialog.astro';
-const {theme='home',brand='Xinjingyuan'}=Astro.props;
+const {theme='home'}=Astro.props;
+const brand='Xin Jingyuan';
 // Mobile submenus point only to existing pages and document sections.
 const submenuLinks:Record<string,{label:string;href:string}[]>={
- applications:[{label:'All Applications',href:'/applications/'},{label:'Project Case Study',href:'/applications/project/'}],
+ applications:[{label:'All Applications',href:'/applications/'}],
  products:categories.map(category=>({label:category,href:`/products/category/?category=${encodeURIComponent(category)}`})),
  'quality-manufacturing':[{label:'Manufacturing & Quality',href:'/quality-manufacturing/'},{label:'Production & Quality Details',href:'/quality-manufacturing/#company-details'},{label:'Licences & Certificates',href:'/certifications/'},{label:'Document Library',href:'/certifications/documents/'}],
  about:[{label:'Company Profile',href:'/about/'},{label:'Company Information',href:'/about/#company-details'}],
- posts:[{label:'All Articles',href:'/posts/'},{label:'Exhibition Information',href:'/posts/categories/exhibition-information/'},{label:'Cable Guides',href:'/posts/categories/cable-guides/'}],
+ posts:[{label:'All Articles',href:'/posts/'},{label:'Cable Guides',href:'/posts/categories/cable-guides/'}],
  support:[{label:'Service Support',href:'/support/'},{label:'Technical & Order Details',href:'/support/#company-details'}],
  contact:[{label:'Contact Us',href:'/contact/'},{label:'Privacy Policy',href:'/privacy/'}],
 };
@@ -22,10 +23,10 @@ const submenuLinks:Record<string,{label:string;href:string}[]>={
   <nav aria-label="Main navigation" id="primary-navigation">
     <div class="nav-section nav-home"><a class="nav-section-link" href="/" aria-current={Astro.url.pathname==='/'?'page':undefined}>Home</a></div>
     {navigation.filter(({slug})=>slug!=='home').map(({label,slug,title})=>{
-      const heading=label.replace(/ \+$/,'').replace('Xinjingyuan',brand);
+      const heading=label.replace(/ \+$/,'');
       return <div class:list={['nav-section',slug==='products'&&'nav-products']} data-nav-section={slug} data-nav-open="false">
         <div class="nav-section-row">
-          <a class="nav-section-link" href={`/${slug}/`} aria-current={Astro.url.pathname.startsWith(`/${slug}/`)?'page':undefined}>{label.replace('Xinjingyuan',brand)}</a>
+          <a class="nav-section-link" href={`/${slug}/`} aria-current={Astro.url.pathname.startsWith(`/${slug}/`)?'page':undefined}>{label}</a>
           <button type="button" class="nav-expand" aria-expanded="false" aria-controls={`nav-submenu-${slug}`} data-nav-expand><span>{heading}</span><span class="nav-expand-icon" aria-hidden="true"></span></button>
         </div>
         <div class:list={['nav-submenu',slug==='products'&&'product-menu']} id={`nav-submenu-${slug}`} aria-label={`${title} links`}>

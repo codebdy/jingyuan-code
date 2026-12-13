@@ -18,7 +18,7 @@ features: ["Aluminium Alloy Conductor", "XLPE Insulation", "PVC Sheath", "Interl
 construction: ["Aluminium alloy conductor", "XLPE insulation", "Interlocked aluminium-alloy armour (armoured types)", "PVC sheath"]
 specifications: [["Designations", "YJHLV, YJHLV8, YJHLV82, YJHLV22"], ["Conductor Material", "Aluminium alloy"], ["Insulation", "XLPE"], ["Sheath", "PVC"], ["Armour", "Interlocked aluminium alloy (armoured types)"], ["Rated Voltage", "Confirmed per order"], ["Cores & Cross-Section", "Confirmed per order"], ["Standard", "Confirmed per order"], ["Outer Diameter", "Confirmed per order"], ["Weight", "Confirmed per order"]]
 types: [["YJHLV", "Al-alloy conductor, XLPE insulated, PVC sheathed", "Confirmed per order", "Confirmed per order"], ["YJHLV8 / YJHLV82", "Al-alloy conductor types listed in our brochure", "Confirmed per order", "Confirmed per order"], ["YJHLV22", "Al-alloy conductor, armoured type", "Confirmed per order", "Confirmed per order"]]
-sectors: ["Building & Infrastructure", "Energy & Power"]
+sectors: []
 applications: [{"title": "Specification Enquiries", "image": "trays", "text": "Send the designation, voltage, cores, size and standard; we confirm feasibility and the documents available for aluminium alloy cable per enquiry."}]
 processNote: "The stages below are our documented low-voltage cable production sequence. The construction and production route for this line are confirmed against your specification."
 certificates: []

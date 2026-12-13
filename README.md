@@ -1,4 +1,6 @@
-# 京源电缆网站（Xinjingyuan Cable）
+# 京源电缆网站（Xin Jingyuan Cable）
+
+英文品牌全站写作 Xin Jingyuan（2026-12-13 定）；证书上的法定主体 Jingyuan Cable Co., Ltd. 按原件保留，文件名（如 `xinjingyuan-logo-white.svg`）、草稿存储键与仓库名不改。
 
 源码仓库：https://github.com/codebdy/jingyuan-code（网站项目在仓库根目录），由 Vercel 部署到 https://www.xjycables.com。网站尚未正式上线，`robots.txt` 全站禁止抓取。
 
@@ -19,7 +21,7 @@
 | --- | --- |
 | `src/layouts/PageLayout.astro` | 全站页面框架：preflight（`src/styles/page-base.css`）、`SiteHeader`、`SiteFooter`、共用弹窗与交互 |
 | `src/components/site/` | 共用组件：PageBanner、SiteFooter、Button、LargeAction、Pagination、Breadcrumb |
-| `src/components/<页面>/` | 各页面组件：home、about、quality、certifications、support、applications、case-study、products、product-list、product-detail、posts、resources、documents、company |
+| `src/components/<页面>/` | 各页面组件：home、about、quality、certifications、support、applications、products、product-list、product-detail、posts、resources、documents、company |
 | `src/pages/` | 路由，见下表 |
 | `src/content/` | 内容集合（`src/content.config.ts`）：文章 `posts/`、产品 `products/`、分类 JSON、公司资料 `company-details/`、首页源文 `home/`、`home-concise/` |
 | `src/lib/content.ts` | 页面取内容集合数据的唯一入口 |
@@ -39,11 +41,10 @@
 | 荣誉资质 | `/certifications/`，资料库 `/certifications/documents/` | `356:445` |
 | 服务支持 | `/support/` | `363:1508` |
 | 联系我们 | `/contact/` | `382:328` |
-| 应用案例 | `/applications/` | `212:2` |
-| 案例详情 | `/applications/project/` | `245:946` |
+| 应用领域 | `/applications/`（`?sector=` 预选行业，数据 `src/data/applications.ts`；原案例详情 `/applications/project/` 已删除） | `212:2` |
 | 产品中心 | `/products/` | `245:1425` |
 | 产品列表 / 搜索结果 | `/products/category/?category=…`、`?q=…` | `271:121` |
-| 产品详情 | `/products/<slug>/`（YJV、MI、KVV） | `273:1187` |
+| 产品详情 | `/products/<slug>/`（十一条正式产品线） | `273:1187` |
 | 文章 | `/posts/`、`/posts/<slug>/`、`/posts/categories/<slug>/` | 新闻 `356:1030` |
 | 其他 | `/privacy/`、`/thanks/`（不进 sitemap）、`/tools/cable-calculator/` | — |
 
@@ -58,7 +59,7 @@
 - 产品视频：`src/data/product-media.ts` 的 `productVideoLinks`；制造页视频：`src/data/manufacturing-video.ts`。未配置时点击显示待提供说明。
 - 耐火电缆设备图片：`src/data/equipment-categories.ts`。
 - 证书分类实际资料：`src/data/certificate-categories.ts`、`src/data/company-documents.json`。
-- 首页、联系区的部分联系资料仍为原稿占位，不作为正式信息。
+- 联系方式只显示已核实的电话 400-666-8003 与新河县地址；出口邮箱、WhatsApp、办公时间待客户提供（client-asks q021），未提供前不显示。
 
 ## 同步
 

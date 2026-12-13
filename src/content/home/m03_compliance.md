@@ -1,6 +1,6 @@
 ### China Domestic Licences, Certificates and Type Test Scope
 
-Before requesting a quotation from any cable manufacturer in China, overseas buyers need exact document numbers, issuing bodies, validity dates, and model ceilings rather than broad compliance claims. The following table summarises every active China domestic licence, management system certificate, CCC approval, and third-party test report currently documented for Xinjingyuan (registered to Chinese legal entity Jingyuan Cable Co., Ltd., operating under the Xinjingyuan trademark).
+Before requesting a quotation from any cable manufacturer in China, overseas buyers need exact document numbers, issuing bodies, validity dates, and model ceilings rather than broad compliance claims. The following table summarises every active China domestic licence, management system certificate, CCC approval, and third-party test report currently documented for Xin Jingyuan (registered to Chinese legal entity Jingyuan Cable Co., Ltd., operating under the Xin Jingyuan trademark).
 
 <div class="home-compliance-scroll" role="region" aria-label="Licence and test scope table; scroll horizontally" tabindex="0">
 

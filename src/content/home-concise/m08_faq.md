@@ -6,4 +6,4 @@ Yes. We make cable to order, producing and quoting to the standard, construction
 
 ### Why do the certificates say Jingyuan Cable Co., Ltd.?
 
-That is the legal entity holding our Chinese licences and registration, and Xinjingyuan (鑫京源) is its registered Chinese trademark, No. 71575770. Its business licence also covers import and export of its own products. Company background: [About Xinjingyuan](/about/).
+That is the legal entity holding our Chinese licences and registration, and Xin Jingyuan (鑫京源) is its registered Chinese trademark, No. 71575770. Its business licence also covers import and export of its own products. Company background: [About Xin Jingyuan](/about/).

@@ -7,21 +7,20 @@
 // Hover / keyboard focus inside a card: the title and the button turn orange (as before the rewrite).
 import Button from '../site/Button.astro';
 import { homeSolutions as solutions } from '../../data/home-editorial';
-
-const sector = (name: string) => `/applications/?sector=${encodeURIComponent(name)}`;
+import { sectorPath } from '../../data/applications';
 const rule = 'border-b border-line pb-2 lg:pb-[0.52vw]';
 ---
 <section class="site-container py-8 lg:pb-0 lg:pt-[7.29vw]" aria-labelledby="product-applications-title">
   <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
     <h2 id="product-applications-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink-strong" data-title-reveal>Quality Built into Every Cable.</h2>
-    <p class="text-sm text-body lg:max-w-[36.35vw] lg:text-lead lg:tracking-[-0.02em]" data-reveal-block>Through professional manufacturing, careful material selection, and consistent quality control, Xinjingyuan Cable focuses on delivering dependable cable products for diverse applications.</p>
+    <p class="text-sm text-body lg:max-w-[36.35vw] lg:text-lead lg:tracking-[-0.02em]" data-reveal-block>Through professional manufacturing, careful material selection, and consistent quality control, Xin Jingyuan Cable focuses on delivering dependable cable products for diverse applications.</p>
   </div>
 
   <ul class="mt-8 grid border-l border-t border-line sm:grid-cols-2 lg:mt-[2.08vw] lg:grid-cols-4">
     {solutions.map((item, i) => (
       <li class="group/application flex flex-col border-b border-r border-line" data-reveal-card data-reveal-group="product-applications" data-own-hover>
         <div class="flex h-11 items-center justify-between gap-4 border-b border-line px-4 text-sm capitalize tracking-[-0.02em] text-body lg:h-[2.6vw] lg:px-[1.56vw] lg:text-[max(0.75rem,0.73vw)]">
-          <a href={sector(item.label)} class="relative transition-[padding] duration-300 before:absolute before:left-0 before:top-1/2 before:size-[5px] before:-translate-y-1/2 before:bg-brand before:opacity-0 before:transition-opacity before:duration-300 before:content-[''] hover:text-brand focus-visible:text-brand group-hover/application:pl-4 group-hover/application:before:opacity-100 group-focus-within/application:pl-4 group-focus-within/application:before:opacity-100 motion-reduce:transition-none lg:group-hover/application:pl-[0.83vw] lg:group-focus-within/application:pl-[0.83vw]">{item.label}</a>
+          <a href={sectorPath(item.sector)} class="relative transition-[padding] duration-300 before:absolute before:left-0 before:top-1/2 before:size-[5px] before:-translate-y-1/2 before:bg-brand before:opacity-0 before:transition-opacity before:duration-300 before:content-[''] hover:text-brand focus-visible:text-brand group-hover/application:pl-4 group-hover/application:before:opacity-100 group-focus-within/application:pl-4 group-focus-within/application:before:opacity-100 motion-reduce:transition-none lg:group-hover/application:pl-[0.83vw] lg:group-focus-within/application:pl-[0.83vw]">{item.label}</a>
           <p>[ {i + 1} ]</p>
         </div>
         <div class="flex flex-1 flex-col px-4 pb-4 pt-6 lg:px-[1.56vw] lg:pb-[1.46vw] lg:pt-[4.22vw]">

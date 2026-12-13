@@ -1,6 +1,6 @@
 ### Cable Product Lines and Evidence Tiers
 
-Importers and project engineers need to separate cables backed by domestic licences or third-party laboratory reports from lines evaluated strictly on specification review. Xinjingyuan structures its product range into clear procurement tiers so buyers can route each line item to the right technical check.
+Importers and project engineers need to separate cables backed by domestic licences or third-party laboratory reports from lines evaluated strictly on specification review. Xin Jingyuan structures its product range into clear procurement tiers so buyers can route each line item to the right technical check.
 
 #### Documented Core Lines (China Domestic Licence, CCC, or Type Test on File)
 
@@ -12,8 +12,8 @@ Importers and project engineers need to separate cables backed by domestic licen
 
 #### Enquiry-Scope and Directory-Only Lines (No Licence or Test Reports Currently on File)
 
-- **Enquiry-scope lines (evaluated on specification review)** Medium-voltage XLPE power cables, overhead insulated cables, ACSR conductors, and mineral insulated fire-resistant cables. Xinjingyuan accepts specification enquiries for these product families and for custom special models, but none carries a China production licence or third-party test report in our current dossier and none is presented as licensed or tested.
-- **Directory entry only (feasibility verified at enquiry stage)** **Aluminium alloy power cables** appear in Xinjingyuan's company catalogue as a directory entry only, with no domestic production licence or test reports on file; manufacturing feasibility and exact specification scope must be verified at enquiry stage.
+- **Enquiry-scope lines (evaluated on specification review)** Medium-voltage XLPE power cables, overhead insulated cables, ACSR conductors, and mineral insulated fire-resistant cables. Xin Jingyuan accepts specification enquiries for these product families and for custom special models, but none carries a China production licence or third-party test report in our current dossier and none is presented as licensed or tested.
+- **Directory entry only (feasibility verified at enquiry stage)** **Aluminium alloy power cables** appear in Xin Jingyuan's company catalogue as a directory entry only, with no domestic production licence or test reports on file; manufacturing feasibility and exact specification scope must be verified at enquiry stage.
 
 #### Where to Go Next
 

@@ -21,6 +21,6 @@ The armour name does not complete a circuit design. Review the route, cable glan
 
 ## Send the specified construction
 
-Xinjingyuan makes steel-wire and steel-tape armoured power cable to the requested schedule. Include the standard, voltage, cores, conductor size, armour, length and destination market with the enquiry; Chinese documents are not presented as destination-market approvals.
+Xin Jingyuan makes steel-wire and steel-tape armoured power cable to the requested schedule. Include the standard, voltage, cores, conductor size, armour, length and destination market with the enquiry; Chinese documents are not presented as destination-market approvals.
 
 [Review the China production licence (PDF)](/documents/xin-jingyuan-industrial-production-licence.pdf) · [Send your specification](/contact/)

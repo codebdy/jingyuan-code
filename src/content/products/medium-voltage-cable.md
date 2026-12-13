@@ -18,7 +18,7 @@ features: ["Copper or Aluminium Conductor", "XLPE Insulation", "Single or Three 
 construction: ["Copper or aluminium conductor", "XLPE insulation", "Single core, or three cores cabled", "Steel-tape armour (three-core armoured types)", "Outer sheath", "Screen and layer details confirmed per order"]
 specifications: [["Rated Voltage (brochure)", "3.6/6, 6/6, 6/10, 8.7/10, 8.7/15, 12/20, 18/30, 21/35, 26/35 kV"], ["Conductor Material", "Copper (YJV) or aluminium (YJLV)"], ["Number of Cores", "1 or 3"], ["Cross-Section (brochure examples)", "8.7/15 kV 3-core 25–630 mm²; 26/35 kV 3-core 50–300 mm²"], ["Insulation", "XLPE"], ["Brochure Standard Reference", "GB/T 12706.2-2020"], ["Current Rating", "Confirmed per order"], ["Outer Diameter", "Confirmed per order"], ["Weight", "Confirmed per order"], ["DC Conductor Resistance", "Confirmed per order"]]
 types: [["YJV / YJLV", "Cu / Al conductor, XLPE insulated, single or three core", "3.6/6–26/35 kV", "To your specification"], ["YJV22 / YJLV22", "Three-core, steel-tape armoured", "3.6/6–26/35 kV", "To your specification"]]
-sectors: ["Energy & Power"]
+sectors: []
 applications: [{"title": "Power Distribution", "image": "facility", "text": "Review power-distribution connections against the circuit voltage and installation conditions. Medium-voltage lines require separate specification and document review."}]
 processNote: "The stages below are our documented low-voltage cable production sequence. The construction and production route for this line are confirmed against your specification."
 certificates: []

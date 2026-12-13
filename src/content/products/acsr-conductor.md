@@ -18,7 +18,7 @@ features: ["Aluminium Strands", "Steel Core", "Built to Your Schedule", "Per-Ord
 construction: ["Steel core", "Stranded aluminium wires", "Stranding to your schedule"]
 specifications: [["Code Name / Stranding", "To your schedule"], ["Cross-Section", "To your schedule"], ["Standard", "To your schedule"], ["Breaking Load", "Confirmed per order"], ["DC Resistance", "Confirmed per order"], ["Weight", "Confirmed per order"], ["Drum Length", "Confirmed per order"]]
 types: [["ACSR", "Aluminium conductor steel reinforced, to your stranding", "Not applicable", "To your schedule"]]
-sectors: ["Energy & Power"]
+sectors: ["Grid Upgrade"]
 applications: [{"title": "Grid Renovation", "image": "pole", "text": "Our domestic supply record lists ACSR for an urban-grid renovation project in Hebei, China."}]
 processNote: "The stages below are our documented low-voltage cable production sequence. The construction and production route for this line are confirmed against your specification."
 certificates: []

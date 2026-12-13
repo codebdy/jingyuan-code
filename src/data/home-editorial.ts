@@ -48,7 +48,7 @@ export const homeStatistics = [
 ];
 export const homeContact = [
   ['China Domestic Enquiries', '400-666-8003'],
-  ['Factory Location', 'Xinhe, Xingtai, Hebei, China'],
+  ['Factory Location', 'Xinhe County, Xingtai, Hebei, China'],
   ['Quote Review', 'Model · voltage · cores · quantity'],
   ['MOQ & Lead Time', 'Confirmed for each specification'],
 ];

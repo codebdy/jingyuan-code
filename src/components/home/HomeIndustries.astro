@@ -10,13 +10,14 @@ import SectionLabel from './SectionLabel.astro';
 import { body, cardTitle, conciseSection, intro, number, sectionTitle, tag } from './type';
 import source from '../../content/home-concise/m06_record.md?raw';
 import { homePhotos } from '../../data/home-editorial';
+import { sectorPath } from '../../data/applications';
 
 const [heading, description, list, notes] = source.trim().split(/\n\n/);
 const title = heading.replace(/^##\s+/, '');
 const visuals = [
-  { image: homePhotos.factory, alt: 'Factory building and loading entrance in Xinhe, Hebei', href: '/applications/?sector=Building%20%26%20Infrastructure' },
-  { image: homePhotos.extrusion, alt: 'Cable extrusion equipment inside the Xinhe factory', href: '/applications/?sector=Energy%20%26%20Power' },
-  { image: homePhotos.armouring, alt: 'Cabling and armouring equipment inside the Xinhe workshop', href: '/applications/?sector=Industrial%20%26%20Manufacturing' },
+  { image: homePhotos.factory, alt: 'Factory building and loading entrance in Xinhe, Hebei', href: sectorPath('Construction & Residential') },
+  { image: homePhotos.extrusion, alt: 'Cable extrusion equipment inside the Xinhe factory', href: sectorPath('Power & Energy') },
+  { image: homePhotos.armouring, alt: 'Cabling and armouring equipment inside the Xinhe workshop', href: sectorPath('Petrochemical & Metallurgy') },
   { image: homePhotos.drums, alt: 'Finished cable on a steel drum inside the Xinhe workshop', href: '/products/' },
 ];
 const industries = list.split('\n').map((line, index) => {

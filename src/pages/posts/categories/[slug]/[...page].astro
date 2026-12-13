@@ -14,4 +14,4 @@ export async function getStaticPaths() {
 }
 const { category, page, totalPages, posts } = Astro.props;
 ---
-<PostsList title={category.data.name} description={`${category.data.name} from Xinjingyuan Cable.`} posts={posts} page={page} totalPages={totalPages} basePath={postCategoryPath(category.id)} activeCategory={category.id}/>
+<PostsList title={category.data.name} description={`${category.data.name} from Xin Jingyuan Cable.`} posts={posts} page={page} totalPages={totalPages} basePath={postCategoryPath(category.id)} activeCategory={category.id}/>

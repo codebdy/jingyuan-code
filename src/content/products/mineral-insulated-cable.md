@@ -18,7 +18,7 @@ features: ["Copper Conductor", "Magnesium-Oxide Insulation", "Metal Sheath", "Ri
 construction: ["Copper conductor", "Inorganic mineral insulation (magnesium oxide)", "Copper or other metal sheath", "Anti-corrosion outer sheath where specified (BTTZ)"]
 specifications: [["Designations", "BTTZ, YTTW, BTLY, BBTRZ"], ["Conductor Material", "Copper"], ["Insulation", "Magnesium oxide (mineral)"], ["Sheath", "Copper or other metal"], ["Types", "Rigid and flexible"], ["Rated Voltage", "Confirmed per order"], ["Cores & Cross-Section", "Confirmed per order"], ["Standard", "Confirmed per order"], ["Outer Diameter", "Confirmed per order"], ["Weight", "Confirmed per order"]]
 types: [["BTTZ", "Rigid: copper conductor, MgO insulation, copper sheath", "Confirmed per order", "Confirmed per order"], ["YTTW", "Mineral insulated cable listed in our brochure", "Confirmed per order", "Confirmed per order"], ["BTLY", "Mineral insulated cable listed in our brochure", "Confirmed per order", "Confirmed per order"], ["BBTRZ", "Mineral insulated cable listed in our brochure", "Confirmed per order", "Confirmed per order"]]
-sectors: ["Building & Infrastructure"]
+sectors: []
 applications: [{"title": "Specification Enquiries", "image": "facility", "text": "Send the designation, cores, size and the fire standard your project requires; we confirm feasibility and documents per enquiry."}]
 processNote: "The stages below are our documented low-voltage cable production sequence. The construction and production route for this line are confirmed against your specification."
 certificates: []

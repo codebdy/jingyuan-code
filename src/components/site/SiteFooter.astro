@@ -7,17 +7,15 @@ import cableArt from '../../assets/figma/46f2d.png';
 import { categories } from '../../data/home';
 import { homeContact } from '../../data/home-editorial';
 import { getPosts, postPath } from '../../lib/content';
-
-const { brand = 'Xinjingyuan' } = Astro.props as { brand?: string };
+import { sectorPath, sectors } from '../../data/applications';
 
 const guides = (await getPosts('cable-guides')).slice(0, 3);
-const applications = ['Building & Infrastructure', 'Industrial & Manufacturing', 'Transportation', 'Energy & Power'];
 const contact = homeContact.filter(([label]) => label !== 'MOQ & Lead Time');
 // The Figma cable line drawing, used as a mask and tinted by the background colour.
 const art = `mask-image:url(${cableArt.src});-webkit-mask-image:url(${cableArt.src});mask-size:100% 100%;-webkit-mask-size:100% 100%;transform:matrix(-.592876375,.805293441,.805293441,.592876375,0,0);transform-origin:0 0`;
 const columns = [
   { number: '01.', title: 'Main Product', links: categories.map(label => ({ label, href: `/products/category/?category=${encodeURIComponent(label)}` })) },
-  { number: '02.', title: 'Direction Of Application', links: applications.map(label => ({ label, href: '/applications/' })) },
+  { number: '02.', title: 'Direction Of Application', links: sectors.map(label => ({ label, href: sectorPath(label) })) },
   { number: '03.', title: 'Buyer Resources', links: [
     ...guides.map(post => ({ label: post.data.title, href: postPath(post.id) })),
     { label: 'Production Licence · PDF', href: '/documents/xin-jingyuan-industrial-production-licence.pdf', external: true },
@@ -57,7 +55,7 @@ const columns = [
   </div>
 
   <div class="site-container relative flex flex-col gap-4 py-6 text-xs text-[#999] lg:h-[4.17vw] lg:flex-row lg:items-center lg:justify-between lg:py-0 lg:text-lead">
-    <p class="pr-10 lg:pr-0">Copyright © 2026 {brand} Cable &nbsp;All Rights Reserved</p>
+    <p class="pr-10 lg:pr-0">Copyright © 2026 Xin Jingyuan Cable. All Rights Reserved.</p>
     <div class="flex items-center gap-6 lg:gap-[2.3vw]">
       <span>Powered By Alida</span>
       <a href="/privacy/" class="hover:text-white">Privacy Policy</a>

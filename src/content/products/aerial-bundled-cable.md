@@ -18,7 +18,7 @@ features: ["Built to Your Schedule", "Insulated Overhead Line", "Domestic Grid S
 construction: ["Construction to your schedule"]
 specifications: [["Designation", "To your schedule"], ["Rated Voltage", "To your schedule"], ["Conductor Material", "To your schedule"], ["Cores & Cross-Section", "To your schedule"], ["Standard", "To your schedule"], ["Breaking Load", "Confirmed per order"], ["Outer Diameter", "Confirmed per order"], ["Weight", "Confirmed per order"]]
 types: [["Overhead insulated cable", "Built to the construction on your schedule", "To your schedule", "To your schedule"]]
-sectors: ["Energy & Power"]
+sectors: ["Grid Upgrade"]
 applications: [{"title": "Grid Renovation", "image": "pole", "text": "Our domestic supply record lists overhead insulated cable for rural-grid and urban-grid renovation projects in Hebei, China."}]
 processNote: "The stages below are our documented low-voltage cable production sequence. The construction and production route for this line are confirmed against your specification."
 certificates: []

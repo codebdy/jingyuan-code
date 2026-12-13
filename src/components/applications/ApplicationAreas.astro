@@ -1,0 +1,40 @@
+---
+// "Where Our Cables Are Used": heading, intro, the sector filters and the 3 x 3 bordered grid of application
+// areas (src/data/applications.ts). Filters ([data-case-filters], src/scripts/case-filters.ts): native buttons
+// with aria-pressed; selected orange #E0452D with dark text, others #E8E8E8 / #4C4C4C. No filter is selected
+// by default and every area shows; a filter shows only the areas of that sector, with a status line instead
+// of the grid when there are none; ?sector=<label> preselects one (links from the home, about, footer,
+// product list and product detail pages, all built with sectorPath).
+import ApplicationCard from './ApplicationCard.astro';
+import { applicationAreas, sectors } from '../../data/applications';
+import { getProducts, productPath } from '../../lib/content';
+
+const models = new Map((await getProducts()).map(product => [product.id, product.data.model]));
+const buttonFor = (main?: string) => main && models.has(main)
+  ? { href: productPath(main), label: `View ${models.get(main)}` }
+  : { href: '/contact/#contact-form', label: 'Request A Quote' };
+---
+<section class="site-container pb-16 pt-8 lg:pb-[8.44vw] lg:pt-[4.43vw]" aria-labelledby="applications-title">
+  <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
+    <h1 id="applications-title" class="text-h2 font-medium tracking-[-0.04em] text-ink" data-title-reveal>Where Our Cables Are Used</h1>
+    <p class="text-sm text-body lg:max-w-[42vw] lg:text-lead" data-reveal-block>Project types from our domestic supply record, grouped by sector, with the products mainly supplied. Our domestic sales record covers 213 buyers in 25 provincial-level regions of China.</p>
+  </div>
+
+  <div class="mt-6 flex flex-wrap gap-2 lg:mt-[2.19vw] lg:gap-[0.52vw]" role="group" aria-label="Filter application areas by sector" data-case-filters data-reveal-block>
+    {sectors.map(sector => (
+      <button
+        type="button"
+        class="min-h-11 bg-line px-4 text-sm text-body transition-colors duration-300 hover:text-ink aria-pressed:bg-brand aria-pressed:text-ink-strong motion-reduce:transition-none lg:min-h-0 lg:px-[1.04vw] lg:py-[0.52vw] lg:text-base lg:leading-[0.94]"
+        aria-pressed="false"
+        data-case-filter={sector}
+      >{sector}</button>
+    ))}
+  </div>
+
+  <div class="mt-8 scroll-mt-24 lg:mt-[2.66vw]">
+    <ul class="grid border-l border-t border-[#363636]/10 sm:grid-cols-2 lg:grid-cols-3" aria-label="Application areas" data-case-list>
+      {applicationAreas.map(item => <ApplicationCard item={item} button={buttonFor(item.main)} />)}
+    </ul>
+    <p class="border border-[#363636]/10 p-6 text-base text-ink lg:p-[2.08vw] lg:text-lead" role="status" hidden data-case-status>No application areas in this sector are listed yet.</p>
+  </div>
+</section>

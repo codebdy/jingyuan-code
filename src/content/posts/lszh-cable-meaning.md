@@ -21,6 +21,6 @@ LSZH is not a promise that a circuit will continue operating during fire. If cir
 
 ## Match the market and document scope
 
-Chinese GB 31247 Class B1 documents and destination-market requirements belong to different systems. Xinjingyuan’s documents on file are Chinese domestic credentials; they are not presented as overseas product approvals.
+Chinese GB 31247 Class B1 documents and destination-market requirements belong to different systems. Xin Jingyuan’s documents on file are Chinese domestic credentials; they are not presented as overseas product approvals.
 
 [Review the China production licence (PDF)](/documents/xin-jingyuan-industrial-production-licence.pdf) · [Send your specification](/contact/)

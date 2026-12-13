@@ -1,6 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { sectors } from './data/application-sectors';
 
 // Articles and products live as local Markdown (one file per entry); categories are small JSON lists.
 // The file name is the URL slug: src/content/posts/<slug>.md → /posts/<slug>/, products/<slug>.md → /products/<slug>/.
@@ -64,7 +65,7 @@ const products = defineCollection({
     specifications: z.array(row),
     // [designation, description, rated voltage, standard]
     types: z.array(z.tuple([z.string(), z.string(), z.string(), z.string()])),
-    sectors: z.array(z.string()),
+    sectors: z.array(z.enum(sectors)),
     applications: z.array(z.object({ title: z.string(), text: z.string(), image: z.enum(['trays', 'trench', 'facility', 'cabinet', 'pole', 'overhead']) })),
     processNote: z.string().optional(),
     // Supplied documents (company-documents.json hrefs) that cover this line, and the scope note.

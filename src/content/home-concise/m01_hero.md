@@ -1,4 +1,4 @@
-Xinjingyuan, a cable manufacturer in Xinhe, Hebei, China, makes low-voltage power, control, building and LSZH cable to buyer specification for importers, distributors and contractors.
+Xin Jingyuan, a cable manufacturer in Xinhe, Hebei, China, makes low-voltage power, control, building and LSZH cable to buyer specification for importers, distributors and contractors.
 
 - **Own factory**: drawing, stranding, cabling, extrusion and armouring in house, with a QC lab and high-voltage test area
 - **Customers in China**: 213 customers across at least 25 provincial-level regions, 38 of whom have come back to order again

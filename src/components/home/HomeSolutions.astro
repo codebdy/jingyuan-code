@@ -8,6 +8,7 @@
 import Asset from '../Asset.astro';
 import Button from '../site/Button.astro';
 import { homeSolutions } from '../../data/home-editorial';
+import { sectorPath } from '../../data/applications';
 import { tag } from './type';
 
 const label = 'relative block w-fit transition-transform duration-200 before:pointer-events-none before:absolute before:-left-4 before:top-1/2 before:size-[5px] before:-translate-y-1/2 before:bg-brand before:opacity-0 before:transition-opacity before:duration-200 before:content-[""] group-hover/solution:translate-x-4 group-hover/solution:before:opacity-100 group-focus-within/solution:translate-x-4 group-focus-within/solution:before:opacity-100 motion-reduce:transition-none motion-reduce:before:transition-none lg:before:-left-[0.833vw] lg:before:size-[0.26vw] lg:group-hover/solution:translate-x-[0.833vw] lg:group-focus-within/solution:translate-x-[0.833vw]';
@@ -43,7 +44,7 @@ const rule = 'border-b border-line pb-2.5 lg:pb-[0.521vw]';
                 <dd class={rule}>Conductor Structure: Single Core / Multi-Core</dd>
               </dl>
             </div>
-            <Button href={`/applications/?sector=${encodeURIComponent(solution.label)}`} label="Explore Our Products" size="home" class="mt-6 w-fit lg:mt-auto lg:w-[18.75vw]" />
+            <Button href={sectorPath(solution.sector)} label="Explore Our Products" size="home" class="mt-6 w-fit lg:mt-auto lg:w-[18.75vw]" />
           </div>
         </li>
       ))}

@@ -1,14 +1,14 @@
 ### In-House Manufacturing Process and Quality Control
 
-![Cable extrusion production line with twin overhead white resin hoppers, horizontal extruder barrel, and vacuum tank on Xinjingyuan's workshop floor](../../assets/client/extrusion-line-blue-main.jpg)
+![Cable extrusion production line with twin overhead white resin hoppers, horizontal extruder barrel, and vacuum tank on Xin Jingyuan's workshop floor](../../assets/client/extrusion-line-blue-main.jpg)
 
-*In-house cable extrusion line with twin resin hoppers and cooling assembly inside Xinjingyuan's Xinhe County workshop, supporting continuous insulation and sheath extrusion.*
+*In-house cable extrusion line with twin resin hoppers and cooling assembly inside Xin Jingyuan's Xinhe County workshop, supporting continuous insulation and sheath extrusion.*
 
-![Heavy cabling and armouring drum cradle loaded with copper wire bobbins behind a yellow safety rail inside Xinjingyuan's workshop](../../assets/client/heavy-cabling-armouring-line.jpg)
+![Heavy cabling and armouring drum cradle loaded with copper wire bobbins behind a yellow safety rail inside Xin Jingyuan's workshop](../../assets/client/heavy-cabling-armouring-line.jpg)
 
-*Large-frame cabling and armouring line loaded with copper conductor bobbins inside Xinjingyuan's workshop, illustrating in-house multi-core cabling capability.*
+*Large-frame cabling and armouring line loaded with copper conductor bobbins inside Xin Jingyuan's workshop, illustrating in-house multi-core cabling capability.*
 
-Evaluating a cable factory requires seeing how conductors are processed and where in-house checks catch insulation or dimensional defects before shipment. As of 2026, Xinjingyuan operates two main low-voltage production flows supported by incoming raw-material inspection, in-process checks, and finished-goods inspection.
+Evaluating a cable factory requires seeing how conductors are processed and where in-house checks catch insulation or dimensional defects before shipment. As of 2026, Xin Jingyuan operates two main low-voltage production flows supported by incoming raw-material inspection, in-process checks, and finished-goods inspection.
 
 #### Documented Production Sequences
 
@@ -17,9 +17,9 @@ Evaluating a cable factory requires seeing how conductors are processed and wher
 
 #### In-House QC Laboratory Equipment
 
-Xinjingyuan operates a Quality Control Department housing both a routine testing laboratory and a high-voltage test area. Documented inspection equipment includes a single-wire vertical flame test chamber (CX-D12), torsion testing machine (JB-II), electronic tensile testing machine, conductor resistance measurement bench, thermal ageing oven, and profile projector.
+Xin Jingyuan operates a Quality Control Department housing both a routine testing laboratory and a high-voltage test area. Documented inspection equipment includes a single-wire vertical flame test chamber (CX-D12), torsion testing machine (JB-II), electronic tensile testing machine, conductor resistance measurement bench, thermal ageing oven, and profile projector.
 
-**Laboratory boundary**: In-house factory inspection benches support internal raw-material, in-process, and pre-dispatch verification, but Xinjingyuan's factory QC room is **not** a CNAS-accredited third-party laboratory and cannot issue independent third-party type test reports.
+**Laboratory boundary**: In-house factory inspection benches support internal raw-material, in-process, and pre-dispatch verification, but Xin Jingyuan's factory QC room is **not** a CNAS-accredited third-party laboratory and cannot issue independent third-party type test reports.
 
 #### Production figures awaiting confirmation
 

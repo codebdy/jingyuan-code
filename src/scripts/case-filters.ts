@@ -1,8 +1,8 @@
-// Applications & Case Studies sector filters (src/components/applications/CaseStudies.astro).
-// A filter shows the cases of its sector ([data-case-sector]); with none, a status line replaces the
-// grid and pagination. The breadcrumb names the selected sector and ?sector= is kept in the address.
-// ?sector=<label> preselects a filter on load: an exact label, or one the query starts with
-// ("Transportation & Mobility" from the home page selects Transportation).
+// Applications sector filters (src/components/applications/ApplicationAreas.astro).
+// A filter shows the application areas of its sector ([data-case-sector]); with none, a status line replaces
+// the grid. The breadcrumb names the selected sector and ?sector= is kept in the address.
+// ?sector=<label> preselects a filter on load. Every link on the site uses one of the sector labels of
+// src/data/applications.ts (sectorPath); matching ignores case and punctuation.
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 export function initCaseFilters() {
@@ -12,7 +12,6 @@ export function initCaseFilters() {
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-case-card]'));
   const list = document.querySelector<HTMLElement>('[data-case-list]');
   const status = document.querySelector<HTMLElement>('[data-case-status]');
-  const pagination = document.querySelector<HTMLElement>('[data-case-pagination]');
   const crumb = document.querySelector<HTMLElement>('[data-case-crumb]');
 
   const select = (button: HTMLButtonElement, updateUrl: boolean) => {
@@ -21,7 +20,6 @@ export function initCaseFilters() {
     let visible = 0;
     cards.forEach(card => { card.hidden = card.dataset.caseSector !== sector; if (!card.hidden) visible++; });
     if (list) list.hidden = visible === 0;
-    if (pagination) pagination.hidden = visible === 0;
     if (status) status.hidden = visible > 0;
     if (crumb) {
       crumb.textContent = sector;
@@ -39,7 +37,7 @@ export function initCaseFilters() {
   const requested = new URLSearchParams(location.search).get('sector');
   if (requested) {
     const term = normalize(requested);
-    const match = buttons.find(button => { const label = normalize(button.dataset.caseFilter ?? ''); return label === term || term.startsWith(label); });
+    const match = buttons.find(button => normalize(button.dataset.caseFilter ?? '') === term);
     if (match) select(match, false);
   }
 }

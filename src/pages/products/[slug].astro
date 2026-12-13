@@ -22,6 +22,7 @@ import ProductCard, { type ProductCardItem } from '../../components/product-list
 import Button from '../../components/site/Button.astro';
 import { getCatalogProducts, productPath, type CatalogProduct } from '../../lib/content';
 import { cardPhoto, productDetail } from '../../data/product-detail';
+import { sectorPath } from '../../data/application-sectors';
 
 export async function getStaticPaths() {
   const products = await getCatalogProducts();
@@ -92,7 +93,7 @@ const related: ProductCardItem[] = [...new Set(detail.related)].filter(slug => s
 
         <DetailSection id="applications" number="05." label="Applications" title="Designed for Diverse Applications."
           description="Uses stated in our product documents for this line. Confirm the installation rules of your project before selecting a construction."
-          listTitle="Application Categories:" list={detail.sectors.map(sector => ({ text: sector, href: `/applications/?sector=${encodeURIComponent(sector)}` }))}>
+          listTitle={detail.sectors.length ? 'Application Areas:' : undefined} list={detail.sectors.map(sector => ({ text: sector, href: sectorPath(sector) }))}>
           <ProductCardGrid group="product-applications" tall cards={detail.applications} />
         </DetailSection>
 
@@ -110,7 +111,7 @@ const related: ProductCardItem[] = [...new Set(detail.related)].filter(slug => s
         </DetailSection>
 
         <DetailSection id="related-products" number="08." label="Related Products" title="Explore More Cable Solutions."
-          description="Discover more cable products from Xinjingyuan Cable's portfolio." wide>
+          description="Discover more cable products from Xin Jingyuan Cable's portfolio." wide>
           <ul class="grid gap-4 sm:grid-cols-2 lg:mt-[0.42vw] lg:grid-cols-4 lg:gap-[1.5625vw]" aria-label="Related products">
             {related.map(item => <ProductCard item={item} group="product-related" />)}
           </ul>

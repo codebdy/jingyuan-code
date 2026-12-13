@@ -6,7 +6,9 @@
 - 桌面设计值按 1920 画板等比换算为 vw（1u = 100vw / 1920，即 px ÷ 19.2 = vw，写成 Tailwind 任意值）；`lg`（1024px）以下仅对同一内容做可读的响应式重排（导航仍在 800px 切换手机菜单）。
 - 资产来自原稿，位于 `src/assets/figma/`。图片裁切、翻转、蒙版及位置属于设计要求，修改必须核对对应图层。
 - 不将完整设计截图作为页面。除 Tailwind、AOS、GSAP 外不另装 UI、图标或动画库；新增动效先判断 AOS 能否做到，同一元素只由一个库驱动。首页与全部内页均已改写为 Tailwind 语义组件（首页组件在 `src/components/home/`，字阶在 `src/components/home/type.ts`），不再有原生 CSS 画布或坐标渲染；新代码只用 Tailwind。
-- 首页联系资料是原稿占位内容，不伪造真实联系方式或邮件送达结果。
+- 英文品牌全站写作 Xin Jingyuan（2026-12-13 用户确定，取代 Xinjingyuan）；证书法定主体 Jingyuan Cable Co., Ltd. 按原件保留，文件名、草稿存储键和仓库名不改。
+- 联系方式只用已核实资料（电话 400-666-8003、河北邢台新河县地址）；出口邮箱、WhatsApp、办公时间待客户提供（q021），不伪造联系方式或邮件送达结果。
+- 应用页 `/applications/` 是按画册国内工程业绩的项目类型整理的应用领域（`src/data/applications.ts`），不做具名案例或案例详情页；全站 `?sector=` 链接统一用 `sectorPath` 生成。
 - 全站卡片式内容统一使用 `src/scripts/motion.ts` 的 AOS 入场预设（1300ms、触发后等待 180ms、间隔 200ms、轻微上移 16px，cubic-bezier(.23,1,.32,1)），新增卡片用 `data-reveal-card`，同组用 `data-reveal-group`。卡片内标题不另加出现动画，不重新引入更快的独立动效。
 - 产品详情统一由 `src/pages/products/[slug].astro`（组件 `src/components/product-detail/`，型号文案 `src/data/product-detail.ts`）按产品集合数据生成；产品入口使用 `productPath`，不要重新接回参数弹窗或指向其他型号。
 - 修改后构建并在已运行的本地预览中验证本次变更。未经用户要求不上传、不发布。

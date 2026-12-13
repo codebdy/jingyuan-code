@@ -6,11 +6,11 @@ import '../styles/page-base.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import SiteInteractions from '../components/SiteInteractions.astro';
-// brand: the four company pages (about, quality, certifications, support) use 'Xin Jingyuan' (confirmed 2026-12-04).
-// documentTitle replaces the whole <title> (articles keep "<title> | Xinjingyuan Cable Blog"); the "head" slot adds
+// Brand spelling is "Xin Jingyuan" site-wide (decided 2026-12-13); the header, footer and <title> share it.
+// documentTitle replaces the whole <title> (articles keep "<title> | Xin Jingyuan Cable Blog"); the "head" slot adds
 // page-specific head tags such as the list pages' rel=prev/next.
-interface Props { title: string; description: string; headerTheme?: 'home' | 'photo' | 'plain'; brand?: string; documentTitle?: string }
-const { title, description, headerTheme = 'photo', brand = 'Xinjingyuan', documentTitle } = Astro.props;
+interface Props { title: string; description: string; headerTheme?: 'home' | 'photo' | 'plain'; documentTitle?: string }
+const { title, description, headerTheme = 'photo', documentTitle } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -20,13 +20,13 @@ const { title, description, headerTheme = 'photo', brand = 'Xinjingyuan', docume
     <meta name="description" content={description} />
     <slot name="head" />
     <FaviconLinks />
-    <title>{documentTitle ?? `${title} | ${brand} Cable`}</title>
+    <title>{documentTitle ?? `${title} | Xin Jingyuan Cable`}</title>
   </head>
   <body class="design-body bg-white font-sans text-ink antialiased">
     <div class="site" id="top">
-      <SiteHeader theme={headerTheme} brand={brand} />
+      <SiteHeader theme={headerTheme} />
       <main data-page-main><slot /></main>
-      <SiteFooter brand={brand} />
+      <SiteFooter />
     </div>
     <SiteInteractions />
   </body>
