@@ -16,12 +16,13 @@ import { type Sector } from './application-sectors';
 export { sectors, sectorPath, type Sector } from './application-sectors';
 
 // Products named in the brochure list. A product line page is linked only where one matches the brochure
-// wording; "power cable" (unspecified) and "PVC power cable" have no product line page and stay plain text.
+// wording; "power cable" (unspecified) has no product line page and stays plain text. "PVC power cable"
+// (塑力缆, PVC-insulated PVC-sheathed) links to the NYY page, the same PVC/PVC construction quoted to order.
 interface Product { label: string; slug?: string }
 const xlpe: Product = { label: 'XLPE power cable', slug: 'armoured-power-cable' };
 const control: Product = { label: 'Control cable', slug: 'control-cable' };
 const wire: Product = { label: 'Building wire', slug: 'single-core-building-wire' };
-const pvcPower: Product = { label: 'PVC power cable' };
+const pvcPower: Product = { label: 'PVC power cable', slug: 'nyy-cable' };
 const power: Product = { label: 'Power cable' };
 const overhead: Product = { label: 'Overhead insulated cable', slug: 'aerial-bundled-cable' };
 const acsr: Product = { label: 'ACSR', slug: 'acsr-conductor' };

@@ -3,13 +3,18 @@
 // heading rising line by line, meta column (date only when the article has one, category, topic), the cover fading
 // in, then the body at a 900px reading width and the previous/next cards. Previous/next stay within the category;
 // at either end the card shows a disabled state instead of wrapping round.
+// Pipeline-delivered guides (seo-content-delivery) add: seoTitle as the document title, the frozen Schema.org graph
+// as JSON-LD (relative image paths resolved to built asset URLs), share tags from ogTitle / ogDescription / ogImage,
+// and long-form prose styling: tables scroll sideways inside their own box on phones, image-only paragraphs become
+// figures (an italic line after the image is its caption), h2/h3 carry "#" anchors (src/lib/markdown-prose.mjs).
 import PageLayout from '../../layouts/PageLayout.astro';
 import Breadcrumb from '../../components/site/Breadcrumb.astro';
 import Eyebrow from '../../components/resources/Eyebrow.astro';
 import BackLink from '../../components/resources/BackLink.astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { render } from 'astro:content';
-import { displayDate, getPostCategory, getPosts, isoDate, postCategoryPath, postPath, type Post } from '../../lib/content';
+import { displayDate, getPostCategory, getPosts, isoDate, postCategoryPath, postCover, postPath, type Post } from '../../lib/content';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -25,20 +30,78 @@ const category = await getPostCategory(post.data.category.id);
 const categoryName = category?.data.name ?? '';
 const categoryHref = postCategoryPath(post.data.category.id);
 const { Content } = await render(post);
-const cover = post.data.cover;
+const { src: cover, alt: coverAlt } = postCover(post);
+const site = Astro.site ?? new URL('https://www.xjycables.com');
+const pageUrl = new URL(postPath(post.id), site).href;
+
+// The delivery adapter writes image paths in the Schema graph relative to the .md file (../../assets/posts/x.png).
+// Resolve them to the optimised build URLs so the JSON-LD points at files that exist.
+const assetModules = import.meta.glob<{ default: ImageMetadata }>('/src/assets/posts/*.{png,jpg,jpeg,webp,avif}', { eager: true });
+async function assetUrl(value: string) {
+  const match = value.match(/(?:^|\/)assets\/posts\/([^/?#]+)$/);
+  const module = match && assetModules[`/src/assets/posts/${match[1]}`];
+  if (!module) return value;
+  const built = await getImage({ src: module.default, format: 'webp', width: Math.min(module.default.width, 1600) });
+  return new URL(built.src, site).href;
+}
+async function resolveSchema(node: unknown): Promise<unknown> {
+  if (Array.isArray(node)) return Promise.all(node.map(resolveSchema));
+  if (node && typeof node === 'object') return Object.fromEntries(await Promise.all(Object.entries(node).map(async ([key, value]) => [key, await resolveSchema(value)])));
+  return typeof node === 'string' && /^\.{1,2}\/.*assets\/posts\//.test(node) ? assetUrl(node) : node;
+}
+const schema = post.data.schema && Object.keys(post.data.schema).length ? await resolveSchema(post.data.schema) : undefined;
+const jsonLd = schema ? JSON.stringify(schema).replace(/</g, '\\u003c') : '';
+const ogImage = post.data.ogImage === null ? undefined : await getImage({ src: post.data.ogImage ?? cover, format: 'jpeg', width: 1200 });
 const label = 'text-xs lg:text-[max(0.625rem,0.625vw)]';
 const neighbours = [
   { item: previous, rel: 'prev', label: 'Previous Article', empty: 'No previous article' },
   { item: next, rel: 'next', label: 'Next Article', empty: 'No next article' },
 ];
+// Reading styles for the Markdown body. Short posts only use paragraphs and headings; the delivered guides also have
+// lists, tables, figures, footnote markers and blockquotes. Thin #e8e8e8 rules, ink headings, orange accents.
 const prose = [
-  'text-sm/[1.6] tracking-[-0.02em] text-body lg:leading-[1.57]',
-  '[&_p+p]:mt-4 lg:[&_p+p]:mt-6',
-  '[&_:is(h2,h3)]:mb-3 [&_:is(h2,h3)]:mt-6 [&_:is(h2,h3)]:text-lg/[1.35] [&_:is(h2,h3)]:font-bold [&_:is(h2,h3)]:text-ink',
-  'lg:[&_:is(h2,h3)]:mb-5 lg:[&_:is(h2,h3)]:mt-10 lg:[&_:is(h2,h3)]:text-[32px]/[1.25]',
+  'text-sm/[1.6] tracking-[-0.02em] text-body lg:text-[15px] lg:leading-[1.65]',
+  '[&>*+*]:mt-4 lg:[&>*+*]:mt-6',
+  '[&_:is(h2,h3)]:scroll-mt-24 [&_:is(h2,h3)]:font-bold [&_:is(h2,h3)]:text-ink [&_:is(h2,h3)]:[text-wrap:balance]',
+  '[&_h2]:mt-10 [&_h2]:text-lg/[1.35] lg:[&_h2]:mt-16 lg:[&_h2]:text-[32px]/[1.25] [&_h2]:tracking-[-0.035em]',
+  '[&_h3]:mt-8 [&_h3]:text-base/[1.4] lg:[&_h3]:mt-10 lg:[&_h3]:text-xl/[1.35]',
+  '[&_:is(h2,h3)+*]:mt-3 lg:[&_:is(h2,h3)+*]:mt-5',
+  '[&_.heading-anchor]:ml-2 [&_.heading-anchor]:font-normal [&_.heading-anchor]:text-muted [&_.heading-anchor]:no-underline [&_.heading-anchor]:opacity-0 [&_.heading-anchor]:transition-opacity',
+  '[&_:is(h2,h3):hover_.heading-anchor]:opacity-100 [&_.heading-anchor:focus-visible]:opacity-100 [&_.heading-anchor:hover]:text-brand',
+  '[&_strong]:font-semibold [&_strong]:text-ink',
+  '[&_p_a]:text-ink [&_p_a]:underline [&_p_a]:decoration-[#bababa] [&_p_a]:underline-offset-[3px] [&_li_a]:text-ink [&_li_a]:underline [&_li_a]:decoration-[#bababa] [&_li_a]:underline-offset-[3px] [&_:is(p,li)_a:hover]:text-brand [&_:is(p,li)_a:hover]:decoration-brand',
+  "[&_ul]:list-none [&_ul]:pl-0 [&_ul>li]:relative [&_ul>li]:pl-5 [&_ul>li]:before:absolute [&_ul>li]:before:left-0 [&_ul>li]:before:top-[0.7em] [&_ul>li]:before:size-[5px] [&_ul>li]:before:bg-brand [&_ul>li]:before:content-['']",
+  '[&_ol]:list-decimal [&_ol]:pl-5 [&_ol>li]:pl-1 [&_ol>li]:marker:text-muted [&_li+li]:mt-2 [&_li>p]:mt-0',
+  '[&_blockquote]:border-l-2 [&_blockquote]:border-brand [&_blockquote]:bg-[#f5f5f5] [&_blockquote]:px-4 [&_blockquote]:py-3 [&_blockquote]:text-ink lg:[&_blockquote]:px-6 lg:[&_blockquote]:py-4',
+  // Footnote markers: adjacent references read "10, 9" rather than "109".
+  "[&_sup]:text-[0.7em] [&_sup_a]:text-brand [&_sup_a]:no-underline [&_sup+sup]:before:text-muted [&_sup+sup]:before:content-[',']",
+  '[&_hr]:my-10 [&_hr]:border-line',
+  '[&_figure]:my-8 lg:[&_figure]:my-12 [&_figure_img]:h-auto [&_figure_img]:w-full [&_figure_img]:border [&_figure_img]:border-line [&_figure_img]:bg-white',
+  '[&_figcaption]:mt-3 [&_figcaption]:border-l-2 [&_figcaption]:border-brand [&_figcaption]:pl-3 [&_figcaption]:text-xs/[1.5] [&_figcaption]:text-muted lg:[&_figcaption]:text-[13px]',
+  '[&_.table-scroll]:my-8 [&_.table-scroll]:overflow-x-auto [&_.table-scroll]:border-y [&_.table-scroll]:border-ink [&_.table-scroll]:[-webkit-overflow-scrolling:touch] lg:[&_.table-scroll]:my-10',
+  '[&_.table-scroll:focus-visible]:outline-2 [&_.table-scroll:focus-visible]:outline-offset-2 [&_.table-scroll:focus-visible]:outline-brand',
+  '[&_table]:w-full [&_table]:min-w-[560px] [&_table]:border-collapse [&_table]:text-[13px]/[1.5] lg:[&_table]:text-sm/[1.55]',
+  '[&_th]:bg-ink [&_th]:px-3 [&_th]:py-2.5 [&_th]:text-left [&_th]:align-bottom [&_th]:font-medium [&_th]:text-white',
+  '[&_td]:border-b [&_td]:border-line [&_td]:px-3 [&_td]:py-2.5 [&_td]:align-top [&_td:first-child]:font-medium [&_td:first-child]:text-ink [&_tbody_tr:nth-child(even)]:bg-[#f7f7f7]',
+  '[&_code]:bg-[#f2f2f2] [&_code]:px-1 [&_code]:text-[0.92em]',
+  // Inquiry boxes from the guide's cta frontmatter: grey panel, orange square label, black button turning orange.
+  '[&_.post-cta]:my-10 [&_.post-cta]:border-t-2 [&_.post-cta]:border-ink [&_.post-cta]:bg-[#f5f5f5] [&_.post-cta]:p-5 lg:[&_.post-cta]:my-12 lg:[&_.post-cta]:p-8',
+  "[&_.cta-eyebrow]:flex [&_.cta-eyebrow]:items-center [&_.cta-eyebrow]:gap-2 [&_.cta-eyebrow]:text-xs [&_.cta-eyebrow]:text-muted [&_.cta-eyebrow]:before:size-[6px] [&_.cta-eyebrow]:before:bg-brand [&_.cta-eyebrow]:before:content-['']",
+  '[&_.cta-text]:mt-3 [&_.cta-text]:text-ink lg:[&_.cta-text]:text-base/[1.55]',
+  '[&_.cta-link]:mt-5 [&_.cta-link]:inline-flex [&_.cta-link]:min-h-11 [&_.cta-link]:items-center [&_.cta-link]:bg-black [&_.cta-link]:px-5 [&_.cta-link]:py-2.5 [&_.cta-link]:text-sm [&_.cta-link]:font-medium [&_.cta-link]:text-white [&_.cta-link]:no-underline [&_.cta-link]:transition-colors [&_.cta-link:hover]:bg-brand [&_.cta-link:focus-visible]:bg-brand',
 ].join(' ');
 ---
-<PageLayout title={post.data.title} description={post.data.description} headerTheme="plain" documentTitle={`${post.data.title} | Xin Jingyuan Cable Blog`}>
+<PageLayout title={post.data.title} description={post.data.description} headerTheme="plain" documentTitle={post.data.seoTitle ?? `${post.data.title} | Xin Jingyuan Cable Blog`}>
+  <Fragment slot="head">
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:title" content={post.data.ogTitle ?? post.data.seoTitle ?? post.data.title} />
+    <meta property="og:description" content={post.data.ogDescription ?? post.data.description} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage.src, site).href} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+  </Fragment>
   <div class="site-container pb-8 pt-6 lg:pb-[6.25vw] lg:pt-[9.58vw]">
     <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/posts/' }, { label: categoryName, href: categoryHref }, { label: 'Article' }]} class="mb-6 lg:mb-[3.65vw]" />
     <article aria-labelledby="article-title">
@@ -54,7 +117,7 @@ const prose = [
         </dl>
       </header>
       <figure class="mt-6 aspect-[4/3] overflow-hidden bg-[#eee] lg:mt-[2.71vw] lg:aspect-[2.2]" data-reveal-block data-reveal-kind="image">
-        <Image src={cover} widths={[800, 1200, 1587].filter(width => width <= cover.width).concat(cover.width < 800 ? [cover.width] : [])} sizes="100vw" format="webp" alt={post.data.coverAlt} loading="eager" class="size-full object-cover" />
+        <Image src={cover} widths={[800, 1200, 1587].filter(width => width <= cover.width).concat(cover.width < 800 ? [cover.width] : [])} sizes="100vw" format="webp" alt={coverAlt} loading="eager" class="size-full object-cover" />
       </figure>
       <div class="mx-auto mb-8 mt-6 max-w-[900px] lg:mb-[5.21vw] lg:mt-[4.17vw]">
         <p class:list={[label, 'mb-3 text-muted lg:mb-[26px]']}>{categoryName}</p>

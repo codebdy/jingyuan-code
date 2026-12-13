@@ -35,6 +35,12 @@ export async function getProductCategories() {
   return (await getCollection('productCategories')).sort(byOrder);
 }
 
+// Cover of a post: hand-written posts use cover/coverAlt, pipeline-delivered guides the first coverImages entry.
+export function postCover(post: Post) {
+  const delivered = post.data.coverImages?.[0];
+  return delivered ? { src: delivered.src, alt: delivered.alt } : { src: post.data.cover!, alt: post.data.coverAlt ?? '' };
+}
+
 // Card/date helpers shared by list and detail pages.
 export const displayDate = (date?: Date) =>
   date?.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });

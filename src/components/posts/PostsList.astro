@@ -7,7 +7,7 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import Breadcrumb from '../site/Breadcrumb.astro';
 import { Image } from 'astro:assets';
-import { displayDate, getPostCategories, isoDate, postCategoryPath, postPath, type Post } from '../../lib/content';
+import { displayDate, getPostCategories, isoDate, postCategoryPath, postCover, postPath, type Post } from '../../lib/content';
 
 interface Props { title: string; description: string; posts: Post[]; page: number; totalPages: number; basePath: string; activeCategory?: string }
 const { title, description, posts, page, totalPages, basePath, activeCategory } = Astro.props;
@@ -36,10 +36,11 @@ const pageArrow = 'grid size-11 place-items-center lg:size-8';
     <div class="grid border-l border-t border-line md:grid-cols-2 lg:grid-cols-3">
       {posts.map(post => {
         const href = postPath(post.id);
+        const cover = postCover(post).src;
         return (
           <article class="group flex min-w-0 cursor-pointer flex-col gap-3 border-b border-r border-line px-4 pb-6 pt-4 lg:gap-[1.25vw] lg:px-[1.5625vw] lg:pb-[2.08vw] lg:pt-[1.5625vw]" data-news-href={href} data-reveal-card data-reveal-group="posts">
             <a href={href} tabindex="-1" aria-hidden="true" class="block aspect-[500/245] overflow-hidden bg-[#eee]">
-              <Image src={post.data.cover} widths={[500, 1000].filter(width => width <= post.data.cover.width)} sizes="(max-width: 800px) 100vw, 33vw" format="webp" alt="" class="block size-full object-cover transition-[scale] duration-[600ms] ease-reveal group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+              <Image src={cover} widths={[500, 1000].filter(width => width <= cover.width)} sizes="(max-width: 800px) 100vw, 33vw" format="webp" alt="" class="block size-full object-cover transition-[scale] duration-[600ms] ease-reveal group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
             </a>
             <div class="mt-1 flex flex-wrap gap-2 lg:mt-[0.83vw]">
               {post.data.publishedAt ? <time datetime={isoDate(post.data.publishedAt)} class="bg-line px-2.5 py-1 text-xs/[1.4] capitalize text-muted lg:text-[max(0.625rem,0.625vw)]">{displayDate(post.data.publishedAt)}</time> : post.data.topic && <span class="bg-line px-2.5 py-1 text-xs/[1.4] capitalize text-muted lg:text-[max(0.625rem,0.625vw)]">{post.data.topic}</span>}

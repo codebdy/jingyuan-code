@@ -23,6 +23,6 @@ sectors: ["Rail Transit", "Power & Energy", "Petrochemical & Metallurgy", "Const
 applications: [{"title": "Indoor & Outdoor Runs", "image": "trays", "text": "YJV, YJLV, YJY and YJLY are laid indoors and outdoors; they take some pulling tension but not external mechanical force."}, {"title": "Direct Burial", "image": "trench", "text": "Steel-tape armoured YJV22 and YJLV22 are used for buried runs; they resist external mechanical force but not heavy pulling tension."}, {"title": "Steep Routes", "image": "facility", "text": "Steel-wire armoured YJV32 and YJLV32 are used on routes with a large difference in height."}]
 certificates: ["/documents/xin-jingyuan-industrial-production-licence.pdf", "/documents/xin-jingyuan-type-test-summary-wdza-yjly-lv-power-cable.pdf"]
 certificateNote: "The production licence (Ji) XK06-001-02243 covers extruded LV power cable up to 3 kV and 400 mm², copper or aluminium. The type test covers the submitted WDZA-YJLY-1.8/3 3×400 sample only. These are Chinese domestic documents, not export-market approvals."
-related: ["control-cable", "lszh-cable", "medium-voltage-cable", "aluminium-alloy-power-cable"]
+related: ["nyy-cable", "control-cable", "lszh-cable", "medium-voltage-cable"]
 inquiry: {"model": "LV XLPE Power Cable (YJV / YJV22 / YJV32)", "voltage": ""}
 ---

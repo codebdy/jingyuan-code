@@ -860,3 +860,20 @@
 - 删除三篇示例 Exhibition Information 文章（advancing-manufacturing-excellence、industry-trends-in-focus、smarter-manufacturing-better-quality）、其分类和三张只给它们用的 Figma 封面，导航 Blog 二级菜单去掉该分类；`/posts/`、Cable Guides 分类页、上一篇/下一篇、首页指南卡、页脚与 sitemap 正常（sitemap 31 个地址）。
 - 示例内容复查（Example、[Location]、Headline:、Description:、Section Label:、lorem、xxxx、yourcompany、Shandong、Qingdao、模拟、placeholder、instagream、JY-）：清理后 src 中只剩合法用法（“for example”、型号 WDZA-KYJY 等）。仍留原稿口径、无来源可替换的：首页 Cable Solutions 四列标题与标签（Powering Modern Buildings.、Railway/Metro/Tunnel、Factory/Automation/Machinery、Power Grid/Solar/Wind）、联系页首屏 “Support You Can Count On.” 等原稿通用文案、制造页耐火设备分类的待上传图位。
 - 首页与产品列表四张应用卡片的顶部标签改为与应用领域筛选一致的 Construction & Residential、Rail Transit、Petrochemical & Metallurgy、Power & Energy；Power & Energy 卡标签去掉无来源的 Solar、Wind，改为 Power Grid、Substations、New Energy（画册写新能源集团）。卡片标题保留原稿。
+
+## 2026-12-13 三篇冻结指南交付到文章集合（未提交、未推送）
+
+- 用户 2026-12-13 同意（「按照你的建议做」）把 SEO 项目已冻结的 L3-04、L3-06、L3-07 三篇指南经交付流程（`media-publish --adapter astro`、`site_actions.py write-draft`、`readback`）写入文章集合，不手工复制文字：`/posts/xlpe-vs-pvc-cable/`（替换原约 200 词摘要，同一网址，网站未发布不加跳转）、`/posts/iec-60502-cable-standard/`、`/posts/control-cable-types/`（新增）。其余 4 篇待复审，不交付。用户要求审阅后自行提交和推送，本次不提交、不推送、不部署（覆盖本项目自动推送约定）。
+- 配图：用户同日指示「缺配图的话，你就生成一些吧」。按 seo-content-images 流程生成封面、正文图和分享海报，由不同厂商的模型复核后登记（冻结后补图事务，正文与图注不变）。图片在 `src/assets/posts/`：L3-04 封面 + 2 张正文图，L3-06、L3-07 各封面 + 3 张正文图，三页各一张 1200×630 分享图。均为示意图，不含 logo、认证标识或品牌；正文图暂无图注，且低于每篇 4 张的建议数量，后续补。
+- 文章集合 schema（`src/content.config.ts`）新增可选字段：`seoTitle`、`updatedAt`、`author`、`coverImages`（[{src, alt}]）、`schema`、`cta`、`ogTitle`、`ogDescription`、`ogImage`；`cover`/`coverAlt` 改为可选（与 `coverImages` 二选一），`order` 缺省 100。取封面统一用 `postCover()`（`src/lib/content.ts`），列表卡片与首页指南卡同步；没有 topic 时不显示该标签。
+- 文章详情 `src/pages/posts/[slug].astro`：文档标题用 `seoTitle`；head 输出 canonical、og/twitter 分享标签和交付的 Schema JSON-LD（图片相对路径换成构建后的网址）。正文保持 900px 阅读宽度，沿用 Inter Tight 与黑灰橙细线风格：列表橙色小方块、引用左侧橙线、表格深色表头细横线并在手机上于表格框内横向滚动、图片为带细边框的 figure（图后斜体行作图注）、h2/h3 悬停显示 # 锚点、相邻引用角标以逗号分隔，文章 `cta` 在对应小节末尾显示询价框（无网址时进入联系页表单）。
+- Markdown 处理：Astro 7 默认用 Sätteri，`src/lib/markdown-prose.mjs` 作为 hast 插件经 `astro.config.mjs` 里的小 integration 加入，不新增依赖。
+- 待补：`/posts/control-cable-types/` 链向规划中的 L3-10 `/posts/what-is-mineral-insulated-cable/`，该页尚未写，目前为断链；4 篇待复审指南；正文图图注与第 4 张图。
+
+## 2026-12-13 新增产品页 NYY 电缆（L3-158，未提交、未推送）
+
+- 新页面 `/products/nyy-cable/`（`src/content/products/nyy-cable.md`），文字按 SEO 流水线 L3-158/en 冻结稿手工映射进产品集合（产品集合只有前置字段，适配器不能直接写入）。只用客户资料与知识库：0.6/1 kV、铜导体、PVC/A 绝缘、PVC 护套，按买方写的 NYY / NYY-J 型号与规格报价；IEC 60502-1 数值只作参考，不是本厂检测数据。
+- 不写任何认证：生产许可证只列 XLPE、阻燃、低烟无卤低压电力电缆，PVC 绝缘不在其中，页面如实说明；没有 VDE。外径、重量、电阻（q009）和产品实拍（q011）仍待客户提供，表内写「按订单确认」。
+- 配图 `src/assets/products/nyy-cable-cutaway.png` 是按用户「缺配图的话，你就生成一些吧」生成的示意剖面图，以客户 YJV 实拍为参照，另一厂商模型复核通过，alt 标明是示意图，不含标志或证书。
+- 分类 `lv-power-cables` 名称由「LV XLPE Power Cables」改为「LV Power Cables」（NYY 是 PVC/PVC），同步改了 `ProductionStages.astro` 的筛选链接和 `ProductCategories.astro` 的分类说明；旧的 `?category=LV XLPE Power Cables` 链接会落到全部产品。
+- 关联：铠装电力电缆、控制电缆的 related 加入 nyy-cable；`src/data/applications.ts` 里「PVC power cable」（塑力缆）链到 nyy-cable。

@@ -8,3 +8,6 @@ dist/
 *.log
 coverage/
 .vercel/
+
+# Local tool state (Codex image generation markers)
+.codex/

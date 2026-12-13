@@ -11,20 +11,33 @@ const postCategories = defineCollection({
   schema: z.object({ name: z.string(), order: z.number() }),
 });
 
+// Long guides are delivered by the SEO pipeline (seo-content-delivery, Astro adapter): h1 → title, SEO title →
+// seoTitle, cover block → coverImages [{src, alt}], frozen Schema.org JSON-LD → schema (image paths relative to the
+// .md file, resolved in the post template), share texts → ogTitle / ogDescription / ogImage. Hand-written posts keep
+// cover + coverAlt. Every post needs one of the two cover forms.
 const posts = defineCollection({
   loader: glob({ pattern: '*.md', base: 'src/content/posts' }),
   schema: ({ image }) => z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
     description: z.string(),
     category: reference('postCategories'),
     // Guides have no publication date in the source material; leave it out rather than invent one.
     publishedAt: z.coerce.date().optional(),
+    updatedAt: z.coerce.date().optional(),
+    author: z.string().optional(),
     topic: z.string().optional(),
-    cover: image(),
-    coverAlt: z.string(),
-    order: z.number(),
+    cover: image().optional(),
+    coverAlt: z.string().optional(),
+    coverImages: z.array(z.object({ src: image(), alt: z.string() })).optional(),
+    schema: z.any().optional(),
+    cta: z.any().optional(),
+    ogTitle: z.string().optional(),
+    ogDescription: z.string().optional(),
+    ogImage: image().nullable().optional(),
+    order: z.number().default(100),
     draft: z.boolean().default(false),
-  }),
+  }).refine(data => data.cover || data.coverImages?.length, { message: 'A post needs cover (with coverAlt) or coverImages.' }),
 });
 
 const productCategories = defineCollection({

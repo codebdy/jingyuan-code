@@ -22,6 +22,6 @@ sectors: ["Rail Transit", "Power & Energy", "Petrochemical & Metallurgy"]
 applications: [{"title": "Fixed Runs", "image": "trays", "text": "KVV is laid indoors and in cable trenches and ducts as a fixed installation."}, {"title": "Screened Circuits", "image": "cabinet", "text": "KVVP2 has a copper-tape screen for fixed runs where screening is required."}, {"title": "Buried & Exposed Runs", "image": "trench", "text": "Steel-tape armoured KVV22 takes larger external mechanical forces, including direct burial."}, {"title": "Moving Connections", "image": "facility", "text": "KVVR and KVVRP are flexible versions for connections that need to move or bend."}]
 certificates: ["/documents/xin-jingyuan-industrial-production-licence.pdf", "/documents/xin-jingyuan-type-test-summary-wdza-kyjy-control-cable.pdf"]
 certificateNote: "The production licence (Ji) XK06-001-02243 covers plastic insulated control cable up to 37 cores; larger brochure core counts (44–61) are not licensed. The type test covers the submitted WDZA-KYJY-450/750 19×1.5 sample only. Chinese domestic documents, not export-market approvals."
-related: ["armoured-power-cable", "flexible-cable", "lszh-cable", "fire-resistant-cable"]
+related: ["armoured-power-cable", "nyy-cable", "flexible-cable", "lszh-cable"]
 inquiry: {"model": "PVC Control Cable (KVV / KVVP2 / KVV22)", "voltage": "450/750 V"}
 ---

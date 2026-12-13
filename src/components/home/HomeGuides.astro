@@ -7,7 +7,7 @@
 import { Image } from 'astro:assets';
 import Button from '../site/Button.astro';
 import LargeAction from '../site/LargeAction.astro';
-import { getPosts, postPath } from '../../lib/content';
+import { getPosts, postCover, postPath } from '../../lib/content';
 
 const guides = (await getPosts('cable-guides')).slice(0, 3);
 const rule = 'border-white/10';
@@ -26,15 +26,16 @@ const rule = 'border-white/10';
     <div class:list={['mt-6 grid gap-4 lg:mt-[3.125vw] lg:grid-cols-3 lg:gap-0 lg:border-y', rule]}>
       {guides.map((guide, i) => {
         const href = postPath(guide.id);
+        const cover = postCover(guide);
         return (
           <article class:list={['group/news relative cursor-pointer border border-[#393c3f] lg:h-[30.26vw] lg:border-0 lg:border-l lg:last:border-r', rule]} data-news-href={href}>
             <div class="flex h-full flex-col p-4 lg:px-[1.5625vw] lg:py-[1.615vw]" data-reveal-card data-own-hover data-reveal-group="home-guides">
               <a href={href} aria-label={`Read ${guide.data.title}`} class="block h-[230px] overflow-hidden lg:h-[12.76vw]" tabindex="-1">
-                <Image src={guide.data.cover} widths={[500, 1000]} sizes="(max-width:1023px) 100vw,26vw" format="webp" quality={82} alt={guide.data.coverAlt} loading="lazy" class="size-full object-cover transition-[scale] duration-300 group-hover/news:scale-[1.02] group-focus-within/news:scale-[1.02] motion-reduce:transition-none" />
+                <Image src={cover.src} widths={[500, 1000]} sizes="(max-width:1023px) 100vw,26vw" format="webp" quality={82} alt={cover.alt} loading="lazy" class="size-full object-cover transition-[scale] duration-300 group-hover/news:scale-[1.02] group-focus-within/news:scale-[1.02] motion-reduce:transition-none" />
               </a>
               <div class="mt-4 flex justify-between gap-3 text-[10px]/[15px] text-silver lg:mt-[2.083vw] lg:text-[0.625vw]/[0.781vw]">
                 <span class="bg-body px-2 py-[3px] lg:px-[0.417vw] lg:py-[0.156vw]">Selection Notes</span>
-                <span class="bg-body px-2 py-[3px] lg:px-[0.417vw] lg:py-[0.156vw]">{guide.data.topic}</span>
+                {guide.data.topic && <span class="bg-body px-2 py-[3px] lg:px-[0.417vw] lg:py-[0.156vw]">{guide.data.topic}</span>}
               </div>
               <div class:list={['mt-6 lg:mt-[1.25vw]', i === 1 ? 'text-white' : 'text-silver']}>
                 <h3 class="text-lg/[1.35] font-medium tracking-[-0.02em] transition-colors group-hover/news:text-brand lg:text-[1.25vw]/[1.51vw]"><a href={href} class="focus-visible:text-brand focus-visible:outline-none">{guide.data.title}</a></h3>
