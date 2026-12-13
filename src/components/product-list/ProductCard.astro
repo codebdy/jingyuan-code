@@ -5,30 +5,31 @@
 // rows, text-style Read More with its diagonal arrow).
 // Hover anywhere on the card or keyboard focus inside it (confirmed 2026-11-24): the "+" background and the
 // model turn orange #E0452D; nothing else changes (Read More turns orange only on its own hover/focus).
-// Image, model, "+" and Read More are native links to productPath; the model link also covers the card.
+// Image, model, "+" and Read More are native links to the line's detail page; the model link also covers the card.
+// Photos: reused artboard cut-outs keep their artboard crop (object-fill); other photos are contained in the panel
+// (`contain`), white-background photos blend into the grey panel (`blend`).
 // Phones (confirmed 2026-12-07): the photo is contained in the panel with a 24px inset.
 // data-product-* hooks are read by src/scripts/product-filter.ts (category filter and model search).
-import { productPath } from '../../data/product-links';
 import { productCategoryPath } from '../../data/product-categories';
 
 export interface ProductCardItem {
-  model: string; type: string; category: string; image: string; alt: string; search: string;
+  href: string; model: string; type: string; category: string; image: string; alt: string; search: string;
   // Photo box inside the 397 x 260u panel, in percent of the panel (artboard crop).
   crop: { left: number; top: number; width: number; height: number };
-  flip?: boolean;
+  flip?: boolean; contain?: boolean; blend?: boolean;
   specs: [string, string][];
 }
 // group: AOS reveal group (product details reuse the card for Related Products).
 interface Props { item: ProductCardItem; group?: string }
 const { item, group = 'product-list' } = Astro.props;
-const href = productPath(item.model);
+const href = item.href;
 const label = `View ${item.model} details`;
 const crop = `--x:${item.crop.left}%;--y:${item.crop.top}%;--w:${item.crop.width}%;--h:${item.crop.height}%`;
 ---
 <li class="group/product relative flex flex-col border border-[#ececec] bg-white p-4 lg:border-0 lg:bg-transparent lg:p-0" data-product-card data-product-model={item.model} data-product-category={item.category} data-product-search={item.search} data-reveal-card data-reveal-group={group} data-own-hover>
   <div class="relative h-[260px] overflow-hidden bg-[#d9d9d9] lg:h-auto lg:aspect-[397/260]">
-    <a href={href} class="relative z-10 block size-full" tabindex="-1" aria-label={label}>
-      <img src={item.image} alt={item.alt} style={crop} class:list={[item.flip && '-scale-y-100', "absolute inset-0 size-full object-contain p-6 lg:inset-auto lg:left-(--x) lg:top-(--y) lg:h-(--h) lg:w-(--w) lg:max-w-none lg:object-fill lg:p-0"]} loading="lazy" />
+    <a href={href} class="relative z-10 block size-full bg-[#d9d9d9]" tabindex="-1" aria-label={label}>
+      <img src={item.image} alt={item.alt} style={crop} class:list={[item.flip && '-scale-y-100', item.blend && 'mix-blend-multiply', !item.contain && 'lg:object-fill', "absolute inset-0 size-full object-contain p-6 lg:inset-auto lg:left-(--x) lg:top-(--y) lg:h-(--h) lg:w-(--w) lg:max-w-none lg:p-0"]} loading="lazy" />
     </a>
     <a href={productCategoryPath(item.category)} class="absolute left-3 top-3 z-10 bg-white px-2 py-0.5 text-xs text-body transition-colors hover:text-brand focus-visible:text-brand lg:left-[1.04vw] lg:top-[1.04vw] lg:px-[0.42vw] lg:py-[0.16vw] lg:text-[max(0.625rem,0.625vw)]">{item.category}</a>
     <a href={href} class="absolute bottom-3 right-3 z-10 grid size-9 place-items-center bg-ink text-white transition-colors duration-300 group-hover/product:bg-brand group-focus-within/product:bg-brand motion-reduce:transition-none lg:bottom-[1.04vw] lg:right-[1.2vw] lg:size-[max(1.5rem,1.77vw)]" aria-label={label}>

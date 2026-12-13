@@ -3,43 +3,36 @@
 // with the artboard's pagination bar. Desktop: menu and grid sit side by side (43u gap), so the section is
 // always as tall as the full menu, even when a filter has no results (confirmed 2026-11-27).
 // Category buttons ([data-product-category-filter], aria-pressed) and ?category= / ?q= are handled by
-// src/scripts/product-filter.ts; the third category's feature list shows while that category is selected.
-// Cards: the artboard's nine slots, filled from the products collection in its rotating order.
+// src/scripts/product-filter.ts; a category holding several product lines lists them while it is selected.
+// Cards: one per product line of the products collection, in collection order.
 import Pagination from '../site/Pagination.astro';
 import ProductCard, { type ProductCardItem } from './ProductCard.astro';
-import { getCatalogProducts, getProductCategories } from '../../lib/content';
+import { getCatalogProducts, getProductCategories, productPath } from '../../lib/content';
+import { cardPhoto } from '../../data/product-detail';
 
-// Artboard photo and crop per product (percent of the 397 x 260u photo panel); the KVV photo is flipped
-// vertically on the artboard (kept on phones too).
-const photos: Record<string, Pick<ProductCardItem, 'image' | 'crop' | 'flip'>> = {
-  'jy-yjv-3x25': { image: '/retouched/005cc2a16e06-6f2c7.webp', crop: { left: 18.83, top: 9.92, width: 68.3, height: 113.77 } },
-  'jy-mi-3x10': { image: '/retouched/1bd45e000bda-865b8.webp', crop: { left: 17.39, top: 2.18, width: 72.69, height: 111 } },
-  'jy-kvv-10x1-5': { image: '/retouched/aee515ab510f-2dcd5.webp', crop: { left: 11.59, top: 26.92, width: 76.07, height: 109.62 }, flip: true },
-};
 const products = await getCatalogProducts();
 const cards: ProductCardItem[] = products.map(product => ({
+  href: productPath(product.slug),
   model: product.model,
   type: product.type,
   category: product.category,
-  image: photos[product.slug]?.image ?? product.image.src,
-  crop: photos[product.slug]?.crop ?? { left: 6, top: 6, width: 88, height: 88 },
-  flip: photos[product.slug]?.flip,
+  ...cardPhoto(product),
   alt: product.imageAlt,
-  // Same text the old card search matched: chip tag, type, model, specification rows and keywords.
-  search: [product.tag, product.category, product.type, product.model, ...product.specs.flat(), product.keywords].join(' '),
+  // Card search text: chip tag, category, type, line name, designations, specification rows and keywords.
+  search: [product.tag, product.category, product.type, product.model, product.designations, ...product.specs.flat(), product.keywords].join(' '),
   specs: product.specs,
 }));
-// Nine slots as on the artboard (rows rotate: 1 2 3 / 2 3 1 / 3 1 2); more products simply list in order.
-const slots = cards.length >= 9 ? cards : Array.from({ length: cards.length ? 9 : 0 }, (_, i) => cards[(Math.floor(i / 3) + i % 3) % cards.length]);
 
 const categories = (await getProductCategories()).map(category => category.data.name);
-// Feature list under "03. Mineral-Insulated Fire-Resistant Cables" (artboard; its repeated row is shown once).
-const details: Record<string, string[]> = { [categories[2]]: ['Mineral insulation', 'Emergency power supply'] };
+// Under a category that holds more than one product line, its line names are listed while it is selected.
+const details: Record<string, string[]> = Object.fromEntries(categories
+  .map(name => [name, products.filter(product => product.category === name).map(product => product.model)] as const)
+  .filter(([, lines]) => lines.length > 1));
 ---
 <section class="site-container pb-8 pt-8 lg:pb-0 lg:pt-[4.43vw]" aria-labelledby="product-list-title" data-product-catalog>
   <div class="flex flex-col gap-3 lg:gap-[0.31vw]">
     <h1 id="product-list-title" class="text-h2 font-medium capitalize tracking-[-0.04em] text-ink" data-title-reveal>Find the Right Cable.</h1>
-    <p class="text-sm text-body lg:max-w-[36.35vw] lg:text-lead lg:tracking-[-0.02em]" data-reveal-block>Browse our product collection by category and explore cable solutions tailored to your application needs.</p>
+    <p class="text-sm text-body lg:max-w-[36.35vw] lg:text-lead lg:tracking-[-0.02em]" data-reveal-block>Browse our product lines by category. Each line lists its designations, rating, standard and the documents that actually cover it.</p>
   </div>
 
   <div class="mt-8 flex flex-col gap-8 lg:mt-[3.125vw] lg:flex-row lg:items-start lg:gap-[2.24vw]">
@@ -69,7 +62,7 @@ const details: Record<string, string[]> = { [categories[2]]: ['Mineral insulatio
     <div class="relative min-w-0 flex-1 scroll-mt-24" data-pagination-target>
       <p class="mb-4 text-sm text-body lg:absolute lg:bottom-full lg:mb-[0.52vw]" role="status" data-product-status hidden></p>
       <ul class="grid gap-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-[1.5625vw]" aria-label="Products" data-product-grid>
-        {slots.map(item => <ProductCard item={item} />)}
+        {cards.map(item => <ProductCard item={item} />)}
       </ul>
       <Pagination label="Product pages" class="mt-6 border-t lg:mt-[1.5625vw]" />
     </div>

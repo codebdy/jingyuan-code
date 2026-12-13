@@ -1,8 +1,8 @@
 ---
 import '../styles/motion.css';
 import { getCatalogProducts } from '../lib/content';
-// Client search/filter data: plain values only (image as URL).
-const products=(await getCatalogProducts()).map(({image,...product})=>({...product,image:image.src}));
+// Client search data: plain values only (model, slug, designations and keywords).
+const products=(await getCatalogProducts()).map(({slug,model,designations,keywords})=>({slug,model,designations,keywords}));
 ---
 <dialog id="media-dialog" class="media-dialog" aria-labelledby="media-dialog-title"><button class="dialog-close" type="button" aria-label="Close preview">×</button><h2 id="media-dialog-title"></h2><img id="media-dialog-image" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" hidden/><div id="media-dialog-content"></div><div class="media-actions"><button type="button" data-gallery-prev aria-label="Previous image">← Previous</button><a id="media-download" download hidden>Download image ↓</a><a href="/contact/" data-preview-inquiry>Send Inquiry →</a><button type="button" data-gallery-next aria-label="Next image">Next →</button></div></dialog>
 <script define:vars={{productData:products}}>window.jingyuanProducts=productData;</script>

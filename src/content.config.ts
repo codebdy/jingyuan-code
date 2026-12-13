@@ -31,22 +31,47 @@ const productCategories = defineCollection({
   schema: z.object({ name: z.string(), order: z.number() }),
 });
 
+// One entry per product line of the frozen SEO product overview (L1-01), filled only with facts from the
+// client's brochure, certificates and confirmation records (brief/requirements.md, 2026-12-13). Values the
+// client has not supplied stay as "Confirmed per order" (q009) instead of invented numbers.
+const row = z.tuple([z.string(), z.string()]);
 const products = defineCollection({
   loader: glob({ pattern: '*.md', base: 'src/content/products' }),
   schema: ({ image }) => z.object({
+    // Product line name (detail h1, card title) and the short type line above it.
     model: z.string(),
     type: z.string(),
     category: reference('productCategories'),
     tag: z.string(),
+    // Designations of the line, for the cards and the search.
+    designations: z.string(),
     image: image(),
     imageAlt: z.string(),
+    // White studio background: blended into the grey photo panels.
+    whiteBackground: z.boolean().default(false),
     order: z.number(),
     keywords: z.string(),
-    // Spec rows exactly as shown on the cards: [label, value].
-    specs: z.array(z.tuple([z.string(), z.string()])),
-    // Ids that tie the entry to the original Figma home card and the existing detail-page variants.
-    legacyId: z.string(),
-    designNode: z.string(),
+    // Six spec rows shown on the cards and in the first screen: [label, value].
+    specs: z.array(row),
+    // Detail page (/products/<slug>/).
+    seoTitle: z.string(),
+    description: z.string(),
+    intro: z.string(),
+    information: z.array(z.string()),
+    overview: z.object({ title: z.string(), text: z.string(), keyInformation: z.array(z.string()) }),
+    features: z.array(z.string()).length(4),
+    construction: z.array(z.string()),
+    specifications: z.array(row),
+    // [designation, description, rated voltage, standard]
+    types: z.array(z.tuple([z.string(), z.string(), z.string(), z.string()])),
+    sectors: z.array(z.string()),
+    applications: z.array(z.object({ title: z.string(), text: z.string(), image: z.enum(['trays', 'trench', 'facility', 'cabinet', 'pole', 'overhead']) })),
+    processNote: z.string().optional(),
+    // Supplied documents (company-documents.json hrefs) that cover this line, and the scope note.
+    certificates: z.array(z.string()),
+    certificateNote: z.string(),
+    related: z.array(z.string()),
+    inquiry: z.object({ model: z.string(), voltage: z.string().default('') }),
     draft: z.boolean().default(false),
   }),
 });

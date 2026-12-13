@@ -1,10 +1,19 @@
-// Fill each model's video URL when available. YouTube / Vimeo share links and
+// Fill each product line's video URL when available. YouTube / Vimeo share links and
 // MP4/WebM files work directly. Other platforms need their iframe player URL,
 // not an HTML embed snippet or an ordinary watch page.
+// Keyed by the product line name (the `model` field of src/content/products/<slug>.md).
 export const productVideoLinks: Record<string, string> = {
-  'JY-YJV-3×25': '',
-  'JY-MI-3×10': '',
-  'JY-KVV-10×1.5': '',
+  'LV XLPE Power Cable': '',
+  'PVC Control Cable': '',
+  'PVC Building Wire': '',
+  'PVC Flexible & Screened Cord': '',
+  'LSZH Cable': '',
+  'B1 Fire-Safety Cable': '',
+  'Mineral Insulated Cable': '',
+  'MV XLPE Power Cable': '',
+  'Aerial Bundled Cable': '',
+  'ACSR Conductor': '',
+  'Aluminium Alloy Power Cable': '',
 };
 export function resolveProductVideo(value: string): { kind: 'video' | 'iframe'; src: string } | null {
   let url: URL;

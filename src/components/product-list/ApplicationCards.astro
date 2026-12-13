@@ -2,11 +2,11 @@
 // Second "Quality Built into Every Cable." block (heading as on the artboard) with the four application cards:
 // 4 x 420u bordered columns (#e8e8e8), a 50u label row (sector link + [n]), the grey isometric illustration
 // (one 4b6a9 sheet, 242 x 228u crop per card as on the artboard), title, three-line description (14px with
-// 18px lines, 54px box, confirmed 2026-11-25), tags, two ruled conductor lines and "Explore Our Products".
+// 18px lines, 54px box, confirmed 2026-11-25; copy shared with the home page, homeSolutions), tags, two ruled conductor lines and "Explore Our Products".
 // The 5u orange marker before each label appears only on card hover/focus, and the label shifts 16u (confirmed 2026-12-04 / 12-10).
 // Hover / keyboard focus inside a card: the title and the button turn orange (as before the rewrite).
 import Button from '../site/Button.astro';
-import { solutions } from '../../data/home';
+import { homeSolutions as solutions } from '../../data/home-editorial';
 
 const sector = (name: string) => `/applications/?sector=${encodeURIComponent(name)}`;
 const rule = 'border-b border-line pb-2 lg:pb-[0.52vw]';
@@ -38,7 +38,7 @@ const rule = 'border-b border-line pb-2 lg:pb-[0.52vw]';
             </ul>
           </div>
           <ul class="mt-6 flex flex-col gap-2 text-xs text-muted lg:mt-[2.08vw] lg:gap-[0.52vw] lg:text-[max(0.625rem,0.625vw)]">
-            <li class={rule}>Conductor Material: Copper / Aluminum Alloy (depending on product series)</li>
+            <li class={rule}>Conductor Material: Copper / Aluminium (depending on product line)</li>
             <li class={rule}>Conductor Structure: Single Core / Multi-Core</li>
           </ul>
           <Button href="/products/" label="Explore Our Products" class="mt-6 w-full group-hover/application:bg-brand group-focus-within/application:bg-brand lg:mt-[2.4vw]" />

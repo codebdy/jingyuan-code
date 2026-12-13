@@ -25,32 +25,32 @@
   "categories": [
     {
       "label": "LV XLPE power cable",
-      "href": "/products/category/?category=Low%20Voltage%20Power%20Cables",
+      "href": "/products/armoured-power-cable/",
       "note": "YJV · YJV22 · YJV32"
     },
     {
       "label": "Control cable",
-      "href": "/products/category/?category=Control%20Cables",
+      "href": "/products/control-cable/",
       "note": "KVV · KVVP2 · KVV22 · KVVR"
     },
     {
       "label": "Building wire",
-      "href": "/products/category/?category=Building%20Wires",
+      "href": "/products/single-core-building-wire/",
       "note": "BV · BVR · 450/750 V"
     },
     {
       "label": "Flexible and screened cord",
-      "href": "/products/",
+      "href": "/products/flexible-cable/",
       "note": "RVV · RVS · RVVP"
     },
     {
       "label": "LSZH cable",
-      "href": "/products/category/?category=Low-Smoke%20Halogen-Free%20Cables",
+      "href": "/products/lszh-cable/",
       "note": "WDZ-YJY · WDZ-YJFE · WDZ-BYJ"
     },
     {
       "label": "B1 fire-safety cable",
-      "href": "/products/",
+      "href": "/products/fire-resistant-cable/",
       "note": "BYJ · RYJS · RYJSP · KYJY"
     }
   ],

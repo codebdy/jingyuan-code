@@ -1,12 +1,12 @@
 ---
-// Product detail pages (/products/<slug>/), one per model in the products collection, rewritten from the
-// products--jy-yjv-3x25.json artboard into Tailwind components (src/components/product-detail/). Content:
-// src/data/product-detail.ts (the artboard's YJV text; other models fill in only what the collection knows,
-// keeping "Example" labels and the pending-data notes). Module order as on the artboard: first screen,
-// overview, sticky tab bar, then nine sections from Product Features to Product Inquiry.
+// Product detail pages (/products/<slug>/), one per product line in the products collection (L1-01 product lines,
+// 2026-12-13), built from the products--jy-yjv-3x25 artboard's Tailwind components (src/components/product-detail/).
+// Content: src/data/product-detail.ts reads each line's Markdown entry; unknown per-model values read
+// "Confirmed per order". Module order as on the artboard: first screen, overview, sticky tab bar, then nine
+// sections from Product Features to Product Inquiry.
 // Desktop: text in the left 606u column, content in the right 966u column (x 834u); phones: one column.
 // Scripts: product-sections.ts (tab bar), product-media.ts (video/zoom), certificate-carousel.ts,
-// site-interactions.ts (datasheet note, previews, inquiry form; data-current-product names the model).
+// site-interactions.ts (datasheet note, previews, inquiry form; data-current-product names the line).
 import PageLayout from '../../layouts/PageLayout.astro';
 import ProductHero from '../../components/product-detail/ProductHero.astro';
 import ProductOverview from '../../components/product-detail/ProductOverview.astro';
@@ -20,8 +20,8 @@ import ProductCertificates from '../../components/product-detail/ProductCertific
 import ProductInquiryForm from '../../components/product-detail/ProductInquiryForm.astro';
 import ProductCard, { type ProductCardItem } from '../../components/product-list/ProductCard.astro';
 import Button from '../../components/site/Button.astro';
-import { getCatalogProducts, type CatalogProduct } from '../../lib/content';
-import { productDetail, relatedOrder, relatedPhotos } from '../../data/product-detail';
+import { getCatalogProducts, productPath, type CatalogProduct } from '../../lib/content';
+import { cardPhoto, productDetail } from '../../data/product-detail';
 
 export async function getStaticPaths() {
   const products = await getCatalogProducts();
@@ -42,34 +42,22 @@ const sections = [
   { id: 'related-products', label: 'Related Products' },
   { id: 'product-inquiry', label: 'Product Inquiry' },
 ];
-const sectors = ['Building & Infrastructure', 'Industrial & Manufacturing', 'Transportation', 'Energy & Power'];
-const applications = [
-  { title: 'Conductor Design', image: '/retouched/359d89991362-0933d.webp', alt: 'Cable trays and wiring in an industrial installation' },
-  { title: 'Insulation', image: '/retouched/f91bc15af7bc-dc366.webp', alt: 'Railway track and overhead infrastructure' },
-  { title: 'Protective Sheath', image: '/retouched/207b84b311ac-861d1.webp', alt: 'Electrical equipment in a power facility' },
-  { title: 'Armored Protection', image: '/retouched/44dbdd362e94-be7fb.webp', alt: 'Coloured cables connected in a control cabinet' },
-];
-const stages = [
-  { title: 'Conductor Preparation', image: '/retouched/4e4128f09167-4040b.webp', alt: 'Stranded copper conductors' },
-  { title: 'Insulation Extrusion', image: '/retouched/8c2900969a49-b1d74.webp', alt: 'Insulated cable cores' },
-  { title: 'Stranding & Cabling', image: '/retouched/1c74604ad31e-52076.webp', alt: 'Cables on a utility pole' },
-  { title: 'Sheath Extrusion', image: '/retouched/11b2106135e5-d3086.webp', alt: 'Sheathed cables against the sky' },
-  { title: 'Inspection & Testing', image: '/retouched/4be3d909f685-18c0e.webp', alt: 'Coiled yellow and black cables' },
-];
+// Related products: the four distinct lines named in the entry, never the current one.
 const bySlug = new Map(products.map(item => [item.slug, item]));
-const related: ProductCardItem[] = relatedOrder.map(slug => bySlug.get(slug)).filter(item => item !== undefined).map(item => ({
-  model: item.model,
-  type: item.type,
-  category: item.category,
-  image: relatedPhotos[item.slug]?.image ?? item.image.src,
-  crop: relatedPhotos[item.slug]?.crop ?? { left: 6, top: 6, width: 88, height: 88 },
-  alt: item.imageAlt,
-  search: '',
-  specs: item.specs,
-}));
+const related: ProductCardItem[] = [...new Set(detail.related)].filter(slug => slug !== product.slug)
+  .map(slug => bySlug.get(slug)).filter(item => item !== undefined).slice(0, 4).map(item => ({
+    href: productPath(item.slug),
+    model: item.model,
+    type: item.type,
+    category: item.category,
+    ...cardPhoto(item),
+    alt: item.imageAlt,
+    search: '',
+    specs: item.specs,
+  }));
 ---
 <PageLayout title={detail.title} description={detail.description} headerTheme="plain">
-  <div data-current-product={detail.model}>
+  <div data-current-product={detail.inquiry.model}>
     <ProductHero detail={detail} />
     <ProductOverview overview={detail.overview} />
 
@@ -79,45 +67,45 @@ const related: ProductCardItem[] = relatedOrder.map(slug => bySlug.get(slug)).fi
       <div class="site-container flex flex-col gap-12 pt-8 lg:gap-[5.2vw] lg:pt-[3.23vw]">
         <DetailSection id="product-features" number="01." label="Product Features" title="Engineered for Reliable Performance."
           description="Explore the key structural and material characteristics of the cable, with product performance defined by its actual specifications and applicable standards."
-          listTitle="Key Information:" list={detail.features.keyInformation}>
-          <ProductCardGrid group="product-features" cards={detail.features.cards.map(card => ({ ...card, alt: `${card.title} — cable photograph` }))} />
+          listTitle="Key Information:" list={detail.features.map(card => card.title)}>
+          <ProductCardGrid group="product-features" cards={detail.features} />
         </DetailSection>
 
         <DetailSection id="product-structure" number="02." label="Product Structure" title="Inside Every Cable."
-          description="Explore the cable's internal construction and understand the function of each structural layer."
+          description={`Construction of ${detail.designations}, as listed in our product documents.`}
           listTitle="Structure Labels:" list={detail.structureLabels} ordered>
-          <ProductStructure image={detail.structureImage} alt={detail.photo.alt} />
+          <ProductStructure image={detail.structureImage} alt={detail.photo.alt} points={detail.features.map(card => card.title)} />
         </DetailSection>
 
         <DetailSection id="technical-specifications" number="03." label="Technical Specifications" title="Detailed Technical Specifications."
-          description="Review product specifications and technical parameters to identify the cable configuration that matches your application requirements."
+          description="Values from our product documents. Per-size dimensions, weights and resistance are confirmed per order against your schedule."
           listTitle="Technical Data Categories:"
-          list={['Core Configuration', 'Conductor Cross-Section', 'Insulation Thickness', 'Sheath Thickness', 'Overall Cable Diameter', 'Cable Weight', 'DC Conductor Resistance', 'Current Carrying Capacity']}>
+          list={detail.specifications.map(([label]) => label)}>
           <SpecTable label={`${detail.model} technical specifications`} head={['Technical Parameter', 'Specification']} rows={detail.specifications} widths={[240, 240]} />
         </DetailSection>
 
         <DetailSection id="product-types" number="04." label="Product Types & Standards" title="Product Types and Applicable Standards."
-          description="Explore available cable types, product designations, and the standards specified for each product range."
-          listTitle="Technical Data Categories:" list={['Product Type', 'Model Designation', 'Product Description', 'Rated Voltage', 'Applicable Standard']}>
-          <SpecTable label="Product types and applicable standards" head={['product model', 'product name', 'nominal voltage', 'standard']} rows={detail.types} widths={[170, 330, 150, 312]} />
+          description="Designations in this line, with the rated voltage and the standard stated in our product documents."
+          listTitle="Designations:" list={detail.types.map(([designation]) => designation)}>
+          <SpecTable label="Product types and applicable standards" head={['designation', 'description', 'rated voltage', 'standard']} rows={detail.types} widths={[170, 330, 150, 312]} />
         </DetailSection>
 
         <DetailSection id="applications" number="05." label="Applications" title="Designed for Diverse Applications."
-          description="Explore the application environments where this cable series is designed to support electrical power transmission and distribution."
-          listTitle="Application Categories:" list={sectors.map(sector => ({ text: sector, href: `/applications/?sector=${encodeURIComponent(sector)}` }))}>
-          <ProductCardGrid group="product-applications" tall cards={applications.map(card => ({ ...card, text: detail.usage }))} />
+          description="Uses stated in our product documents for this line. Confirm the installation rules of your project before selecting a construction."
+          listTitle="Application Categories:" list={detail.sectors.map(sector => ({ text: sector, href: `/applications/?sector=${encodeURIComponent(sector)}` }))}>
+          <ProductCardGrid group="product-applications" tall cards={detail.applications} />
         </DetailSection>
 
         <DetailSection id="manufacturing-process" number="06." label="Manufacturing Process" title="Precision at Every Production Stage."
-          description="A structured manufacturing process supports consistent product construction and quality control."
-          listTitle="Application Categories:" list={stages.map(stage => stage.title)}>
-          <ProductProcess stages={stages} text={detail.usage} />
+          description={detail.processNote ?? 'Our documented production sequence, from conductor processing to factory inspection.'}
+          listTitle="Production Stages:" list={detail.stages.map(stage => stage.title)}>
+          <ProductProcess stages={detail.stages} />
         </DetailSection>
 
         <DetailSection id="certificates-testing" number="07." label="Certificates & Testing" title="Quality Verified. Performance Tested."
-          description="Product quality is supported by applicable certification documents, inspection reports, and relevant testing records.">
+          description={detail.certificateNote}>
           <Button slot="after" href="/certifications/" label="View Certificates" class="mt-6 w-fit lg:mt-[2.29vw] lg:w-[13.28vw]" data-reveal-block />
-          <ProductCertificates part="carousel" />
+          <ProductCertificates part="carousel" documents={detail.certificates} />
           <ProductCertificates slot="below" part="gallery" />
         </DetailSection>
 

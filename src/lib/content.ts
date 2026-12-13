@@ -50,22 +50,23 @@ export function paginate<T>(items: T[], pageSize = POSTS_PAGE_SIZE) {
   }));
 }
 
-// Products in the flat shape the home cards, detail generator and client search already use.
-// `slug` is the entry id (= URL segment), `id` the legacy key the detail variants are keyed by.
+// Products in the flat shape the cards, the category filter and the client search use.
+// `slug` is the entry id (= URL segment); the full entry (detail-page data) is in `data`.
 export async function getCatalogProducts() {
   const categoryNames = new Map((await getProductCategories()).map(category => [category.id, category.data.name]));
   return (await getProducts()).map(product => ({
     slug: product.id,
-    id: product.data.legacyId,
     model: product.data.model,
     type: product.data.type,
     tag: product.data.tag,
+    designations: product.data.designations,
     category: categoryNames.get(product.data.category.id) ?? '',
     image: product.data.image,
     imageAlt: product.data.imageAlt,
-    node: product.data.designNode,
+    whiteBackground: product.data.whiteBackground,
     keywords: product.data.keywords,
     specs: product.data.specs as [string, string][],
+    data: product.data,
   }));
 }
 export type CatalogProduct = Awaited<ReturnType<typeof getCatalogProducts>>[number];

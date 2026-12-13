@@ -1,8 +1,7 @@
 ---
 // Product list (/products/category/, also the header search results page), rewritten from the
-// products--category.json artboard into Tailwind components. ?category= preselects a category (old aliases
-// "LSZH Cables" and "Mineral Insulated Cables" included) and ?q= searches models: src/scripts/product-filter.ts.
-// The product details (/products/<slug>/) are still rendered by [...page].astro.
+// products--category.json artboard into Tailwind components. ?category= preselects a category and ?q=
+// searches designations: src/scripts/product-filter.ts.
 import PageLayout from '../../layouts/PageLayout.astro';
 import ProductsBanner from '../../components/products/ProductsBanner.astro';
 import ProductCatalog from '../../components/product-list/ProductCatalog.astro';
@@ -13,7 +12,7 @@ import ProductFaq from '../../components/product-list/ProductFaq.astro';
 ---
 <PageLayout
   title="Cable Products"
-  description="Cable Products — Xinjingyuan Cable products, manufacturing and professional service."
+  description="Browse cable product lines by category: YJV / YJV22 power cable, KVV control cable, BV / BVR building wire, RVV / RVVP cord, LSZH, B1 and mineral insulated cable, MV and overhead cable."
 >
   <ProductsBanner categoryCrumb />
   <ProductCatalog />

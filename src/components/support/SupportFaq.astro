@@ -4,14 +4,7 @@
 // without ::details-content support simply open instantly. Answers are #4c4c4c body text (2026-12-10).
 import FaqIndicator from '../company/FaqIndicator.astro';
 
-const faqs = [
-  { q: 'What types of cables do you offer?', a: 'We supply low-voltage power, control, building wire, flexible and screened cord, LSZH and fire-safety cable. Send your required construction, model and size so we can confirm the quotation.' },
-  { q: 'How can I select the right cable?', a: 'Send the application, standard, rated voltage, conductor material, core count, cross-section, installation conditions, quantity and destination market. Our team reviews each item on your schedule.' },
-  { q: 'Can I request specifications and certificates?', a: 'Yes. Tell us the model, voltage, cores and size required. We match the available Chinese licences, CCC certificates and test report summaries to that specification. Original PDFs are available in our document library.' },
-  { q: 'Do you support customized cable requirements?', a: 'Yes. We quote and manufacture to the standard, construction and model named on your schedule. Feasibility, minimum order quantity and production arrangements are confirmed per order.' },
-  { q: 'How can I request a quotation?', a: 'Provide your model or construction, standard, voltage, cores, size, quantity, destination and contact details. Sales checks each item and confirms price, MOQ, packing and production slot. No fixed range-wide MOQ applies.' },
-  { q: 'Can you build to IEC or BS specifications?', a: 'We make cable to your requested specification and confirm the model and quotation per order. Manufacturing to IEC or BS requirements does not mean holding the corresponding third-party certification. Existing certificates and reports apply only to their listed scope.' },
-];
+import { faqs } from '../../data/faqs';
 // Height + opacity transition of the answer (Chromium ::details-content with interpolate-size).
 const motion = '[interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:opacity-0 details-content:transition-[height,opacity,content-visibility] details-content:duration-[440ms] details-content:ease-[cubic-bezier(.25,.6,.3,1)] details-content:[transition-behavior:allow-discrete] open:details-content:h-auto open:details-content:opacity-100 motion-reduce:details-content:transition-none print:details-content:h-auto print:details-content:opacity-100 print:details-content:[content-visibility:visible]';
 ---

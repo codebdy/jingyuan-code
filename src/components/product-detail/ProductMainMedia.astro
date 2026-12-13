@@ -1,6 +1,7 @@
 ---
-// Main product image: the 967 x 632u #d9d9d9 panel with the model photo at its artboard place (the YJV crop
-// runs past the lower edge; the other models are contained, KVV flipped vertically as on the artboard).
+// Main product image: the 967 x 632u #d9d9d9 panel with the line's photo (src/data/product-detail.ts): reused
+// artboard cut-outs keep their artboard place (the power-cable crop runs past the lower edge, the control-cable
+// photo flipped vertically); other photos are contained, white-background photos blend into the panel.
 // Phones: the photo is contained in the panel with a 24px inset (confirmed 2026-12-07).
 // Bottom right: video and zoom buttons (44px, dark with light icons, orange with black icons on hover/focus,
 // confirmed 2026-11-27). Behaviour in src/scripts/product-media.ts: zoom opens the original image in the shared
@@ -22,6 +23,7 @@ const button = 'grid size-11 place-items-center bg-ink text-white transition-col
       'absolute inset-0 size-full object-contain p-6 lg:inset-auto lg:left-(--x) lg:top-(--y) lg:h-(--h) lg:w-(--w) lg:max-w-none lg:p-0',
       !photo.contain && 'lg:object-fill',
       photo.flip && '-scale-y-100',
+      photo.blend && 'mix-blend-multiply',
     ]}
     data-photo
   />

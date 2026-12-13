@@ -7,14 +7,14 @@
 // the card so the remaining area follows the same destination.
 import Button from '../site/Button.astro';
 
-export interface CategoryCardItem { category: string; href: string; title: string; description: string; image: string }
+export interface CategoryCardItem { category: string; href: string; title: string; description: string; image: string; alt: string; blend?: boolean }
 interface Props { item: CategoryCardItem }
 const { item } = Astro.props;
 const label = `View ${item.category} products`;
 ---
 <li class="group/card relative flex flex-col" data-reveal-card data-reveal-group="product-categories" data-own-hover>
   <a href={item.href} aria-label={label} class="relative z-10 block aspect-[4/3] bg-line lg:aspect-[540/424]" tabindex="-1">
-    <img src={item.image} alt="" class="absolute inset-0 size-full object-contain p-5 lg:p-[1.25vw]" loading="lazy" />
+    <img src={item.image} alt={item.alt} class:list={['absolute inset-0 size-full object-contain p-5 lg:p-[1.25vw]', item.blend && 'mix-blend-multiply']} loading="lazy" />
   </a>
   <div class="flex flex-1 flex-col gap-4 bg-silver p-4 transition-colors duration-[260ms] group-hover/card:bg-black group-focus-within/card:bg-black motion-reduce:transition-none lg:min-h-[10.36vw] lg:justify-between lg:px-[1.04vw] lg:pb-[1.04vw] lg:pt-[1.25vw]">
     <div class="flex flex-col gap-2 lg:max-w-[24.43vw] lg:gap-[0.36vw]">

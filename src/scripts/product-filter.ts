@@ -1,5 +1,5 @@
 // Product list category filter and model search (src/components/product-list/ProductCatalog.astro).
-// Categories: ?category=<name> (or an old alias such as "LSZH Cables") presses the matching sidebar button,
+// Categories: ?category=<name> presses the matching sidebar button,
 // names it in the breadcrumb and shows only the cards whose collection category matches; the sidebar buttons
 // do the same and keep ?category= in the address. Search: ?q= (header search form) keeps the free model search,
 // matching the card text and the product keywords (window.jingyuanProducts, SiteInteractions.astro).
@@ -56,7 +56,7 @@ export function initProductFilter() {
       const model = card.dataset.productModel ?? '';
       const text = normalize(`${card.dataset.productSearch ?? ''} ${products.find(product => product.model === model)?.keywords ?? ''}`);
       return !needle || text.includes(needle) || (words.length > 0 && words.every(word => text.includes(word)));
-    }, 'No matching products. Try YJV, MI or KVV.');
+    }, 'No matching products. Try YJV22, KVVP, BVR or RVVP.');
   };
 
   buttons.forEach(button => button.addEventListener('click', () => selectCategory(button.dataset.productCategoryFilter!, true)));

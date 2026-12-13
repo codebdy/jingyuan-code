@@ -839,3 +839,12 @@
 - 应用案例默认不选中任何行业、显示全部案例，位置栏为 Home > Case Studies（原稿高亮 Industrial & Manufacturing 却列出全部案例，且示例全是建筑类）；选择行业或 ?sector= 后位置栏追加该行业。
 - 服务支持四张服务卡标签按阶段进入对应页面：Before Ordering → 产品列表，Technical Review → Cable Guides 文章分类，Before Dispatch → 证书资料库，After Delivery → 联系页（原稿均为低压电力分类占位）。
 - 清理：删除 48 张已无引用的 public/retouched 精修图（，可由 scripts/retouch-site-images.py 与 brief/image-retouch-manifest.json 重新生成）、只针对旧坐标页的 scripts/verify-*.mjs、audit-all-pages.mjs、decorate-design.mjs、import-figma.mjs，以及过时的 VERIFICATION.md；README 改写为当前结构说明，历史以 requirements.md 为准。
+
+## 2026-12-13 产品按 L1-01 正式产品线重建（覆盖此前三个示例型号与六个 Figma 分类）
+
+- 用户 2026-12-13 选择按 SEO 冻结产品总览 L1-01 的正式产品线重建产品数据：页面设计、组件与交互全部保留，只替换数据和文案。示例型号 JY-YJV-3×25、JY-MI-3×10、JY-KVV-10×1.5 及其 (Example) 参数删除；六个 Figma 分类改为 LV XLPE Power Cables、Control Cables、Building Wires、Flexible & Screened Cords、Fire-Safety Cables、Cables Quoted to Specification，`?category=` 不再兼容旧名 LSZH Cables、Mineral Insulated Cables，分类卡去掉虚构标题 Powering Modern Buildings.。
+- 十一条产品线各一个 md（`src/content/products/<slug>.md`，slug 沿用 06-pages）：armoured-power-cable、control-cable、single-core-building-wire、flexible-cable、lszh-cable、fire-resistant-cable、mineral-insulated-cable、medium-voltage-cable、aerial-bundled-cable、acsr-conductor，以及 06-pages 未设页面的 aluminium-alloy-power-cable。型号、电压、导体、芯数/截面、标准、结构、用途和证书范围只取客户来源：L1-01 page.md、00-客户信息表、客户确认记录、products.json / product-attachments.json / media.json / client-asks.json、客户库产品卡与写作禁止声明、company-documents.json；L2/L3 草稿中的占位与示例数值（付款比例、FOB 港口、盘长、交期、厂房面积、人数）不采用，SEO 工作区只读未改。
+- 证书按产品线实际覆盖范围显示：生产许可（≤3 kV、≤400 mm²；控制电缆≤37 芯）、两份 LSZH 型式试验、BV/BVR 与 RVV/RVS/RVVP 的 CCC 及报告、四个 GB 31247 B1 授权及报告；矿物绝缘、中压、架空绝缘、ACSR、铝合金电缆无证书，仅显示简短说明，不把 B1 写成耐火（线路完整性）或出口认证。
+- 详情模板改为数据驱动：类型表用真实型号（YJV22 为钢带铠装，KVV 为 450/750 V），LV 电缆不显示中压屏蔽，参数表只列已知值，每张应用卡独立文案，工艺五段用 homeProcesses，相关产品四条不同且不含本页，询盘预填产品线/型号。产品列表 FAQ 共用服务支持页正式 FAQ（`src/data/faqs.ts`），优势用 strengths.json，应用卡用 homeSolutions；共用分页仅在超过一页时显示。首页产品卡、导航产品菜单、页脚、联系/服务页下拉和搜索关键词同步新数据。
+- 仅 YJV22 有客户实拍产品图，其余产品线暂用站内最接近的图片，alt 注明为示意图、非该产品。案例详情页 `/applications/project/` 不改，其旧示例型号经 `src/data/product-links.ts` 指向对应新产品线。
+- 待客户提供：q009（逐型号参数表：外径、米重、电阻、绝缘/护套厚度、盘长、架空/ACSR 拉断力、中压载流量等，现写 Confirmed per order）、q010（各系列带尺寸的结构截面图）、q011（中压、ACSR、BTTZ 及四个 B1 型号实物照片）、q012（中压/架空/ACSR/矿物绝缘的型式试验或资质，以及 WDZB1N 线路完整性耐火报告）；客户确认前保持待定，不填写示例值。

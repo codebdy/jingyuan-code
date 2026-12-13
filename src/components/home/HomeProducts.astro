@@ -1,22 +1,23 @@
 ---
 // "Explore Our Cable Range" (Figma 107:152): #bababa block, full-width description (2026-12-04), a fixed 60px
 // gap to the three product cards, and a bottom padding equal to the side margins (2026-12-10; phones 24px).
-// Each card opens its model page (productPath): image, model, plus and Read More are links and the rest of
-// the card follows the same destination ([data-product-href], site-interactions.ts). The cut-out images keep
-// their artboard crops on desktop (the KVV image is flipped); phones fit them inside the frame (2026-12-07).
+// The first three product lines of the products collection. Each card opens its detail page (productPath):
+// image, name, plus and Read More are links and the rest of the card follows the same destination
+// ([data-product-href], site-interactions.ts). The reused control-cable cut-out keeps its artboard crop on desktop
+// (flipped); other photos are contained in the frame (white-background photos blend into the grey); phones fit
+// every image inside the frame (2026-12-07).
 import { Image } from 'astro:assets';
 import Asset from '../Asset.astro';
 import { cardTitle, intro, sectionTitle, tag } from './type';
-import { homeProduct } from '../../data/home-editorial';
 import { getCatalogProducts, productPath } from '../../lib/content';
 
-const products = (await getCatalogProducts()).map(homeProduct);
-// Artboard crops: [image box, image inside the box], by card position.
-const crops = [
-  { box: 'lg:left-[4.948vw] lg:top-[1.302vw] lg:h-[17.865vw] lg:w-[16.458vw]', img: 'lg:left-[11.95%] lg:top-[.23%] lg:h-[86.24%] lg:w-[85.81%]' },
-  { box: 'lg:left-[4.948vw] lg:top-[1.302vw] lg:h-[17.865vw] lg:w-[16.458vw]', img: 'lg:left-[8.56%] lg:top-[-5.64%] lg:h-[84.14%] lg:w-[91.33%]' },
-  { box: '-scale-y-100 lg:left-[5.677vw] lg:top-[3.646vw] lg:h-[14.844vw] lg:w-[15.729vw]', img: 'lg:inset-0 lg:size-full' },
-];
+const products = (await getCatalogProducts()).slice(0, 3);
+// Artboard crop for the reused control-cable cut-out ([image box, image inside the box]); other lines are
+// contained in the panel.
+const crops: Record<string, { box: string; img: string; fill?: boolean }> = {
+  'control-cable': { box: '-scale-y-100 lg:left-[5.677vw] lg:top-[3.646vw] lg:h-[14.844vw] lg:w-[15.729vw]', img: 'lg:inset-0 lg:size-full', fill: true },
+};
+const contained = { box: 'lg:top-[2.5vw] lg:right-[2.083vw] lg:bottom-[1.302vw] lg:left-[2.083vw]', img: 'lg:inset-0 lg:size-full' };
 ---
 <section id="products" class="bg-silver pb-6 pt-8 lg:pb-[6.25vw] lg:pt-[9.01vw]" aria-labelledby="products-title">
   <div class="site-container">
@@ -24,11 +25,11 @@ const crops = [
     <p class:list={[intro, 'mt-2 lg:mt-[0.3125vw]']} data-reveal-block data-reveal-kind="copy">Explore power and control cable configurations. Send your schedule for other constructions and special models.</p>
     <p class:list={[intro, 'mt-1 lg:mt-[0.208vw]']} data-reveal-block data-reveal-kind="copy">Illustrative configurations are shown below. Final construction and quantity are confirmed per order.</p>
     <ul class="mt-[60px] grid gap-4 lg:grid-cols-3 lg:gap-[1.5625vw]">
-      {products.map((product, i) => (
-        <li class="group/product relative cursor-pointer bg-white lg:h-[31.771vw]" id={`product-${product.id}`} data-product-href={productPath(product.slug)} data-reveal-card data-own-hover data-reveal-group="home-products">
+      {products.map(product => (
+        <li class="group/product relative cursor-pointer bg-white lg:h-[31.771vw]" id={`product-${product.slug}`} data-product-href={productPath(product.slug)} data-reveal-card data-own-hover data-reveal-group="home-products">
           <div class="relative h-[260px] overflow-hidden bg-[#d9d9d9] lg:h-[13.542vw]">
-            <a href={productPath(product.slug)} aria-label={`View ${product.model}`} class:list={['absolute inset-[48px_32px_20px] lg:inset-auto lg:overflow-hidden', crops[i].box]}>
-              <Image src={product.image} alt={product.imageAlt} class:list={['absolute inset-0 size-full object-contain lg:object-fill transition-[scale] duration-300 group-hover/product:scale-[1.02] group-focus-within/product:scale-[1.02] motion-reduce:transition-none lg:inset-auto lg:max-w-none', crops[i].img]} />
+            <a href={productPath(product.slug)} aria-label={`View ${product.model}`} class:list={['absolute inset-[48px_32px_20px] lg:inset-auto lg:overflow-hidden', (crops[product.slug] ?? contained).box]}>
+              <Image src={product.image} alt={product.imageAlt} class:list={['absolute inset-0 size-full object-contain transition-[scale] duration-300 group-hover/product:scale-[1.02] group-focus-within/product:scale-[1.02] motion-reduce:transition-none lg:inset-auto lg:max-w-none', crops[product.slug]?.fill && 'lg:object-fill', product.whiteBackground && 'mix-blend-multiply', (crops[product.slug] ?? contained).img]} />
             </a>
             <span class:list={[tag, 'absolute left-5 top-5 bg-white px-2 py-0.5 text-body lg:left-[1.042vw] lg:top-[1.042vw] lg:px-[0.417vw] lg:py-[0.156vw]']}>{product.tag}</span>
             <a href={productPath(product.slug)} aria-label={`View ${product.model} details`} class="absolute bottom-5 right-5 grid size-[34px] place-items-center bg-ink text-[15px] font-light text-white transition-colors hover:bg-brand focus-visible:bg-brand lg:bottom-[1.042vw] lg:right-[1.042vw] lg:size-[1.771vw] lg:text-[0.781vw]">+</a>

@@ -4,7 +4,7 @@
 // Message field and second Inquiry Type select are dropped, as on the contact page.
 import Button from '../site/Button.astro';
 
-const productCategories = ['Low Voltage Power Cables', 'Low-Smoke Halogen-Free Cables', 'Mineral-Insulated Fire-Resistant Cables', 'Building Wires', 'Aluminum Alloy Cables', 'Control Cables'];
+import { categories as productCategories } from '../../data/home';
 const inquiryTypes = ['Product Consultation', 'Technical Support', 'Quality Inquiry', 'After-Sales Service', 'Other'];
 const field = 'h-12 w-full bg-field px-5 text-base text-ink placeholder:text-muted outline-none focus-visible:ring-1 focus-visible:ring-body lg:h-[max(3rem,2.6vw)] lg:px-[1.46vw] lg:text-sm';
 ---
