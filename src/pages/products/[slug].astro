@@ -128,8 +128,8 @@ const related: ProductCardItem[] = relatedOrder.map(slug => bySlug.get(slug)).fi
           </ul>
         </DetailSection>
 
-        <DetailSection id="product-inquiry" number="08." label="Related Products" title="Explore More Cable Solutions."
-          description="Discover more cable products from Xinjingyuan Cable's portfolio.">
+        <DetailSection id="product-inquiry" number="09." label="Product Inquiry" title={`Request A Quote For ${detail.model}.`}
+          description="Send your cable model, voltage, cores, cross-section and quantity. We confirm special models and packing per order.">
           <ProductInquiryForm inquiry={detail.inquiry} />
         </DetailSection>
       </div>
