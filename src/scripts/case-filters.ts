@@ -23,7 +23,11 @@ export function initCaseFilters() {
     if (list) list.hidden = visible === 0;
     if (pagination) pagination.hidden = visible === 0;
     if (status) status.hidden = visible > 0;
-    if (crumb) crumb.textContent = sector;
+    if (crumb) {
+      crumb.textContent = sector;
+      crumb.closest<HTMLElement>('[data-case-crumb-wrap]')?.removeAttribute('hidden');
+      document.querySelector('[data-case-root]')?.removeAttribute('aria-current');
+    }
     if (updateUrl) {
       const url = new URL(location.href);
       url.searchParams.set('sector', sector);

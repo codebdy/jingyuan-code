@@ -6,8 +6,9 @@ import ApplicationsBanner from '../../components/applications/ApplicationsBanner
 import CaseStudies from '../../components/applications/CaseStudies.astro';
 
 const sectors = ['Building & Infrastructure', 'Industrial & Manufacturing', 'Transportation', 'Energy & Power'];
-// The artboard's selected sector; ?sector= switches it on load (src/scripts/case-filters.ts).
-const selected = 'Industrial & Manufacturing';
+// No sector is preselected, so every case shows; ?sector= picks one on load (src/scripts/case-filters.ts).
+// (The artboard highlighted Industrial & Manufacturing while listing every case.)
+const selected = '';
 ---
 <PageLayout
   title="Applications and Case Studies"
